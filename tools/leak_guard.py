@@ -150,14 +150,6 @@ def metinler(etiket: str, veri: bytes) -> list[tuple[str, str]]:
     return out
 
 
-def is_doc_placeholder(ad: str, val: str) -> bool:
-    if ad == "aws-key" and val == ("AKIA" + "IOSFODNN7EXAMPLE"):
-        return True
-    if ad == "google-api-key" and (re.match(r"^AIzaX{6,}", val) or val.startswith("AIza" + "SyA1B2C3D4")):
-        return True
-    return False
-
-
 def is_telif_etiketi(etiket: str) -> bool:
     base = etiket.split(" [ad]", 1)[0]
     base = re.sub(r"@[0-9a-f]{7,40}$", "", base)
@@ -181,8 +173,6 @@ class Tarama:
         if sir:
             for ad, rx in self.desenler:
                 for m in rx.finditer(metin):
-                    if is_doc_placeholder(ad, m.group(0)):
-                        continue
                     self.yaz(f"SIR {ad}: {etiket}:{metin.count(chr(10), 0, m.start()) + 1}")
         if not self.yasak:
             return
