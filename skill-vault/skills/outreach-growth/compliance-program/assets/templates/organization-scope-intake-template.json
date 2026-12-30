@@ -1,0 +1,111 @@
+{
+  "_notice": "DRAFT EXAMPLE ONLY. Authorized humans must determine and approve scope and applicability. This file cannot establish compliance, certification, an attestation opinion, or regulatory status.",
+  "metadata": {
+    "intake_id": "<controlled intake ID>",
+    "review_date": "<YYYY-MM-DD>",
+    "owner": "<assigned role>",
+    "status": "draft",
+    "evidence": [],
+    "approval": {
+      "status": "pending",
+      "by": "",
+      "date": ""
+    },
+    "source_refs": [
+      {
+        "id": "SOURCE-LEDGER",
+        "title": "Organization-controlled source ledger",
+        "version_or_date": "<revision/date>",
+        "url": "https://example.invalid/replace-with-controlled-official-source",
+        "accessed": "<YYYY-MM-DD>"
+      }
+    ]
+  },
+  "organization": {
+    "legal_name": "<legal entity>",
+    "declared_lifecycle_role": "<declared role, e.g. service provider, processor, covered entity; not a legal determination>",
+    "authorized_management_representative": "<top-management role accountable for the management system>",
+    "raqa_owner": "<assurance owner: ISMS owner, security or compliance lead>",
+    "applicability_decision_owner": "<authorized legal or compliance role>"
+  },
+  "scope": {
+    "in_scope_activities": [
+      "hosting-and-operations",
+      "software-development"
+    ],
+    "sites": [
+      {
+        "id": "<site ID>",
+        "name": "<site name>",
+        "address": "<site address>",
+        "activities": [
+          "hosting-and-operations"
+        ],
+        "owner": "<assigned role>",
+        "status": "draft",
+        "evidence": [],
+        "approval": {
+          "status": "pending",
+          "by": "",
+          "date": ""
+        },
+        "source_refs": []
+      }
+    ],
+    "systems": [
+      {
+        "id": "<system or service ID>",
+        "system_or_service": "<in-scope system or service name>",
+        "boundary_description": "<components, data flows, locations, and exclusions>",
+        "data_categories": "<data categories processed; personal or health data flagged>",
+        "market_ids": [
+          "<market ID>"
+        ],
+        "owner": "<assigned role>",
+        "status": "draft",
+        "evidence": [],
+        "approval": {
+          "status": "pending",
+          "by": "",
+          "date": ""
+        },
+        "source_refs": []
+      }
+    ],
+    "markets": [
+      {
+        "id": "<market ID>",
+        "jurisdiction": "<jurisdiction>",
+        "applicability": "undetermined",
+        "decision_rationale": "<authorized human decision and rationale>",
+        "owner": "<assigned role>",
+        "status": "draft",
+        "evidence": [],
+        "approval": {
+          "status": "pending",
+          "by": "",
+          "date": ""
+        },
+        "source_refs": []
+      }
+    ],
+    "outsourced_processes": [
+      {
+        "id": "<process ID>",
+        "process": "<outsourced service, e.g. cloud hosting or managed SOC>",
+        "provider": "<provider; for SOC 2 note carve-out or inclusive treatment>",
+        "control_strategy": "<risk-based control strategy>",
+        "owner": "<assigned role>",
+        "status": "draft",
+        "evidence": [],
+        "approval": {
+          "status": "pending",
+          "by": "",
+          "date": ""
+        },
+        "source_refs": []
+      }
+    ]
+  },
+  "_standard": "Validate with: validate_scope_intake.py <file> --standard iso-27001 (or soc-2, nist-csf, nis2, hipaa)"
+}

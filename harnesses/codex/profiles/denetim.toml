@@ -1,0 +1,4 @@
+# Codex Salt-Okunur Guvenlik ve Kapi Denetim Profili (Astra) - Tasinabilir Sablon
+model_reasoning_effort = "high"
+approval_policy = "on-request"
+sandbox_mode = "read-only"

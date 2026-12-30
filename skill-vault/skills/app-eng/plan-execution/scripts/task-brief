@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Extract one task's full text, after the plan's Architecture line and its
+# Global constraints, Patterns to mirror, Mandatory reading and Not building
+# sections, into a file the implementer reads in one call, so the task text
+# never has to be pasted through the controller's context.
+#
+# Usage: task-brief PLAN_FILE TASK_NUMBER [OUTFILE]
+# Default OUTFILE: <repo-root>/.plan-exec/<plan-basename>/task-<N>-brief.md
+# (per plan and per worktree; concurrent runs of the SAME plan in the same
+# working tree share it).
+# Exit: 2 usage, 3 no such task, 4 an unclosed code fence hides the next Task
+# heading (the brief would run into later tasks; OUTFILE is left empty).
+set -euo pipefail
+
+if [ $# -lt 2 ] || [ $# -gt 3 ]; then
+  echo "usage: task-brief PLAN_FILE TASK_NUMBER [OUTFILE]" >&2
+  exit 2
+fi
+
+plan=$1
+n=$2
+[ -f "$plan" ] || { echo "no such plan file: $plan" >&2; exit 2; }
+
+if [ $# -eq 3 ]; then
+  out=$3
+else
+  # Invoke via bash rather than direct exec: some extractors (Python zipfile)
+  # strip Unix exec bits when unpacking marketplace packages.
+  dir=$("${BASH:-bash}" "$(cd "$(dirname "$0")" && pwd)/plan-workspace" "$plan")
+  out="$dir/task-${n}-brief.md"
+fi
+
+rc=0
+awk -v n="$n" '
+  # A shorter run inside a longer fence is content. An info string inside a
+  # fence that already hid a Task heading means that fence was never closed.
+  match($0, /^```+/) && !(infence && RLENGTH < flen) {
+    if (infence && hidden != "" && !/^```+[ \t]*$/) broken = 1
+    infence = !infence
+    flen = RLENGTH
+    if (!infence && !broken) hidden = ""
+  }
+  !infence && /^#+[ \t]+Task[ \t]+[0-9]+/ {
+    id = $0
+    sub(/^#+[ \t]+Task[ \t]+/, "", id)
+    match(id, /^[0-9]+[A-Za-z0-9]*([.][A-Za-z0-9]+)*/)
+    intask = (substr(id, 1, RLENGTH) "" == n "")
+    insec = 0
+  }
+  infence && intask && hidden == "" && /^#+[ \t]+Task[ \t]+[0-9]+/ { hidden = $0 }
+  !infence && /^##[ \t]/ && !/^##[ \t]+Task[ \t]+[0-9]+/ {
+    intask = 0
+    insec = ($0 ~ /^##[ \t]+(Global constraints|Patterns to mirror|Mandatory reading|Not building)[ \t]*$/)
+  }
+  !infence && !intask && !insec && /^\*\*Architecture:\*\*/ { head = head $0 "\n\n" }
+  insec { head = head $0 "\n" }
+  intask { task = task $0 "\n" }
+  END {
+    if (broken || (infence && hidden != "")) {
+      print "unclosed code fence in task " n " hides: " hidden > "/dev/stderr"
+      exit 4
+    }
+    if (task != "") printf "%s%s", head, task
+  }
+' "$plan" > "$out" || rc=$?
+[ "$rc" -eq 0 ] || exit "$rc"
+
+if [ ! -s "$out" ]; then
+  echo "task ${n} not found in ${plan} (no heading matching 'Task ${n}')" >&2
+  exit 3
+fi
+
+echo "wrote ${out}: $(wc -l < "$out" | tr -d ' ') lines"

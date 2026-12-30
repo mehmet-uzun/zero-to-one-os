@@ -1,0 +1,541 @@
+{
+  "version": 1,
+  "roles": {
+    "founder": {
+      "label": "Founder / solo entrepreneur",
+      "packs": [
+        "founder-discovery",
+        "ops-rhythm"
+      ],
+      "keywords": [
+        "founder",
+        "kurucu",
+        "girisimci",
+        "entrepreneur",
+        "ceo",
+        "startup",
+        "saas",
+        "prd",
+        "kill",
+        "f0",
+        "f1",
+        "urun"
+      ]
+    },
+    "developer": {
+      "label": "Software developer",
+      "packs": [
+        "product-build"
+      ],
+      "keywords": [
+        "developer",
+        "gelistirici",
+        "yazilimci",
+        "engineer",
+        "muhendis",
+        "coder",
+        "backend",
+        "fullstack",
+        "nextjs",
+        "next.js",
+        "react",
+        "supabase",
+        "typescript",
+        "api",
+        "webhook",
+        "ios",
+        "mobil"
+      ]
+    },
+    "designer": {
+      "label": "Product / UI designer",
+      "packs": [
+        "ui-design"
+      ],
+      "keywords": [
+        "designer",
+        "tasarimci",
+        "ux",
+        "figma",
+        "design system"
+      ]
+    },
+    "marketer": {
+      "label": "Marketer / growth",
+      "packs": [
+        "growth"
+      ],
+      "keywords": [
+        "marketer",
+        "pazarlama",
+        "growth",
+        "seo",
+        "geo",
+        "reklam",
+        "ads",
+        "roas"
+      ]
+    },
+    "sales": {
+      "label": "Sales / business development",
+      "packs": [
+        "sales"
+      ],
+      "keywords": [
+        "sales",
+        "satis",
+        "bizdev",
+        "outreach",
+        "cold email",
+        "meddpicc",
+        "potansiyel musteri"
+      ]
+    },
+    "creator": {
+      "label": "Content creator / social media",
+      "packs": [
+        "social-publishing",
+        "media"
+      ],
+      "keywords": [
+        "creator",
+        "icerik",
+        "video",
+        "reels",
+        "youtube",
+        "instagram",
+        "carousel",
+        "karusel",
+        "tiktok",
+        "story",
+        "sosyal"
+      ]
+    },
+    "ai-builder": {
+      "label": "AI / agent builder",
+      "packs": [
+        "ai-agents",
+        "product-build"
+      ],
+      "keywords": [
+        "ai",
+        "agent",
+        "ajan",
+        "llm",
+        "rag",
+        "mcp",
+        "yapay zeka"
+      ]
+    },
+    "security": {
+      "label": "Security engineer",
+      "packs": [
+        "security"
+      ],
+      "keywords": [
+        "security",
+        "guvenlik",
+        "pentest",
+        "appsec",
+        "audit",
+        "owasp",
+        "kvkk",
+        "gdpr",
+        "dpia"
+      ]
+    },
+    "game-dev": {
+      "label": "Game developer",
+      "packs": [
+        "game"
+      ],
+      "keywords": [
+        "game",
+        "oyun",
+        "unity",
+        "threejs",
+        "3d"
+      ]
+    },
+    "agency": {
+      "label": "Agency / consultant",
+      "packs": [
+        "agency-delivery",
+        "ops-rhythm"
+      ],
+      "keywords": [
+        "agency",
+        "ajans",
+        "consultant",
+        "danisman",
+        "freelance",
+        "musteri projesi",
+        "sow",
+        "wbs"
+      ]
+    }
+  },
+  "goals": {
+    "validate-idea": {
+      "label": "Validate an idea (F0-F2)",
+      "packs": [
+        "founder-discovery"
+      ],
+      "phase": "F0",
+      "keywords": [
+        "fikir",
+        "idea",
+        "validate",
+        "dogrula",
+        "kesif",
+        "discovery",
+        "pmf",
+        "kill"
+      ]
+    },
+    "build-mvp": {
+      "label": "Build an MVP (F4-F5)",
+      "packs": [
+        "product-build",
+        "ui-design"
+      ],
+      "phase": "F4",
+      "keywords": [
+        "mvp",
+        "build",
+        "insa",
+        "gelistir",
+        "prototip",
+        "prototype",
+        "kodla"
+      ]
+    },
+    "ship-mobile": {
+      "label": "Ship a mobile app & ASO",
+      "packs": [
+        "mobile",
+        "product-build"
+      ],
+      "phase": "F4",
+      "keywords": [
+        "mobil",
+        "mobile",
+        "ios",
+        "android",
+        "app store",
+        "aso",
+        "expo"
+      ]
+    },
+    "monetize": {
+      "label": "Add payments / subscriptions",
+      "packs": [
+        "payments"
+      ],
+      "phase": "F5",
+      "keywords": [
+        "odeme",
+        "payment",
+        "stripe",
+        "abonelik",
+        "subscription",
+        "paywall"
+      ]
+    },
+    "launch": {
+      "label": "Launch (F6-F7)",
+      "packs": [
+        "growth"
+      ],
+      "phase": "F7",
+      "keywords": [
+        "lansman",
+        "launch",
+        "yayin",
+        "product hunt",
+        "landing"
+      ]
+    },
+    "paid-growth": {
+      "label": "SEO / AI-GEO & paid acquisition",
+      "packs": [
+        "growth",
+        "paid-ads"
+      ],
+      "phase": "F8",
+      "keywords": [
+        "seo",
+        "ai-geo",
+        "geo",
+        "trafik",
+        "reklam",
+        "google ads",
+        "meta ads",
+        "roas",
+        "kampanya"
+      ]
+    },
+    "grow": {
+      "label": "Grow B2B revenue (F8-F9)",
+      "packs": [
+        "growth",
+        "sales"
+      ],
+      "phase": "F8",
+      "keywords": [
+        "buyu",
+        "grow",
+        "growth",
+        "gelir",
+        "revenue",
+        "musteri bul",
+        "lead",
+        "cold email",
+        "meddpicc"
+      ]
+    },
+    "social-posts": {
+      "label": "Organic social posts, carousels & calendars",
+      "packs": [
+        "social-publishing"
+      ],
+      "phase": "F8",
+      "keywords": [
+        "instagram",
+        "carousel",
+        "karusel",
+        "post",
+        "postlari",
+        "caption",
+        "story",
+        "linkedin",
+        "sosyal medya",
+        "gonderi",
+        "takvim"
+      ]
+    },
+    "content": {
+      "label": "Produce Reels & short-form video",
+      "packs": [
+        "media"
+      ],
+      "phase": "F8",
+      "keywords": [
+        "reels",
+        "video",
+        "altyazi",
+        "kurgu",
+        "montaj",
+        "tiktok",
+        "shorts"
+      ]
+    },
+    "client-delivery": {
+      "label": "Scope client work (WBS/SOW) & proposals",
+      "packs": [
+        "agency-delivery",
+        "office-docs"
+      ],
+      "phase": "F2",
+      "keywords": [
+        "sow",
+        "wbs",
+        "efor",
+        "effort",
+        "teklif",
+        "proposal",
+        "musteri projesi",
+        "teslim"
+      ]
+    },
+    "produce-docs": {
+      "label": "Create decks (PPTX/HTML), XLSX & DOCX",
+      "packs": [
+        "office-docs"
+      ],
+      "phase": "F2",
+      "keywords": [
+        "pptx",
+        "xlsx",
+        "docx",
+        "excel",
+        "word",
+        "slayt",
+        "sunum",
+        "pdf",
+        "finansal model",
+        "projeksiyon",
+        "sozlesme"
+      ]
+    },
+    "harden": {
+      "label": "Harden, audit security & operate",
+      "packs": [
+        "security",
+        "devops"
+      ],
+      "phase": "F6",
+      "keywords": [
+        "guvenlik",
+        "harden",
+        "deploy",
+        "ci",
+        "altyapi",
+        "production",
+        "uretim",
+        "owasp",
+        "kvkk",
+        "gdpr",
+        "dpia"
+      ]
+    },
+    "raise": {
+      "label": "Strategy, board and fundraising",
+      "packs": [
+        "strategy-board"
+      ],
+      "phase": "F2",
+      "keywords": [
+        "yatirim",
+        "investor",
+        "fundraise",
+        "board",
+        "kurul",
+        "pitch",
+        "strateji"
+      ]
+    },
+    "edge-vision": {
+      "label": "Build edge computer vision / pose / kiosk AI",
+      "packs": [
+        "vision-edge-kiosk",
+        "product-build"
+      ],
+      "phase": "F4",
+      "keywords": [
+        "computer vision",
+        "bilgisayarli goru",
+        "pose",
+        "mediapipe",
+        "yolo",
+        "onnx",
+        "tensorrt",
+        "edge ai",
+        "edge kamera",
+        "kiosk",
+        "hareket algilama"
+      ]
+    },
+    "edtech-product": {
+      "label": "Build EdTech learning games & school pilots",
+      "packs": [
+        "edtech-learning",
+        "product-build"
+      ],
+      "phase": "F4",
+      "keywords": [
+        "edtech",
+        "mufredat",
+        "common core",
+        "coppa",
+        "cocuk gizliligi",
+        "okul pilot",
+        "classroom",
+        "pedagogy"
+      ]
+    },
+    "rnd-grant": {
+      "label": "Write R&D grant / Technopark / TUBITAK dossier",
+      "packs": [
+        "rnd-grants",
+        "office-docs"
+      ],
+      "phase": "F2",
+      "keywords": [
+        "teknokent",
+        "tubitak",
+        "siparis ar-ge",
+        "horizon europe",
+        "hibe basvurusu",
+        "is paketi",
+        "adam-ay",
+        "ar-ge projesi"
+      ]
+    },
+    "vertical-saas": {
+      "label": "Build AI guided-selling & vertical retail/QSR SaaS",
+      "packs": [
+        "vertical-commerce",
+        "product-build"
+      ],
+      "phase": "F4",
+      "keywords": [
+        "guided selling",
+        "urun onerici",
+        "teshis quizi",
+        "butik saas",
+        "qsr",
+        "franchise operasyon",
+        "conversational commerce"
+      ]
+    },
+    "hardware-bom": {
+      "label": "Source hardware/camera BOM & RFQ quotes",
+      "packs": [
+        "hardware-procurement",
+        "office-docs"
+      ],
+      "phase": "F2",
+      "keywords": [
+        "bom maliyeti",
+        "bill of materials",
+        "tedarikci rfq",
+        "landed cost",
+        "hardware sourcing",
+        "donanim bom",
+        "iki katmanli teklif"
+      ]
+    },
+    "retention-paywall": {
+      "label": "Optimize consumer habit loops, paywalls & regional billing",
+      "packs": [
+        "consumer-retention",
+        "mobile"
+      ],
+      "phase": "F7",
+      "keywords": [
+        "habit loop",
+        "paywall donusum",
+        "revenuecat",
+        "superwall",
+        "consumer subscription",
+        "trial conversion",
+        "iyzico",
+        "paddle"
+      ]
+    }
+  },
+  "budgets": {
+    "lean": {
+      "label": "Lean: smallest context, everything else on demand",
+      "max_startup_tokens": 1500,
+      "max_active_skills": 12
+    },
+    "balanced": {
+      "label": "Balanced (default)",
+      "max_startup_tokens": 3000,
+      "max_active_skills": 24
+    },
+    "max": {
+      "label": "Max: broad toolset, higher fixed context cost",
+      "max_startup_tokens": 6000,
+      "max_active_skills": 48
+    }
+  },
+  "defaults": {
+    "role": "founder",
+    "goal": "validate-idea",
+    "harness": "all",
+    "budget": "balanced"
+  }
+}

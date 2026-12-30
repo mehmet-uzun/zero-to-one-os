@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared findings shape for parallel auditors",
+  "type": "object",
+  "required": ["area", "findings"],
+  "properties": {
+    "area": {"type": "string", "description": "Auditor name, also the check id prefix source"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "title", "evidence"],
+        "properties": {
+          "id": {"type": "string", "description": "Prefixed check id, for example SEC-003"},
+          "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+          "title": {"type": "string"},
+          "evidence": {"type": "string", "description": "File path, command output or URL that shows the problem"},
+          "data_source": {"type": "string", "description": "Where the evidence came from: file, command, live fetch, user input"}
+        }
+      }
+    }
+  },
+  "x-scoring": {
+    "weights": {"critical": 10, "high": 5, "medium": 2, "low": 1},
+    "score": "max(0, 100 - sum(weights))",
+    "grades": {"A": 90, "B": 80, "C": 70, "D": 60, "F": 0},
+    "rule": "The orchestrator script computes score and grade in code from validated findings. A model never computes them."
+  }
+}

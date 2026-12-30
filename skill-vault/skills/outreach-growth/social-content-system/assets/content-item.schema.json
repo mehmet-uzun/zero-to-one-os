@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content-item.schema.json",
+  "title": "Social content item",
+  "description": "One publishable unit (post, carousel, reel, story, thread, comment, reply or DM) moving through the social pipeline. Stored at <content root>/items/<id>/item.json; relative paths resolve against that folder. Status changes go through scripts/content_item.py. mark-ready records intent only; publishing approval happens only in z2o-outreach-growth on the account holder's own terminal or phone page, and scheduled or published need that approval as evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "platform", "format", "objective", "status", "approvals", "history"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,79}$", "description": "Kebab-case, usually <date>-<format>-<slug>; equals the folder name."},
+    "platform": {"enum": ["instagram", "facebook", "threads", "linkedin", "x", "tiktok", "youtube", "pinterest", "bluesky", "other"]},
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "handle": {"type": "string"},
+        "connector": {"enum": ["composio", "z2o-outreach-growth", "native", "manual", "postiz"], "description": "How the payload reaches the platform: z2o-outreach-growth (ingest, approval on the holder's own terminal or phone page, runtime publishes), composio (read access and insights; publishing still goes through z2o-outreach-growth), native (the platform's own scheduler, operated by the account holder), manual (the account holder posts it) or postiz (draft-only external scheduler for an account connected there: the agent only creates a draft, the account holder schedules or publishes in Postiz, the item stays ready and is never ingested into z2o-outreach-growth; a posts:list read-back then records scheduled or published in postiz_evidence)."},
+        "connection_ref": {"type": "string", "description": "Name of the connection as the connector shows it; never a token."}
+      }
+    },
+    "format": {"enum": ["post", "carousel", "reel", "story", "short", "long-video", "thread", "text", "poll", "comment", "reply", "dm", "profile"]},
+    "objective": {"type": "string", "minLength": 3, "description": "The one job of this item (from the strategy brief)."},
+    "audience": {"type": "string"},
+    "pillar": {"type": "string"},
+    "slot_id": {"type": "string", "description": "Calendar slot id from social-strategy-calendar, when the item fills a slot."},
+    "language": {"type": "string"},
+    "source": {"type": "string", "description": "Brief, idea id or repurpose source this item came from."},
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spoken": {"type": "string"},
+        "on_screen": {"type": "string"},
+        "formula_id": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "copy": {"type": "string", "description": "Post body, slide copy or spoken script text; for comment, reply and dm the message itself."},
+    "caption": {"type": "string"},
+    "hashtags": {"type": "array", "maxItems": 30, "items": {"type": "string", "pattern": "^#[^\\s#]{1,60}$"}},
+    "cta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["comment-keyword", "save", "share", "dm", "follow", "link", "question", "none"]},
+        "keyword": {"type": "string"},
+        "destination": {"type": "string"}
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paid_partnership": {"type": "boolean"},
+        "ai_label": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "path", "source"],
+        "properties": {
+          "type": {"enum": ["image", "video", "audio", "cover", "carousel-slide", "document", "other"]},
+          "path": {"type": "string", "minLength": 1},
+          "source": {"enum": ["own", "generated", "licensed", "stock", "user-supplied", "client"]},
+          "license": {"type": "string"},
+          "alt_text": {"type": "string"},
+          "credit": {"type": "string"},
+          "generator": {"type": "string", "description": "Tool or model that produced a generated asset."},
+          "order": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "script": {"type": "string", "description": "Script text or a path to script.txt."},
+        "beats": {"type": "string", "description": "Path to the beats.json from social-video-ideation/scripts/beats.py."},
+        "duration": {"type": "number", "minimum": 0, "description": "Seconds."},
+        "captions": {"type": ["string", "boolean"], "description": "Path to the caption file, or true when captions are burned in."}
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "datetime": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(Z|[+-]\\d{2}:\\d{2})?$"},
+        "timezone": {"type": "string", "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+-]+)*$|^UTC$"}
+      }
+    },
+    "status": {"enum": ["draft", "review", "ready", "approved", "scheduled", "published"], "description": "approved is legacy: read only, never entered; content_item.py migrate turns it into ready or review."},
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lint": {"$ref": "#/$defs/check"},
+        "ai_patterns": {"$ref": "#/$defs/check"},
+        "review": {"$ref": "#/$defs/check"},
+        "policy": {"$ref": "#/$defs/check"}
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "decision", "by", "at", "payload_hash"],
+        "properties": {
+          "gate": {"const": "G1"},
+          "decision": {"enum": ["approved", "changes-requested"]},
+          "by": {"type": "string", "minLength": 1},
+          "at": {"type": "string"},
+          "payload_hash": {"type": "string", "pattern": "^[0-9a-f]{16,64}$"},
+          "scope": {"enum": ["publish", "schedule", "comment", "reply", "dm"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plan": {"type": "string"},
+        "brief": {"type": "string"},
+        "target": {"type": "string", "description": "Post, comment or person this comment, reply or dm answers."},
+        "provider_id": {"type": "string", "description": "Draft, job or post id read back from the connector."},
+        "scheduler_draft_id": {"type": "string", "description": "Draft id read back from the external scheduler (connector postiz); never a token."},
+        "published_url": {"type": "string"},
+        "handoff_file": {"type": "string"},
+        "related": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["window", "at", "values"],
+            "properties": {
+              "window": {"enum": ["24-48h", "7d", "28d"]},
+              "at": {"type": "string"},
+              "source": {"type": "string"},
+              "values": {"type": "object"}
+            }
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["to", "at"],
+        "properties": {
+          "from": {"type": ["string", "null"]},
+          "to": {"type": "string"},
+          "at": {"type": "string"},
+          "by": {"type": "string"},
+          "ref": {"type": "string"},
+          "note": {"type": "string"},
+          "payload_hash": {"type": "string", "pattern": "^[0-9a-f]{16,64}$", "description": "Payload hash at mark-ready (entries to ready)."},
+          "approval_id": {"type": "string", "description": "z2o-outreach-growth approval id that backed a scheduled or published entry."}
+        }
+      }
+    },
+    "platform_options": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-platform fields that change what is sent; part of the payload hash.",
+      "properties": {
+        "youtube": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "made_for_kids": {"type": "boolean"},
+            "synthetic_media": {"type": "boolean"},
+            "category_id": {"type": "string", "pattern": "^[0-9]{1,3}$"},
+            "privacy_after_publish": {"enum": ["private", "unlisted", "public"]}
+          }
+        },
+        "tiktok": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "is_aigc": {"type": "boolean"},
+            "brand_content_toggle_hint": {"type": "boolean"}
+          }
+        },
+        "instagram": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["post", "carousel", "reel", "story"]},
+            "collaborators": {"type": "array", "maxItems": 3, "items": {"type": "string", "minLength": 1}},
+            "ai_generated": {"type": "boolean"},
+            "paid_partnership": {"type": "boolean"},
+            "sponsors": {"type": "array", "maxItems": 2, "items": {"type": "string", "minLength": 1}}
+          }
+        },
+        "facebook": {
+          "type": "object", "additionalProperties": false,
+          "properties": {"kind": {"enum": ["post", "photo", "video", "reel", "link"]}}
+        },
+        "linkedin": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["post", "image", "video", "document", "article"]},
+            "hashtags": {"type": "array", "maxItems": 30, "items": {"type": "string", "pattern": "^#[^\\s#]{1,60}$"}},
+            "mentions": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["name", "urn"],
+                "properties": {
+                  "name": {"type": "string", "minLength": 1},
+                  "urn": {"type": "string", "pattern": "^urn:li:(organization|person):[A-Za-z0-9_-]+$"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "platform_override": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Values the account holder edited on the z2o-outreach-growth approval card, written by 'social_queue.py status --sync'; outside the payload hash.",
+      "properties": {
+        "tiktok": {
+          "type": "object", "additionalProperties": false,
+          "properties": {"title": {"type": "string"}}
+        }
+      }
+    },
+    "am_social_approvals": {
+      "type": "array",
+      "description": "Copies of z2o-outreach-growth approvals that backed scheduled or published. Read only: the authority is the signed approval line in the z2o-outreach-growth runtime.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["approval_id", "binding_sha256", "item_payload_hash", "at"],
+        "properties": {
+          "approval_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"},
+          "binding_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "item_payload_hash": {"type": "string", "pattern": "^[0-9a-f]{16,64}$"},
+          "at": {"type": "string"}
+        }
+      }
+    },
+    "postiz_evidence": {
+      "type": "array",
+      "description": "Postiz route only: posts:list read-backs that backed scheduled (QUEUE) or published (PUBLISHED). The account holder decides in Postiz; this is the record of what was read back. Outside the payload hash.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["post_id", "state", "channel", "publish_date", "item_payload_hash", "read_at"],
+        "properties": {
+          "post_id": {"type": "string", "minLength": 1},
+          "state": {"enum": ["QUEUE", "PUBLISHED"]},
+          "channel": {"type": "string", "minLength": 1, "description": "Postiz integration providerIdentifier, for example linkedin-page."},
+          "integration_id": {"type": "string"},
+          "publish_date": {"type": "string"},
+          "release_url": {"type": "string"},
+          "item_payload_hash": {"type": "string", "pattern": "^[0-9a-f]{16,64}$"},
+          "read_at": {"type": "string"}
+        }
+      }
+    },
+    "notes": {"type": "string"},
+    "extra": {"type": "object", "description": "Project-specific fields; never read by the scripts."}
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "at"],
+      "properties": {
+        "verdict": {"type": "string", "pattern": "^[A-Z][A-Z_-]{1,20}$"},
+        "tool": {"type": "string"},
+        "at": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

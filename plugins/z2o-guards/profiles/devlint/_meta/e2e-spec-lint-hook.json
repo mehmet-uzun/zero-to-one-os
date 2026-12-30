@@ -1,0 +1,58 @@
+{
+ "ad": "e2e-spec-lint-hook",
+ "tur": "hook",
+ "kume": "e2e-tarayici-test",
+ "paket": "guards-devlint",
+ "katman": "-",
+ "tetik": "Automatic PostToolUse hook after Write or Edit on Playwright spec or test files: flags waitForTimeout, networkidle, test.only, weak assertions and hard-coded URLs at write time. Otomatik spec lint kancası, Playwright anti-pattern, yazım anında yakala.",
+ "anahtar": [
+  "PostToolUse",
+  "spec lint",
+  "waitForTimeout",
+  "networkidle",
+  "test.only guard",
+  "playwright anti-pattern",
+  "spec lint kancası",
+  "yazım anında kontrol",
+  "e2e anti-pattern"
+ ],
+ "amac": "Write, Edit ya da MultiEdit ile yazılan Playwright spec dosyasında anti-pattern'leri yazım anında deterministik olarak yakalar. Kapsam: *.spec.*, *.test.* ve *.setup.* (ts, tsx, js, jsx, mjs, cjs, mts, cts) dosyalarından yalnız @playwright/test ya da @playwright/experimental-ct-* içerenler (E2E_SPEC_LINT_MARKERS ile ek desen, örneğin test'i yeniden dışa veren fixtures modülü); Playwright importu olmayan birim testleri gürültüye boğulmaz. Kritik (decision: block, satır numarası ve düzeltme ipucuyla modele geri beslenir; düzenleme yerinde kalır): page.waitForTimeout(), setTimeout/sleep/delay ile bekleme, web-first karşılığı olan expect(await locator.textContent()/isVisible()/count()/getAttribute()/title() ...) tek seferlik assertion, test.only/describe.only/test.describe.serial.only, page.pause(). Uyarı (hookSpecificOutput.additionalContext): sabit localhost/127.0.0.1/0.0.0.0/[::1] URL, page.$ / page.$$ / $eval, networkidle bekleme, force: true. Yalnız bu araç çağrısının yazdığı satırlar kritik sayılır (Write'ta tüm içerik, Edit/MultiEdit'te new_string); dosyada önceden duran kritik kalıplar engellemez, bağlam olarak listelenir, böylece eski dosyaya küçük düzenleme kapsam kaymasına zorlanmaz. Yorum satırları ve blok yorumlar atlanır. Bilinçli istisna için satır sonunda gerekçeli 'e2e-lint: ok <gerekçe>' yorumu (gerekçesiz işaret geçmez; .only ve page.pause() için kabul edilmez). Ortam: E2E_SPEC_LINT_OFF=1 kapatır, E2E_SPEC_LINT_WARN_ONLY=1 hiç engellemez. Hata, jq ya da awk yokluğu, geçersiz girdi, okunamayan ya da 2 MB üstü dosyada sessizce çıkar (fail-open). Elle doğrulama: 'bash e2e-spec-lint-hook.sh --self-test' (24 vaka: temiz dosya, her kritik kalıp, her uyarı, gerekçeli ve gerekçesiz istisna, birim test dosyası, yeniden dışa veren fixture, ek işaret, spec olmayan yol, eski kalıba dokunmayan ve kalıbı ekleyen Edit, warn-only, kapatma, geçersiz JSON, eksik dosya, PreToolUse olayı, PATH'te jq yok). grep ile yakalanamayan maddeler (locator önceliği, paylaşılan durum, test sırası bağımlılığı, eksik await) e2e-test-authoring inceleme listesinde kalır.",
+ "bagimlilik": "bash (3.2 ve üstü, macOS varsayılanı dahil), jq (1.6 ve üstü; self-test --rawfile kullanır), POSIX awk, grep. Hook olayı PostToolUse, matcher Write|Edit|MultiEdit, hook.json timeout 5 sn; ölçülen süre (/usr/bin/time, kabuk başlangıcı dahil) bulgulu spec dosyasında 40-50 ms, temiz spec'te 20-30 ms, spec olmayan yolda yaklaşık 20 ms. Ağ yok, dosya yazmaz. jq ya da awk yoksa sessizce geçer. test-weakening-guard (tdd-test kümesi, aynı guards paketi) yeni eklenen .only işaretini de raporlar; ikisi birlikte açıkken Playwright spec'te .only iki kez bildirilebilir: bu hook engeller, o hook gerekçe ister.",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering-team/playwright-pro/hooks/hooks.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering-team/playwright-pro/hooks/hooks.json",
+   "ne": "Temel: PostToolUse olayında Write|Edit matcher'ı ile eklenti köküne göreli bash script çağıran hook kaydı. Matcher MultiEdit ile genişletildi, timeout eklendi; SessionStart'taki Playwright config tespit hook'u (detect-playwright.sh) düşük değerli olduğu için alınmadı."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering-team/playwright-pro/hooks/validate-test.sh",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering-team/playwright-pro/hooks/validate-test.sh",
+   "ne": "Dört kontrol (waitForTimeout, expect(await, sabit localhost/127.0.0.1 URL, page.$) ve dosya uzantısı süzgeci. Değişiklikler: python3 ile JSON ayrıştırma yerine jq; emoji'li düz stdout yerine hook JSON çıktısı (kritikte decision ve reason, diğerinde hookSpecificOutput.additionalContext); grep yerine tek awk geçişi ve yorum satırı atlama; expect(await ...) kontrolü yalnız web-first karşılığı olan locator ve page yöntemleriyle daraltıldı (API testlerindeki expect(await response.json()) yanlış pozitif vermez); set -e yerine fail-open."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering-team/playwright-pro/.claude-plugin/plugin.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering-team/playwright-pro/.claude-plugin/plugin.json",
+   "ne": "Eklenti düzeyinde hook paketleme deseni: hook kaydı ve script eklentide durur, yol ${CLAUDE_PLUGIN_ROOT} ile çözülür (burada guards paketi, hooks/parts birleştirmesiyle)."
+  },
+  {
+   "anahtar": "A5-10__anomalyco__opencode::packages/app/e2e/AGENTS.md",
+   "repo": "github.com/anomalyco/opencode",
+   "sha": "97a86b7677c38e7a5a9cc2a0f6849cfb4f2ce462",
+   "yol": "packages/app/e2e/AGENTS.md",
+   "ne": "Ek kontrollerin gerekçe metinleri: waitForTimeout, setTimeout ve sleep ile senkronizasyon yasağı (setTimeout/sleep kuralı buradan), gezinme, ağ yanıtı ya da görünürlüğün tek başına hazır olma kanıtı olmaması (networkidle uyarısının ipucu), sonraki eylemin gerektirdiği durumu assert etme."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::.gemini/skills/pw-review/SKILL.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": ".gemini/skills/pw-review/SKILL.md",
+   "ne": "Kritik ve uyarı seviyelerinin 20 maddelik anti-pattern listesiyle hizalanması (waitForTimeout ve web-first olmayan assertion kritik, sabit URL kaynakta kritik iken hook'ta baseURL önerili uyarı, networkidle uyarı); grep ile yakalanamayan maddeler (rol tabanlı locator, eksik await, paylaşılan durum, sıra bağımlılığı) e2e-test-authoring inceleme referansında kalır."
+  }
+ ]
+}

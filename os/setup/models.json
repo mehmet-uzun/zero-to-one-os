@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "catalog_updated_at": "2026-12-29",
+  "staleness_days": 60,
+  "description": "Live, updatable multi-harness model routing registry for Antigravity, Claude Code, and Codex. Projects can override any tier in .z2o/models.local.json via `z2o_setup.py models set|preset|import-catalog` without modifying code.",
+  "tiers": {
+    "deep": "Architecture, 0-to-1 planning, complex multi-file engineering, strategy synthesis",
+    "audit": "Security review, PR/SQLi/secret scanning, compliance & gate auditing",
+    "visual": "UI/UX design systems, browser visual checks, video/Reels, 3D prototypes",
+    "fast": "Daily iteration, small fixes, classification, subtasks, AST graph lookups"
+  },
+  "harnesses": {
+    "antigravity": {
+      "label": "Google Antigravity",
+      "models": {
+        "deep": "Gemini 4 Neon / Orchestrator",
+        "audit": "Gemini 4 Carbon",
+        "visual": "Gemini 4 Neon",
+        "fast": "Gemini 4 Hydrogen"
+      },
+      "reasoning_effort": {
+        "deep": "high",
+        "audit": "high",
+        "visual": "medium",
+        "fast": "low"
+      },
+      "presets": {
+        "balanced": {
+          "deep": "Gemini 4 Neon / Orchestrator",
+          "audit": "Gemini 4 Carbon",
+          "visual": "Gemini 4 Neon",
+          "fast": "Gemini 4 Hydrogen"
+        },
+        "max-quality": {
+          "deep": "Gemini 4 Neon (XHigh) / Orchestrator",
+          "audit": "Gemini 4 Carbon (High)",
+          "visual": "Gemini 4 Neon (High)",
+          "fast": "Gemini 4 Argon / Neon (Medium)"
+        },
+        "fast-lean": {
+          "deep": "Gemini 4 Neon (Medium)",
+          "audit": "Gemini 4 Carbon (Medium)",
+          "visual": "Gemini 4 Hydrogen (High)",
+          "fast": "Gemini 4 Hydrogen (Low)"
+        }
+      }
+    },
+    "claude": {
+      "label": "Claude Code CLI",
+      "models": {
+        "deep": "Claude Opus 4.7",
+        "audit": "Claude Opus 4.7 (salt-okuma denetim)",
+        "visual": "Claude Sonnet 4.6",
+        "fast": "Claude Haiku 4.5 / Sonnet 4.6"
+      },
+      "reasoning_effort": {
+        "deep": "high",
+        "audit": "high",
+        "visual": "medium",
+        "fast": "low"
+      },
+      "presets": {
+        "balanced": {
+          "deep": "Claude Opus 4.7",
+          "audit": "Claude Opus 4.7 (salt-okuma denetim)",
+          "visual": "Claude Sonnet 4.6",
+          "fast": "Claude Haiku 4.5 / Sonnet 4.6"
+        },
+        "max-quality": {
+          "deep": "Claude Opus 4.7 (extended thinking)",
+          "audit": "Claude Opus 4.7 (salt-okuma denetim)",
+          "visual": "Claude Opus 4.7",
+          "fast": "Claude Sonnet 4.6"
+        },
+        "fast-lean": {
+          "deep": "Claude Sonnet 4.6",
+          "audit": "Claude Sonnet 4.6 (salt-okuma denetim)",
+          "visual": "Claude Sonnet 4.6",
+          "fast": "Claude Haiku 4.5"
+        }
+      }
+    },
+    "codex": {
+      "label": "OpenAI Codex",
+      "models": {
+        "deep": "Astra (derin cok-kaynakli inceleme)",
+        "audit": "Astra (denetim.toml)",
+        "visual": "Terra (gorsel ve ekran yorumlama)",
+        "fast": "Sol (gunluk kod/belge) / Luna (toplu siniflandirma)"
+      },
+      "reasoning_effort": {
+        "deep": "high",
+        "audit": "high",
+        "visual": "medium",
+        "fast": "medium"
+      },
+      "presets": {
+        "balanced": {
+          "deep": "Astra (derin cok-kaynakli inceleme)",
+          "audit": "Astra (denetim.toml)",
+          "visual": "Terra (gorsel ve ekran yorumlama)",
+          "fast": "Sol (gunluk kod/belge) / Luna (toplu siniflandirma)"
+        },
+        "max-quality": {
+          "deep": "Astra (high reasoning, derin.toml)",
+          "audit": "Astra (high reasoning, denetim.toml)",
+          "visual": "Terra (high visual, gorsel.toml)",
+          "fast": "Sol (medium reasoning, gunluk.toml)"
+        },
+        "fast-lean": {
+          "deep": "Sol (medium reasoning, gunluk.toml)",
+          "audit": "Astra (denetim.toml)",
+          "visual": "Terra (gorsel.toml)",
+          "fast": "Luna (low reasoning)"
+        },
+        "codex-api-frontier": {
+          "deep": "gpt-5.4 (high reasoning)",
+          "audit": "gpt-5.4 (high reasoning, read-only)",
+          "visual": "gpt-5.4 (medium reasoning)",
+          "fast": "gpt-5.4-mini (low reasoning)"
+        }
+      }
+    }
+  }
+}

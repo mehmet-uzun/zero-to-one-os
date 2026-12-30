@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "_comment": "Defaults for db-change-checkpoint.py. User overrides: ~/.config/zero-to-one-os/db-change-checkpoint.json or the file named by MASTER_DB_GUARD_CONFIG (keys: local_hosts, extra_migration_patterns, thresholds, checkpoint_dir, hints, migration_dirs, assume_local_when_unknown). Project files are never read.",
+ "local_hosts": [
+  "localhost",
+  "127.0.0.1",
+  "::1"
+ ],
+ "env_url_vars": [
+  "MASTER_DB_URL",
+  "DATABASE_URL",
+  "DIRECT_URL",
+  "DATABASE_URL_UNPOOLED",
+  "POSTGRES_URL",
+  "POSTGRES_PRISMA_URL",
+  "POSTGRES_URL_NON_POOLING",
+  "MYSQL_URL",
+  "SUPABASE_DB_URL",
+  "DB_URL",
+  "DB_CONNECTION_STRING"
+ ],
+ "env_host_vars": [
+  "PGHOST",
+  "MYSQL_HOST",
+  "DB_HOST",
+  "POSTGRES_HOST"
+ ],
+ "engine_clis": {
+  "psql": "postgres",
+  "pgcli": "postgres",
+  "pg_restore": "postgres",
+  "dropdb": "postgres",
+  "mysql": "mysql",
+  "mariadb": "mysql",
+  "mycli": "mysql",
+  "mysqladmin": "mysql",
+  "sqlite3": "sqlite",
+  "litecli": "sqlite",
+  "sqlcmd": "mssql",
+  "usql": "other",
+  "clickhouse-client": "other"
+ },
+ "sql_write_regex": "\\b(drop\\s+(table|database|schema|index|view|column|constraint|trigger|function|procedure|type|sequence|extension|role|user|materialized)\\b|truncate\\s+(table\\s+)?[\\w\\\"`\\[.]|alter\\s+(table|database|schema|index|view|sequence|type|role|user|extension|system|column)\\b|delete\\s+from\\b|update\\s+[\\w.\\\"`\\[\\]]+\\s+set\\b|insert\\s+(or\\s+\\w+\\s+)?into\\b|replace\\s+into\\b|merge\\s+into\\b)",
+ "migration_patterns": [
+  {
+   "name": "prisma migrate deploy",
+   "bin": [
+    "prisma"
+   ],
+   "regex": "\\bmigrate\\s+(deploy|resolve)\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "prisma migrate dev",
+   "bin": [
+    "prisma"
+   ],
+   "regex": "\\bmigrate\\s+dev\\b",
+   "kind": "dev-migrate",
+   "dev_only": true,
+   "alt": "use 'prisma migrate deploy' for shared environments; run 'migrate dev' only against an explicit local URL"
+  },
+  {
+   "name": "prisma migrate reset",
+   "bin": [
+    "prisma"
+   ],
+   "regex": "\\bmigrate\\s+reset\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "'prisma migrate reset' drops all data; run it only against an explicit local URL"
+  },
+  {
+   "name": "prisma db push",
+   "bin": [
+    "prisma"
+   ],
+   "regex": "\\bdb\\s+push\\b",
+   "kind": "schema-push",
+   "dev_only": true,
+   "alt": "use migration files and 'prisma migrate deploy' on shared environments; 'db push' skips migration history and can drop data"
+  },
+  {
+   "name": "prisma db execute",
+   "bin": [
+    "prisma"
+   ],
+   "regex": "\\bdb\\s+execute\\b",
+   "kind": "sql-write"
+  },
+  {
+   "name": "drizzle-kit migrate",
+   "bin": [
+    "drizzle-kit"
+   ],
+   "regex": "\\bmigrate\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "drizzle-kit push",
+   "bin": [
+    "drizzle-kit"
+   ],
+   "regex": "\\bpush\\b",
+   "kind": "schema-push",
+   "dev_only": true,
+   "alt": "use 'drizzle-kit generate' then 'drizzle-kit migrate' on shared environments; 'push' skips migration files and can lose data"
+  },
+  {
+   "name": "rails db:migrate",
+   "bin": [
+    "rails",
+    "rake"
+   ],
+   "regex": "db:migrate(?!:)|db:migrate:(up|redo)\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "rails db:rollback",
+   "bin": [
+    "rails",
+    "rake"
+   ],
+   "regex": "db:rollback\\b|db:migrate:down\\b|db:migrate:redo\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "rails db:reset",
+   "bin": [
+    "rails",
+    "rake"
+   ],
+   "regex": "db:(reset|drop|setup|purge|schema:load|structure:load|migrate:reset|seed:replant|drop:_unsafe)\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local URL; use 'db:migrate' on shared environments"
+  },
+  {
+   "name": "django migrate",
+   "bin": [
+    "manage.py",
+    "django-admin"
+   ],
+   "regex": "\\bmigrate\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "django flush",
+   "bin": [
+    "manage.py",
+    "django-admin"
+   ],
+   "regex": "\\b(flush|reset_db|sqlflush)\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local database; use 'migrate' on shared environments"
+  },
+  {
+   "name": "alembic upgrade",
+   "bin": [
+    "alembic"
+   ],
+   "regex": "\\b(upgrade|stamp)\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "alembic downgrade",
+   "bin": [
+    "alembic"
+   ],
+   "regex": "\\bdowngrade\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "flyway migrate",
+   "bin": [
+    "flyway"
+   ],
+   "regex": "\\b(migrate|repair|baseline)\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "flyway undo",
+   "bin": [
+    "flyway"
+   ],
+   "regex": "\\bundo\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "flyway clean",
+   "bin": [
+    "flyway"
+   ],
+   "regex": "\\bclean\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "'flyway clean' drops every object in the schemas; keep it off shared environments"
+  },
+  {
+   "name": "knex migrate",
+   "bin": [
+    "knex"
+   ],
+   "regex": "migrate:(latest|up)\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "knex rollback",
+   "bin": [
+    "knex"
+   ],
+   "regex": "migrate:(down|rollback)\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "sequelize db:migrate",
+   "bin": [
+    "sequelize",
+    "sequelize-cli"
+   ],
+   "regex": "db:migrate(?!:)",
+   "kind": "apply"
+  },
+  {
+   "name": "sequelize undo",
+   "bin": [
+    "sequelize",
+    "sequelize-cli"
+   ],
+   "regex": "db:migrate:undo(:all)?\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "sequelize db:drop",
+   "bin": [
+    "sequelize",
+    "sequelize-cli"
+   ],
+   "regex": "db:drop\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local database"
+  },
+  {
+   "name": "typeorm migration:run",
+   "bin": [
+    "typeorm"
+   ],
+   "regex": "migration:run\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "typeorm migration:revert",
+   "bin": [
+    "typeorm"
+   ],
+   "regex": "migration:revert\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "typeorm schema:drop",
+   "bin": [
+    "typeorm"
+   ],
+   "regex": "schema:(drop|sync)\\b",
+   "kind": "schema-push",
+   "dev_only": true,
+   "alt": "use migrations on shared environments; schema:sync and schema:drop can lose data"
+  },
+  {
+   "name": "goose up",
+   "bin": [
+    "goose"
+   ],
+   "regex": "\\b(up|up-by-one|up-to|redo)\\b",
+   "kind": "apply",
+   "cmd0": true
+  },
+  {
+   "name": "goose down",
+   "bin": [
+    "goose"
+   ],
+   "regex": "\\b(down|down-to)\\b",
+   "kind": "rollback",
+   "cmd0": true
+  },
+  {
+   "name": "goose reset",
+   "bin": [
+    "goose"
+   ],
+   "regex": "\\breset\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "'goose reset' rolls back every migration; run it only against an explicit local database",
+   "cmd0": true
+  },
+  {
+   "name": "migrate up",
+   "bin": [
+    "migrate"
+   ],
+   "regex": "\\b(up|goto|force)\\b",
+   "kind": "apply",
+   "cmd0": true
+  },
+  {
+   "name": "migrate down",
+   "bin": [
+    "migrate"
+   ],
+   "regex": "\\bdown\\b",
+   "kind": "rollback",
+   "cmd0": true
+  },
+  {
+   "name": "migrate drop",
+   "bin": [
+    "migrate"
+   ],
+   "regex": "\\bdrop\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "'migrate drop' deletes everything in the database; run it only against an explicit local database",
+   "cmd0": true
+  },
+  {
+   "name": "dbmate up",
+   "bin": [
+    "dbmate"
+   ],
+   "regex": "\\b(up|migrate)\\b",
+   "kind": "apply",
+   "cmd0": true
+  },
+  {
+   "name": "dbmate down",
+   "bin": [
+    "dbmate"
+   ],
+   "regex": "\\b(down|rollback)\\b",
+   "kind": "rollback",
+   "cmd0": true
+  },
+  {
+   "name": "dbmate drop",
+   "bin": [
+    "dbmate"
+   ],
+   "regex": "\\bdrop\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local database",
+   "cmd0": true
+  },
+  {
+   "name": "liquibase update",
+   "bin": [
+    "liquibase"
+   ],
+   "regex": "(?<![\\w-])(update|updatecount|update-count)(?![\\w-])",
+   "kind": "apply"
+  },
+  {
+   "name": "liquibase rollback",
+   "bin": [
+    "liquibase"
+   ],
+   "regex": "(?<![\\w-])(rollback|rollbackcount|rollback-count|rollbacktodate|rollback-to-date)(?![\\w-])",
+   "kind": "rollback"
+  },
+  {
+   "name": "liquibase drop-all",
+   "bin": [
+    "liquibase"
+   ],
+   "regex": "(?<![\\w-])(drop-all|dropall)(?![\\w-])",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "'drop-all' deletes every object; run it only against an explicit local database"
+  },
+  {
+   "name": "sqitch deploy",
+   "bin": [
+    "sqitch"
+   ],
+   "regex": "\\bdeploy\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "sqitch revert",
+   "bin": [
+    "sqitch"
+   ],
+   "regex": "\\b(revert|rebase)\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "diesel migration run",
+   "bin": [
+    "diesel"
+   ],
+   "regex": "\\bmigration\\s+(run|redo)\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "diesel migration revert",
+   "bin": [
+    "diesel"
+   ],
+   "regex": "\\bmigration\\s+(revert|redo)\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "diesel database reset",
+   "bin": [
+    "diesel"
+   ],
+   "regex": "\\bdatabase\\s+reset\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local database"
+  },
+  {
+   "name": "sqlx migrate run",
+   "bin": [
+    "sqlx"
+   ],
+   "regex": "\\bmigrate\\s+run\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "sqlx migrate revert",
+   "bin": [
+    "sqlx"
+   ],
+   "regex": "\\bmigrate\\s+revert\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "sqlx database reset",
+   "bin": [
+    "sqlx"
+   ],
+   "regex": "\\bdatabase\\s+(reset|drop)\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local database"
+  },
+  {
+   "name": "dotnet ef database update",
+   "bin": [
+    "dotnet"
+   ],
+   "regex": "\\bef\\s+database\\s+update\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "dotnet ef database drop",
+   "bin": [
+    "dotnet"
+   ],
+   "regex": "\\bef\\s+database\\s+drop\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local database"
+  },
+  {
+   "name": "artisan migrate",
+   "bin": [
+    "artisan"
+   ],
+   "regex": "\\bmigrate(?![:\\w-])",
+   "kind": "apply"
+  },
+  {
+   "name": "artisan migrate:rollback",
+   "bin": [
+    "artisan"
+   ],
+   "regex": "\\bmigrate:rollback\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "artisan migrate:fresh",
+   "bin": [
+    "artisan"
+   ],
+   "regex": "\\b(migrate:(fresh|refresh|reset)|db:wipe)\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local database; use 'migrate' on shared environments"
+  },
+  {
+   "name": "supabase db push",
+   "bin": [
+    "supabase"
+   ],
+   "regex": "\\b(db\\s+push|migration\\s+(up|repair))\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "supabase db reset",
+   "bin": [
+    "supabase"
+   ],
+   "regex": "\\bdb\\s+reset\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "'supabase db reset' recreates the database; run it only against the local stack"
+  },
+  {
+   "name": "mix ecto.migrate",
+   "bin": [
+    "mix"
+   ],
+   "regex": "\\becto\\.migrate\\b",
+   "kind": "apply"
+  },
+  {
+   "name": "mix ecto.rollback",
+   "bin": [
+    "mix"
+   ],
+   "regex": "\\becto\\.rollback\\b",
+   "kind": "rollback"
+  },
+  {
+   "name": "mix ecto.reset",
+   "bin": [
+    "mix"
+   ],
+   "regex": "\\becto\\.(reset|drop)\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local database"
+  },
+  {
+   "name": "dropdb",
+   "bin": [
+    "dropdb"
+   ],
+   "regex": ".*",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "'dropdb' deletes a database; run it only against an explicit local server",
+   "cmd0": true
+  },
+  {
+   "name": "mysqladmin drop",
+   "bin": [
+    "mysqladmin"
+   ],
+   "regex": "\\bdrop\\b",
+   "kind": "reset",
+   "dev_only": true,
+   "alt": "run it only against an explicit local server"
+  },
+  {
+   "name": "pg_restore",
+   "bin": [
+    "pg_restore"
+   ],
+   "regex": ".*",
+   "kind": "restore",
+   "cmd0": true
+  },
+  {
+   "name": "script reset/push",
+   "bin": [
+    "npm",
+    "pnpm",
+    "yarn",
+    "bun",
+    "npx"
+   ],
+   "regex": "(?:^|\\s)(?:run\\s+)?[\\w.@/-]*?(?:db|database|prisma|drizzle|migrat\\w*)[:_-](?:push|reset|drop|fresh|wipe|refresh)(?:\\s|$)",
+   "kind": "schema-push",
+   "dev_only": true,
+   "alt": "run the script only against an explicit local database; use the deploy or migrate script on shared environments"
+  },
+  {
+   "name": "script rollback",
+   "bin": [
+    "npm",
+    "pnpm",
+    "yarn",
+    "bun",
+    "npx"
+   ],
+   "regex": "(?:^|\\s)(?:run\\s+)?[\\w.@/-]*?(?:db|database|prisma|drizzle|migrat\\w*)[:_-](?:rollback|down|undo|revert)(?:\\s|$)",
+   "kind": "rollback"
+  },
+  {
+   "name": "script migrate",
+   "bin": [
+    "npm",
+    "pnpm",
+    "yarn",
+    "bun",
+    "npx"
+   ],
+   "regex": "(?:^|\\s)(?:run\\s+)?[\\w.@/-]*?(?:(?:db|database|prisma|drizzle)[:_-](?:migrate|deploy|up|latest|run)|migrat\\w*(?:[:_-](?:up|run|latest|deploy))?)(?:\\s|$)",
+   "kind": "apply"
+  }
+ ],
+ "runner_bins": [
+  "npm",
+  "pnpm",
+  "yarn",
+  "bun",
+  "npx"
+ ],
+ "runner_skip_words": [
+  "install",
+  "i",
+  "add",
+  "remove",
+  "uninstall",
+  "ci",
+  "update",
+  "upgrade",
+  "publish",
+  "link",
+  "info",
+  "view",
+  "search",
+  "outdated",
+  "audit",
+  "help"
+ ],
+ "wrapper_bins": [
+  "docker",
+  "docker-compose",
+  "podman",
+  "kubectl",
+  "oc",
+  "ssh",
+  "heroku",
+  "fly",
+  "flyctl",
+  "railway",
+  "gcloud",
+  "aws",
+  "az",
+  "vercel",
+  "nomad"
+ ],
+ "migration_dirs": [
+  "prisma/migrations",
+  "db/migrate",
+  "db/migrations",
+  "migrations",
+  "alembic/versions",
+  "drizzle",
+  "supabase/migrations",
+  "database/migrations",
+  "src/migrations",
+  "app/migrations",
+  "sql/migrations"
+ ],
+ "thresholds": {
+  "max_db_mb": 500,
+  "snapshot_timeout_s": 25,
+  "size_probe_timeout_s": 3,
+  "git_timeout_s": 4,
+  "max_sql_file_kb": 1024
+ },
+ "assume_local_when_unknown": false,
+ "checkpoint_dir": null,
+ "hints": {
+  "large_db": "For databases over the size limit a provider branch or a template copy (for example CREATE DATABASE <copy> TEMPLATE <db> on PostgreSQL) is a cheaper checkpoint; create it yourself, then confirm.",
+  "unknown_target": "To let the hook classify the target, put the connection string in the command (DATABASE_URL=postgres://localhost/app <command>), export it in the shell, or set MASTER_DB_URL. .env files are never read."
+ }
+}

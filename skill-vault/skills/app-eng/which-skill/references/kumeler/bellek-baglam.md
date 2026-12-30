@@ -1,0 +1,16 @@
+# bellek-baglam
+
+Ajan belleği, bağlam yönetimi, bilgi grafiği, oturum sürekliliği
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `session-handoff` | skill (registered) | Write or resume a session handoff: save state with evidence for another session or agent, write a checkpoint before /compact or /clear, continue where we left off, load last handoff. TR: oturumu… | registered skill `z2o-os:session-handoff` (Skill tool), file `skills/session-handoff/SKILL.md` |
+| `agent-memory-steward` | agent | Periodic trust sweep of agent memory stores in a separate context: re-verify remembered facts, stale, duplicate or conflicting memory entries, memory index, forgetting policy. TR: bellek hijyeni… | read and follow `library/bellek-baglam/agent-memory-steward/SKILL.md` |
+| `agent-session-finder` | skill | Find and read past local coding-agent sessions (Claude Code, Codex) and the subagent runs inside them: did we already do this, which session fixed X, what did that subagent find, recover work from a… | read and follow `library/bellek-baglam/agent-session-finder/SKILL.md` |
+| `code-knowledge-graph` | skill | Understand a codebase without dumping it into context: query or build a code knowledge graph, who calls X, what depends on Y, which modules depend on a service, where is a feature handled in a… | read and follow `library/bellek-baglam/code-knowledge-graph/SKILL.md` |
+| `context-file-architect` | skill | Create, audit or restructure agent instruction files (CLAUDE.md, AGENTS.md, path-scoped rules): bootstrap from verified commands, bloat, conflicting rules, dead references, context rot, fold in… | read and follow `library/bellek-baglam/context-file-architect/SKILL.md` |
+| `knowledge-recall` | skill | Answer from the user's own records, not the web: notes, knowledge vault, agent memory, past handoffs, chat archive; what do I know, what did we decide, when did we first discuss X. TR: notlarımda… | read and follow `library/bellek-baglam/knowledge-recall/SKILL.md` |
+| `knowledge-vault-curator` | agent | Periodic upkeep of a notes vault or wiki in a separate context: lint, broken links, orphan or duplicate pages, merge, rename, stale or contradictory pages, health metrics. TR: vault bakımı, wiki… | read and follow `library/bellek-baglam/knowledge-vault-curator/SKILL.md` |
+| `knowledge-vault-ingest` | skill | Add sources to a persistent personal knowledge base (vault, wiki, second brain): ingest a file, URL, article, PDF, transcript, chat export or brain dump; save an article to my notes so I can find it… | read and follow `library/bellek-baglam/knowledge-vault-ingest/SKILL.md` |
+| `memory-service-protocol` | skill | Use an external long-term memory service (memory MCP or API with recall, retain, reflect tools) safely: prove the connection, scope stores, recall before work, retain single dated facts, no secrets… | read and follow `library/bellek-baglam/memory-service-protocol/SKILL.md` |
+| `save-state` | command (registered) | /save-state: save the session state as a handoff in today's daily note (task, done, left, decisions, files, references, next step), split learnings, then continue from the next step. Run before… | `/z2o-commands:save-state` (user-invoked: suggest the command to the user) |

@@ -1,0 +1,18 @@
+{
+  "z2o-antigravity-harness": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "/usr/bin/python3 ./session_start.py",
+        "timeout": 8
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/usr/bin/python3 ./pre_invocation.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

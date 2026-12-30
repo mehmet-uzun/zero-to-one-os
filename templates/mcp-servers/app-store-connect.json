@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "asc": {
+      "type": "stdio",
+      "command": "${ASC_MCP_BIN}",
+      "args": [
+        "--read-only",
+        "--workers",
+        "apps,versions,app_info,builds,pre_release,beta_app,beta_groups,beta_testers,beta_feedback,reviews,analytics,metrics,screenshots"
+      ]
+    },
+    "asc-rw": {
+      "type": "stdio",
+      "command": "${ASC_MCP_BIN}",
+      "args": [
+        "--workers",
+        "apps,versions,app_info,builds,build_uploads,pre_release,beta_app,beta_groups,beta_testers,reviews,review_submissions,screenshots,custom_pages,ppo,app_events",
+        "--companies",
+        "${ASC_MCP_COMPANIES_RW}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,345 @@
+{
+ "schema": "z2o-outreach-growth/platform-spec@2",
+ "id": "youtube",
+ "status": "ready",
+ "route": "youtube_direct",
+ "executor": "youtube_direct",
+ "verified_on": "2026-10-24",
+ "auth": {
+  "scopes": {
+   "value": [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube"
+   ],
+   "verified": "partial",
+   "src": "https://developers.google.com/youtube/v3/docs/videos/insert",
+   "note": "full list confirmed in phase 0"
+  },
+  "consent_status": {
+   "value": "in_production",
+   "verified": false,
+   "src": "https://developers.google.com/identity/protocols/oauth2",
+   "note": "Testing status drops refresh tokens after 7 days"
+  }
+ },
+ "kinds": {
+  "video": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://developers.google.com/youtube/v3/docs/videos/insert"
+   },
+   "formats": {
+    "value": [
+     "mp4",
+     "mov",
+     "webm"
+    ],
+    "verified": "partial",
+    "src": "https://developers.google.com/youtube/v3/docs/videos",
+    "note": "API accepts video/* and application/octet-stream"
+   },
+   "max_bytes": {
+    "value": 274877906944,
+    "verified": true,
+    "src": "https://developers.google.com/youtube/v3/docs/videos/insert"
+   },
+   "cover": {
+    "value": {
+     "max_bytes": 2097152
+    },
+    "verified": "partial",
+    "src": "https://developers.google.com/youtube/v3/docs/thumbnails/set",
+    "doc_alt": {
+     "max_bytes": 52428800
+    },
+    "note": "thumbnails.set; 50 MB value re-checked"
+   },
+   "cover_formats": {
+    "value": [
+     "jpeg",
+     "png"
+    ],
+    "verified": true,
+    "src": "https://developers.google.com/youtube/v3/docs/thumbnails/set"
+   },
+   "processing_s": {
+    "value": 600,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  }
+ },
+ "text": {
+  "primary": {
+   "*": "title"
+  },
+  "fields": {
+   "title": {
+    "max": {
+     "value": 100,
+     "verified": true,
+     "src": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    "unit": "chars",
+    "forbidden": {
+     "value": [
+      "<",
+      ">"
+     ],
+     "verified": true,
+     "src": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    "required": {
+     "value": true,
+     "verified": true,
+     "src": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    "api": "snippet.title"
+   },
+   "description": {
+    "max": {
+     "value": 5000,
+     "verified": true,
+     "src": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    "unit": "bytes",
+    "forbidden": {
+     "value": [
+      "<",
+      ">"
+     ],
+     "verified": true,
+     "src": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    "api": "snippet.description"
+   },
+   "tags": {
+    "max": {
+     "value": 500,
+     "verified": true,
+     "src": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    "unit": "yt_tags",
+    "api": "snippet.tags",
+    "note": "commas count; a tag with a space counts its quotes"
+   }
+  },
+  "dedupe_min_chars": {
+   "value": 40,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  }
+ },
+ "fields_sent": {
+  "video": [
+   "snippet.title",
+   "snippet.description",
+   "snippet.tags",
+   "snippet.categoryId",
+   "status.privacyStatus",
+   "status.publishAt",
+   "status.selfDeclaredMadeForKids",
+   "status.containsSyntheticMedia"
+  ]
+ },
+ "schedule": {
+  "native": {
+   "value": true,
+   "verified": true,
+   "src": "https://developers.google.com/youtube/v3/docs/videos"
+  },
+  "min_ahead_s": {
+   "value": 600,
+   "verified": true,
+   "src": "https://developers.google.com/youtube/v3/docs/videos",
+   "note": "a past publishAt publishes at once; the validator rejects anything below now + 10 min"
+  },
+  "field": {
+   "value": "status.publishAt",
+   "verified": true,
+   "src": "https://developers.google.com/youtube/v3/docs/videos"
+  },
+  "requires_options": {
+   "value": {
+    "privacyStatus": "private"
+   },
+   "verified": true,
+   "src": "https://developers.google.com/youtube/v3/docs/videos"
+  },
+  "requires": {
+   "value": "never published before",
+   "verified": true,
+   "src": "https://developers.google.com/youtube/v3/docs/videos"
+  }
+ },
+ "rate": {
+  "videos_insert_per_day": {
+   "value": 100,
+   "verified": true,
+   "src": "https://developers.google.com/youtube/v3/docs/videos/insert",
+   "note": "own project 'Video Uploads' bucket, 1 unit per call"
+  },
+  "thumbnails_set_units": {
+   "value": 50,
+   "verified": "partial",
+   "src": "https://developers.google.com/youtube/v3/docs/thumbnails/set"
+  }
+ },
+ "errors": [
+  {
+   "match": {
+    "http": 403,
+    "reason": "quotaExceeded"
+   },
+   "class": "rate_wait",
+   "src": "https://developers.google.com/youtube/v3/docs/errors",
+   "verified": true,
+   "post_class": "unknown",
+   "note": "before the mutation wait for the daily reset; after it the outcome is unconfirmed"
+  },
+  {
+   "match": {
+    "reason": "rateLimitExceeded"
+   },
+   "class": "rate_wait",
+   "src": "https://developers.google.com/youtube/v3/docs/errors",
+   "verified": true,
+   "post_class": "unknown"
+  },
+  {
+   "match": {
+    "reason": "uploadLimitExceeded"
+   },
+   "class": "rate_wait",
+   "src": "https://developers.google.com/youtube/v3/docs/errors",
+   "verified": true,
+   "post_class": "unknown"
+  },
+  {
+   "match": {
+    "http": 401
+   },
+   "class": "auth",
+   "src": "https://developers.google.com/youtube/v3/docs/errors",
+   "verified": true
+  },
+  {
+   "match": {
+    "string_code": "invalid_grant"
+   },
+   "class": "auth",
+   "src": "https://developers.google.com/identity/protocols/oauth2",
+   "verified": true
+  },
+  {
+   "match": {
+    "reason": "forbidden",
+    "step": "thumbnails.set"
+   },
+   "class": "post_step_failed",
+   "src": "https://developers.google.com/youtube/v3/docs/thumbnails/set",
+   "verified": "partial",
+   "note": "thumbnails need a verified channel"
+  }
+ ],
+ "normalize": {
+  "readback": [
+   "crlf_lf",
+   "trim"
+  ]
+ },
+ "disclosure": {
+  "fields": {
+   "status.selfDeclaredMadeForKids": {
+    "decision": "made_for_kids"
+   },
+   "status.containsSyntheticMedia": {
+    "decision": "synthetic_media"
+   }
+  },
+  "required_decisions": [
+   {
+    "name": "made_for_kids",
+    "api_field": "selfDeclaredMadeForKids",
+    "values": [
+     true,
+     false
+    ],
+    "at": "ingest",
+    "src": "https://developers.google.com/youtube/v3/docs/videos",
+    "verified": true
+   },
+   {
+    "name": "synthetic_media",
+    "api_field": "containsSyntheticMedia",
+    "values": [
+     true,
+     false
+    ],
+    "at": "ingest",
+    "src": "https://developers.google.com/youtube/v3/docs/videos",
+    "verified": true
+   },
+   {
+    "name": "privacy",
+    "api_field": "privacyStatus",
+    "values": [
+     "public",
+     "private",
+     "unlisted"
+    ],
+    "at": "ingest",
+    "src": "https://developers.google.com/youtube/v3/docs/videos",
+    "verified": true,
+    "note": "always explicit; a missing value would default to public"
+   }
+  ]
+ },
+ "steps": {
+  "video": [
+   {
+    "name": "videos.insert",
+    "kind": "mutation"
+   },
+   {
+    "name": "thumbnails.set",
+    "kind": "post_mutation"
+   }
+  ]
+ },
+ "ux_required": [],
+ "retry_rule": "resume the same upload session; ask 'bytes */N' when unsure; a new insert only with a signed retry",
+ "unsupported": [
+  "shorts_flag"
+ ],
+ "timeout": {
+  "base_s": {
+   "value": 60,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  },
+  "min_throughput_Bps": {
+   "value": 1048576,
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "pilot measures and writes the account value"
+  }
+ },
+ "src": [
+  "https://developers.google.com/youtube/v3/docs/videos/insert",
+  "https://developers.google.com/youtube/v3/docs/videos",
+  "https://developers.google.com/youtube/v3/docs/thumbnails/set",
+  "https://developers.google.com/youtube/v3/docs/errors",
+  "https://support.google.com/youtube/answer/15424877",
+  "https://developers.google.com/identity/protocols/oauth2"
+ ],
+ "notes": {
+  "value": "no Shorts flag: square or vertical and at most 180 s counts as a Short",
+  "verified": true,
+  "src": "https://support.google.com/youtube/answer/15424877"
+ }
+}

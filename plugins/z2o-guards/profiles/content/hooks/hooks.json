@@ -1,0 +1,99 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|Write|Edit|MultiEdit|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/ad-mutation-guard.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*([Ss]end|[Rr]eply|[Ff]orward|[Dd]raft|SEND|REPLY|FORWARD|DRAFT|[Ss]ms|SMS|[Tt]wilio|[Pp]livo|[Vv]onage|[Cc]ontacts?_(bulk_)?[Cc]reate|[Aa]dd_?[Cc]ontact|[Ee]nroll)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/outreach-send-guard.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prose-lint-hook.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*([Ss]end|[Rr]eply|[Ff]orward|[Pp]ost|[Dd]raft|[Pp]ublish|[Cc]omment|[Ss]chedule|SEND|REPLY|POST|DRAFT)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prose-lint-hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/ad-mutation-guard.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/aso-metadata-lint-hook.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/jsonld-guard.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*([Ss]end|[Rr]eply|[Ff]orward|[Dd]raft|SEND|REPLY|FORWARD|DRAFT|[Ss]ms|SMS|[Tt]wilio|[Pp]livo|[Vv]onage|[Cc]ontacts?_(bulk_)?[Cc]reate|[Cc]ontacts?_[Ss]earch|[Aa]dd_?[Cc]ontact|[Ee]nroll)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/outreach-send-guard.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"${MASTER_PROSE_LINT_STOP:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prose-lint-hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

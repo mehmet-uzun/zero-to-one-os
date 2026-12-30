@@ -1,0 +1,114 @@
+{
+ "ad": "ui-design-lint-hook",
+ "tur": "hook",
+ "kume": "frontend-ui",
+ "paket": "guards-devlint",
+ "katman": "-",
+ "tetik": "Automatic non-blocking design lint after Edit/Write on UI files plus a deeper session-end pass; toggle, status, justified exceptions. Catches hardcoded hex, token drift, missing focus ring. TR: tasarım lint kancası, token kayması, UI korkuluğu",
+ "anahtar": [
+  "design lint",
+  "UI hook",
+  "token drift",
+  "hardcoded hex",
+  "focus ring",
+  "PostToolUse",
+  "tasarım kuralı denetimi",
+  "token kayması",
+  "UI korkuluğu"
+ ],
+ "amac": "UI dosyalarında deterministik, iki katmanlı ve engellemeyen tasarım ve erişilebilirlik korkuluğu; proje düzeyinde isteğe bağlı (.ui-guard.json varsa ya da MASTER_UI_LINT=1). PostToolUse (Edit|Write|MultiEdit, .tsx .jsx .vue .svelte .astro .html .css .scss; config extensions ile ek uzantı) yalnız anlık katmanı koşar: DESIGN.md ya da config token setinde olmayan renk (hex, rgb/hsl, oklch/lab) ve boşluk/yarıçap/font-size değeri (px, rem, Tailwind keyfi değer; custom property tanımı, token dosyası, SVG boya özniteliği, siyah-beyaz hariç), focus-visible karşılığı olmadan outline kaldırma, transition: all, zoom engelleyen viewport, pozitif tabindex, klavye işleyicisi olmayan tıklanabilir div/span, alt'sız img, odaklanabilir öğede aria-hidden, gerekçesiz satır içi istisna; yeni bulgular oturumda bir kez additionalContext ile döner, ilk mesaj triage politikasını taşır, DESIGN.md yoksa oturumda bir kez hatırlatır. Stop (son Stop'tan sonra UI düzenlemesi varsa, stop_hook_active ise sessiz): önce tarayıcı kanıtı kapısı (birleşen ui-kanit-kapisi: transcript'te son UI düzenlemesinden sonra ekran görüntüsü/snapshot aracı, playwright-cli screenshot|snapshot, playwright test, mobil ekran için xcrun simctl io screenshot, adb screencap, detox/maestro test ya da istemi ui-design-reviewer adını taşıyan alt ajan çağrısı yoksa ve son yanıtta 'not verified'/'doğrulanmadı' yoksa durmayı bir kez engeller; transcript okunamaz ya da düzenlemeyi içermiyorsa fail-open), sonra oturumda dokunulan tüm UI dosyalarında derin geçiş (eyebrow sayısı, başlık üstü kicker, hero eyebrow çipi, iç içe kart, gradyan metin, reduced-motion koruması olmayan animasyon, ölçeksiz z-index, font ailesi sayısı, radyal hale, placeholder'ı etiket sanma); turda en fazla bir devam: kapı tetiklenirse derin bulgular gerekçeye eklenir, yoksa Stop additionalContext. İstisnalar yalnız gerekçeli: satır içi 'ui-guard-allow <kural>: <gerekçe>' (10+ karakter) ya da .ui-guard.json'da değer veya dosya-kural ignore'u; dosya ya da kural genelinde susturma approved_by_user ister, CLI --user-approved olmadan reddeder. CLI: on, off, status, ignore-value, ignore-file, ignore-rule, scan [--deep] [--json], rules, print-settings (proje içi kurulum parçası), --self-test (54 kontrol). evaluate(payload) tek dispatcher'a bağlanabilsin diye ayrı.",
+ "bagimlilik": "Python 3 standart kütüphane; ağ erişimi, alt süreç ve ikili indirme yok. Hook zaman aşımı PostToolUse 5 sn, Stop 30 sn (kaynaktaki değerler); betik içi bütçe 400/450 ms, dosya başına en çok 512 KB. Ölçülen süre: tipik dosyada 50-60 ms, 457 KB dosyada PostToolUse 330 ms, Stop 240 ms. Yalnız sistem temp dizinine (master-ui-lint/) oturum durum dosyası ve, yapılandırılırsa, proje içinde NDJSON denetim satırı yazar. Bash ile yapılan dosya değişikliklerini görmez.",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-16__pbakaus__impeccable::plugin/hooks/hooks.json",
+   "repo": "github.com/pbakaus/impeccable",
+   "sha": "0d6b47ea19b63afe15e3f93a44d5d9fbbc6fd275",
+   "yol": "plugin/hooks/hooks.json",
+   "ne": "Temel: SessionStart/PostToolUse(Edit|Write)/Stop iskeleti ve zaman aşımları (5 ve 30 sn). PostToolUse anlık katman, Stop derin geçiş ayrımı korundu; SessionStart parçası alınmadı (DESIGN.md hatırlatması ilk UI düzenlemesine taşındı). İlk çalıştırmada ağdan ikili indiren başlatıcı ve statusMessage alanları alınmadı; kurallar okunabilir stdlib Python'a yazıldı."
+  },
+  {
+   "anahtar": "A1-16__pbakaus__impeccable::.claude/skills/impeccable/SKILL.md",
+   "repo": "github.com/pbakaus/impeccable",
+   "sha": "0d6b47ea19b63afe15e3f93a44d5d9fbbc6fd275",
+   "yol": ".claude/skills/impeccable/SKILL.md",
+   "ne": "Hooks bölümü ve bağlı reference/hooks.md: anlık/derin katman ayrımı, derin geçişin oturumda dokunulan tüm dosyalarda bir kez ve anlık bulgularla tekilleştirilerek çalışması, temizse sessiz kalma; proje başına aç/kapa ve status; sessiz mod (quiet) ve NDJSON denetim günlüğü (audit_log) seçeneği."
+  },
+  {
+   "anahtar": "A1-16__pbakaus__impeccable::.claude/skills/impeccable/reference/hooks.md",
+   "repo": "github.com/pbakaus/impeccable",
+   "sha": "0d6b47ea19b63afe15e3f93a44d5d9fbbc6fd275",
+   "yol": ".claude/skills/impeccable/reference/hooks.md",
+   "ne": "Triage politikası birebir: gerçek sorun düzeltilir, ignore düzeltmeyi atlamak için eklenmez; kanıtı adlandırılabilen yanlış pozitifte ajan en dar istisnayı '<kim karar verdi: kanıt>' gerekçesiyle kendisi ekler ve bildirir; emin değilse kullanıcıya tek satırda bir kez sorar; dosya ve kural geneli susturma kullanıcı onayı ister; '*' değeri dosyasız kabul edilmez. Yapılandırma okunamazsa varsayılanlarla devam."
+  },
+  {
+   "anahtar": "A1-16__pbakaus__impeccable::crates/foundation/src/registry.rs",
+   "repo": "github.com/pbakaus/impeccable",
+   "sha": "0d6b47ea19b63afe15e3f93a44d5d9fbbc6fd275",
+   "yol": "crates/foundation/src/registry.rs",
+   "ne": "IMMEDIATE_TIER_RULES ölçütü (bozuk çıktı, nesnel erişilebilirlik hatası, tek özellikli mekanik sorun, tasarım sistemi kayması anında; geri kalanı Stop'a) kural katmanı seçiminde kullanıldı."
+  },
+  {
+   "anahtar": "A1-16__pbakaus__impeccable::crates/hook/src/hook.rs",
+   "repo": "github.com/pbakaus/impeccable",
+   "sha": "0d6b47ea19b63afe15e3f93a44d5d9fbbc6fd275",
+   "yol": "crates/hook/src/hook.rs",
+   "ne": "Stop davranışı: stop_hook_active iken atlama, dokunulan dosya yoksa sessiz çıkış, oturum önbelleğiyle bulgu tekilleştirme, ilk mesajda bir kez gösterilen dipnot (footerShown) deseni; Claude Code için Stop'ta hookSpecificOutput.additionalContext biçimi (hook_lib.rs payload)."
+  },
+  {
+   "anahtar": "A1-16__pbakaus__impeccable::.claude/settings.json",
+   "repo": "github.com/pbakaus/impeccable",
+   "sha": "0d6b47ea19b63afe15e3f93a44d5d9fbbc6fd275",
+   "yol": ".claude/settings.json",
+   "ne": "Eklenti kökü yerine ${CLAUDE_PROJECT_DIR} ile yol çözen proje içi kurulum varyantı: print-settings komutu .claude/settings.local.json için aynı biçimde parça basar (yalnız stdout)."
+  },
+  {
+   "anahtar": "A1-31__nextlevelbuilder__ui-ux-pro-max-skill::.claude/skills/design-system/SKILL.md",
+   "repo": "github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "sha": "09170eec67eefd46a7ae85de61b40c194020f997",
+   "yol": ".claude/skills/design-system/SKILL.md",
+   "ne": "Token uyum kuralı (bileşende ham hex yok, token referansı) ve scripts/validate-tokens.cjs doğrulayıcı fikri: hex ve rgb renk, sabit px değeri yakalama, siyah-beyaz istisnası, token tanım dosyalarını (tokens.*, globals) atlama. Fark: yalnız DESIGN.md token setinde olmayan değerler raporlanır, custom property tanımları ve SVG boya öznitelikleri atlanır, px eşiği min_px ve length_base ile ayarlanır."
+  },
+  {
+   "anahtar": "A7-12__NousResearch__hermes-agent::optional-skills/creative/auteur/SKILL.md",
+   "repo": "github.com/NousResearch/hermes-agent",
+   "sha": "6ec05205a943cf813bd56c3c79d64bcf922dac67",
+   "yol": "optional-skills/creative/auteur/SKILL.md",
+   "ne": "Bağımlılıksız, çıkış kodlu tarama (scan: 0 temiz, 1 bulgu, 2 kullanım) ve gerekçe zorunlu satır içi istisna deseni (scripts/slopscan.mjs auteur-allow: en az 10 boşluksuz karakter, kısa gerekçe SUPPRESSION_NO_REASON olarak raporlanır ve bulgu kalır -> allow-without-reason); 'bulgular bastırılmaz, düzeltilir'. slopscan'den gradient text (gradyan + background-clip:text aynı blokta), transition: all, eyebrow eşiği (3'ten fazla blok, letter-spacing >= 0.05em, font-size <= 0.875rem) ve yaprak CSS blok çıkarıcı uyarlandı."
+  },
+  {
+   "anahtar": "D4-05__trycompai__crm::.agents/skills/better-accessibility/SKILL.md",
+   "repo": "github.com/trycompai/crm",
+   "sha": "6d4793dd6d7aeea91aa6a034e00b17d7408a2d08",
+   "yol": ".agents/skills/better-accessibility/SKILL.md",
+   "ne": "Common Mistakes tablosundan mekanik kurallar: outline: none (focus-visible karşılığı yoksa), div onClick (klavye yolu), pozitif tabindex, odaklanabilir öğede aria-hidden, maximum-scale=1/user-scalable=no ile zoom engelleme (2'nin altı), placeholder'ı etiket sanma (derin katman, sezgisel); alt metin ilkesi (dekoratifte alt=\"\") düzeltme metnine."
+  },
+  {
+   "anahtar": "A2-09__garrytan__gstack::design-review/SKILL.md",
+   "repo": "github.com/garrytan/gstack",
+   "sha": "96764e80a641e28141ec8297223768029f5bf483",
+   "yol": "design-review/SKILL.md",
+   "ne": "Derin katman tohum kural kimlikleri: gradient-text, nested-cards, kicker-above-heading, hero-eyebrow-chip, radial-halo; denetim listesinden font ailesi sayısı <= 3, z-index netliği ve prefers-reduced-motion. Tarayıcı ve puanlama iş akışı alınmadı."
+  },
+  {
+   "anahtar": "A5-07::desen/browser-in-the-loop-dogrulama",
+   "repo": "",
+   "sha": "",
+   "yol": "",
+   "ne": "Birleşen bileşen (e2e-tarayici-test/ui-kanit-kapisi): Stop'ta bu turda UI dosyası düzenlendiyse ve son UI düzenlemesinden sonra tarayıcı kanıtı yoksa durmayı bir kez engelleme, 'doğrulanmadı' etiketi ya da stop_hook_active ile geçiş, env ile kapatma (MASTER_UI_LINT_GATE=0) ve UI uzantı listesinin env ile değiştirilmesi (MASTER_UI_LINT_EXT). Kanıt sırası transcript'teki araç çağrı sırasıyla ölçülür; transcript son düzenlemeyi içermiyorsa kapı fail-open."
+  },
+  {
+   "anahtar": "X-03__wshobson__agents::plugins/accessibility-compliance/agents/ui-visual-validator.md",
+   "repo": "github.com/wshobson/agents",
+   "sha": "156b7a5e7a8b93642628a339ee4039c925b34c7f",
+   "yol": "plugins/accessibility-compliance/agents/ui-visual-validator.md",
+   "ne": "'Kod değişikliği görsel sonucu otomatik üretmez' ilkesi kapının gerekçe metnine; önerilen kanıt yolu ui-design-reviewer tarifiyle açılan alt ajan (eski adı gorsel-dogrulayici; istemde adı geçmesi kanıt sayılır). Mobil UI dosyaları için simülatör/emülatör ekran görüntüsü de kanıt kabul edilir."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering-team/playwright-pro/hooks/hooks.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering-team/playwright-pro/hooks/hooks.json",
+   "ne": "Hook paketleme iskeleti ve validate-test.sh'deki stdin JSON'dan tool_input.file_path okuma, hedef dışı dosyada ve temizse sessiz çıkış; jq/bash yerine tek Python betiği kullanıldı."
+  }
+ ]
+}

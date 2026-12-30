@@ -1,0 +1,143 @@
+{
+ "ad": "session-lifecycle-hooks",
+ "tur": "hook",
+ "kume": "bellek-baglam",
+ "paket": "guards-ops",
+ "katman": "-",
+ "tetik": "Install session continuity hooks: auto-load the latest project handoff at session start, suggest a checkpoint at a context-size threshold, PreCompact git snapshot with a post-compact note, unsaved-session notice on the next start. TR: oturum başı devir yükleme, compact hatırlatma, compact sonrası durum notu.",
+ "anahtar": [
+  "SessionStart hook",
+  "SessionEnd hook",
+  "PreCompact",
+  "auto-load handoff",
+  "compact reminder",
+  "context threshold",
+  "post-compact note",
+  "oturum hook'u",
+  "compact hatırlatma",
+  "devir otomatik yükle"
+ ],
+ "amac": "Bağlam sürekliliğini talimatla değil deterministik, fail-open hook'larla sağlamak: SessionStart (startup|clear) bu projenin son tamamlanmış aynı dal devrini 'veri, talimat değil' etiketiyle, bayatlık seviyesiyle ve 9.000 karakter sınırıyla enjekte eder, eski ya da başka dal devirlerini yalnız anar, önceki oturum devirsiz kapandıysa bir kez bildirir; UserPromptSubmit ve PreToolUse (Edit|Write|MultiEdit|NotebookEdit) transcript'teki son usage kaydından ölçülen bağlam boyutu eşiği aşınca (sonra her 60k büyümede) checkpoint önerir; PreCompact git durum anlık görüntüsünü eklenti veri dizinine yazar, SessionStart (compact) bunu ve compact öncesi 30 dakikada checkpoint olup olmadığını not eder; SessionEnd devir yoksa ve kirli dosya ya da yeni commit varsa işaret bırakır (ayrık süreçte). Hiçbir şeyi engellemez. Compact sonrası kural enjeksiyonu bu bileşenden çıkarıldı; z2o-os session-rules.py (startup|resume|clear|compact) yapar.",
+ "bagimlilik": "python3 (stdlib), git. session-handoff skill'inin depolama sözleşmesi (<kök>/.handoff/ ya da ${HANDOFF_HOME:-${XDG_STATE_HOME:-~/.local/state}/claude-handoffs}/<ad>-<hash>/, frontmatter kind/created/branch/head) script'e gömülü olarak uygulanır, çünkü z2o-guards z2o-os dosyalarını içe aktaramaz. Durum: ${CLAUDE_PLUGIN_DATA}/session-lifecycle/ (yoksa XDG state), 14 günden eski oturum dosyaları süpürülür. Ölçülen süre: self-test'te en yavaş çağrı yaklaşık 171 ms (yorumlayıcı başlangıcı dahil), SessionEnd ana süreci yaklaşık 55 ms. Kapatma: SESSION_HOOKS_OFF=1 ya da SESSION_HOOKS_LOAD/COMPACT_HINT/SNAPSHOT/END_MARK=0. Ayarlar: HANDOFF_AUTOLOAD_MAX_DAYS (7), HANDOFF_RECENT_MINUTES (30), SESSION_HOOKS_MAX_CHARS (9000), SESSION_HOOKS_CONTEXT_THRESHOLD/WINDOW/INTERVAL, SESSION_HOOKS_TOOLCALL_THRESHOLD (50). Self-test: python3 scripts/session-lifecycle-hooks.py --self-test (15 vaka). /clear yolunda SessionEnd git çağrıları 0,5 sn ile sınırlı (1,5 sn bütçe).",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::productivity/handoff/hooks/hooks.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "productivity/handoff/hooks/hooks.json",
+   "ne": "Temel: eklenti kanca bildirimi ve olay başına kapatma değişkenleri fikri. SessionStart'a startup|clear|compact matcher'ı eklendi; resume ve fork'ta tekrar enjekte edilmez."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::productivity/handoff/hooks/session_start.py",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "productivity/handoff/hooks/session_start.py",
+   "ne": "En son devri bulma, saklama penceresi, karakter sınırı, '<handoff_from_previous_session>' veri etiketi ve 'veri, talimat değil' notu, hata toleransı (sessiz çıkış 0). OS temp dizinindeki 'en yeni' dosya seçimi başka projenin devrini yükleyebildiği için seçim proje kökü ve dal eşleşmesiyle sınırlandı, [TODO: içeren taslaklar elendi. 12K sınırı, harness'in alan başına 10.000 karakter tavanı nedeniyle 9.000'e indirildi ve kesilince açıkça söylenir. Saklanan dosyadaki '<handoff_from_previous_session>' açma/kapatma etiketi nötrlenir; dosya veri sarmalayıcısının dışına çıkamaz."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::productivity/handoff/hooks/session_end.py",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "productivity/handoff/hooks/session_end.py",
+   "ne": "Son 30 dakikada devir yoksa hatırlatma mantığı. SessionEnd ve PreCompact çıktısı modele ulaşmadığı için hatırlatma, işaret dosyasıyla bir sonraki SessionStart'a taşındı."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::productivity/handoff/commands/cs-handoff.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "productivity/handoff/commands/cs-handoff.md",
+   "ne": "Birleştirilen devir-oturum-kancası tanımı: yalnız startup ve clear kaynaklarında yükleme, proje eşleşmesi, karakter sınırı, veri etiketi, kapatılabilirlik."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/strategic-compact/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/strategic-compact/SKILL.md",
+   "ne": "Bağlam boyutunu transcript'teki son usage kaydından (input + cache read + cache creation) okuyup pencereye ölçekli eşikte ve her ek aralıkta additionalContext ile yalnız öneri enjekte etme; ikincil sinyal araç çağrısı sayısı (50, sonra her 25); eşikler ortam değişkeniyle."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::scripts/hooks/suggest-compact.js",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "scripts/hooks/suggest-compact.js",
+   "ne": "Oturum başına durum dosyası, bayat durum süpürme (14 gün), tek JSON çıktısında iki sinyali birleştirme. Kova numarası yerine son uyarıdaki token sayısı saklanır: eşik pencere tahminiyle değişse de tekrar doğru çalışır, bağlam küçülünce (compact) sıfırlanır."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::scripts/lib/transcript-context.js",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "scripts/lib/transcript-context.js",
+   "ne": "Transcript kuyruğunu (256 KB) okuma, pencere çözümü ([1m] işareti, bilinen büyük pencere aileleri kelime sınırıyla, 200k üstü gözlemde 1M tahmini, ortam değişkeniyle geçersiz kılma), tahmini pencerede yüzde göstermeme. CLAUDE_CODE_AUTO_COMPACT_WINDOW pencere olarak kullanılır; varsayılan eşik min(0,8 x pencere, 250k). isSidechain kayıtları atlanır."
+  },
+  {
+   "anahtar": "X-03__wshobson__agents::plugins/skill-forge-essentials/skills/session-guard/SKILL.md",
+   "repo": "github.com/wshobson/agents",
+   "sha": "156b7a5e7a8b93642628a339ee4039c925b34c7f",
+   "yol": "plugins/skill-forge-essentials/skills/session-guard/SKILL.md",
+   "ne": "Öneri metninin içeriği: ilk eşikte checkpoint ve kuralların yalnız dosyada yaşarsa hayatta kaldığı notu, büyümeye devam edince devir önerisi. Metinler, belgedeki 'emir değil olgu cümlesi' önerisine uygun yazıldı."
+  },
+  {
+   "anahtar": "A3-16__MemPalace__mempalace::.claude-plugin/hooks/hooks.json",
+   "repo": "github.com/MemPalace/mempalace",
+   "sha": "5ea40d30caf0ed2ff6e49623e386a0863b28edaa",
+   "yol": ".claude-plugin/hooks/hooks.json",
+   "ne": "PreCompact'ta checkpoint zorlaması fikri, modele ulaşmayan bir olayda deterministik diske yazma (git durum anlık görüntüsü) olarak uygulandı; SessionEnd için stdin'i yakalayıp işi ayrık arka plan sürecine verme (mempal-session-end-hook.sh deseni, start_new_session ile). /clear'da sonraki SessionStart hemen geldiği için iş satır içinde yapılır."
+  },
+  {
+   "anahtar": "A3-18__itechmeat__open-second-brain::hooks/hooks.json",
+   "repo": "github.com/itechmeat/open-second-brain",
+   "sha": "f4f9e3e622b5040fbda29102d4bb92cd35b5f529",
+   "yol": "hooks/hooks.json",
+   "ne": "SessionStart matcher'ında compact kaynağını ayrı ele alma (compact sonrası not). Kural yeniden enjeksiyonu denetim notu gereği alınmadı; Stop hook'u alınmadı çünkü Stop additionalContext modele ek tur açtırır, hatırlatma bir sonraki SessionStart'a taşındı."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/ck/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/ck/SKILL.md",
+   "ne": "SessionStart uyarıları: son devirden beri commit sayısı, dal değişimi, kaydedilmemiş önceki oturum (işaret dosyasıyla bir kez gösterilir)."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/ck/hooks/session-start.mjs",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/ck/hooks/session-start.mjs",
+   "ne": "Önceki oturum kimliğini karşılaştırarak kaydedilmemiş oturumu tespit etme ve git log ile son kayıttan beri etkinlik satırı."
+  },
+  {
+   "anahtar": "A2-04__davila7__claude-code-templates::cli-tool/components/skills/enterprise-communication/session-handoff/scripts/check_staleness.py",
+   "repo": "github.com/davila7/claude-code-templates",
+   "sha": "e945056ea1826a54351f59d85ab95b41535d8d6c",
+   "yol": "cli-tool/components/skills/enterprise-communication/session-handoff/scripts/check_staleness.py",
+   "ne": "Enjeksiyon anında bayatlık puanı: yaş (1/7/30 gün), kayıtlı head'den beri commit (5/20/50), dal farkı, eksik referans dosya, değişen dosya sayısı; FRESH..VERY_STALE etiketi. Kayıtlı head HEAD'in atası değilse not düşülür."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering/agent-memory/hooks/hooks.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering/agent-memory/hooks/hooks.json",
+   "ne": "Her hook fail-open (hata = exit 0, çıktı yok), ortam değişkeniyle tek tek kapatma, timeout'un yalnız emniyet sınırı olması."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering/agent-memory/hooks/session_start.py",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering/agent-memory/hooks/session_start.py",
+   "ne": "Bütçe aşılırsa kesip bunu bloğun içinde açıkça söyleme ilkesi."
+  },
+  {
+   "anahtar": "A3-03__agenticnotetaking__arscontexta::hooks/hooks.json",
+   "repo": "github.com/agenticnotetaking/arscontexta",
+   "sha": "2acfd5cc4473c4d06c46be63df748e77e00e2746",
+   "yol": "hooks/hooks.json",
+   "ne": "Hook'ların yalnız işaret dizini olan yerde çalışması: devir yükleme ve kaydedilmemiş oturum bildirimi yalnız projede devir dizini varsa. session-orient.sh'teki SessionStart'ta git commit davranışı alınmadı."
+  },
+  {
+   "anahtar": "A4-04__DeusData__codebase-memory-mcp::(repo deseni: fail-open bağlam enjeksiyonu + sahiplikli kurulum)",
+   "repo": "github.com/DeusData/codebase-memory-mcp",
+   "sha": "80eb92a7017dab9a0773430433660a966b80cc15",
+   "yol": "(repo deseni: fail-open bağlam enjeksiyonu + sahiplikli kurulum)",
+   "ne": "Asla reddetmeyen, yalnız bağlam ekleyen ve compact sonrası yeniden çalışan hook deseni. '# managed:begin/end' kurulum betiği gerekmedi: plugin hook parçaları tools/assemble-hooks.py ile birleştirilir, kullanıcı ayarlarına yazılmaz."
+  }
+ ]
+}

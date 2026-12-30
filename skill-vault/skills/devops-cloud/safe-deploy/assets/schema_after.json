@@ -1,0 +1,22 @@
+{
+  "tables": {
+    "orders": {
+      "columns": {
+        "id": {"type": "bigint", "nullable": false},
+        "customer_id": {"type": "bigint", "nullable": false},
+        "amount": {"type": "decimal", "nullable": false},
+        "currency": {"type": "varchar", "nullable": true, "length": 3},
+        "note": {"type": "varchar", "nullable": true, "length": 200},
+        "channel": {"type": "varchar", "nullable": false}
+      },
+      "constraints": {"primary_key": ["id"], "foreign_key": ["customer_id -> customers.id"]}
+    },
+    "customers": {
+      "columns": {
+        "id": {"type": "bigint", "nullable": false},
+        "email": {"type": "varchar", "nullable": false, "length": 255}
+      },
+      "constraints": {"primary_key": ["id"], "unique": ["email"]}
+    }
+  }
+}

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Bind approval of a plan to its content. Records the SHA-256 of the plan file in
+# the plan's workspace the first time it runs; later runs compare against it.
+# If the plan changed, earlier approval and the pre-flight scan no longer hold.
+#
+# Usage: plan-fingerprint PLAN_FILE [--accept]
+#   no flag   : first run records and prints "recorded <sha>"; later runs print
+#               "unchanged <sha>" (exit 0) or "CHANGED old=<sha> new=<sha>" (exit 4)
+#   --accept  : after you re-ran the pre-flight scan, record the new digest
+set -euo pipefail
+
+if [ $# -lt 1 ] || [ $# -gt 2 ]; then
+  echo "usage: plan-fingerprint PLAN_FILE [--accept]" >&2
+  exit 2
+fi
+plan=$1
+[ -f "$plan" ] || { echo "no such plan file: $plan" >&2; exit 2; }
+
+here="$(cd "$(dirname "$0")" && pwd)"
+dir=$("${BASH:-bash}" "$here/plan-workspace" "$plan")
+marker="$dir/plan-sha256"
+
+if command -v sha256sum >/dev/null 2>&1; then
+  new=$(sha256sum "$plan" | cut -d' ' -f1)
+else
+  new=$(shasum -a 256 "$plan" | cut -d' ' -f1)
+fi
+
+if [ ! -f "$marker" ] || [ "${2:-}" = "--accept" ]; then
+  printf '%s\n' "$new" > "$marker"
+  echo "recorded $new"
+  exit 0
+fi
+
+old=$(cat "$marker")
+if [ "$old" = "$new" ]; then
+  echo "unchanged $new"
+else
+  echo "CHANGED old=$old new=$new"
+  exit 4
+fi

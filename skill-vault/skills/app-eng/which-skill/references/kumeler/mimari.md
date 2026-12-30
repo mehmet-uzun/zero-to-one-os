@@ -1,0 +1,15 @@
+# mimari
+
+Sistem tasarımı, ADR, mimari karar, teknoloji seçimi
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `codebase-topology-map` | workflow (registered) | Architecture survey of a large existing codebase with parallel per-slice agents: topology.json, C4 docs, persona business flows, optional duplicate-system hunt; resumable. kod tabanı mimari haritası… | Workflow tool, name `z2o-os:codebase-topology-map` or scriptPath `<core>/workflows/codebase-topology-map.js` (Claude Code only; elsewhere read the script) |
+| `feature-blueprint-architect` | agent (registered) | Separate-context blueprint for one feature in an existing codebase: patterns found with file:line, decisive plan with files to create or change, interfaces, data flow, phased build order; run 2-3… | registered agent `z2o-os:feature-blueprint-architect` (Agent tool), file `agents/feature-blueprint-architect.md` |
+| `architecture-critic` | agent | Skeptical independent review of a written architecture proposal, target design or architecture-impacting diff: overengineering, implicit NFRs, failure path, blast radius, ADR compliance. TR: mimari… | read and follow `library/mimari/architecture-critic/SKILL.md` |
+| `architecture-decision-records` | skill | Recording or querying hard-to-reverse architecture decisions in the repo: write a numbered ADR, supersede an old one, answer why X was chosen, list or lint ADRs for CI. Türkçe: ADR yaz, kararı… | read and follow `library/mimari/architecture-decision-records/SKILL.md` |
+| `change-necessity-gate` | skill | Before implementing a proposed persistent change (RFC, issue, new field, API, table, module, service or dependency): is it needed, smallest sufficient scope, consumer ledger, STOP/REDUCE/PROCEED… | read and follow `library/mimari/change-necessity-gate/SKILL.md` |
+| `domain-modeling` | skill | Sharpening domain language in a session: challenge terms against GLOSSARY.md, resolve ambiguous or code-contradicting concepts, map bounded contexts. Türkçe: alan modeli, ortak dil, sözlük, sınırlı… | read and follow `library/mimari/domain-modeling/SKILL.md` |
+| `module-interface-design` | skill | Shaping in-process module interfaces: deep vs shallow modules, where to put a seam, ports and adapters, deletion test, reshaping for testability, design it twice. Türkçe: modül arayüzü, derin modül… | read and follow `library/mimari/module-interface-design/SKILL.md` |
+| `system-design` | skill | Designing a new system or major subsystem target architecture: pattern choice (modular monolith, services, event-driven, CQRS, saga), NFRs, scale, RPO/RTO, failure modes, C4 context/container, MVP vs… | read and follow `library/mimari/system-design/SKILL.md` |
+| `technology-evaluator` | agent | Choosing a technology, library, database, vendor or build-vs-buy: weighted criteria, up to three candidates plus build, open-source health, 3-year TCO, lock-in and exit, POC plan, adopt/trial/hold… | read and follow `library/mimari/technology-evaluator/SKILL.md` |

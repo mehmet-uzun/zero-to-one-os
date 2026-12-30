@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+  /* Self-contained: no scripts, fonts or other external requests. Edit the
+     look freely; keep the double-brace placeholders, they are filled with
+     escaped HTML by scripts/dashboard.py. */
+  :root {
+    --bg: #ffffff; --surface: #f6f8fa; --text: #1f2328; --muted: #59636e;
+    --line: #d0d7de; --accent: #0072B2; --good: #1a7f37; --bad: #b3261e; --warn-bg: #fff8c5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --surface: #161b22; --text: #e6edf3; --muted: #9198a1;
+      --line: #30363d; --accent: #56B4E9; --good: #3fb950; --bad: #ff7b72; --warn-bg: #3b2e00;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  header { border-top: 4px solid var(--accent); padding-top: 12px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
+  h3 { font-size: 14px; margin: 0; color: var(--muted); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .status { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  section.attention { border-left: 4px solid var(--accent); padding: 4px 12px; background: var(--surface); }
+  section.attention ul { margin: 6px 0; padding-left: 18px; }
+  .tag { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+         border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .value { font-size: 28px; font-weight: 600; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .delta { margin: 0 0 4px; font-size: 13px; }
+  .delta.good { color: var(--good); } .delta.bad { color: var(--bad); } .delta.flat { color: var(--muted); }
+  .spark { color: var(--muted); display: block; margin: 4px 0; }
+  .stale { background: var(--warn-bg); border-radius: 4px; padding: 4px 6px; font-size: 13px; }
+  details { margin-top: 6px; font-size: 13px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  thead th { position: sticky; top: 0; background: var(--bg); }
+  td.is-stale { background: var(--warn-bg); }
+  td.is-flagged { font-weight: 600; }
+  .stale-label { font-size: 12px; color: var(--muted); }
+  ol { padding-left: 20px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{title}}</h1>
+    <p class="muted">{{purpose}}</p>
+    <p class="status">{{status_line}}</p>
+  </header>
+
+  <section class="attention" aria-labelledby="h-attention">
+    <h2 id="h-attention">Needs attention</h2>
+    {{attention}}
+  </section>
+
+  <section aria-labelledby="h-kpis">
+    <h2 id="h-kpis">Headline numbers</h2>
+    <div class="grid">{{kpis}}</div>
+  </section>
+
+  <section aria-labelledby="h-items">
+    <h2 id="h-items">Tracked items</h2>
+    {{table}}
+  </section>
+
+  <section aria-labelledby="h-changes">
+    <h2 id="h-changes">Recent changes</h2>
+    {{changes}}
+  </section>
+
+  <details>
+    <summary>Method and sources</summary>
+    {{method}}
+  </details>
+</main>
+</body>
+</html>

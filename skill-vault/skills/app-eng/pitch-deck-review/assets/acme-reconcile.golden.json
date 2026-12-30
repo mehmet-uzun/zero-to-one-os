@@ -1,0 +1,319 @@
+{
+  "schema": "pitch-deck-review/reconcile/1",
+  "locale": "us",
+  "figures": [
+    {
+      "id": "arr_traction",
+      "slide": 2,
+      "raw": "$1.2M",
+      "value": 1200000,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "mom_growth",
+      "slide": 2,
+      "raw": "15%",
+      "value": 15,
+      "unit_kind": "percent",
+      "currency": null,
+      "status": "verified",
+      "second_read": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "paying_customers",
+      "slide": 2,
+      "raw": "38",
+      "value": 38,
+      "unit_kind": "count",
+      "currency": null,
+      "status": "verified",
+      "second_read": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "hours_lost",
+      "slide": 3,
+      "raw": "120",
+      "value": 120,
+      "unit_kind": "count",
+      "currency": null,
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    },
+    {
+      "id": "distributors",
+      "slide": 5,
+      "raw": "41,000",
+      "value": 41000,
+      "unit_kind": "count",
+      "currency": null,
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    },
+    {
+      "id": "acv",
+      "slide": 5,
+      "raw": "$14,400",
+      "value": 14400,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    },
+    {
+      "id": "sam",
+      "slide": 5,
+      "raw": "$590M",
+      "value": 590000000,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    },
+    {
+      "id": "seat_price",
+      "slide": 7,
+      "raw": "$49",
+      "value": 49,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "gross_margin",
+      "slide": 7,
+      "raw": "82%",
+      "value": 82,
+      "unit_kind": "percent",
+      "currency": null,
+      "status": "verified",
+      "second_read": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "arr_model",
+      "slide": 7,
+      "raw": "$1,238,400",
+      "value": 1238400,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "arr_financials",
+      "slide": 9,
+      "raw": "$1.5M",
+      "value": 1500000,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    },
+    {
+      "id": "monthly_burn",
+      "slide": 9,
+      "raw": "$60K",
+      "value": 60000,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    },
+    {
+      "id": "runway",
+      "slide": 9,
+      "raw": "18",
+      "value": 18,
+      "unit_kind": "count",
+      "currency": null,
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    },
+    {
+      "id": "raise",
+      "slide": 10,
+      "raw": "$3M",
+      "value": 3000000,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    },
+    {
+      "id": "target_arr",
+      "slide": 10,
+      "raw": "$4M",
+      "value": 4000000,
+      "unit_kind": "money",
+      "currency": "USD",
+      "status": "verified",
+      "second_read": "not_covered",
+      "notes": []
+    }
+  ],
+  "comparisons": [
+    {
+      "metric": "arr",
+      "ids": [
+        "arr_traction",
+        "arr_model"
+      ],
+      "slides": [
+        2,
+        7
+      ],
+      "values": [
+        1200000,
+        1238400
+      ],
+      "diff": 38400,
+      "tolerance": 50000,
+      "status": "rounding"
+    },
+    {
+      "metric": "arr",
+      "ids": [
+        "arr_traction",
+        "arr_financials"
+      ],
+      "slides": [
+        2,
+        9
+      ],
+      "values": [
+        1200000,
+        1500000
+      ],
+      "diff": 300000,
+      "tolerance": 50000,
+      "status": "contradiction"
+    },
+    {
+      "metric": "arr",
+      "ids": [
+        "arr_model",
+        "arr_financials"
+      ],
+      "slides": [
+        7,
+        9
+      ],
+      "values": [
+        1238400,
+        1500000
+      ],
+      "diff": 261600,
+      "tolerance": 50000,
+      "status": "contradiction"
+    }
+  ],
+  "conflicts": [
+    {
+      "metric": "arr",
+      "ids": [
+        "arr_traction",
+        "arr_financials"
+      ],
+      "slides": [
+        2,
+        9
+      ],
+      "values": [
+        1200000,
+        1500000
+      ],
+      "diff": 300000,
+      "tolerance": 50000,
+      "status": "contradiction",
+      "kind": "contradiction"
+    },
+    {
+      "metric": "arr",
+      "ids": [
+        "arr_model",
+        "arr_financials"
+      ],
+      "slides": [
+        7,
+        9
+      ],
+      "values": [
+        1238400,
+        1500000
+      ],
+      "diff": 261600,
+      "tolerance": 50000,
+      "status": "contradiction",
+      "kind": "contradiction"
+    }
+  ],
+  "reference_checks": [
+    {
+      "id": "seat_price",
+      "ref": "unit.gross_price",
+      "deck_value": 49,
+      "ref_value": 49,
+      "currency": "USD",
+      "diff": 0,
+      "tolerance": 0.5,
+      "status": "match"
+    },
+    {
+      "id": "monthly_burn",
+      "ref": "fixed_monthly",
+      "deck_value": 60000,
+      "ref_value": 72000,
+      "currency": "USD",
+      "diff": 12000,
+      "tolerance": 3000,
+      "status": "mismatch"
+    }
+  ],
+  "unrecorded": [
+    {
+      "slide": 1,
+      "raw": "9",
+      "value": 9,
+      "unit_kind": "count",
+      "line": "Acme reconciles supplier invoices for mid-size distributors, cutting month-end close from 9 days to 2."
+    },
+    {
+      "slide": 1,
+      "raw": "2",
+      "value": 2,
+      "unit_kind": "count",
+      "line": "Acme reconciles supplier invoices for mid-size distributors, cutting month-end close from 9 days to 2."
+    }
+  ],
+  "summary": {
+    "slides": 10,
+    "figures": 15,
+    "verified": 15,
+    "problems": 0,
+    "comparisons": 3,
+    "conflicts": 2,
+    "reference_checks": 2,
+    "reference_mismatches": 1,
+    "deck_numbers": 17,
+    "unrecorded": 2,
+    "coverage": 0.882
+  },
+  "numbers_consistent": "fail"
+}

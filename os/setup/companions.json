@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "description": "Direct sibling skill dependencies (auto-extracted from skill-vault + curated multi-skill pipeline bundles). Pulled automatically by z2o_setup.py so cross-pillar sibling scripts/references resolve in the same project skill directory.",
+  "companions": {
+    "ad-audit-worker": [
+      "paid-media-ops"
+    ],
+    "agent-wrapped": [
+      "hyperframes"
+    ],
+    "aso": [
+      "aso-metadata-pack"
+    ],
+    "aso-keyword-researcher": [
+      "aso-metadata-pack"
+    ],
+    "aso-listing-audit": [
+      "aso-metadata-pack"
+    ],
+    "brand-product-context": [
+      "ai-writing-pattern-editor"
+    ],
+    "cold-outreach": [
+      "ai-writing-pattern-editor",
+      "prospect-researcher"
+    ],
+    "compliance-auditor": [
+      "ai-governance",
+      "compliance-program",
+      "privacy-compliance"
+    ],
+    "content-publish-reviewer": [
+      "ai-writing-pattern-editor"
+    ],
+    "conversion-copywriting": [
+      "ai-writing-pattern-editor"
+    ],
+    "cro": [
+      "revops"
+    ],
+    "data-analyst": [
+      "experiment-study-design"
+    ],
+    "data-collection-specialist": [
+      "structured-data-extraction"
+    ],
+    "design-direction-hub": [
+      "ui-design-system"
+    ],
+    "diagram-convert": [
+      "editorial-diagrams"
+    ],
+    "docx-documents": [
+      "pptx-presentations"
+    ],
+    "edge-vision-perception": [
+      "computer-vision-pipeline"
+    ],
+    "edtech-curriculum-compliance": [
+      "learning-session-formats",
+      "privacy-compliance"
+    ],
+    "effort-scope-estimation": [
+      "customer-delivery-docs",
+      "mu-artifact-qa"
+    ],
+    "eli5": [
+      "ghostwriter"
+    ],
+    "email-template-builder": [
+      "emails"
+    ],
+    "figma": [
+      "hyperframes"
+    ],
+    "figma-generate-design": [
+      "figma-use"
+    ],
+    "footage-edit-repurpose": [
+      "audio-speech-mixing"
+    ],
+    "generated-image-judge": [
+      "image-generate-edit"
+    ],
+    "guided-selling-vertical-saas": [
+      "pricing-and-offers",
+      "saas-unit-economics"
+    ],
+    "hardware-bom-sourcing": [
+      "rfp-response",
+      "vendor-risk-review"
+    ],
+    "harness-guard-auditor": [
+      "sandbox-configuration"
+    ],
+    "hyperframes-cli": [
+      "hyperframes"
+    ],
+    "hyperframes-registry": [
+      "hyperframes"
+    ],
+    "image": [
+      "video"
+    ],
+    "infra-change-reviewer": [
+      "container-orchestration",
+      "infra-as-code"
+    ],
+    "instagram-carousel": [
+      "banner-social-graphics",
+      "instagram-playbook",
+      "social-post-writing"
+    ],
+    "instagram-playbook": [
+      "ai-writing-pattern-editor",
+      "banner-social-graphics",
+      "social-content-system",
+      "social-listening-engagement",
+      "social-platform-policy-gate",
+      "social-post-analytics",
+      "social-post-writing",
+      "social-strategy-calendar",
+      "writing-voice-profile"
+    ],
+    "instagram-post": [
+      "banner-social-graphics",
+      "instagram-playbook",
+      "social-post-writing"
+    ],
+    "ios-design-review": [
+      "mobile-app-ui",
+      "screenshot-to-code"
+    ],
+    "knowledge-recall": [
+      "knowledge-vault-ingest"
+    ],
+    "knowledge-vault-curator": [
+      "knowledge-vault-ingest"
+    ],
+    "landing-page-generator": [
+      "content-production"
+    ],
+    "licensed-image-sourcing": [
+      "image-generate-edit"
+    ],
+    "linkedin-carousel": [
+      "ai-writing-pattern-editor",
+      "banner-social-graphics",
+      "social-post-writing"
+    ],
+    "linkedin-employee-advocacy": [
+      "ai-writing-pattern-editor",
+      "social-post-writing"
+    ],
+    "long-form-writing": [
+      "ai-writing-pattern-editor"
+    ],
+    "media-use": [
+      "hyperframes"
+    ],
+    "meeting-minutes": [
+      "audio-speech-mixing"
+    ],
+    "module-boundary-guardrails": [
+      "ratchet-gate"
+    ],
+    "new-site-seo": [
+      "growth-strategy"
+    ],
+    "outreach-reply-triage": [
+      "cold-outreach"
+    ],
+    "pricing": [
+      "emails"
+    ],
+    "remotion-to-hyperframes": [
+      "hyperframes"
+    ],
+    "reverse-any-video": [
+      "hyperframes"
+    ],
+    "rnd-grant-workpackages": [
+      "effort-scope-estimation",
+      "scientific-writing"
+    ],
+    "scheduled-run-gate": [
+      "agent-loop-design"
+    ],
+    "scientific-writing": [
+      "ai-writing-pattern-editor"
+    ],
+    "screenshot-to-code": [
+      "ui-design-reviewer"
+    ],
+    "seo-backlinks": [
+      "seo"
+    ],
+    "seo-content": [
+      "seo",
+      "seo-geo"
+    ],
+    "seo-content-brief": [
+      "seo"
+    ],
+    "seo-local": [
+      "seo"
+    ],
+    "seo-maps": [
+      "seo"
+    ],
+    "seo-schema": [
+      "seo"
+    ],
+    "seo-seo": [
+      "seo"
+    ],
+    "seo-sitemap": [
+      "seo-plan"
+    ],
+    "signup": [
+      "revops"
+    ],
+    "simulated-reader-test": [
+      "ai-writing-pattern-editor"
+    ],
+    "site-information-architecture": [
+      "technical-seo"
+    ],
+    "slideshow": [
+      "hyperframes"
+    ],
+    "social-content-system": [
+      "ai-writing-pattern-editor",
+      "banner-social-graphics",
+      "social-platform-policy-gate",
+      "social-post-writing"
+    ],
+    "social-listening-engagement": [
+      "instagram-playbook"
+    ],
+    "social-platform-policy-gate": [
+      "social-content-system"
+    ],
+    "social-post-editor": [
+      "social-post-writing"
+    ],
+    "social-queue": [
+      "social"
+    ],
+    "social-strategy-calendar": [
+      "social-content-system"
+    ],
+    "store-listing-experiment": [
+      "aso-metadata-pack"
+    ],
+    "style-sampling": [
+      "hyperframes"
+    ],
+    "subscription-habit-paywall": [
+      "aso-metadata-pack",
+      "payments-integration"
+    ],
+    "synthetic-buyer-panel": [
+      "pricing-and-offers"
+    ],
+    "threejs-3d-generator": [
+      "threejs-game-director"
+    ],
+    "threejs-aaa-graphics-builder": [
+      "threejs-game-director"
+    ],
+    "threejs-aaa-vfx-builder": [
+      "threejs-aaa-graphics-builder"
+    ],
+    "threejs-audio-generator": [
+      "threejs-game-director"
+    ],
+    "threejs-game-director": [
+      "threejs-aaa-graphics-builder"
+    ],
+    "threejs-image-generator": [
+      "threejs-game-director"
+    ],
+    "threejs-qa-release": [
+      "threejs-aaa-graphics-builder",
+      "threejs-game-director"
+    ],
+    "translation-localization": [
+      "ai-writing-pattern-editor"
+    ],
+    "ui-redesign-pass": [
+      "ui-design-system"
+    ],
+    "ux-microcopy-plain-language": [
+      "ai-writing-pattern-editor"
+    ],
+    "video-captions-overlays": [
+      "audio-speech-mixing"
+    ],
+    "video-inspector": [
+      "audio-speech-mixing"
+    ],
+    "writing-voice-profile": [
+      "ai-writing-pattern-editor"
+    ]
+  }
+}

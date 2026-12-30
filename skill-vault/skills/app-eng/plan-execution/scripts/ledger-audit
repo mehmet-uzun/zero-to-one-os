@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Process check for subagent mode: every completed task must have a recorded dispatch.
+# Ledger conventions (written by the controller):
+#   Task <N>: dispatched implementer (<agent id>)
+#   Task <N>: complete (...)
+# Inline mode writes no dispatch lines; pass --inline to skip the equality check.
+#
+# Usage: ledger-audit PLAN_FILE [--inline]
+# Exit 0 when consistent, 5 when a completed task has no dispatch line (the controller
+# probably did the work itself), 2 on usage errors.
+set -euo pipefail
+
+if [ $# -lt 1 ] || [ $# -gt 2 ]; then
+  echo "usage: ledger-audit PLAN_FILE [--inline]" >&2
+  exit 2
+fi
+plan=$1
+[ -f "$plan" ] || { echo "no such plan file: $plan" >&2; exit 2; }
+here="$(cd "$(dirname "$0")" && pwd)"
+dir=$("${BASH:-bash}" "$here/plan-workspace" "$plan")
+ledger="$dir/progress.md"
+[ -f "$ledger" ] || { echo "no ledger at $ledger" >&2; exit 2; }
+
+completed=$(grep -E '^Task [0-9]+: complete' "$ledger" | sed -E 's/^Task ([0-9]+):.*/\1/' | sort -un || true)
+dispatched=$(grep -E '^Task [0-9]+: dispatched' "$ledger" | sed -E 's/^Task ([0-9]+):.*/\1/' | sort -un || true)
+nc=$(printf '%s\n' "$completed" | grep -c . || true)
+nd=$(printf '%s\n' "$dispatched" | grep -c . || true)
+echo "tasks completed: $nc; tasks with a dispatch line: $nd"
+
+if [ "${2:-}" = "--inline" ]; then
+  echo "inline mode: dispatch check skipped"
+  exit 0
+fi
+
+missing=""
+for t in $completed; do
+  printf '%s\n' "$dispatched" | grep -qx "$t" || missing="$missing $t"
+done
+if [ -n "$missing" ]; then
+  echo "PROCESS VIOLATION: completed without a dispatch line:$missing" >&2
+  exit 5
+fi
+echo "ok"

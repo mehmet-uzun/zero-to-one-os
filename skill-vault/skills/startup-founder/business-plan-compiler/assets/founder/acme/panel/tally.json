@@ -1,0 +1,5 @@
+{"schema": "synthetic-buyer-panel/1", "seed": 7, "n_planned": 24, "n_valid": 22, "n_dropped": 2,
+ "buy": 7, "maybe": 8, "no": 7, "buy_rate": 0.3182, "buy_rate_label": "simulated upper bound, not customers",
+ "by_segment": {"office workers": {"n": 14, "buy": 5, "thin": false}, "remote workers": {"n": 8, "buy": 2, "thin": false}},
+ "reasons": {"price_too_high": 6, "trust_unknown_brand": 4, "fits_routine": 7, "already_solved": 3},
+ "price": {"too_cheap": [120, 140], "cheap": [180, 200], "expensive": [260, 280], "too_expensive": [320, 340]}, "currency": "TRY"}

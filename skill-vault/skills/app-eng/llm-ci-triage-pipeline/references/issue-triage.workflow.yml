@@ -1,0 +1,154 @@
+# Skeleton: three jobs with separated privileges. Replace every <PLACEHOLDER>; pin each action to a full commit SHA.
+# Copy scripts/ from the skill into .github/triage/ (collect_context.sh, triage_gate.py, publish.sh) and
+# references/triage-output.schema.json next to them. Do not enable until the dry-run review in SKILL.md is done.
+name: Issue Triage
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Issue number'
+        type: string
+        required: true
+      publish:
+        description: 'Apply eligible labels and comment (default: report only)'
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: issue-triage-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    # TRIAGE_MODE (repository variable): unset or off = manual runs only; dry-run = report; apply = publish
+    if: >-
+      github.repository == '<OWNER/REPO>' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.issue.user.type != 'Bot' && contains(fromJSON('["dry-run", "apply"]'), vars.TRIAGE_MODE)))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      collected: ${{ steps.collect.outputs.collected }}
+      publish: ${{ steps.collect.outputs.publish }}
+    steps:
+      - uses: actions/checkout@<FULL_SHA>
+        with:
+          persist-credentials: false
+
+      - name: Collect context snapshot
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          ALLOWED_AREAS: <area:api,area:ui,area:infra>
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ vars.TRIAGE_MODE }}
+          PUBLISH_INPUT: ${{ inputs.publish }}
+        run: |
+          bash .github/triage/collect_context.sh
+          if [ -f triage-context/context.json ]; then
+            echo "collected=true" >> "$GITHUB_OUTPUT"
+            if [ "$EVENT" = workflow_dispatch ]; then p="$PUBLISH_INPUT"; elif [ "$MODE" = apply ]; then p=true; else p=false; fi
+            echo "publish=$p" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The snapshot is uploaded BEFORE the model runs. Later jobs trust this file, never anything the model touched.
+      - uses: actions/upload-artifact@<FULL_SHA>
+        if: steps.collect.outputs.collected == 'true'
+        with:
+          name: triage-context
+          path: triage-context/context.json
+          if-no-files-found: error
+          retention-days: 7
+
+      # Model step LAST, with no GitHub token in its environment, a read-only sandbox, and no network beyond the provider.
+      # The action name below is a placeholder for whichever agent runner you approved for this repository's data.
+      - name: Analyze (read-only)
+        id: model
+        if: steps.collect.outputs.collected == 'true'
+        uses: <AGENT_ACTION>@<FULL_SHA>
+        with:
+          api-key: ${{ secrets.<TRIAGE_MODEL_API_KEY> }}
+          sandbox: read-only
+          prompt-file: .github/triage/prompt.md
+          output-schema: .github/triage/triage-output.schema.json
+
+      - name: Save model output as data
+        if: steps.collect.outputs.collected == 'true'
+        env:
+          RESULT: ${{ steps.model.outputs.final-message }}
+        run: printf '%s' "$RESULT" > result.json
+
+      - uses: actions/upload-artifact@<FULL_SHA>
+        if: steps.collect.outputs.collected == 'true'
+        with:
+          name: triage-result
+          path: result.json
+          retention-days: 7
+
+  report:
+    needs: analyze
+    if: needs.analyze.outputs.collected == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@<FULL_SHA>
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@<FULL_SHA>
+        with:
+          path: in
+      - name: Validate and write the proposal
+        run: |
+          mkdir -p triage-report
+          git ls-files > tracked.txt
+          python3 .github/triage/triage_gate.py plan in/triage-result/result.json in/triage-context/context.json \
+            --files tracked.txt > triage-report/plan.json
+          jq -r '.comment // "No public comment proposed."' triage-report/plan.json > triage-report/comment.md
+          { echo "### Proposed triage"; echo; cat triage-report/comment.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@<FULL_SHA>
+        with:
+          name: triage-report
+          path: triage-report/
+          retention-days: 7
+
+  publish:
+    needs: [analyze, report]
+    if: needs.analyze.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@<FULL_SHA>
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@<FULL_SHA>
+        with:
+          path: in
+      - name: Recheck thread and apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          ALLOWED_AREAS: <area:api,area:ui,area:infra>
+          CONTEXT: in/triage-context/context.json
+          RESULT: in/triage-result/result.json
+          FILES: tracked.txt
+        run: |
+          git ls-files > tracked.txt
+          bash .github/triage/publish.sh

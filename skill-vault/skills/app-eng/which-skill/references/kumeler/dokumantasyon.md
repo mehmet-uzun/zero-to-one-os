@@ -1,0 +1,17 @@
+# dokumantasyon
+
+Teknik doküman, README, runbook, onboarding
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `doc-coauthoring` | skill (registered) | Co-author a doc from the user's own context through questions, option brainstorms and a fresh-reader test: proposal, RFC, design or decision doc, write-up. Belgeyi birlikte yaz, öneri, RFC, tasarım… | registered skill `z2o-os:doc-coauthoring` (Skill tool), file `skills/doc-coauthoring/SKILL.md` |
+| `agent-usage-guide` | skill | Write a usage guide a coding agent can build against: every behaviour verified on a running instance, differences from the familiar system flagged, smoke test first, silent-failure catalog, pre-ship… | read and follow `library/dokumantasyon/agent-usage-guide/SKILL.md` |
+| `code-walkthrough` | skill | Produce a persistent, file:line anchored code explanation for a reader: onboarding, architecture, PR or RCA tour (.tour), or a before/after design page (HTML) for a non-trivial PR. code tour… | read and follow `library/dokumantasyon/code-walkthrough/SKILL.md` |
+| `code-wiki` | skill | Generate and incrementally refresh a persistent, source-grounded wiki or lean agent codemap for a codebase: path:line claims, git fingerprint, archive. code wiki, codemap, document this codebase. TR… | read and follow `library/dokumantasyon/code-wiki/SKILL.md` |
+| `customer-delivery-docs` | skill | Documents that ship with a delivery to a customer or integrator: integration guide, acceptance test protocol, handover package, known limits. TR: kabul testi planı, entegrasyon kılavuzu, müşteriye… | read and follow `library/dokumantasyon/customer-delivery-docs/SKILL.md` |
+| `doc-reviewer` | agent | Review a technical doc, draft or docs diff in a separate read-only context: accuracy against code, structure, prose, reasoning leaks, broken links, or blind reader test. review docs, docs PR review… | read and follow `library/dokumantasyon/doc-reviewer/SKILL.md` |
+| `doc-sync` | skill | After code changes or a merge, find docs drift and patch it minimally: stale pages, removed flags, wrong defaults, broken examples, generated tables. Kod değişikliği sonrası doküman kayması, bayat… | read and follow `library/dokumantasyon/doc-sync/SKILL.md` |
+| `docs-from-code` | skill | Write new reader-facing technical docs from code or restructure an existing page: README, API reference, how-to, tutorial, onboarding guide, docstrings, architecture handbook. Koddan doküman yaz… | read and follow `library/dokumantasyon/docs-from-code/SKILL.md` |
+| `docs-governance` | skill | Govern a long-lived project's doc set: four doc roles, one canonical home per fact, harness signposts, delete-zone, pending decisions, parity gate, word budgets, KB hygiene (orphan, stale, ownerless… | read and follow `library/dokumantasyon/docs-governance/SKILL.md` |
+| `runbook-postmortem` | skill | Write or validate an ops document: runbook, SOP, on-call guide, escalation steps, setup wizard for manual steps, or a blameless incident postmortem write-up with 5 whys and owned actions. runbook… | read and follow `library/dokumantasyon/runbook-postmortem/SKILL.md` |
+| `onboard` | command (registered) | /onboard: codebase onboarding brief from three parallel read-only scans (identity, architecture, key files and git history), dependencies and code patterns; ONBOARDING.md with first tasks, reruns… | `/z2o-commands:onboard` (user-invoked: suggest the command to the user) |

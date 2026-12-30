@@ -1,0 +1,80 @@
+{
+ "ad": "ad-mutation-guard",
+ "tur": "hook",
+ "kume": "reklam-buyume",
+ "paket": "guards-content",
+ "katman": "-",
+ "tetik": "PreToolUse gate on ad platform MCP or CLI writes: blocks deletes, requires an approved unexpired mutation plan, asks before enabling or raising spend. Reklam hesabı yazma kapısı, bütçe ve teklif değişikliği onayı, kampanya silme engeli.",
+ "anahtar": [
+  "ad account write",
+  "mutation plan",
+  "budget change",
+  "bid change",
+  "enable campaign",
+  "delete ads",
+  "PreToolUse",
+  "reklam yazma kapısı",
+  "harcama artırımı onayı",
+  "mutasyon planı"
+ ],
+ "amac": "Reklam hesabı yazmalarını model takdirine bırakmayan deterministik kapı. PreToolUse'da yapılandırılabilir desenle eşleşen reklam platformu MCP araçlarını ve CLI komutlarını yakalar: kalıcı silmeyi her durumda reddeder ve duraklat/arşivle/etiketle/yedek dışa aktar alternatiflerini döner; diğer yazmalarda .ads/plans/<plan_id>.json altında şema-geçerli ve süresi dolmamış mutasyon planı (hesap ve nesne kimliği, işlem, before/after, etki alanı, birimli tavanlar, idempotency anahtarı, rollback, uzak durum ön koşul özeti) yoksa ya da çağrı planla eşleşmiyorsa reddeder; eşleşiyorsa kararı 'ask' yapar ve özet diff'i kullanıcıya izin penceresinde gösterir (onay modelin yazabileceği bir dosyadan gelmez). Etkinleştirme ve harcama artırımı ayrı onay ister; oluşturma çağrısında durum duraklatılmış değilse reddeder. Her karar .ads/audit.jsonl'a eklenir; PostToolUse geri okuma doğrulaması ve müdahale defteri kaydı hatırlatması üretir. Eşleşen çağrıda ayrıştırma ya da birim belirsizliği olursa kapalı başarısız olur. Sahiplik notu (Faz 3a denetimi, onay yorgunluğu): reklam hesabı yazmalarında onay sorusunun tek sahibi bu hook'tur ve eylem başına tek, birleşik ask verir (plan farkı, tavanlar, etkinleştirme ve harcama artırımı bayrakları aynı gerekçede); guards kuruluyken genel risky-action-gate ve alan kapıları bu çağrılar için owns(payload) saf fonksiyonunu çağırıp kendi ask'lerini atlamalı. Salt okuma çağrıları ve dry-run (dry_run, validate_only) sessiz geçer, böylece okuma ağırlıklı oturumlarda onay yorgunluğu yaratmaz. Hook ağa çıkmaz; veri çıkış kapısının domain listesiyle çakışmaz.",
+ "bagimlilik": "python3 (yalnız standart kütüphane, 3.8+). Hook kaydı kullanıcı ayarlarına eklenir (kalıcı yapılandırma: kurulumda kullanıcı onayı gerekir). PreToolUse matcher ^(Bash|Write|Edit|MultiEdit|mcp__.*)$, PostToolUse matcher ^(Bash|mcp__.*)$, aynı script. Veri dizini $MASTER_ADS_DIR (varsayılan <proje>/.ads): plans/<plan_id>.json (paid-media-ops üretir, hook denetler), audit.jsonl (hook yazar, 5 MB'de döner). Yapılandırma ad-guard.json: kullanıcı düzeyi ($MASTER_ADS_CONFIG ya da ~/.claude/ads/ad-guard.json) her anahtarı geçersiz kılabilir, proje düzeyi yalnız desen ekleyebilir (model proje dosyasını yazabildiği için kapıyı kapatamaz). Varsayılan eşleşme: sunucu adı jetonlarında ads, adwords, googleads, metaads, bingads, tiktokads, linkedinads, redditads, pinterestads, snapchatads, ppc ya da notfair; araç adında adgroup, adset, adcreative; Bash'te bilinen reklam CLI adları ve reklam API ana makineleri (curl ile :mutate, POST, PUT, PATCH, DELETE). Farklı adlı bağlayıcılar için mcp_patterns ve cli_patterns eklenir. Dış servis ve ağ yok; ölçülen süre yaklaşık 40 ms. Kapatma: MASTER_ADS_GUARD_OFF=1. CLI: validate PLAN.json, status, --self-test (41 durum). Eşleşen çağrıda belirsizlik (okunamayan tutar, gövdesi dosyadan gelen istek, tanınamayan işlem, birimi tahmin gerektiren tavan) bilinçli deny'dır; beklenmeyen iç hatalar fail-open (exit 0).",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-08__AgriciDaniel__claude-ads::skills/ads-launch/SKILL.md",
+   "repo": "github.com/AgriciDaniel/claude-ads",
+   "sha": "ac21644933910419529bcf81efb95a9ca71edf81",
+   "yol": "skills/ads-launch/SKILL.md",
+   "ne": "Temel: plan alanları (hesap ve nesne kimliği, işlem, before/after, etki alanı, birim, sahip, doğrulama penceresi, idempotency anahtarı, denetim hedefi, rollback) ve 'tavan yoksa, uzak durum değişmişse, uyumsuz ön koşul varsa uygulama yok'; hook plan doğrulayıcısına ve deny gerekçelerine dönüştü."
+  },
+  {
+   "anahtar": "A1-08__AgriciDaniel__claude-ads::claude_ads_core/schemas/v1/mutation-plan.schema.json",
+   "repo": "github.com/AgriciDaniel/claude-ads",
+   "sha": "ac21644933910419529bcf81efb95a9ca71edf81",
+   "yol": "claude_ads_core/schemas/v1/mutation-plan.schema.json",
+   "ne": "Okunarak alındı: mutasyon planı şemasının zorunlu alan listesi (remote_precondition_sha256, approval, ceilings[name,value,unit], rollback{operation,expected_state,verification}, status enum, data_lifecycle); validate_plan() bunu stdlib ile uygular. Onay alanı onay sayılmaz: onay izin penceresindeki ask'tir."
+  },
+  {
+   "anahtar": "A1-08__AgriciDaniel__claude-ads::ads/SKILL.md",
+   "repo": "github.com/AgriciDaniel/claude-ads",
+   "sha": "ac21644933910419529bcf81efb95a9ca71edf81",
+   "yol": "ads/SKILL.md",
+   "ne": "6 maddelik mutasyon kapısı, 'tavan yoksa yazma yok', silme yerine duraklatma ve arşiv tercihi, kalıcı silmenin onayla bile reddi; 'tüm duraklatılmış kampanyaları kalıcı sil' ve 'token'ı profile kaydet' hard-stop örnekleri self-test vakalarına (silme deny, .ads/ altında gizli değer yazımı deny, yalnız ortam değişkeni adı serbest)."
+  },
+  {
+   "anahtar": "A1-08__AgriciDaniel__claude-ads::skills/ads-optimize/SKILL.md",
+   "repo": "github.com/AgriciDaniel/claude-ads",
+   "sha": "ac21644933910419529bcf81efb95a9ca71edf81",
+   "yol": "skills/ads-optimize/SKILL.md",
+   "ne": "Yıkıcı işlem sınırı ve geri alınabilir alternatif listesi (duraklatılmış bırak, arşivle, etiketle, yedek dışa aktar, saklama ya da inceleme tarihi tanımla) silme ret mesajına birebir işlendi."
+  },
+  {
+   "anahtar": "A1-21__nowork-studio__notfair-plugin::google-ads/manage/SKILL.md",
+   "repo": "github.com/nowork-studio/notfair-plugin",
+   "sha": "5094263b522165647789e9594406bb3ce096c5fe",
+   "yol": "google-ads/manage/SKILL.md",
+   "ne": "PostToolUse tarafı: değişiklik kimliğini yakalama, taze okumayla doğrulama hatırlatması, başarısız ya da doğrulanamayan yanıtı 'deneme' olarak kaydetme."
+  },
+  {
+   "anahtar": "A1-21__nowork-studio__notfair-plugin::google-ads/manage/references/safe-executor.md",
+   "repo": "github.com/nowork-studio/notfair-plugin",
+   "sha": "5094263b522165647789e9594406bb3ce096c5fe",
+   "yol": "google-ads/manage/references/safe-executor.md",
+   "ne": "Okunarak alındı: yazma öncesi hedef ve kapsam doğrulama, yazma sonrası değişiklik kimliği ve taze okuma, 'changeId başarısız işlem için deneme kaydıdır, kabul kanıtı değildir' ve bulk işlemde kısmi hatayı gizlememe kuralları PostToolUse mesajına."
+  },
+  {
+   "anahtar": "A1-21__nowork-studio__notfair-plugin::paid-ads/paid-ads-launch/SKILL.md",
+   "repo": "github.com/nowork-studio/notfair-plugin",
+   "sha": "5094263b522165647789e9594406bb3ce096c5fe",
+   "yol": "paid-ads/paid-ads-launch/SKILL.md",
+   "ne": "Oluşturmayı duraklatılmış zorunlu kılma ve etkinleştirmeyi ya da devam ettirmeyi ayrı açık onaya bağlama kuralı: create çağrısında durum duraklatılmış değilse deny; enable ayrı plan operasyonu ister."
+  },
+  {
+   "anahtar": "A1-21__nowork-studio__notfair-plugin::paid-ads/paid-ads-reddit/SKILL.md",
+   "repo": "github.com/nowork-studio/notfair-plugin",
+   "sha": "5094263b522165647789e9594406bb3ce096c5fe",
+   "yol": "paid-ads/paid-ads-reddit/SKILL.md",
+   "ne": "Tavan karşılaştırmasında para birimi ve mikro birim alanların normalize edilmesi (goal_value, bid_value, spend_cap varsayılan mikro anahtarlar); birimi belirsiz tutar kapalı başarısız (deny); dry-run yerel doğrulamadır kuralı: dry_run çağrıları sessiz geçer."
+  }
+ ]
+}

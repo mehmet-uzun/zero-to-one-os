@@ -1,0 +1,18 @@
+{
+ "_comment": "Names below are placeholders: list your own social MCP servers and CLIs. All other keys have defaults.",
+ "mcp_patterns": [
+  "^mcp__acme_social__"
+ ],
+ "cli_patterns": [
+  "\\bacme-social\\b"
+ ],
+ "token_store_patterns": [
+  "(^|/)\\.acme-social(/|$)"
+ ],
+ "external_read_patterns": [
+  "^(WebFetch|WebSearch)$",
+  "^mcp__.*__.*(scrape|crawl|fetch|browse|navigate|get_page|read_page|search).*$"
+ ],
+ "taint_ttl_minutes": 120,
+ "approval_origins": []
+}

@@ -1,0 +1,22 @@
+{
+  "file": "AcmeSupplier",
+  "date": "2026-09-02",
+  "role": "supplier",
+  "fields": {
+    "OUR_LEGAL_NAME": "Example Holdings Ltd",
+    "OUR_JURISDICTION": "private limited company registered in [jurisdiction]",
+    "OUR_ADDRESS": "10 Sample Road, Example City",
+    "OUR_SIGNER": "B. Example",
+    "OUR_SIGNER_TITLE": "Director",
+    "OUR_SIGNER_EMAIL": "signer@example.org",
+    "CP_SHORT": "Acme",
+    "CP_LEGAL": "Acme Compute Ltd",
+    "CP_JURIS": "company registered in [jurisdiction]",
+    "CP_ADDR": "1 Example Street, Example City"
+  },
+  "blank_at_signing": ["CP_SIGNER", "CP_TITLE", "CP_EMAIL"],
+  "schedule": [
+    ["1", "2026-08-20", "Lot A (16 nodes)", "introducer", "12 months", "standard"]
+  ],
+  "supplement": "the Data Processing Addendum dated 2026-09-01"
+}

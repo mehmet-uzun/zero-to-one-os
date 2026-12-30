@@ -1,0 +1,5 @@
+[
+  {"author": "a1", "source": "forum", "age_hours": 2, "comments": 6, "icp_fit": 9, "intent": 8, "reach": 6, "opportunity": 8, "text": "Anyone moved off tool X? Worth it?"},
+  {"author": "a2", "source": "feed", "age_hours": 30, "comments": 80, "icp_fit": 7, "intent": 3, "reach": 9, "opportunity": 5, "text": "Large thread, many comments"},
+  {"author": "a3", "source": "feed", "age_hours": 5, "comments": 2, "icp_fit": 4, "intent": 2, "reach": 3, "opportunity": 2, "text": "Motivational quote", "generic": true}
+]

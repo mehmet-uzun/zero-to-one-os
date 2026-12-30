@@ -1,0 +1,85 @@
+{
+  "name": "zero-to-one-os",
+  "owner": {
+    "name": "zero-to-one-os"
+  },
+  "metadata": {
+    "description": "Zero-to-One Startup Survival Operating System: tek birlesik router altinda Antigravity, Claude Code ve Codex harness'lari, 12 z2o-* plugini ve temiz 2.099 skill kasasi",
+    "version": "1.0.0",
+    "license": "Apache-2.0"
+  },
+  "plugins": [
+    {
+      "name": "z2o-os",
+      "source": "./plugins/z2o-os",
+      "description": "F0-F9 faz makinesi, K0-K9 insan kapilari, K4 kod kilidi, SHA-256 butunlugu, tek yonlu salt-okunur Obsidian memory graph, 500 USD butce kalkani ve 6 cekirdek kural.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-router",
+      "source": "./plugins/z2o-router",
+      "description": "Tek merkezli <10ms 0-token BM25 + faz-duyarli yonlendirici; Antigravity, Claude Code ve Codex harness adaptörleriyle calisir.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-commands",
+      "source": "./plugins/z2o-commands",
+      "description": "Operasyonel slash komutlari (rituel, butce, denetim, kurulum, koç) + cok adimli JS ve Python orkestrasyon is akislari.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-guards",
+      "source": "./plugins/z2o-guards",
+      "description": "5 korkuluk profili (code, content, social, devlint, ops) ve sizinti kapisi kurallari.",
+      "defaultEnabled": false
+    },
+    {
+      "name": "z2o-startup-founder",
+      "source": "./plugins/z2o-startup-founder",
+      "description": "Fikirden ilk musteriye 11 fazli urun yasam dongusu, C-suite kurul sentezi, PRD/RICE kesfi ve KVKK/GDPR/SOC2 uyum kontrolleri.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-app-eng",
+      "source": "./plugins/z2o-app-eng",
+      "description": "Kod grafi (graphify), Repo Loop (Conductor+GSD+Ralph), TDD, sistematik debug, React/Next.js, mobil ve MCP/Skill insasi.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-ui-studio",
+      "source": "./plugins/z2o-ui-studio",
+      "description": "Karakterli arayuz tasarimi, shadcn/ui, animasyon, web artefaktlari, favicon/OG varlik uretimi ve erisilebilirlik denetimi.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-security",
+      "source": "./plugins/z2o-security",
+      "description": "Trail of Bits + Semgrep guvenlik denetimi, differential review, tedarik zinciri, property-based testing ve false-positive eleme.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-outreach-growth",
+      "source": "./plugins/z2o-outreach-growth",
+      "description": "Kesin taslak kilitli B2B outreach, MEDDPICC satis, SEO/AI-GEO, CRO/fiyatlandirma/lansman ve reklam kreatifleri.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-media-ops",
+      "source": "./plugins/z2o-media-ops",
+      "description": "Turkce 5 rollu Reels, Hyperframes, video-use, Docker/Supabase/Cloudflare altyapisi ve GitHub repo operasyonlari.",
+      "defaultEnabled": true
+    },
+    {
+      "name": "z2o-game-3d",
+      "source": "./plugins/z2o-game-3d",
+      "description": "Three.js 3D dunyalar, tarayici oyun mimarisi ve Unity 2D/3D/URP oyun gelistirme koprusu.",
+      "defaultEnabled": false
+    },
+    {
+      "name": "z2o-mcp",
+      "source": "./plugins/z2o-mcp",
+      "description": "Proje bazli 15 MCP sunucu yapilandirma sablonu (magaza, abonelik, analitik, hata izleme, SEO, dokuman).",
+      "defaultEnabled": false
+    }
+  ]
+}

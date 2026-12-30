@@ -1,0 +1,19 @@
+{
+ "note": "Language data, not personal values: phrases that mark a lasting decision in a user message (a project, product, company or working-structure choice). Matched like correction_patterns.json against the folded text of user messages that are not corrections. A value starting with re: is a regular expression. The lesson compile only lists these as candidates; it never writes them anywhere else.",
+ "en": [
+  "from now on",
+  "going forward",
+  "instead of",
+  "switch to",
+  "we decided",
+  "decision:"
+ ],
+ "tr": [
+  "bundan sonra",
+  "artık",
+  "yerine",
+  "karar",
+  "onaylıyorum",
+  "şunu kullan"
+ ]
+}

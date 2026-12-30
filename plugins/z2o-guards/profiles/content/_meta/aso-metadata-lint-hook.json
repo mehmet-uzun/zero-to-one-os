@@ -1,0 +1,59 @@
+{
+ "ad": "aso-metadata-lint-hook",
+ "tur": "hook",
+ "kume": "aso-mobil",
+ "paket": "guards-content",
+ "katman": "-",
+ "tetik": "PostToolUse hook on Write/Edit of **/aso/**/metadata*.json; auto-validates char and byte limits, cross-field keyword repeats, banned phrases. Runs automatically, never invoked by hand. TR: ASO metadata doğrulama kancası, karakter limiti, bayt limiti, alan tekrarı kontrolü.",
+ "anahtar": [
+  "PostToolUse hook",
+  "metadata validation",
+  "character limit",
+  "byte limit",
+  "keyword duplication",
+  "banned phrases",
+  "metadata doğrulama",
+  "karakter limiti",
+  "bayt limiti",
+  "kanca"
+ ],
+ "amac": "Write ya da Edit ile adı metadata*.json olan ve yolunda aso adlı bir klasör bulunan dosya yazıldığında (örnek aso/<uygulama>/02-metadata/metadata.json) dosyayı diskten okur ve kurallarını kendisi tekrar etmeden ortak doğrulayıcıyı çalıştırır: aso-metadata-pack/scripts/aso_tool.py 'validate --file F --format json'. Çıkış kodu eşlemesi: 0 geçti (uyarı varsa additionalContext ile Claude'a gider, exit 0); 1 doğrulama hatası (rapor stderr'e, exit 2, Claude dosyayı düzeltip yeniden kaydeder); 2 kullanım hatası, yani geçersiz JSON ya da paket şekli yok (uyarı olarak geçer, bloklamaz); doğrulayıcı bulunamaz, zaman aşımına uğrar ya da okunamaz çıktı verirse elle doğrulama notu ile geçer; hedef dışı yol, Write/Edit dışı araç, bozuk hook girdisi ve iç hata sessizce geçer (fail-open). Bloklayan hatalar: alan limiti aşımı (Apple 30/30/170/4000/4000, Google 30/80/4000/500), iOS anahtar kelime alanında 100 UTF-8 bayt taşması, virgül sonrası ya da alandaki boşluk, boş terim, alan içi kelime tekrarı, Apple başlık/alt başlık/anahtar kelime alanı arasında kelime tekrarı, rakip marka adı, Apple metninde başka platform adı, Google başlığında emoji, tümü büyük harf, tekrarlı özel karakter, Google başlık ve kısa açıklamada üstünlük ya da fiyat iddiası ve çağrı ifadesi. Yalnız uyarı: çoğul/tekil tekrarı, kullanılmayan alan, yer tutucu metin, Apple alanlarında iddia ya da fiyat terimi, Apple metninde HTML, anahtar kelime yoğunluğu. Elle: '--where' kullanılacak doğrulayıcı yolunu basar, '--self-test' 12 uçtan uca hook vakası ve 7 yol vakasını çalıştırır.",
+ "bagimlilik": "python3 (stdlib) ve z2o-os içindeki aso-metadata-pack/scripts/aso_tool.py (ortak doğrulayıcı, kuralların tek kaynağı). Arama sırası: eklenti kökünün komşusu ../core (repo düzeni), sonra ../../z2o-os/<sürüm> (eklenti önbelleği, en yeni önce); z2o-guards z2o-os'a bağımlı olduğu için ikisi birlikte kurulur. Ağ yok, dosya yazmaz; doğrulayıcı alt süreç zaman aşımı 3.5 sn, hook zaman aşımı 5 sn. Ölçülen süre: hedef dosyada 112-144 ms, hedef dışı dosyada yaklaşık 40 ms. Doğrulayıcı bulunamazsa bloklamadan elle doğrulama notu verir; python3 yoksa Claude Code bloklamayan hook hatası gösterir ve işlem sürer (fail-open). Bash ile yapılan dosya değişikliklerini görmez.",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-04__alirezarezvani__claude-code-aso-skill::app-store-optimization/SKILL.md",
+   "repo": "github.com/alirezarezvani/claude-code-aso-skill",
+   "sha": "94148561f173a917b45f8fd125e3025fa25cba85",
+   "yol": "app-store-optimization/SKILL.md",
+   "ne": "Temel: platform alan limitleri tablosu (Apple başlık 30, alt başlık 30, tanıtım metni 170, açıklama 4000, yenilikler 4000; Google kısa açıklama 80, uzun açıklama 4000) ve iOS anahtar kelime alanı kuralları (çoğul yok, tekrar yok, virgül arasında boşluk yok); hook'un zorladığı kural özeti buradan. Google başlığı için 50 karakter bilgisi ve anahtar kelime alanının karakterle ölçülmesi alınmadı (30 karakter ve 100 bayt kullanıldı)."
+  },
+  {
+   "anahtar": "A1-04__alirezarezvani__claude-code-aso-skill::aso_skill/",
+   "repo": "github.com/alirezarezvani/claude-code-aso-skill",
+   "sha": "94148561f173a917b45f8fd125e3025fa25cba85",
+   "yol": "aso_skill/",
+   "ne": "cli.py validate alt komutunun çıkış kodu sözleşmesi (0 geçti, 1 doğrulama hatası, 2 kullanım hatası): hook 1'i Claude Code'un bloklayan exit 2 koduna çevirir, 2'yi uyarı olarak geçirir. metadata.py alan raporundaki uzunluk/limit sayacı rapor satırlarında korunur. Doğrulama mantığının kendisi tekrar yazılmadı; ortak aso_tool.py'ye bırakıldı."
+  },
+  {
+   "anahtar": "A1-04__alirezarezvani__claude-code-aso-skill::.claude/agents/aso/aso-optimizer.md",
+   "repo": "github.com/alirezarezvani/claude-code-aso-skill",
+   "sha": "94148561f173a917b45f8fd125e3025fa25cba85",
+   "yol": ".claude/agents/aso/aso-optimizer.md",
+   "ne": "Karakter validasyonu assert listesi deterministik kurala çevrildi: tüm alan limitleri, anahtar kelime alanında boşluk ve çift boşluk yasağı, başlık ve alt başlık kelimelerinin anahtar kelime alanında tekrarlanmaması, rakip marka adı yasağı; 'karakter uyumu yüzde 100, programla doğrula' ilkesi hook'un gerekçesi."
+  },
+  {
+   "anahtar": "A1-19__coreyhaines31__marketingskills::skills/aso/references/",
+   "repo": "github.com/coreyhaines31/marketingskills",
+   "sha": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+   "yol": "skills/aso/references/",
+   "ne": "apple-specs.md: anahtar kelime alanı 100 bayt (çok baytlı yazılarda daha az terim), App Review 2.3.7 (rakip adı, fiyat, alakasız terim) ve 2.3.10 (başka platform adı), açıklamada HTML yok. google-play-specs.md: başlık 30 karakter (2021'de 50'den indi) ve başlık yasakları (emoji, emoticon, tekrarlı özel karakter, tümü büyük harf, top/best/#1/free/no ads iddiaları, download now gibi çağrılar), kısa açıklamada aynı iddia ve çağrı yasağı."
+  },
+  {
+   "anahtar": "A1-19__coreyhaines31__marketingskills::skills/aso/SKILL.md",
+   "repo": "github.com/coreyhaines31/marketingskills",
+   "sha": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+   "yol": "skills/aso/SKILL.md",
+   "ne": "Apple'ın her kelimeyi başlık, alt başlık ve anahtar kelime alanında bir kez indekslediği kuralı: alanlar arası kelime tekrarının bloklayan hata, çoğul/tekil çiftinin yalnız uyarı olmasının gerekçesi."
+  }
+ ]
+}

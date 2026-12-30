@@ -1,0 +1,41 @@
+# Append to the generator's .gitignore (or the language template). Never ignore lockfiles.
+
+# Secrets and local config: real values never enter git; the example file does
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Logs, coverage, caches
+*.log
+logs/
+coverage/
+.coverage
+htmlcov/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build output and local environments
+dist/
+build/
+target/
+node_modules/
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "z2o-outreach-growth/request@1",
+  "title": "z2o-outreach-growth requests/<name>.json",
+  "description": "A request from the agent side that can only reduce publishing. The agent writer (social_queue.py cancel and pause) writes cancel and pause; revoke is a human verb. File names match ^(cancel|pause|revoke)-[a-z0-9-]{1,120}\\.json$. The reason text is never stored, only its sha256.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "type",
+    "reason_sha256",
+    "created"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "type": {
+      "enum": [
+        "cancel",
+        "pause",
+        "revoke"
+      ]
+    },
+    "unit_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+    },
+    "reason_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,6})?)?(Z|[+-]\\d{2}:\\d{2})$"
+    }
+  }
+}

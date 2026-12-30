@@ -1,0 +1,16 @@
+# arastirma-web
+
+Web araması, kaynaklı araştırma, derin araştırma, doğrulama
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `citation-ledger` | skill (registered) | Attach numbered inline citations to any answer, report or doc that relies on external sources; keeps url-to-number ledger, sources list, verbatim evidence quotes. cite sources, grounded answer… | registered skill `z2o-os:citation-ledger` (Skill tool), file `skills/citation-ledger/SKILL.md` |
+| `claim-verifier` | agent (registered) | Pre-publish claim gate agent that fact-checks an existing draft claim by claim: numbers, quotes, dates, superlatives, hallucinations. fact-check, verify claims, is this accurate. Doğruluk kontrolü… | registered agent `z2o-os:claim-verifier` (Agent tool), file `agents/claim-verifier.md` |
+| `deep-research` | workflow (registered) | Multi-stage, parallel, auditable web research: question spec, hypotheses, sub-question workers, gap rounds, adversarial pass, verified report, reusable research folder. | Workflow tool, name `z2o-os:deep-research` or scriptPath `<core>/workflows/deep-research.js` (Claude Code only; elsewhere read the script) |
+| `library-docs` | skill (registered) | Fetch current, version-matched docs and code examples for a library, framework, SDK, CLI or cloud service: look up its API reference, config options, setup steps, migration guide between versions… | registered skill `z2o-os:library-docs` (Skill tool), file `skills/library-docs/SKILL.md` |
+| `research-worker` | agent (registered) | Isolated worker agent that researches one sub-question in its own context and returns compact structured findings with sources; fan-out unit for parallel research. Alt soru araştırması, paralel işçi… | registered agent `z2o-os:research-worker` (Agent tool), file `agents/research-worker.md` |
+| `web-search` | skill (registered) | Quick inline web lookup for one question: current facts, version, price or date check, find a few cited sources. web search, look up, latest info. Hızlı web araması, tek soru, güncel bilgi, sürüm ya… | registered skill `z2o-os:web-search` (Skill tool), file `skills/web-search/SKILL.md` |
+| `document-deep-read` | skill | Evidence-first deep reading of user-provided documents, PDFs, books, papers or folders: claim vs evidence, argument map, answer only from these files, paper critique. deep read. Belge derin okuma… | read and follow `library/arastirma-web/document-deep-read/SKILL.md` |
+| `literature-review` | skill | Multi-paper academic literature search and synthesis on a topic: systematic review, related work, annotated bibliography, reading list. literature review, survey papers. Literatür taraması… | read and follow `library/arastirma-web/literature-review/SKILL.md` |
+| `open-data-lookup` | skill | Reproducible record lookup from named scholarly indexes and public data APIs: paper by DOI, preprints, citation graph, open-access PDF, retractions, reference check. DOI lookup, who cites. Makale… | read and follow `library/arastirma-web/open-data-lookup/SKILL.md` |
+| `trend-pulse` | skill | What people are saying about a topic in the last N days across forums, tech news communities, web and feeds: rising trends, sentiment, news or release digest. trending, pulse. Gündem nabzı, son… | read and follow `library/arastirma-web/trend-pulse/SKILL.md` |

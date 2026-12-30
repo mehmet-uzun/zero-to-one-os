@@ -1,0 +1,21 @@
+{
+ "note": "Language data, not personal values: phrases that mark a user correction in a transcript. Matched against the folded text of user messages (lower case, diacritics dropped). A value starting with re: is a regular expression. The lesson compile uses locale.lang, en and learning.correction_patterns_extra.",
+ "en": [
+  "no,",
+  "wrong",
+  "revert",
+  "undo",
+  "don't",
+  "that's not"
+ ],
+ "tr": [
+  "hayır",
+  "yanlış",
+  "geri al",
+  "öyle değil",
+  "bunu yapma",
+  "re:neden\\b.{0,120}?yaptın",
+  "söylemiştim",
+  "tekrar ediyorum"
+ ]
+}

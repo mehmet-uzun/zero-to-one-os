@@ -1,0 +1,412 @@
+{
+ "_source_sha256": "236f9a5284c0c96c130813f7d9cef5bd1ae6fdf8f19d8afeae98acdce05e6ed0",
+ "id": "K4",
+ "ad": "SPEC",
+ "baslik": "K4 SPEC: ürün, UX ve tasarım kapısı",
+ "faz": "F4",
+ "playbook_bolum": 10,
+ "mod": [
+  "A",
+  "B"
+ ],
+ "surum": "3.0.0",
+ "karar_veren": "insan",
+ "sonuc_degerleri": [
+  "gec",
+  "netlestir",
+  "durdur"
+ ],
+ "olcut_degerleri": [
+  "PASS",
+  "CONCERNS",
+  "NOT_ASSESSED",
+  "FAIL"
+ ],
+ "onay_paketi": "gates/K4-{date}.md",
+ "siklik": null,
+ "portfoy_kararlari": null,
+ "on_kosul_olcut": [],
+ "sonrasi": {
+  "gec": "F5",
+  "netlestir": "ilgili F4H adımına dön",
+  "durdur": "state.status = stopped; F9/portfoy-karari"
+ },
+ "amac": "Build'e girecek ürünün test edilebilir kabul ölçütleriyle (EARS) tanımlandığını, dal başına aha anının bir prototip turunda gözlendiğini, aktivasyon tanımının event adıyla yazıldığını ve erişilebilirlik test matrisinin hazır olduğunu göstermek. Ayrıntı: Bölüm 10.",
+ "kapi_sonucu": "Genel eşleme Ek C.3. Sonrası: `geç` → F5; Mod B `state.reentry_phase` sırası.",
+ "bagimliliklar": [
+  "Ön koşul kapı: K3 `geç` (Mod B: K2.B_mod.hizli PASS).",
+  "Ölçüt düzeyinde: K4.ortak.anayasa → K2.ortak.anayasa; K4.C.aha → K2.ortak.deger.",
+  "Bu kapıya bağlı: K5.event → K4.ortak.sablon (C), K4.B.pql (B), K4.T.annotation (T); K5.B.aktivasyon → K4.B.pql; K6.ortak.metadata → K4.T.annotation (T)."
+ ],
+ "notlar": [
+  "state.criteria_source.sha256 == sha256(.appbuilder/gates/K4.md); uyuşmazlıkta sonuç netlestir"
+ ],
+ "yonlendirici": [],
+ "olcutler": [
+  {
+   "id": "K4.ortak.ears",
+   "olcut": "PRD kabul ölçütlerinin tamamı EARS kalıbında",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/prd.md",
+    "sorgu": "EARS kalıbıyla eşleşmeyen gereksinim sayısı 0",
+    "min_orneklem": "tüm gereksinimler",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (ops §2)",
+   "degerlendirme": {
+    "PASS": "Eşleşmeyen 0",
+    "CONCERNS": "-",
+    "FAIL": "Eşleşmeyen ≥ 1",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K4.ortak.sablon",
+   "olcut": "v1 §14.3 ürün alanları dolu (navigasyon, onboarding adımları, aha, milestone event adı, silinen adım, ≥ 5 reframe)",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/onboarding.md, F4/aktivasyon.md",
+    "sorgu": "boş zorunlu alan sayısı 0; milestone event adı metrics.yaml'daki aktivasyon metriğine bağlı",
+    "min_orneklem": "tüm alanlar",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §14.3)",
+   "degerlendirme": {
+    "PASS": "Tüm alanlar dolu ve bağlı",
+    "CONCERNS": "Reframe sayısı 3-4",
+    "FAIL": "Zorunlu alan boş ya da event metrics.yaml'da yok",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K4.ortak.a11y",
+   "olcut": "WCAG 2.2 AA test matrisi yazılı, kritik akışların tamamını kapsıyor",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/a11y-matrisi.md",
+    "sorgu": "kritik akış ve ayar satırları eksiksiz; WCAG 2.2 yeni maddeleri var",
+    "min_orneklem": "4 kritik akış",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (10.8)",
+   "degerlendirme": {
+    "PASS": "Matris tam",
+    "CONCERNS": "Bir ikincil akış eksik",
+    "FAIL": "Kritik akış eksik",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K4.ortak.tokens",
+   "olcut": "tokens.json DTCG 2025.10 şemasında geçerli",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/tokens.json",
+    "sorgu": "şema doğrulayıcı hata sayısı 0",
+    "min_orneklem": "dosya",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (dsg §1)",
+   "degerlendirme": {
+    "PASS": "Hata 0",
+    "CONCERNS": "Uyarı var, hata 0",
+    "FAIL": "Hata ≥ 1",
+    "NOT_ASSESSED": "uygulanmaz (T dalında arayüz yoksa, gerekçeli)"
+   }
+  },
+  {
+   "id": "K4.ortak.anayasa",
+   "olcut": "PRD ve ekran metinleri ürün anayasasına uygun",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K2.ortak.anayasa"
+   ],
+   "olcum": {
+    "kaynak": "appb-gate-reviewer raporu",
+    "sorgu": "yasak iddia bulgusu 0",
+    "min_orneklem": "PRD, onboarding ve aha metinleri",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (8.3)",
+   "degerlendirme": {
+    "PASS": "appb-gate-reviewer PASS",
+    "CONCERNS": "appb-gate-reviewer WARN",
+    "FAIL": "appb-gate-reviewer FAIL",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K4.C.aha",
+   "olcut": "Prototip testinde 5 kişi 60 saniyede aha",
+   "dal": [
+    "C"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K2.ortak.deger"
+   ],
+   "olcum": {
+    "kaynak": "F4/prototip-testi.md",
+    "sorgu": "aha'ya süre ≤ 60 sn ve \"işe yarıyor\" ifadesi olan katılımcı sayısı",
+    "min_orneklem": "5 kişi",
+    "pencere": "tek prototip test turu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §5.2 Hafta 2, §13.2)",
+   "degerlendirme": {
+    "PASS": "5/5 ≤ 60 sn",
+    "CONCERNS": "4/5",
+    "FAIL": "≤ 3/5",
+    "NOT_ASSESSED": "orneklem: 5 kişiden az"
+   }
+  },
+  {
+   "id": "K4.B.ttv",
+   "olcut": "Prototipte kayıttan ilk çıktıya süre ≤ 5 dk",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/prototip-testi.md",
+    "sorgu": "süre ≤ 5 dk olan katılımcı sayısı",
+    "min_orneklem": "5 kişi",
+    "pencere": "tek prototip test turu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "sentez (dayanak Userpilot üst çeyrek, vendor verisi, doğrulanmadı; kalibre edilecek)",
+   "degerlendirme": {
+    "PASS": "Yalnız kalibrasyon onayından sonra: ≥ 4/5 katılımcı ≤ 5 dk",
+    "CONCERNS": "Kalibrasyon öncesi ≥ 2/5; kalibrasyon sonrası 2-3/5",
+    "FAIL": "≤ 1/5 (açık başarısızlık bandı)",
+    "NOT_ASSESSED": "orneklem: 5 kişiden az"
+   }
+  },
+  {
+   "id": "K4.B.pql",
+   "olcut": "Aktivasyon ve PQL tanımı yazılı, event adları 11.8 ile birebir",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/aktivasyon.md",
+    "sorgu": "activated, pql, workspace_invite tanımlı ve metrics.yaml'a bağlı",
+    "min_orneklem": "3 event",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (b2b §4)",
+   "degerlendirme": {
+    "PASS": "3 event tanımlı ve bağlı",
+    "CONCERNS": "PQL tanımı \"kalibre edilecek\" notlu",
+    "FAIL": "Event eksik",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K4.T.ilk_cagri",
+   "olcut": "Test konuşmalarında bağlantıdan sonraki ilk konuşmada başarılı tool çağrısı",
+   "dal": [
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/prototip-testi.md, Langfuse izleri",
+    "sorgu": "metrik: ilk_konusma_basarili_cagri",
+    "min_orneklem": "5 oturum (sentez)",
+    "pencere": "tek test turu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (1.3, 10.4)",
+   "degerlendirme": {
+    "PASS": "5/5",
+    "CONCERNS": "4/5",
+    "FAIL": "≤ 3/5",
+    "NOT_ASSESSED": "orneklem: 5 oturumdan az"
+   }
+  },
+  {
+   "id": "K4.T.annotation",
+   "olcut": "Her tool'da title ve readOnlyHint ya da destructiveHint; listeleme limitleri içinde",
+   "dal": [
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/navigasyon.md, tool tanımları",
+    "sorgu": "eksik annotation sayısı 0; ad ≤ 100, tek satır ≤ 200, açıklama ≤ 2.000",
+    "min_orneklem": "tüm tool'lar",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "doğrulandı (Claude submission)",
+   "degerlendirme": {
+    "PASS": "Eksik 0, limitler içinde",
+    "CONCERNS": "-",
+    "FAIL": "Eksik ya da limit aşımı",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K4.icerik",
+   "olcut": "İçerik takvimi, üretim hattı, iddia kontrolü ve tamamlama metriği yazılı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": "product.retention=habit ve product.content_heavy=true",
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/icerik-plani.md",
+    "sorgu": "4 bölüm dolu; content_completed event'i tanımlı",
+    "min_orneklem": "plan",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (10.11)",
+   "degerlendirme": {
+    "PASS": "4 bölüm dolu",
+    "CONCERNS": "İddia kontrolü appb-gate-reviewer'a bağlanmamış",
+    "FAIL": "Bölüm eksik",
+    "NOT_ASSESSED": "uygulanmaz"
+   }
+  },
+  {
+   "id": "K4.modB.parite",
+   "olcut": "Parite listesi, opt-in beta, rollout yüzdeleri ve geri dönüş koşulu yazılı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B ve F1/karar.md#yeni_arayuz=evet",
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F4/redesign-plani.md",
+    "sorgu": "mevcut her özellik korunur, değişir ya da kaldırılır ve gerekçeli",
+    "min_orneklem": "tüm mevcut özellikler",
+    "pencere": "faz sonu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (aud §9)",
+   "degerlendirme": {
+    "PASS": "Liste tam",
+    "CONCERNS": "Rollout yüzdeleri boş, geri dönüş koşulu var",
+    "FAIL": "Zorunlu geçiş var ve parite yok",
+    "NOT_ASSESSED": "uygulanmaz"
+   }
+  }
+ ]
+}

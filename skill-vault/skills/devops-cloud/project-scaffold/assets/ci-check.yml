@@ -1,0 +1,56 @@
+# Minimal CI: copy to .github/workflows/check.yml and edit the marked lines.
+# It runs the same `make check` developers run. Matrices, publishing, OIDC, caching strategy
+# and monorepo affected builds belong to the ci-pipelines skill.
+#
+# Pin each action to a full commit SHA with the release tag as a comment. Resolve them with:
+#   gh api repos/actions/checkout/releases/latest --jq .tag_name
+#   git ls-remote https://github.com/actions/checkout "refs/tags/<tag>"
+# then replace PIN_SHA below. Do not leave PIN_SHA in place: the workflow will fail.
+
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@PIN_SHA # <tag>
+        with:
+          persist-credentials: false
+
+      # --- runtime setup: keep ONE block, delete the others -------------------
+      # Node
+      - uses: actions/setup-node@PIN_SHA # <tag>
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      # Python (uv)
+      # - uses: astral-sh/setup-uv@PIN_SHA # <tag>
+      #   with:
+      #     enable-cache: true
+      # - run: uv sync --locked
+
+      # Go
+      # - uses: actions/setup-go@PIN_SHA # <tag>
+      #   with:
+      #     go-version-file: go.mod
+
+      # Rust: toolchain is preinstalled; this installs what rust-toolchain.toml pins
+      # - run: rustup show
+      # ------------------------------------------------------------------------
+
+      - run: make check

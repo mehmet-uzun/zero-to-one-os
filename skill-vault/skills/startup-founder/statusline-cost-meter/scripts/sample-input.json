@@ -1,0 +1,16 @@
+{
+  "hook_event_name": "Status",
+  "session_id": "sample-session-0001",
+  "transcript_path": "/home/user/.claude/projects/acme/sample-session-0001.jsonl",
+  "cwd": ".",
+  "model": {"id": "example-model-id", "display_name": "Example"},
+  "workspace": {"current_dir": ".", "project_dir": "."},
+  "version": "2.1.0",
+  "cost": {"total_cost_usd": 0.4213, "total_duration_ms": 376000},
+  "context_window": {
+    "context_window_size": 200000,
+    "used_percentage": 42,
+    "total_input_tokens": 84000,
+    "current_usage": {"input_tokens": 1200, "cache_creation_input_tokens": 2800, "cache_read_input_tokens": 80000, "output_tokens": 900}
+  }
+}

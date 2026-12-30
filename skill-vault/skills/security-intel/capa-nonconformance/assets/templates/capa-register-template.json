@@ -1,0 +1,111 @@
+{
+  "_notice": "DRAFT EXAMPLE ONLY. A script cannot approve, close, or determine the effectiveness or regulatory adequacy of a CAPA. Copy this register outside the skill and control it.",
+  "metadata": {
+    "register_id": "<controlled CAPA register ID>",
+    "review_date": "<YYYY-MM-DD>",
+    "owner": "<CAPA system owner>",
+    "status": "draft",
+    "evidence": [],
+    "approval": {
+      "status": "pending",
+      "by": "",
+      "date": ""
+    },
+    "source_refs": []
+  },
+  "capas": [
+    {
+      "id": "<CAPA ID>",
+      "title": "<short factual title>",
+      "owner": "<CAPA owner>",
+      "status": "open",
+      "severity": "major",
+      "source_type": "internal-audit",
+      "domain": "<quality | information-security | ai | privacy | laboratory | other>",
+      "open_date": "<YYYY-MM-DD>",
+      "due_date": "<YYYY-MM-DD>",
+      "recurrence_of": "",
+      "source_event": "<complaint/audit/nonconformity/supplier/risk signal ID>",
+      "source_finding": {
+        "requirement": "<clause or procedure cited by the finding>",
+        "evidence": "<evidence recorded in the finding>",
+        "gap": "<gap recorded in the finding>"
+      },
+      "problem_statement": "<factual problem statement>",
+      "scope": "<known and potential systemic extent>",
+      "correction_or_containment": "<immediate action and evidence>",
+      "evidence": [],
+      "source_refs": [],
+      "approval": {
+        "status": "pending",
+        "by": "",
+        "date": ""
+      },
+      "risk_assessment": {
+        "patient_and_user_impact": "<impact on patients, users, data subjects or customers>",
+        "product_and_process_impact": "<impact on product, service, process or system>",
+        "reportability_review": "<authorized reportability/vigilance decision reference>",
+        "decision": "escalate",
+        "decision_rationale": "<rationale>",
+        "owner": "<risk/RAQA owner>",
+        "evidence": [],
+        "approval": {
+          "status": "pending",
+          "by": "",
+          "date": ""
+        }
+      },
+      "investigation": {
+        "method": "<selected method and rationale>",
+        "root_cause_or_justified_conclusion": "<supported conclusion>",
+        "systemic_extent_review": "<similar products/processes/sites review>",
+        "owner": "<investigation owner>",
+        "evidence": [],
+        "approval": {
+          "status": "pending",
+          "by": "",
+          "date": ""
+        }
+      },
+      "actions": [
+        {
+          "id": "<action ID>",
+          "description": "<action tied to supported cause/risk>",
+          "owner": "<action owner>",
+          "due_date": "<YYYY-MM-DD>",
+          "implemented_date": "",
+          "evidence": [],
+          "approval": {
+            "status": "pending",
+            "by": "",
+            "date": ""
+          }
+        }
+      ],
+      "change_control_refs": [
+        "<change record ID>"
+      ],
+      "effectiveness": {
+        "plan": "<planned check>",
+        "objective_acceptance_criteria": "<measurable criteria>",
+        "baseline": "<baseline/comparator>",
+        "sample_or_observation_window": "<risk-based sample/window>",
+        "due_date": "<YYYY-MM-DD>",
+        "owner": "<effectiveness owner>",
+        "independent_reviewer": "<independent reviewer>",
+        "result": "pending",
+        "conclusion": "",
+        "review_date": "",
+        "evidence": [],
+        "approval": {
+          "status": "pending",
+          "by": "",
+          "date": ""
+        }
+      },
+      "closure_date": "",
+      "closure_summary": "",
+      "cancellation_rationale": ""
+    }
+  ]
+}

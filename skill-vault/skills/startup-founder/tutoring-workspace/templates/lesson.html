@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{NNNN}: {Lesson title}</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="meta">Lesson {NNNN} &middot; Mission: <a href="../MISSION.md">{mission in a few words}</a> &middot; about {N} minutes</p>
+  <h1>{Lesson title}</h1>
+  <p class="goal">After this lesson you can {one concrete, observable skill tied to the mission}.</p>
+
+  <h2>What you need to know</h2>
+  <!-- Only the knowledge this skill needs. Short paragraphs, one idea each, every claim cited. -->
+  <p>{Explanation in the workspace's glossary terms.}<sup class="cite"><a href="#src-1">1</a></sup></p>
+  <p class="sidenote">{Optional aside: a common misconception, or a link to <a href="../reference/{ref}.html">the reference sheet</a>.}</p>
+
+  <h2>Practice</h2>
+  <!-- Retrieval first: try before looking. Options of equal length and format; no clues in wording. -->
+  <section class="quiz-item" data-correct="b">
+    <p class="prompt">{Question that requires using the idea, not recognising a phrase}</p>
+    <ul class="options">
+      <li><button class="option" data-key="a">{Plausible option, same length}</button></li>
+      <li><button class="option" data-key="b">{Correct option, same length}</button></li>
+      <li><button class="option" data-key="c">{Plausible option, same length}</button></li>
+    </ul>
+    <p class="feedback" hidden data-ok="{Why this is right.}" data-bad="{What to reconsider, without giving the answer away.}"></p>
+  </section>
+  <p class="quiz-score" aria-live="polite"></p>
+
+  <details class="recall">
+    <summary>Recall: explain {the idea} in your own words, then open this</summary>
+    <p>{Model answer the learner compares against.}</p>
+  </details>
+
+  <h2>Do it for real</h2>
+  <!-- For skills: a short real-world step list with a clear way to tell success from failure. -->
+  <ol>
+    <li>{Step}</li>
+    <li>{Step, and what "done right" looks like}</li>
+  </ol>
+
+  <h2>Go to the source</h2>
+  <p>Primary source for this lesson: <a href="{link}">{title}</a>, {what to read or watch and why}.</p>
+
+  <ol class="sources">
+    <li id="src-1"><a href="{link}">{Source as listed in RESOURCES.md}</a></li>
+  </ol>
+
+  <div class="next">
+    <p>Stuck or curious? Ask your tutor: follow-up questions are part of the lesson.</p>
+    <p>Previous: <a href="{NNNN-1}-{slug}.html">{title}</a> &middot; Reference: <a href="../reference/{ref}.html">{sheet}</a></p>
+  </div>
+</main>
+</body>
+</html>

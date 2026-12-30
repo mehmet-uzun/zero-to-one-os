@@ -1,0 +1,89 @@
+{
+  "quarter": "Q1",
+  "company": {
+    "name": "Acme",
+    "okrs": [
+      {
+        "id": "C1",
+        "objective": "Win the mid-size segment in one region",
+        "key_results": [
+          "50 paying customers",
+          "Net revenue retention above 110%"
+        ]
+      },
+      {
+        "id": "C2",
+        "objective": "Ship the public API",
+        "key_results": [
+          "API v1 live with 3 partner integrations"
+        ]
+      },
+      {
+        "id": "C3",
+        "objective": "Build a capital-efficient growth engine",
+        "key_results": [
+          "Payback period under 12 months"
+        ]
+      }
+    ]
+  },
+  "teams": [
+    {
+      "name": "Sales",
+      "okrs": [
+        {
+          "id": "S1",
+          "objective": "Hit new-business targets",
+          "parent_company_okr_id": "C1",
+          "potential_conflicts": [
+            "CS2"
+          ]
+        },
+        {
+          "id": "S2",
+          "objective": "Open a second country",
+          "parent_company_okr_id": null
+        }
+      ]
+    },
+    {
+      "name": "Engineering",
+      "okrs": [
+        {
+          "id": "E1",
+          "objective": "Deliver API v1",
+          "parent_company_okr_id": "C2"
+        },
+        {
+          "id": "E2",
+          "objective": "Cut infrastructure cost by 30%",
+          "parent_company_okr_id": "C3"
+        }
+      ]
+    },
+    {
+      "name": "Customer Success",
+      "okrs": [
+        {
+          "id": "CS1",
+          "objective": "Drive retention and expansion",
+          "parent_company_okr_id": "C1"
+        },
+        {
+          "id": "CS2",
+          "objective": "Reduce ticket volume by 40%",
+          "parent_company_okr_id": "C3"
+        }
+      ]
+    }
+  ],
+  "known_conflicts": [
+    {
+      "team_a": "Sales",
+      "okr_a": "S1",
+      "team_b": "Customer Success",
+      "okr_b": "CS2",
+      "description": "Volume closing may add poor-fit customers and raise ticket load."
+    }
+  ]
+}

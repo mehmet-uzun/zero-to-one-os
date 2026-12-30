@@ -1,0 +1,2609 @@
+{
+ "_source_sha256": "95b382693087388b45cf4d12eeddf80dee988f86df6f08ba94ca846cb79c45ef",
+ "schema_version": 1,
+ "baglama_turleri": [
+  "skill",
+  "agent",
+  "workflow",
+  "library",
+  "phase",
+  "script",
+  "profile"
+ ],
+ "overlay_ek_turler": [
+  "mcp",
+  "file"
+ ],
+ "slots": {
+  "scope_exit": {
+   "amac": "Exit check before any data is read: isolated scopes, excluded scopes, mobile game redirect.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": true,
+   "adimlar": {
+    "birincil": [
+     "F0.1"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "script",
+     "ad": "state.py exit-check",
+     "not": "Reads profile isolated_dirs, appbuilder.excluded_scopes and appbuilder.game_redirect."
+    }
+   ],
+   "fallback": null
+  },
+  "classification": {
+   "amac": "Classify the app: branch (C, B, T), payer, surface; the director proposes, the user chooses.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-product-director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": true,
+   "adimlar": {
+    "birincil": [
+     "F0.5"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "f0-intake",
+     "not": "Section 3 decision tree."
+    }
+   ],
+   "fallback": null
+  },
+  "target_proof": {
+   "amac": "G0 target proof for Mode B: read-only store lookup and repository check before any write.",
+   "profil": "A",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": [
+    "G0"
+   ],
+   "plugin_ici": true,
+   "adimlar": {
+    "birincil": [
+     "F0.4"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "script",
+     "ad": "state.py target-proof",
+     "not": "Read-only store lookup and git rev-parse; run by the main session."
+    }
+   ],
+   "fallback": null
+  },
+  "consistency_check": {
+   "amac": "Classification consistency check (TK-Y forbidden and TK-U warning rows).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": true,
+   "adimlar": {
+    "birincil": [
+     "F0.6"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "script",
+     "ad": "tk_check.py"
+    }
+   ],
+   "fallback": null
+  },
+  "state_update": {
+   "amac": "Record a state.json transition through the state script; never edit state.json by hand.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": true,
+   "adimlar": {
+    "birincil": [
+     "F0.3",
+     "F0.8",
+     "F0.9",
+     "F1A.8"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "script",
+     "ad": "state.py"
+    }
+   ],
+   "fallback": null
+  },
+  "gate_package": {
+   "amac": "Phase gate: derive criteria, run deterministic checks, draft the gate package for the human decision.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "@phase_director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": true,
+   "adimlar": {
+    "birincil": [
+     "F0.7",
+     "F1A.0",
+     "F1A.5",
+     "F2.7",
+     "F2.8",
+     "F3.8",
+     "F4H.12",
+     "F5.17",
+     "F6.11",
+     "F8.13",
+     "F9.6",
+     "F9.10"
+    ],
+    "destek": [
+     "F1B.7",
+     "F6.6",
+     "F7.8"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "script",
+     "ad": "gate.py",
+     "not": "Subcommands derive, check, package."
+    },
+    {
+     "tur": "skill",
+     "ad": "z2o-os:acceptance-gates"
+    },
+    {
+     "tur": "phase",
+     "ad": "gate-review",
+     "rol": "destek"
+    }
+   ],
+   "fallback": null
+  },
+  "reentry_planning": {
+   "amac": "Mode B re-entry: pick the re-entry phase and queue from the F1-B diagnosis (rule 7.8).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": true,
+   "adimlar": {
+    "birincil": [
+     "F1B.D1",
+     "F1B.D2",
+     "F1B.D3",
+     "F1B.D4"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "f1b-diagnosis",
+     "not": "Re-entry rule 7.8."
+    },
+    {
+     "tur": "script",
+     "ad": "state.py set-reentry"
+    }
+   ],
+   "fallback": null
+  },
+  "human_step_record": {
+   "amac": "A person performs the step; the main session verifies read-only and records it.",
+   "profil": "Y",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": true,
+   "adimlar": {
+    "birincil": [
+     "F3.9",
+     "F3.10",
+     "F6.12",
+     "F7.10",
+     "F7.12",
+     "F8.Y1",
+     "F8.Y3",
+     "F8.Y4",
+     "F9.Y1",
+     "F9.Y2",
+     "F9.Y3",
+     "F9.Y4",
+     "F9.Y5",
+     "F9.Y6",
+     "F9.Y7"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "script",
+     "ad": "state.py record-human-step"
+    },
+    {
+     "tur": "phase",
+     "ad": "human-step",
+     "rol": "destek"
+    },
+    {
+     "tur": "phase",
+     "ad": "store-submission-pack",
+     "rol": "destek",
+     "not": "Store submission steps (F6.12 and the F7 store steps): pack and checklist; the person submits."
+    }
+   ],
+   "fallback": null
+  },
+  "independent_review": {
+   "amac": "Separate-context review of gate criteria and artifacts; returns PASS, CONCERNS or FAIL with reasons.",
+   "profil": "O",
+   "salt_okuma": true,
+   "ajan": "appb-gate-reviewer",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F2.3"
+    ],
+    "destek": [
+     "F1A.5",
+     "F1B.3",
+     "F1B.7",
+     "F4H.12",
+     "F5.17",
+     "F6.11",
+     "F7.8",
+     "F8.13",
+     "F9.2",
+     "F9.6"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "agent",
+     "ad": "z2o-startup-founder:appb-gate-reviewer"
+    },
+    {
+     "tur": "agent",
+     "ad": "z2o-os:independent-verifier"
+    }
+   ],
+   "fallback": "Never assess in the same context that produced the artifact; mark the criterion NOT_ASSESSED and say so in the gate package."
+  },
+  "stress_test": {
+   "amac": "Stress-test the idea or plan: assumptions, kill criteria, pre-mortem.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "@phase_director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1A.3",
+     "F1B.7",
+     "F2.0",
+     "F9.9"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "planlama-fikir/idea-stress-test"
+    },
+    {
+     "tur": "agent",
+     "ad": "z2o-os:plan-red-team"
+    }
+   ],
+   "fallback": "Fill templates/pre-mortem.md: top failure stories, early signals, kill criteria."
+  },
+  "budget_check": {
+   "amac": "Bucket and global cap status before any paid call.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F0.7",
+     "F4Y.1"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "script",
+     "ad": "budget.py status"
+    },
+    {
+     "tur": "library",
+     "ad": "maliyet-gozlem/spend-budget-tracker"
+    }
+   ],
+   "fallback": "When the profile cap is null or the status cannot be read, ask the user before every paid call."
+  },
+  "approval_package": {
+   "amac": "Approval package before a side-effecting action: what, where, diff or content, cost, rollback.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "@phase_director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F9.11"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "skill",
+     "ad": "z2o-os:irreversible-action-approval"
+    }
+   ],
+   "fallback": "Fill templates/onay-paketi.md and stop for an explicit yes."
+  },
+  "lesson_capture": {
+   "amac": "Queue one lesson candidate from the run; never write rules (G3).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F9.12"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "skill",
+     "ad": "z2o-os:lesson-capture"
+    }
+   ],
+   "fallback": "Write the lesson candidate as a line in progress.md; do not write any rule, skill or memory file."
+  },
+  "report_writing": {
+   "amac": "Long phase or launch report from the artifacts already in the app folder.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-growth-director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F7.8"
+    ],
+    "destek": [
+     "F9.9",
+     "F9.12"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:long-report-pipeline"
+    }
+   ],
+   "fallback": "Fill templates/faz-raporu.md section by section from the existing artifacts."
+  },
+  "intake_brief": {
+   "amac": "Product intake brief: problem, user, payer, scope, constraints.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-product-director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F0.2",
+     "F1A.1"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "f0-intake"
+    },
+    {
+     "tur": "library",
+     "ad": "urun-yonetimi/continuous-discovery"
+    }
+   ],
+   "fallback": "Fill templates/urun-kisa-tanim.md with the user; mark unknowns as open questions."
+  },
+  "web_research": {
+   "amac": "Public web research with a source line for every claim.",
+   "profil": "A",
+   "salt_okuma": false,
+   "ajan": "appb-research-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F1A.1",
+     "F3.2",
+     "F9.5"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "skill",
+     "ad": "z2o-os:web-search"
+    },
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:deep-research"
+    }
+   ],
+   "fallback": "Use the built-in web search; every claim gets a source line; unsourced claims are marked unverified."
+  },
+  "competitive_research": {
+   "amac": "Competitor discovery and profiles: price, audience, features, positioning, recent news.",
+   "profil": "A",
+   "salt_okuma": false,
+   "ajan": "appb-research-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1A.2",
+     "F1B.6"
+    ],
+    "destek": [
+     "F1B.3",
+     "F2.2"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:competitive-intel"
+    },
+    {
+     "tur": "library",
+     "ad": "strateji-yonetim/competitive-intelligence"
+    }
+   ],
+   "fallback": "Fill templates/rakip-matrisi.md for at most 4 competitors from public pages, with a source line per cell."
+  },
+  "product_discovery": {
+   "amac": "Discovery: opportunity tree, assumptions, interview plan and synthesis.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1A.4",
+     "F4H.11"
+    ],
+    "destek": [
+     "F1A.1"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "urun-yonetimi/continuous-discovery"
+    },
+    {
+     "tur": "library",
+     "ad": "urun-yonetimi/user-research"
+    },
+    {
+     "tur": "library",
+     "ad": "planlama-fikir/synthetic-buyer-panel",
+     "rol": "destek",
+     "not": "Simulated buyer panel for a pre-interview demand and price signal; a simulated buy rate is an upper bound, never customer evidence."
+    }
+   ],
+   "fallback": "Write an interview guide (goal, 8-12 open questions, screener) and an assumption list ranked by risk."
+  },
+  "positioning": {
+   "amac": "Positioning and value proposition: alternatives, unique value, target segment, proof.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F2.1",
+     "F2.2",
+     "F2.4",
+     "F8.9"
+    ],
+    "destek": [
+     "F3.6",
+     "F8.1"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "icerik-yazim/brand-product-context"
+    },
+    {
+     "tur": "library",
+     "ad": "strateji-yonetim/market-opportunity-research"
+    }
+   ],
+   "fallback": "Fill templates/konumlandirma.md."
+  },
+  "pricing": {
+   "amac": "Price model: tiers, value metric, trial, regional prices.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F2.5"
+    ],
+    "destek": [
+     "F0.5"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/pricing-and-offers"
+    }
+   ],
+   "fallback": "Fill templates/fiyat-modeli.md including store fee, tax and regional price rows."
+  },
+  "unit_economics": {
+   "amac": "Unit economics with store fees, taxes and channel costs.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F1B.2",
+     "F2.5",
+     "F5.2",
+     "F8.1",
+     "F8.13",
+     "F9.8",
+     "F9.9"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "finans/saas-unit-economics"
+    },
+    {
+     "tur": "library",
+     "ad": "finans/launch-unit-economics",
+     "not": "Consumer or physical product with a one-off price and no MRR: 12-month launch cycle, break-even, payback, KDV/VAT, TRY or USD."
+    },
+    {
+     "tur": "library",
+     "ad": "finans/sales-channel-economics"
+    }
+   ],
+   "fallback": "Build a calculation table with store fee, tax, refund and channel cost rows; state every assumption."
+  },
+  "gtm_launch_plan": {
+   "amac": "Go-to-market and launch plan: channels, sequence, store calendar.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F2.6",
+     "F7.1",
+     "F7.4",
+     "F7.5",
+     "F8.7"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/growth-strategy"
+    },
+    {
+     "tur": "library",
+     "ad": "aso-mobil/aso-launch-maintenance"
+    }
+   ],
+   "fallback": "Fill templates/lansman-plani.md."
+  },
+  "narrative_messaging": {
+   "amac": "Message house and core narrative for the app.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F3.6"
+    ],
+    "destek": [
+     "F6.4",
+     "F6.5",
+     "F7.4",
+     "F8.7",
+     "F9.11"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "icerik-yazim/conversion-copywriting"
+    }
+   ],
+   "fallback": "Write a message house: one umbrella message, three pillars, proof points per pillar."
+  },
+  "experiment_design": {
+   "amac": "Experiment card: hypothesis, metric, sample size, duration, stop rule.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F2.9",
+     "F9.4",
+     "F9.7"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/experiment-program"
+    },
+    {
+     "tur": "library",
+     "ad": "veri-analiz/experiment-study-design"
+    }
+   ],
+   "fallback": "Fill templates/deney-karti.md; one variable per experiment."
+  },
+  "metric_loop": {
+   "amac": "Metric-driven improvement loop on one measurable target.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F9.4"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "orkestrasyon/metric-experiment-loop"
+    }
+   ],
+   "fallback": "Change one variable by hand and keep a before and after table with the same measurement window."
+  },
+  "requirements_spec": {
+   "amac": "Testable requirements and acceptance criteria (PRD); Mode B mines the spec from the existing product.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-design-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F4H.1",
+     "F4H.10"
+    ],
+    "destek": [
+     "F1B.4",
+     "F4H.6",
+     "F5.0",
+     "F5.4"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "skill",
+     "ad": "z2o-os:requirements-spec"
+    },
+    {
+     "tur": "skill",
+     "ad": "z2o-os:brainstorm-to-design"
+    },
+    {
+     "tur": "library",
+     "ad": "urun-yonetimi/reverse-prd",
+     "kosul": "mod_B"
+    }
+   ],
+   "fallback": "Fill templates/prd.md with acceptance criteria per requirement."
+  },
+  "name_check": {
+   "amac": "Name gate: store, domain, trademark and social handle availability (pre-screen, not legal advice).",
+   "profil": "A",
+   "salt_okuma": false,
+   "ajan": "appb-research-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F3.2"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "name-gate"
+    },
+    {
+     "tur": "skill",
+     "ad": "z2o-os:web-search"
+    }
+   ],
+   "fallback": "Run the 5-step checklist (store search, domain, trademark databases, social handles, meaning check); label the result 'not verified'."
+  },
+  "rebrand": {
+   "amac": "Rebrand impact: every artifact, listing and asset that carries the old name.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F3.7"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "rebrand"
+    }
+   ],
+   "fallback": "Write an impact list: asset, location, owner, change, approval needed."
+  },
+  "brand_identity": {
+   "amac": "Visual identity brief: logo, app icon, color, type.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F3.1",
+     "F3.5"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "gorsel-uretim/logo-icon-identity"
+    }
+   ],
+   "fallback": "Write an identity brief: personality, references, icon constraints and sizes, colors, type."
+  },
+  "brand_voice_card": {
+   "amac": "Brand voice card for the app (needs the user's approval).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F3.4",
+     "F3.11"
+    ],
+    "destek": [
+     "F0.2",
+     "F6.8",
+     "F6.10",
+     "F8.10"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "profile",
+     "ad": "brands[].voice",
+     "not": "Used when the app's brand has a voice card."
+    },
+    {
+     "tur": "library",
+     "ad": "icerik-yazim/writing-voice-profile"
+    }
+   ],
+   "fallback": "Fill templates/ses-karti.md and ask the user to approve it before any content uses it."
+  },
+  "brand_voice_check": {
+   "amac": "Separate-context voice check of content against the voice card.",
+   "profil": "O",
+   "salt_okuma": true,
+   "ajan": "appb-gate-reviewer",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F3.4",
+     "F6.8",
+     "F8.10"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "agent",
+     "ad": "z2o-os:voice-guardian"
+    },
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:brand-voice-audit"
+    }
+   ],
+   "fallback": "Review the content against the voice card checklist in a separate context; list deviations with the sentence quoted."
+  },
+  "humanize": {
+   "amac": "Remove AI-writing patterns from drafts without changing facts.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F6.8",
+     "F7.2"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "profile",
+     "ad": "writing.humanizer",
+     "not": "Profile default: z2o-os:ai-writing-pattern-editor."
+    }
+   ],
+   "fallback": "One editing pass against the AI-writing pattern list; facts and numbers stay unchanged."
+  },
+  "content_pipeline": {
+   "amac": "Content from brief to approval package: research, draft, voice check, claims check.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F3.12",
+     "F4H.9b",
+     "F6.8",
+     "F7.2",
+     "F8.10"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:multichannel-campaign-pack"
+    },
+    {
+     "tur": "library",
+     "ad": "icerik-yazim/long-form-writing"
+    },
+    {
+     "tur": "library",
+     "ad": "icerik-yazim/content-publish-reviewer"
+    }
+   ],
+   "fallback": "Draft, run the voice check, then write the approval package; nothing is published."
+  },
+  "social_content": {
+   "amac": "Social posts and content calendar within platform policies.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F7.3"
+    ],
+    "destek": [
+     "F6.8",
+     "F7.2"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "sosyal-medya/social-post-writing"
+    },
+    {
+     "tur": "library",
+     "ad": "sosyal-medya/social-strategy-calendar"
+    },
+    {
+     "tur": "library",
+     "ad": "sosyal-medya/social-platform-policy-gate"
+    }
+   ],
+   "fallback": "Fill a content calendar (channel, date, format, message, asset, status)."
+  },
+  "community_creators": {
+   "amac": "Owned community and creator program.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F7.6"
+    ],
+    "destek": [
+     "F7.4",
+     "F8.7"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "sosyal-medya/creator-community-marketing"
+    },
+    {
+     "tur": "library",
+     "ad": "sosyal-medya/social-listening-engagement"
+    }
+   ],
+   "fallback": "Write a channel list: community or creator, audience fit, ask, compensation, disclosure rule."
+  },
+  "localization": {
+   "amac": "Localization of store and product text per language.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F6.10"
+    ],
+    "destek": [
+     "F4H.9b"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "icerik-yazim/translation-localization"
+    }
+   ],
+   "fallback": "One file per language; check every field against store limits."
+  },
+  "image_generation": {
+   "amac": "Generated images: store screenshots, icons, social and ad visuals (paid).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": true,
+   "kova": "tooling",
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F4Y.1",
+     "F6.3"
+    ],
+    "destek": [
+     "F3.5",
+     "F7.2",
+     "F8.10"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "gorsel-uretim/image-generate-edit"
+    },
+    {
+     "tur": "library",
+     "ad": "gorsel-uretim/product-image-set"
+    }
+   ],
+   "fallback": "Write only the brief and prompt file; no generation without budget approval."
+  },
+  "video_production": {
+   "amac": "Multi-scene video from a brief (paid when rendering uses a paid service).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": true,
+   "kova": "tooling",
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F4Y.1",
+     "F6.3",
+     "F7.2",
+     "F8.10"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:video-production-pipeline"
+    }
+   ],
+   "fallback": "Write a storyboard file (scene, duration, visual, text, audio); no render."
+  },
+  "publish_handoff": {
+   "amac": "Hand an approved package to the scheduler as a draft; a person publishes (G1).",
+   "profil": "Y",
+   "salt_okuma": false,
+   "ajan": "main",
+   "ucretli": false,
+   "kova": null,
+   "kapi": [
+    "G1"
+   ],
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F3.13",
+     "F4C.1",
+     "F7.9",
+     "F8.Y2"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "profile",
+     "ad": "publishing.scheduler",
+     "not": "Only from an approved package; creates a draft, never publishes."
+    }
+   ],
+   "fallback": "Write a handoff file (what, where, when, approved package path); the person publishes and the main session verifies read-only."
+  },
+  "channel_analytics": {
+   "amac": "Channel performance summary from exports.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F7.11",
+     "F8.11"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "sosyal-medya/social-post-analytics"
+    },
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/marketing-measurement"
+    }
+   ],
+   "fallback": "Summarize the export table by hand: per channel reach, engagement, clicks, conversions, with the export file as source."
+  },
+  "aso_metadata": {
+   "amac": "Store metadata pack: name, subtitle, keywords, descriptions within store limits.",
+   "profil": "O",
+   "profil_not": "F6.1b runs with profile V; F6.1a belongs to aso_audit (profile A).",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F6.1b"
+    ],
+    "destek": [
+     "F0.4",
+     "F1B.2",
+     "F1B.6",
+     "F3.2",
+     "F3.7",
+     "F3.12",
+     "F6.10"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "aso-mobil/aso-metadata-pack"
+    },
+    {
+     "tur": "library",
+     "ad": "aso-mobil/aso-keyword-researcher",
+     "rol": "destek"
+    }
+   ],
+   "fallback": "Fill templates/aso-metadata.md and check every field against store limits."
+  },
+  "aso_audit": {
+   "amac": "Store listing audit: metadata, visuals, ratings, keyword ranks, competitors.",
+   "profil": "A",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1B.3",
+     "F6.1a",
+     "F6.2",
+     "F6.13"
+    ],
+    "destek": [
+     "F1B.6",
+     "F3.7",
+     "F6.1",
+     "F6.10",
+     "F7.7",
+     "F9.2"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "aso-mobil/aso-listing-audit"
+    },
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:aso-rank-report"
+    }
+   ],
+   "fallback": "Run the listing checklist field by field with the public listing as source."
+  },
+  "store_reviews": {
+   "amac": "Store review themes and reply drafts from exports or read-only APIs.",
+   "profil": "V",
+   "profil_not": "F7.7a runs with step profile A.",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F7.7a",
+     "F7.7b",
+     "F9.2"
+    ],
+    "destek": [
+     "F8.6"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "review-collector"
+    },
+    {
+     "tur": "library",
+     "ad": "aso-mobil/app-ratings-reviews"
+    }
+   ],
+   "fallback": "Build a theme table from the review export (theme, count, example, action)."
+  },
+  "store_compliance": {
+   "amac": "Store policy compliance gate (U1-U15) with evidence per row.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-compliance-specialist",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F6.6"
+    ],
+    "destek": [
+     "F6.2"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "store-compliance"
+    },
+    {
+     "tur": "library",
+     "ad": "hukuk-uyum/compliance-auditor"
+    }
+   ],
+   "fallback": "Run the U1-U15 checklist with one evidence line per row; open rows block the gate."
+  },
+  "seo_geo": {
+   "amac": "Web and AI search visibility: technical SEO, citability, schema, AI crawler readiness.",
+   "profil": "A",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F6.4",
+     "F9.5"
+    ],
+    "destek": [
+     "F5.5",
+     "F6.9",
+     "F8.9"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:seo-site-audit"
+    },
+    {
+     "tur": "library",
+     "ad": "seo-geo/technical-seo"
+    },
+    {
+     "tur": "library",
+     "ad": "seo-geo/geo-citability"
+    },
+    {
+     "tur": "library",
+     "ad": "seo-geo/schema-markup"
+    },
+    {
+     "tur": "library",
+     "ad": "seo-geo/ai-crawler-readiness"
+    }
+   ],
+   "fallback": "Run a page checklist (title, description, headings, schema, crawl access, llms.txt) on the key pages."
+  },
+  "site_audit_fix": {
+   "amac": "Website audit and fix branch; deploy needs human approval (G2).",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": [
+    "G2"
+   ],
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F6.14"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:site-audit-fix"
+    }
+   ],
+   "fallback": "Write audit tickets only; fixes and deploy happen after human approval."
+  },
+  "paid_ads": {
+   "amac": "Paid acquisition plan and pacing; a person opens and changes spend (always ask).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": true,
+   "kova": "ad_spend",
+   "kapi": [
+    "AA"
+   ],
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F8.1",
+     "F8.2",
+     "F8.12"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/paid-media-ops"
+    }
+   ],
+   "fallback": "Fill a campaign plan (objective, audience, budget, bid, creative, KPI); the person opens spend."
+  },
+  "ad_creative": {
+   "amac": "Ad creative briefs and copy variants.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-brand-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F8.3"
+    ],
+    "destek": [
+     "F6.8",
+     "F8.10"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/ad-creative-studio"
+    }
+   ],
+   "fallback": "Write a creative brief (angle, hook, format, copy variants, proof)."
+  },
+  "paid_media_audit": {
+   "amac": "Read-only ad account audit from exports.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F1B.2",
+     "F1B.5",
+     "F8.11",
+     "F8.12"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:paid-media-audit"
+    }
+   ],
+   "fallback": "Check one platform export by hand: structure, tracking, spend, CPA or ROAS against target."
+  },
+  "referral_program": {
+   "amac": "Referral program: incentives, mechanics, abuse controls.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F8.4"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/growth-strategy"
+    }
+   ],
+   "fallback": "Write the incentive and abuse-control checklist."
+  },
+  "lifecycle_messaging": {
+   "amac": "Lifecycle messaging: onboarding, trial, win-back triggers and copy.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F6.7",
+     "F8.5"
+    ],
+    "destek": [
+     "F4H.9",
+     "F9.11"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "e-posta-satis/lifecycle-messaging"
+    }
+   ],
+   "fallback": "Fill a trigger map (event, delay, channel, message, exit condition)."
+  },
+  "push_orchestration": {
+   "amac": "Push and in-app message orchestration: segments, frequency caps, trigger map.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F6.7",
+     "F8.5"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "push-orchestration"
+    }
+   ],
+   "fallback": "Write a frequency cap and segment table."
+  },
+  "support_ops": {
+   "amac": "Support operations: reply templates, routing, help content.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F8.6"
+    ],
+    "destek": [
+     "F6.7"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "e-posta-satis/support-operations"
+    },
+    {
+     "tur": "library",
+     "ad": "e-posta-satis/customer-success"
+    }
+   ],
+   "fallback": "Write reply templates; publishing them goes through G1."
+  },
+  "b2b_outbound": {
+   "amac": "B2B outbound sequence drafts; a person sends (G1).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": [
+    "G1"
+   ],
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1A.6"
+    ],
+    "destek": [
+     "F8.8"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "e-posta-satis/cold-outreach"
+    },
+    {
+     "tur": "library",
+     "ad": "e-posta-satis/prospect-researcher"
+    }
+   ],
+   "fallback": "Write the sequence draft only; the person sends."
+  },
+  "b2b_sales": {
+   "amac": "B2B sales motion: pipeline stages, deal desk, enablement.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-strategy-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F8.8"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "e-posta-satis/deal-desk"
+    },
+    {
+     "tur": "library",
+     "ad": "e-posta-satis/revenue-operations"
+    },
+    {
+     "tur": "library",
+     "ad": "e-posta-satis/sales-enablement"
+    }
+   ],
+   "fallback": "Fill a pipeline table (stage, entry rule, exit rule, owner, conversion target)."
+  },
+  "agent_distribution": {
+   "amac": "Agent-native distribution: MCP registries, connector directories, agent-facing docs.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1A.7"
+    ],
+    "destek": [
+     "F6.5",
+     "F8.9"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "agent-distribution"
+    },
+    {
+     "tur": "library",
+     "ad": "seo-geo/ai-crawler-readiness"
+    }
+   ],
+   "fallback": "Run the directory and registration checklist (listing, docs, pricing note, status)."
+  },
+  "conversion_cro": {
+   "amac": "Onboarding, paywall and signup conversion.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-design-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F4H.3"
+    ],
+    "destek": [
+     "F4H.9",
+     "F8.5"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/conversion-optimization"
+    }
+   ],
+   "fallback": "Run the onboarding and paywall checklist; list fixes with the expected metric."
+  },
+  "retention_mechanics": {
+   "amac": "Retention mechanics: trigger event, habit loop, reactivation.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-product-director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F4H.9"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "retention-mechanics"
+    }
+   ],
+   "fallback": "Fill the trigger event and loop template."
+  },
+  "ux_design": {
+   "amac": "Flows, screens and microcopy for the app.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-design-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F4H.2",
+     "F4H.7"
+    ],
+    "destek": [
+     "F4H.3"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "frontend-ui/mobile-app-ui"
+    },
+    {
+     "tur": "library",
+     "ad": "frontend-ui/ios-design-review"
+    },
+    {
+     "tur": "library",
+     "ad": "icerik-yazim/ux-microcopy-plain-language"
+    }
+   ],
+   "fallback": "Write a flow and screen list (screen, goal, states, copy)."
+  },
+  "design_variants": {
+   "amac": "Parallel design variants for one screen before coding.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-design-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F4H.4"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:design-variants"
+    }
+   ],
+   "fallback": "Write one wireframe variant file with the open design question stated."
+  },
+  "design_system": {
+   "amac": "Design tokens and component rules.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-design-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F4H.7"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "frontend-ui/ui-design-system"
+    }
+   ],
+   "fallback": "Fill a token table (color, type, spacing, radius, motion)."
+  },
+  "usability_review": {
+   "amac": "Read-only usability and accessibility review.",
+   "profil": "O",
+   "salt_okuma": true,
+   "ajan": "appb-design-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F4H.6",
+     "F4H.8"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "frontend-ui/usability-heuristic-evaluator"
+    },
+    {
+     "tur": "library",
+     "ad": "frontend-ui/wcag-a11y-auditor"
+    },
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:ui-quality-loop"
+    }
+   ],
+   "fallback": "Run the heuristic checklist screen by screen; severity per finding."
+  },
+  "architecture": {
+   "amac": "Architecture decisions and stack evaluation (ADR).",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-tech-director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.0",
+     "F5.1"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "mimari/system-design"
+    },
+    {
+     "tur": "library",
+     "ad": "mimari/technology-evaluator"
+    },
+    {
+     "tur": "library",
+     "ad": "mimari/architecture-decision-records"
+    },
+    {
+     "tur": "library",
+     "ad": "mimari/architecture-critic"
+    }
+   ],
+   "fallback": "Fill an ADR (context, options, decision, consequences)."
+  },
+  "implementation_plan": {
+   "amac": "Executable task plan from the approved spec.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F4Y.2",
+     "F5.4"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "skill",
+     "ad": "z2o-os:implementation-plan"
+    }
+   ],
+   "fallback": "Write a task list (task, files, test, done check)."
+  },
+  "implementation": {
+   "amac": "Implementation in the code repository, test first; no push or deploy.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.7"
+    ],
+    "destek": [
+     "F4Y.2"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "skill",
+     "ad": "z2o-os:plan-execution"
+    },
+    {
+     "tur": "skill",
+     "ad": "z2o-os:test-driven-development"
+    },
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:e2e-coverage-generation"
+    }
+   ],
+   "fallback": "Write the test first, then the code, by hand; no push or deploy."
+  },
+  "llm_integration": {
+   "amac": "LLM feature integration: API, cost routing, retrieval.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.2"
+    ],
+    "destek": [
+     "F8.8"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "llm-uygulama/llm-api-integration"
+    },
+    {
+     "tur": "library",
+     "ad": "llm-uygulama/llm-cost-routing"
+    },
+    {
+     "tur": "library",
+     "ad": "llm-uygulama/rag-pipeline"
+    }
+   ],
+   "fallback": "Write a cost estimate table (call, tokens, model, price, monthly volume)."
+  },
+  "ci_cd": {
+   "amac": "CI pipelines and secrets handling.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.6"
+    ],
+    "destek": [
+     "F1B.1",
+     "F6.15"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "devops-altyapi/ci-pipelines"
+    },
+    {
+     "tur": "library",
+     "ad": "guvenlik/secrets-management"
+    },
+    {
+     "tur": "library",
+     "ad": "devops-altyapi/module-boundary-guardrails"
+    }
+   ],
+   "fallback": "Run the pipeline checklist (build, test, lint, secrets, artifacts)."
+  },
+  "iap_billing": {
+   "amac": "In-app purchase and subscription billing: products, server notifications, receipts.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.8"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "iap-billing"
+    },
+    {
+     "tur": "library",
+     "ad": "backend-api/payments-integration"
+    }
+   ],
+   "fallback": "Run the product id and server notification checklist."
+  },
+  "analytics_instrumentation": {
+   "amac": "Event schema and analytics SDK instrumentation with test scenarios.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.3",
+     "F5.9",
+     "F6.9"
+    ],
+    "destek": [
+     "F8.2"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "reklam-buyume/marketing-measurement"
+    },
+    {
+     "tur": "library",
+     "ad": "devops-altyapi/telemetry-instrumentation"
+    }
+   ],
+   "fallback": "Fill the event schema table and write one test scenario per event."
+  },
+  "mobile_attribution": {
+   "amac": "Mobile attribution: MMP, SKAdNetwork or AdAttributionKit, consent flow.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F5.3",
+     "F8.1"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "mobile-attribution"
+    }
+   ],
+   "fallback": "Run the consent flow and postback checklist."
+  },
+  "mobile_release": {
+   "amac": "Mobile build, signing and beta distribution; a person uploads.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F3.3",
+     "F5.10",
+     "F5.13"
+    ],
+    "destek": [
+     "F4H.10"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "frontend-ui/mobile-build-distribution"
+    },
+    {
+     "tur": "phase",
+     "ad": "native-build"
+    }
+   ],
+   "fallback": "Run the release checklist; the person uploads the build."
+  },
+  "mobile_observability": {
+   "amac": "Crash and performance monitoring for the mobile app.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.16"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "mobile-observability"
+    },
+    {
+     "tur": "library",
+     "ad": "devops-altyapi/prod-health-check"
+    }
+   ],
+   "fallback": "Fill a crash metric table (crash-free users, ANR, top crashes, trend)."
+  },
+  "security_review": {
+   "amac": "Read-only security review: threat model, supply chain, LLM risks.",
+   "profil": "K",
+   "salt_okuma": true,
+   "ajan": "appb-tech-director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1B.4",
+     "F5.11"
+    ],
+    "destek": [
+     "F6.6"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:security-scan",
+     "not": "Confirm the cost first: a scan runs many agents."
+    },
+    {
+     "tur": "library",
+     "ad": "guvenlik/threat-model"
+    },
+    {
+     "tur": "library",
+     "ad": "guvenlik/supply-chain-audit"
+    },
+    {
+     "tur": "library",
+     "ad": "guvenlik/llm-app-security"
+    }
+   ],
+   "fallback": "Fill a threat model (asset, threat, control, gap)."
+  },
+  "code_review": {
+   "amac": "Separate-context code review of a change.",
+   "profil": "K",
+   "salt_okuma": true,
+   "ajan": "appb-gate-reviewer",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.12"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:multi-axis-review"
+    },
+    {
+     "tur": "library",
+     "ad": "kod-inceleme/change-review"
+    }
+   ],
+   "fallback": "Run the change checklist in a separate context; list findings with file and line."
+  },
+  "verification": {
+   "amac": "Fresh proof before claiming done: command output, live check.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.D1",
+     "F5.14"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "skill",
+     "ad": "z2o-os:verify-before-done"
+    },
+    {
+     "tur": "agent",
+     "ad": "z2o-os:site-verifier"
+    }
+   ],
+   "fallback": "Add an evidence line with the command and its output for each claim."
+  },
+  "mcp_build": {
+   "amac": "MCP server build for an agent-native product.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F5.5",
+     "F6.5"
+    ],
+    "destek": [
+     "F1B.1",
+     "F5.10",
+     "F6.15",
+     "F8.9"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "mcp-entegrasyon/mcp-server-builder"
+    }
+   ],
+   "fallback": "Run the tool definition checklist (name, description, schema, errors, auth)."
+  },
+  "mcp_eval": {
+   "amac": "MCP server quality evaluation with real tasks.",
+   "profil": "K",
+   "salt_okuma": false,
+   "ajan": "appb-build-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F5.10",
+     "F6.5",
+     "F8.9"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:mcp-server-eval"
+    }
+   ],
+   "fallback": "Run a hand-made QA set of 5 tasks and record pass or fail per task."
+  },
+  "data_connection": {
+   "amac": "Data source plan: manual exports by default; a connection only after G0 and G4.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": [
+    "G0",
+    "G4"
+   ],
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1B.1",
+     "F6.15"
+    ],
+    "destek": [
+     "F6.9",
+     "F9.1"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "data-connect",
+     "not": "data_mode manuel is the default path."
+    },
+    {
+     "tur": "library",
+     "ad": "mcp-entegrasyon/mcp-connection-auth"
+    }
+   ],
+   "fallback": "Use manual exports and the MANIFEST file; no connection."
+  },
+  "data_profiling": {
+   "amac": "Profile and check data exports before analysis.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1B.0",
+     "F9.1"
+    ],
+    "destek": [
+     "F5.15",
+     "F8.11"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "script",
+     "ad": "metrics.py manifest-check"
+    },
+    {
+     "tur": "library",
+     "ad": "veri-analiz/data-profiling-quality"
+    },
+    {
+     "tur": "library",
+     "ad": "veri-analiz/data-wrangling"
+    }
+   ],
+   "fallback": "Write a CSV summary table (file, rows, columns, date range, nulls, duplicates)."
+  },
+  "data_report": {
+   "amac": "Data question to a reproducible report.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F1B.5",
+     "F9.9"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "workflow",
+     "ad": "z2o-os:data-question-to-report"
+    }
+   ],
+   "fallback": "One table per question with a source line naming the export file."
+  },
+  "product_analytics": {
+   "amac": "Product metrics: activation, retention, conversion, cohorts.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1B.5",
+     "F4H.5",
+     "F5.15"
+    ],
+    "destek": [
+     "F1B.2",
+     "F4H.9",
+     "F5.3",
+     "F6.9",
+     "F7.8",
+     "F9.3",
+     "F9.8"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "urun-yonetimi/product-metrics"
+    },
+    {
+     "tur": "library",
+     "ad": "veri-analiz/kpi-diagnosis-reporting"
+    }
+   ],
+   "fallback": "Compute by hand with the metrics.yaml formulas; show the inputs per metric."
+  },
+  "kpi_report": {
+   "amac": "Weekly KPI report from the metric dictionary.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-growth-lead",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F9.3"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "kpi-report"
+    },
+    {
+     "tur": "script",
+     "ad": "metrics.py compute"
+    }
+   ],
+   "fallback": "Fill templates/kpi-haftalik.md."
+  },
+  "audit_360": {
+   "amac": "360-degree audit of an existing app: store, funnel, revenue, retention, creative, brand, tech.",
+   "profil": "V",
+   "salt_okuma": false,
+   "ajan": "appb-product-director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F1B.2",
+     "F9.8"
+    ],
+    "destek": []
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "audit-360"
+    }
+   ],
+   "fallback": "Fill the 11-dimension score card template with evidence per score."
+  },
+  "privacy_compliance": {
+   "amac": "Privacy compliance: data inventory, lawful basis, store privacy labels.",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-compliance-specialist",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F1B.4",
+     "F2.4",
+     "F6.6",
+     "F9.11"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "hukuk-uyum/privacy-compliance"
+    }
+   ],
+   "fallback": "Fill a data inventory (data, purpose, basis, retention, processor, label field)."
+  },
+  "claims_check": {
+   "amac": "Read-only marketing claims check: claim, evidence, risk.",
+   "profil": "O",
+   "salt_okuma": true,
+   "ajan": "appb-compliance-specialist",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F2.4",
+     "F4H.9b",
+     "F6.6",
+     "F8.10"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "hukuk-uyum/compliance-auditor"
+    }
+   ],
+   "fallback": "Fill a claim, evidence, risk table; risky claims get a safer wording."
+  },
+  "legal_review": {
+   "amac": "Contract and terms review (not legal advice).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-compliance-specialist",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F6.6",
+     "F8.8",
+     "F9.11"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "library",
+     "ad": "hukuk-uyum/contract-review"
+    },
+    {
+     "tur": "library",
+     "ad": "hukuk-uyum/compliance-program"
+    }
+   ],
+   "fallback": "Write a clause list with risks and add the note 'this is not legal advice'."
+  },
+  "consumer_subscription_law": {
+   "amac": "Subscription consumer law per market: renewal notice, cancellation, withdrawal.",
+   "profil": "A",
+   "salt_okuma": false,
+   "ajan": "appb-compliance-specialist",
+   "ucretli": false,
+   "kova": null,
+   "kapi": null,
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [],
+    "destek": [
+     "F9.11"
+    ]
+   },
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "subscription-law"
+    }
+   ],
+   "fallback": "List primary sources per market; mark every rule 'not verified' until checked against the source."
+  },
+  "sunset_plan": {
+   "amac": "Sunset plan for an app (approval package required).",
+   "profil": "O",
+   "salt_okuma": false,
+   "ajan": "appb-growth-director",
+   "ucretli": false,
+   "kova": null,
+   "kapi": [
+    "OP"
+   ],
+   "plugin_ici": false,
+   "adimlar": {
+    "birincil": [
+     "F9.11"
+    ],
+    "destek": []
+   },
+   "ilgili_slotlar": [
+    "approval_package"
+   ],
+   "varsayilan": [
+    {
+     "tur": "phase",
+     "ad": "sunset"
+    }
+   ],
+   "fallback": "Run the S1-S9 checklist; every irreversible step goes through an approval package."
+  }
+ }
+}

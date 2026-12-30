@@ -1,0 +1,10 @@
+{
+  "photo": true, "banner_custom": true, "custom_handle": true,
+  "headline": "Fractional Head of Data for Series A SaaS | Cut warehouse spend 62% | ex-Acme | I make dashboards people trust",
+  "about": "Most data teams do not have a data problem. They have a trust problem: nobody believes the dashboard, so everyone rebuilds the number in a spreadsheet. I work with Series A SaaS companies whose analytics stack grew faster than anyone's confidence in it. Cut warehouse spend 62% without dropping a single dashboard. Rebuilt reporting for three Series B teams; two retired their shadow spreadsheets inside a quarter. If your team is re-deriving the same metric in three places, message me and I will tell you in one call whether it is a modelling or an ownership problem. More detail on how I work: I start with the number people argue about and work backwards through the models.",
+  "work": {"title": "Fractional Head of Data", "bullets": ["Cut warehouse spend 62% while keeping every dashboard live", "Reduced median time-to-trusted-number from 9 days to under 1", "Led the migration of 140 legacy models down to 38"]},
+  "featured_items": 2, "featured_updated_days_ago": 45,
+  "keywords": ["analytics engineering", "dbt", "data governance", "SQL", "Python", "BI"],
+  "social_proof_count": 3, "cta_or_link": true, "contact": true, "credentials": 1,
+  "days_since_last_post": 6
+}

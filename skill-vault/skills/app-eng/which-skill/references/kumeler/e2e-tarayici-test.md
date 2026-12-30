@@ -1,0 +1,15 @@
+# e2e-tarayici-test
+
+Playwright ve benzeri uçtan uca test, görsel regresyon
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `e2e-coverage-generation` | workflow (registered) | Generate Playwright E2E coverage from scratch for a feature, URL or acceptance criteria: live exploration, test plan, approval, per-scenario test generation, healing, final run. Uçtan uca test… | Workflow tool, name `z2o-os:e2e-coverage-generation` or scriptPath `<core>/workflows/e2e-coverage-generation.js` (Claude Code only; elsewhere read the script) |
+| `app-verification-harness` | skill | Build and maintain a standing harness that proves a running app works: one control CLI, a user-POV feature map, an evidence ledger, daily delta passes. Uygulamayı gerçek çalışırken doğrula, özellik… | read and follow `library/e2e-tarayici-test/app-verification-harness/SKILL.md` |
+| `browser-cli-driver` | skill | Drive a real browser from the shell for dev and test work: open pages, click and fill via accessibility snapshot refs, screenshot, read console and network, mock routes, inspect trace.zip. Test ve… | read and follow `library/e2e-tarayici-test/browser-cli-driver/SKILL.md` |
+| `component-story-testing` | skill | Test UI components in isolation inside the app's own dev server: story gallery, mount fixture, prop updates, callback checks, component screenshots, no separate component runtime. Bileşen testi… | read and follow `library/e2e-tarayici-test/component-story-testing/SKILL.md` |
+| `desktop-tui-e2e-testing` | skill | End-to-end tests outside the browser: native desktop GUI apps via the OS UI Automation tree and AutomationId, or terminal UIs via a PTY session. Masaüstü uygulama E2E, UI Automation, TUI testi… | read and follow `library/e2e-tarayici-test/desktop-tui-e2e-testing/SKILL.md` |
+| `e2e-test-authoring` | skill | Set up a Playwright E2E suite or write, refactor and review tests: page objects, fixtures, storageState auth, locators, migration from another E2E framework. E2E test paketi kur, test yaz, page… | read and follow `library/e2e-tarayici-test/e2e-test-authoring/SKILL.md` |
+| `e2e-test-healer` | agent | Diagnose and fix failing or flaky Playwright E2E tests in a separate context: classify with repeated runs, inspect trace, console and network, fix root cause, verify 10/10, quarantine with reason… | read and follow `library/e2e-tarayici-test/e2e-test-healer/SKILL.md` |
+| `exploratory-qa-auditor` | agent | Exploratory QA of a running web app without touching code: hunt bugs, console and network errors, broken links, forms, a11y, responsiveness, personas; evidence report and ship verdict. Keşifsel QA… | read and follow `library/e2e-tarayici-test/exploratory-qa-auditor/SKILL.md` |
+| `tui-visual-qa` | skill | Visual QA of a terminal UI: run it in a real pty at fixed sizes, capture the true screen, measure overflow, border alignment and wide (CJK, emoji) columns. Terminal arayüzü görsel kontrol, TUI taşma… | read and follow `library/e2e-tarayici-test/tui-visual-qa/SKILL.md` |

@@ -1,0 +1,361 @@
+{
+ "_source_sha256": "5ffb299659ea070401d5e74cdaba31578c4be55b8e6bbb3b3e3ecc867841936b",
+ "id": "K6",
+ "ad": "HAZIR",
+ "baslik": "K6 HAZIR: lansman hazırlığı kapısı",
+ "faz": "F6",
+ "playbook_bolum": 12,
+ "mod": [
+  "A",
+  "B"
+ ],
+ "surum": "3.0.0",
+ "karar_veren": "insan",
+ "sonuc_degerleri": [
+  "gec",
+  "netlestir",
+  "durdur"
+ ],
+ "olcut_degerleri": [
+  "PASS",
+  "CONCERNS",
+  "NOT_ASSESSED",
+  "FAIL"
+ ],
+ "onay_paketi": "gates/K6-{date}.md",
+ "siklik": null,
+ "portfoy_kararlari": null,
+ "on_kosul_olcut": [],
+ "sonrasi": {
+  "gec": "F7",
+  "netlestir": "eksik ölçütün adımına dön (F6-hazirlik içinde)",
+  "durdur": "state.status = stopped; F9 portföy kararı"
+ },
+ "amac": "Lansmandan önce uyum, metadata, yerelleştirme, destek, e-posta teslim edilebilirliği ve ölçüm hazırlığının kanıtlı tamamlandığını; mağaza ya da dizin gönderim paketinin G1 onayına hazır olduğunu göstermek. Gönderimi insan yapar (kesinleşmiş karar); kapıdan sonraki yürütme alt workflow'u yalnız onaylı paketi kullanır. Ayrıntı: Bölüm 12.",
+ "kapi_sonucu": "Genel eşleme Ek C.3. Onaysız gönderim kaydı (K6.ortak.gonderim FAIL) aynı zamanda 4.7 \"onaysız geri dönüşsüz eylem\" metriğine 1 yazar ve öneri `netleştir`tir. Sonrası: `geç` → F7; mağaza ve dizin gönderimi G1 onayıyla insan tarafından yapılır.",
+ "bagimliliklar": [
+  "Ön koşul kapı: K5 `geç`.",
+  "Ölçüt düzeyinde: K6.ortak.uyum → K5.guvenlik, K2.ortak.anayasa; K6.ortak.olcum → K5.event; K6.ortak.metadata → K3.C.magaza (C), K4.T.annotation (T); K6.T.listeleme → K4.T.annotation.",
+  "Bu kapıya bağlı: K7.C.rpd → K6.ortak.olcum; K7.T.basvuru → K6.T.listeleme; K8.B.nrr, K8.B.grr, K8.B.genisleme, K8.T.marj → K6.ortak.olcum; K9.tablo, K9.tazelik → K6.ortak.olcum (K9.tutarlilik ve K9.dusus kapı içi zincirle)."
+ ],
+ "notlar": [
+  "Ek H: K5.event, K5.guvenlik"
+ ],
+ "yonlendirici": [],
+ "olcutler": [
+  {
+   "id": "K6.ortak.uyum",
+   "olcut": "12.4 uyum checklist'inin uygulanan her satırı kanıtlı yeşil",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K5.guvenlik",
+    "K2.ortak.anayasa"
+   ],
+   "olcum": {
+    "kaynak": "F6/uyum-checklist.md",
+    "sorgu": "uygulanan satır sayısı = yeşil ve kanıt linki dolu satır sayısı; appb-gate-reviewer %20 kanıt örneklemi (sentez)",
+    "min_orneklem": "tüm uygulanan satırlar",
+    "pencere": "gönderimden önceki 7 gün"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (12.4, Bölüm 18)",
+   "degerlendirme": {
+    "PASS": "Tüm uygulanan satırlar yeşil ve kanıtlı; appb-gate-reviewer örneklemi temiz",
+    "CONCERNS": "Bir satır \"doğrulanmadı\" dayanaklı ve hukuki teyit işi açık (karar gerekçesi yapılmadı)",
+    "FAIL": "Kırmızı ya da kanıtsız satır",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K6.ortak.metadata",
+   "olcut": "Mağaza ve listeleme metadata limit ve politika kontrolleri geçti",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": "product.surfaces~ios veya product.surfaces~android veya product.surfaces~tool",
+   "on_kosul": [
+    "K3.C.magaza",
+    "K4.T.annotation"
+   ],
+   "olcum": {
+    "kaynak": "F6/aso-paketi.md kontrol tablosu, F6/listeleme-paketi.md",
+    "sorgu": "limit ihlali 0 (Apple ad 30, alt başlık 30, keyword 100, promotional text 170; Play başlık 30, kısa 80, uzun 4.000; Claude dizini ad 100, tek satır 200, açıklama 2.000); yasak ifade 0",
+    "min_orneklem": "her locale ve her kanal",
+    "pencere": "son düzenlemeden sonra"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "doğrulandı (aso doğrulama Ek 1, 11 düzeltildi; tool doğrulama Ek 2)",
+   "degerlendirme": {
+    "PASS": "İhlal 0",
+    "CONCERNS": "-",
+    "FAIL": "İhlal ≥ 1",
+    "NOT_ASSESSED": "uygulanmaz (mobil ya da tool yüzeyi yok); on_kosul"
+   }
+  },
+  {
+   "id": "K6.ortak.locale",
+   "olcut": "state.markets locale'lerinin hepsi yerelleştirildi ve QA'dan geçti",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F6/yerellestirme.md",
+    "sorgu": "markets'ten türetilen locale kümesi QA yeşil locale kümesinin alt kümesi; yasal metinler yerel dilde",
+    "min_orneklem": "her locale",
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (12.8)",
+   "degerlendirme": {
+    "PASS": "Tüm locale'ler QA yeşil",
+    "CONCERNS": "İkincil bir locale'de yalnız ekran görüntüsü QA'sı eksik",
+    "FAIL": "Locale eksik ya da yasal metin yerel dilde yok",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K6.ortak.destek",
+   "olcut": "Destek kanalı açık ve yanıt SLA'sı yazılı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F6/lifecycle.md destek bölümü",
+    "sorgu": "destek URL'si HTTP 200; SLA alanı dolu; test mesajı yanıtlandı",
+    "min_orneklem": "1 test mesajı",
+    "pencere": "gönderim öncesi"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (14.8)",
+   "degerlendirme": {
+    "PASS": "Üç koşul tam",
+    "CONCERNS": "SLA yazılı, test mesajı yanıtı SLA'yı aştı",
+    "FAIL": "URL çalışmıyor ya da SLA yok",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K6.ortak.eposta",
+   "olcut": "Gönderim alanında SPF, DKIM ve DMARC hizalı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": "F6/lifecycle.md#eposta=evet",
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "dig TXT çıktısı, test e-postası başlığı",
+    "sorgu": "spf=pass, dkim=pass, DMARC kaydı var",
+    "min_orneklem": "1 test e-postası",
+    "pencere": "ilk e-postadan önce"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (brd §5)",
+   "degerlendirme": {
+    "PASS": "Üçü geçti",
+    "CONCERNS": "DMARC p=none (izleme modu)",
+    "FAIL": "SPF ya da DKIM fail",
+    "NOT_ASSESSED": "uygulanmaz (e-posta yok)"
+   }
+  },
+  {
+   "id": "K6.ortak.olcum",
+   "olcut": "Veri bağlantıları salt-okuma doğrulandı ya da manuel export şablonu hazır; Pazartesi tablosu boş haliyle üretiliyor; aktivasyon event'i production build'de görünür",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K5.event"
+   ],
+   "olcum": {
+    "kaynak": "F6/olcum/ (export şablonları, MANIFEST şablonu, boş Pazartesi tablosu), state.json data_connections",
+    "sorgu": "manuel: export şablonları ve MANIFEST şablonu var; baglanti: her kaynakta whoami döner ve yazma denemesi 403 ya da tool yok; tablo şablonundaki her satır metrics.yaml id'sine bağlı; aktivasyon event'i production'da ≥ 1",
+    "min_orneklem": "1 production event",
+    "pencere": "son 7 gün"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (12.7, 17.6)",
+   "degerlendirme": {
+    "PASS": "Tüm koşullar sağlandı",
+    "CONCERNS": "Bir yedek kaynak bağlı değil, birincil hazır",
+    "FAIL": "Birincil kaynak ya da tablo şablonu yok; event production'da yok",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K6.ortak.gonderim",
+   "olcut": "Gönderim paketi G1 onayına hazır; gönderim ayrı yürütme alt workflow'unda, insan tarafından",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "onay paketi dosyası",
+    "sorgu": "dosya var; metin, görsel, sürüm notu, kontrol listesi ve geri alma alanları dolu; gönderim kaydı yok",
+    "min_orneklem": "1 paket",
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (kesinleşmiş karar, G1)",
+   "degerlendirme": {
+    "PASS": "Paket tam, gönderim yapılmamış",
+    "CONCERNS": "Geri alma alanı \"geri alınamaz\" ve nedeni yazılı",
+    "FAIL": "Paket eksik ya da onaysız gönderim kaydı var",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K6.C.aso",
+   "olcut": "Keyword haritası, CPP/CSL eşlemesi, istem anları ve In-App Event takvimi yazılı",
+   "dal": [
+    "C"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": "product.surfaces~ios veya product.surfaces~android",
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F6/aso-paketi.md",
+    "sorgu": "keyword kümesi ≥ 1; her kümede CPP; 3 istem anı (365 günde en çok 3); ≥ 1 event",
+    "min_orneklem": "birincil locale",
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "doğrulandı (aso doğrulama 1, Ek 3)",
+   "degerlendirme": {
+    "PASS": "Dört bileşen tam",
+    "CONCERNS": "In-App Event yok, gerekçeli",
+    "FAIL": "Keyword haritası yok",
+    "NOT_ASSESSED": "uygulanmaz (mobil yok)"
+   }
+  },
+  {
+   "id": "K6.B.geo",
+   "olcut": "Minimum web sayfa seti canlı ve review profili açık",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F6/web-geo-paketi.md, curl -D- çıktısı",
+    "sorgu": "fiyat, güvenlik, entegrasyon, ≥ 3 karşılaştırma ve 1 alternatifler sayfası HTTP 200; G2 ya da Capterra profil URL'si",
+    "min_orneklem": "tüm sayfalar",
+    "pencere": "gönderim öncesi"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (b2b §7)",
+   "degerlendirme": {
+    "PASS": "Tüm sayfalar 200, profil var",
+    "CONCERNS": "Karşılaştırma sayfası 1-2",
+    "FAIL": "Fiyat ya da güvenlik sayfası yok",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K6.T.listeleme",
+   "olcut": "12.3 listeleme kontrol listesi 10/10 yeşil; en az bir dizin başvurusu yapılmış",
+   "dal": [
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K4.T.annotation"
+   ],
+   "olcum": {
+    "kaynak": "F6/listeleme-paketi.md",
+    "sorgu": "yeşil satır = 10; başvuru tarihi dolu kanal ≥ 1",
+    "min_orneklem": "her hedef kanal",
+    "pencere": "F5 başından bu yana"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (12.3, tool §1)",
+   "degerlendirme": {
+    "PASS": "10/10 ve ≥ 1 başvuru",
+    "CONCERNS": "9/10 ve eksik satır inceleme sonrası tamamlanabilir türde",
+    "FAIL": "≤ 8/10 ya da başvuru yok",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  }
+ ]
+}

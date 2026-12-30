@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "period": "weekly",
+  "updated_at": "2026-12-27",
+  "metrics": [
+    {"id": "discovery_calls", "name": "Haftalik musteri gorusmesi / sinyal", "owner": "Founder", "target": 5, "actual": 0, "unit": "adet", "direction": "up"},
+    {"id": "weekly_active_users", "name": "Haftalik aktif kullanici (WAU)", "owner": "Product", "target": 25, "actual": 0, "unit": "kisi", "direction": "up"},
+    {"id": "paid_conversions", "name": "Yeni odeme yapan musteri", "owner": "Growth", "target": 2, "actual": 0, "unit": "adet", "direction": "up"},
+    {"id": "mrr_usd", "name": "Aylik yinelenen gelir (MRR)", "owner": "Founder", "target": 1000, "actual": 0, "unit": "USD", "direction": "up"},
+    {"id": "experiments_shipped", "name": "Tamamlanan buyume/urun deneyi", "owner": "Growth", "target": 2, "actual": 0, "unit": "adet", "direction": "up"},
+    {"id": "open_p0_bugs", "name": "Acik P0 kritik hata", "owner": "Engineering", "target": 0, "actual": 0, "unit": "adet", "direction": "down"},
+    {"id": "monthly_api_spend_usd", "name": "Aylik 3. parti API harcamasi", "owner": "Ops", "target": 400, "actual": 0, "unit": "USD", "direction": "down"},
+    {"id": "runway_months", "name": "Kalan nakit pisti (Runway)", "owner": "Founder", "target": 12, "actual": 12, "unit": "ay", "direction": "up"}
+  ]
+}

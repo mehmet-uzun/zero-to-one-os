@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "glitchtip-errors": {
+      "type": "http",
+      "url": "${GLITCHTIP_MCP_URL:-}",
+      "headers": {
+        "Authorization": "Bearer ${GLITCHTIP_API_TOKEN:-}"
+      }
+    }
+  }
+}

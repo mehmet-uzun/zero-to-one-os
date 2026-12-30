@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE: order approval model</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; }
+  h1 { font-size: 1.4rem; margin-bottom: .25rem; }
+  .tag { display: inline-block; background: #fff3cd; border: 1px solid #e0c36a; padding: 0 .5rem; border-radius: 4px; font-size: .8rem; }
+  .panel { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .changed { background: #e7f5e7; }
+  button { font: inherit; padding: .4rem .8rem; margin: .2rem; border: 1px solid #0b5fff; background: #fff; color: #0b5fff; border-radius: 6px; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .tabs button.active { background: #0b5fff; color: #fff; }
+  .log { font-size: .9rem; color: #555; }
+</style>
+</head>
+<body>
+<span class="tag">THROWAWAY PROTOTYPE, replace the model and the labels</span>
+<h1>Question: can an order that was rejected be resubmitted, and can it be approved twice?</h1>
+<p>Press the buttons in any order (free play) or follow a scenario. The state panel shows everything after every click.</p>
+
+<div class="panel" id="state"></div>
+<div class="log" id="log"></div>
+
+<h2>Free play</h2>
+<div id="actions"></div>
+
+<h2>Guided scenarios</h2>
+<div class="tabs" id="tabs"></div>
+<div class="panel" id="scenario"></div>
+
+<script>
+// ---- Portable logic module: pure, no DOM. Replace with the model under test. ----
+const Model = (() => {
+  const initial = () => ({ status: 'draft', approvals: 0, history: [] });
+  const legal = {
+    draft:     { submit: 'submitted' },
+    submitted: { approve: 'approved', reject: 'rejected' },
+    rejected:  { submit: 'submitted' },
+    approved:  {}
+  };
+  function legalActions(s) { return Object.keys(legal[s.status]); }
+  function reduce(s, action) {
+    const next = legal[s.status][action];
+    if (!next) return { ...s, history: [...s.history, `ILLEGAL: ${action} while ${s.status}`] };
+    return {
+      status: next,
+      approvals: s.approvals + (action === 'approve' ? 1 : 0),
+      history: [...s.history, `${action}: ${s.status} -> ${next}`]
+    };
+  }
+  return { initial, reduce, legalActions, actions: ['submit', 'approve', 'reject'] };
+})();
+
+// ---- Throwaway page shell ----
+const scenarios = [
+  { name: 'Happy path', text: 'A draft is submitted and approved. Watch the approval counter.', steps: ['submit', 'approve'] },
+  { name: 'Rejected then resubmitted', text: 'Does a rejected order come back? Watch the status.', steps: ['submit', 'reject', 'submit', 'approve'] },
+  { name: 'Double approval (should be illegal)', text: 'Try to approve twice. The second click must be refused.', steps: ['submit', 'approve', 'approve'] }
+];
+let state = Model.initial();
+let prev = null;
+let active = 0, step = 0;
+
+const $ = id => document.getElementById(id);
+function render() {
+  const changed = prev && prev.status !== state.status;
+  $('state').className = 'panel' + (changed ? ' changed' : '');
+  $('state').innerHTML = `<b>Status:</b> ${state.status}<br><b>Approvals recorded:</b> ${state.approvals}<br>` +
+    `<b>Allowed now:</b> ${Model.legalActions(state).join(', ') || 'nothing'}`;
+  $('log').textContent = state.history.slice(-6).join('  |  ');
+  $('actions').innerHTML = '';
+  Model.actions.forEach(a => {
+    const b = document.createElement('button');
+    b.textContent = a; b.onclick = () => dispatch(a);
+    $('actions').appendChild(b);
+  });
+  $('tabs').innerHTML = '';
+  scenarios.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.textContent = s.name; b.className = i === active ? 'active' : '';
+    b.onclick = () => { active = i; step = 0; state = Model.initial(); prev = null; render(); };
+    $('tabs').appendChild(b);
+  });
+  const sc = scenarios[active];
+  $('scenario').innerHTML = `<p>${sc.text}</p>`;
+  sc.steps.forEach((a, i) => {
+    const b = document.createElement('button');
+    b.textContent = `${i + 1}. ${a}`; b.disabled = i !== step;
+    b.onclick = () => { dispatch(a); step = i + 1; render(); };
+    $('scenario').appendChild(b);
+  });
+}
+function dispatch(a) { prev = state; state = Model.reduce(state, a); render(); }
+render();
+</script>
+</body>
+</html>

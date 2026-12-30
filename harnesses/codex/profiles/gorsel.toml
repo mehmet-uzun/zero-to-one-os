@@ -1,0 +1,4 @@
+# Codex Gorsel ve Arayuz Inceleme Profili (Terra) - Tasinabilir Sablon
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

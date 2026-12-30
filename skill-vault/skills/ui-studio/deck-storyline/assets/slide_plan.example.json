@@ -1,0 +1,14 @@
+{
+  "deck": {"title": "Q3 Review", "audience": "Acme leadership team", "decision": "Approve region three and the hiring plan", "duration_min": 10, "format": "live", "language": "en"},
+  "audience_states": {"before": "Aware of revenue, unsure growth is sustainable", "after": "Convinced region three is a safe bet", "tension": "Growth came from two one-off deals"},
+  "numbers": [
+    {"id": "N1", "value": "4.2M", "claim": "Q3 revenue", "source_type": "user supplied", "source_name": "Finance close, 4 Oct", "as_of": "2026-10-04", "license": "internal", "confidence": "management-provided"},
+    {"id": "N2", "value": "42%", "claim": "Recurring revenue growth, year over year", "source_type": "user supplied", "source_name": "Finance close, 4 Oct", "as_of": "2026-10-04", "license": "internal", "confidence": "management-provided"}
+  ],
+  "slides": [
+    {"n": 1, "type": "title", "title": "Q3 beat plan; region three is the next safe bet", "layout": "cover", "state_in": "Expecting a routine update", "state_out": "Primed for one decision", "notes": "Open with the one-line result. Two minutes total for slides 1 and 2."},
+    {"n": 2, "type": "content", "title": "Revenue reached 4.2M, 0.4M above plan, with churn down", "layout": "bullets", "bullets": ["Q3 revenue 4.2M against a 3.8M plan", "Two regions went live", "Churn fell to 2.1 percent"], "numbers": ["N1"], "state_in": "Primed for one decision", "state_out": "Believes the quarter was strong", "notes": "Source is the finance close. Expect a question on region two."},
+    {"n": 3, "type": "data", "title": "Recurring revenue grew 42 percent, not just one-off deals", "layout": "big-number", "numbers": ["N2"], "state_in": "Believes the quarter was strong", "state_out": "Believes growth is recurring", "notes": "Pause on the number. Answer the one-off deals concern directly."},
+    {"n": 4, "type": "closing", "title": "Approve region three and the hiring plan today", "layout": "closing", "bullets": ["Region three launch", "Four hires"], "state_in": "Believes growth is recurring", "state_out": "Ready to decide", "notes": "State the two asks, then stop talking."}
+  ]
+}

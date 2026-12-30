@@ -1,0 +1,66 @@
+{
+ "ad": "goal-loop-stop-hook",
+ "tur": "hook",
+ "kume": "orkestrasyon",
+ "paket": "guards-ops",
+ "katman": "-",
+ "tetik": "Stop hook that keeps an in-session goal loop running: start or cancel the loop, block Stop until gates or the completion promise are met, warn on repeated identical tool calls. TR: döngü freni, Stop'u engelle, döngüyü iptal et, tekrarlayan araç çağrısı uyarısı.",
+ "anahtar": [
+  "stop hook",
+  "goal loop",
+  "completion promise",
+  "cancel loop",
+  "max iterations",
+  "repeated tool call",
+  "döngü freni",
+  "Stop engelle",
+  "döngü iptal",
+  "tekrar uyarısı"
+ ],
+ "amac": "Oturum içi hedef döngüsünü deterministik frenlerle yürütmek. Stop olayında: aktif döngü durum dosyası (frontmatter: iteration, max_iterations, session_id, gates_path, completion_promise) yoksa ya da başka oturuma aitse hiçbir şey yapmaz; varsa ve kapı ledger'ı karşılanmamış kapı gösteriyorsa (durum salt-okuma okunur, CHECK komutları çalıştırılmaz) ya da kapı tanımlı değilken tamamlanma sözü son asistan metninde birebir yoksa decision:block ile aynı istemi geri besler. Tur tavanı, sayısal alan doğrulaması, bozuk durumda güvenli çıkış, ledger değişmeden 6 blok sonra kendini bırakma, host'a dönen metnin kontrol karakterlerinden arındırılması. PostToolUse olayında: aynı araç+argüman özeti 3 kez tekrarlanırsa 'döngü şüphesi: ilerleme ledger'ını doldur' hatırlatması. Başlatma komutu ve iptal komutu dar izinli; iptal komutunu model kendiliğinden çağıramaz; hook kullanıcı rızası olmadan kurulmaz, --uninstall ile kaldırılır.",
+ "bagimlilik": "Python 3 (yalnız standart kütüphane). Kapı ledger'ı acceptance-gates biçiminde okunur, CHECK çalıştırılmaz. Dış servis yok.",
+ "kaynaklar": [
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/ralph-loop/hooks/hooks.json",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/ralph-loop/hooks/hooks.json",
+   "ne": "Temel: Stop hook ile aynı istemi geri besleme, tamamlanma sözü, session_id yalıtımı, tur tavanı, bozuk durumda güvenli çıkış (bash+jq yerine tek dil Python ile yeniden yazıldı)."
+  },
+  {
+   "anahtar": "A1-32__Leonxlnx__unlazy::SKILL.md",
+   "repo": "github.com/Leonxlnx/unlazy",
+   "sha": "16671491f6679ad9378f52604d3bc2415b4120c7",
+   "yol": "SKILL.md",
+   "ne": "scripts/stop-hook.mjs ve install-hooks.mjs: karşılanmamış kapı ya da tamamlanmamış dağıtım dalgası varken block, 6 ilerlemesiz bloktan sonra serbest bırakma, hook'un kontrol komutu çalıştırmaması, dosya kilidi ve atomik durum yazımı, host metni temizliği, rızasız kurmama ve kaldırma seçeneği; durum dosyalarının git dışında tutulması."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/ralph-loop/commands/ralph-loop.md",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/ralph-loop/commands/ralph-loop.md",
+   "ne": "Başlatma komutu: istem, --max-iterations, --completion-promise, --gates argümanları; 'sözü yalnız tamamen ve kesin doğruyken yaz, çıkmak için yalan söyleme' kuralı."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/ralph-loop/commands/cancel-ralph.md",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/ralph-loop/commands/cancel-ralph.md",
+   "ne": "İptal komutunun izinli araçlarının tek durum dosyasında test/okuma/silme desenine kilitlenmesi ve modelin komutu kendiliğinden çağırmasının engellenmesi."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/ralph-loop/.claude-plugin/plugin.json",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/ralph-loop/.claude-plugin/plugin.json",
+   "ne": "Frontmatter'lı durum dosyası, session_id ile oturum yalıtımı ve transcript'in son asistan metin bloğundan söz etiketinin birebir karşılaştırılması."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::agents/loop-operator.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "agents/loop-operator.md",
+   "ne": "Hatırlatma metnine eskalasyon tetikleri: aynı hata izinin tekrarı, bütçe aşımı."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "quarter": "2027-Q1",
+  "updated_at": "2026-12-27",
+  "one_sentence_strategy": "[Tanimlanacak: Bu ceyrekte tek ana hedef nedir?]",
+  "objectives": [
+    {
+      "id": "OBJ-1",
+      "title": "Ilk tekrarlanabilir gelir getiren 0-to-1 urunu canliya al",
+      "owner": "Founder",
+      "key_results": [
+        {"id": "KR-1.1", "title": "En az 1 urun K0-K7 kapilarindan gecip canliya alinir", "target": 1, "current": 0, "unit": "urun"},
+        {"id": "KR-1.2", "title": "En az 10 gercek kullanici haftalik aktif donus yapar", "target": 10, "current": 0, "unit": "kullanici"},
+        {"id": "KR-1.3", "title": "Tum dis yayin ve deploylar G1/G2 onayi ve 0 kritik guvenlik bulgusuyla tamamlanir", "target": 100, "current": 100, "unit": "%"}
+      ]
+    }
+  ]
+}

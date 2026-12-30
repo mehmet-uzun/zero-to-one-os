@@ -1,0 +1,19 @@
+{
+  "_note": "Illustrative: team and other baselines include two hires and a new office lease starting in October, so they are above the trailing actuals in transactions.csv. Keys starting with _ are ignored.",
+  "currency": "USD",
+  "run_date": "2026-10-01",
+  "starting_cash": 251475.25,
+  "cash_floor": 50000,
+  "payout_cadence": "monthly",
+  "months": 6,
+  "baseline_revenue": 82000,
+  "revenue_growth_pct": 0.5,
+  "expenses": {"team": 62000, "software": 6800, "distributions": 24000, "reimbursements": 1250, "benefits": 2400, "other": 13500},
+  "mo1": {"remaining_inflow": 82000, "remaining_outflow": 109950},
+  "net_new_arr_monthly": 9000,
+  "scenarios": [
+    {"name": "Hire one engineer", "adjustments": [{"from_month": 3, "category": "team", "delta": 11000}]},
+    {"name": "Churn spike", "revenue_pct": [{"from_month": 2, "pct": -12}]},
+    {"name": "Insurance renewal", "one_time": [{"month": 4, "amount": -18000, "label": "annual policy"}]}
+  ]
+}

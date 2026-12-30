@@ -1,0 +1,35 @@
+{
+ "ad": "subagent-evidence-gate",
+ "tur": "hook",
+ "kume": "orkestrasyon",
+ "paket": "guards-code",
+ "katman": "-",
+ "tetik": "SubagentStop hook: a worker subagent cannot finish with a bare PASS or done; its last message must end with EVIDENCE_RECORDED: <path> pointing to a real, non-empty evidence file inside the working directory. Runs automatically. TR: alt ajan kanıt kapısı, işçi çıkışında kanıt şartı, boş PASS kabul edilmez.",
+ "anahtar": [
+  "subagent evidence gate",
+  "SubagentStop hook",
+  "EVIDENCE_RECORDED",
+  "worker evidence",
+  "bare PASS",
+  "alt ajan kanıt kapısı",
+  "işçi ajan kanıtı",
+  "kanıtsız PASS",
+  "kanıt dosyası"
+ ],
+ "amac": "SubagentStop olayında işçi ajanın (varsayılan tür scoped-task-worker) son mesajını denetler: son 'EVIDENCE_RECORDED: <yol>' satırı yoksa ya da yol çalışma dizini içinde var olan, düzenli, en az 40 boşluksuz karakterli ve yalnız PASS/OK/done türü kelimelerden oluşmayan bir dosyaya çıkmıyorsa decision:block ile işçiyi nedenle birlikte geri gönderir. Yol realpath ile çözülür; .. ve symlink kaçışı reddedilir; mesaj metni veridir, yalnız yol parçası alınır, kabuğa ya da araca verilmez. BLOCKED, NEEDS_CONTEXT ve ESCALATE ile başlayan mesajlar iş iddiası taşımadığı için geçer. stop_hook_active true iken (işçi bir kez geri gönderildiyse) sessizce izin verir; böylece ikinci durmada döngü olmaz (fail-open). Hata, bozuk girdi, başka olay ya da başka ajan türünde sessiz çıkış. Kapatma: MASTER_EVIDENCE_GATE=off; tür listesi: MASTER_EVIDENCE_GATE_TYPES=a,b. '--self-test' 14 durum. evaluate(payload) fonksiyonu politika modülü olarak bağlanabilir. Ledger ve bağımsız doğrulayıcının yerini almaz; yalnız işçi çıkışında deterministik, ucuz bir kapıdır: dosyanın varlığı ve boş olmaması doğruluğunu kanıtlamaz, doğrulama independent-verifier'da kalır.",
+ "bagimlilik": "python3 (yalnız stdlib). Ağ yok, alt süreç yok, dosya yazmaz. Ölçülen süre yaklaşık 35-50 ms (python başlangıcı dahil), hook.json timeout 5 sn. İşçi ajan istemine 'son satırda EVIDENCE_RECORDED: <yol> yaz' sözleşmesi eklenmelidir; yoksa ilk çıkışta bir geri gönderme olur.",
+ "kaynaklar": [
+  {
+   "anahtar": "V7-A2-12__code-yeongyu__lazycodex::plugins/omo/hooks/subagent-stop-verifying-lazycodex-executor-evidence.json",
+   "repo": "github.com/code-yeongyu/lazycodex",
+   "sha": "36ba46a3a88cad695df1248ca50286a19a033a8c",
+   "yol": "plugins/omo/hooks/subagent-stop-verifying-lazycodex-executor-evidence.json",
+   "ne": "Fikir: SubagentStop ile işçi ajan türüne eşleşen kanıt kapısı. Kaynak bileşen kodu (dist) repoda yok; sözleşme testlerden çıkarıldı (plugins/omo/test/component-hook-contract-cases.mjs, aggregate-agents.test.mjs): son mesajda 'EVIDENCE_RECORDED: <yol>' sentinel'i, var olan kanıt dosyası, yoksa decision:block ve nedeni; yalnız 'PASS' reddedilir. Script sıfırdan yazıldı. Değişiklikler: stop_hook_active true iken blok yok (döngü önlemi, kaynak testte bu durumda da blokluyordu), yol çalışma dizinine kilitli ve realpath ile çözülür, dosya içeriği doğrulanır (boş ya da yalnız PASS reddedilir), Node/PowerShell çağrısı yerine stdlib python, BLOCKED/NEEDS_CONTEXT/ESCALATE geçişi eklendi."
+  }
+ ],
+ "ornekler": [
+  "Alt ajanlar işi bitirdi diye sadece PASS yazıp çıkıyor; testin gerçek çıktısını bir dosyaya kaydetmeden bitirmelerine izin vermeyen bir kapı istiyorum.",
+  "My worker subagents keep replying done without proof. Make them attach a real log file before they are allowed to stop.",
+  "İşçi ajan son mesajında kanıt dosyasının yolunu vermezse ya da dosya boşsa tekrar çalışmaya geri gönderilsin."
+ ]
+}

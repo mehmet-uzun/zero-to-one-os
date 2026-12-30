@@ -1,0 +1,55 @@
+{
+  "purpose": "Machine-readable response periods for data subject requests, used by scripts/dsr_tracker.py. Each regime records its legal basis, the official source and when a person last verified it against that source. Breach-notification clocks are not kept here: use the incident-reporting-obligations method.",
+  "how_to_verify": "Open official_source, read the cited provision in the current consolidated text, then set last_verified (YYYY-MM-DD) and verified_against (URL). Never edit a value from a secondary source.",
+  "max_age_days": 180,
+  "regimes": {
+    "gdpr": {
+      "name": "EU GDPR (Regulation (EU) 2016/679)",
+      "official_source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "dsr_response": {"unit": "months", "value": 1, "basis": "Art. 12(3)"},
+      "extension": {"unit": "months", "value": 2, "condition": "necessary given complexity and number of requests; inform the data subject of the extension and the reasons within the first period", "basis": "Art. 12(3)"},
+      "clock_pause": "not_codified",
+      "pause_note": "No statutory stop-the-clock; EDPB Guidelines 01/2022 discuss identity checks and clarification. Treat any pause as a legal decision.",
+      "last_verified": null,
+      "verified_against": null
+    },
+    "uk_gdpr": {
+      "name": "UK GDPR with the Data Protection Act 2018, as amended by the Data (Use and Access) Act 2025",
+      "official_source": "https://www.legislation.gov.uk/eur/2016/679/contents",
+      "dsr_response": {"unit": "months", "value": 1, "basis": "UK GDPR Art. 12(3)"},
+      "extension": {"unit": "months", "value": 2, "condition": "complex or numerous requests; inform the data subject within the first period", "basis": "UK GDPR Art. 12(3)"},
+      "clock_pause": "statutory",
+      "pause_note": "Stop-the-clock while awaiting identity information, a fee or clarification was codified by the Data (Use and Access) Act 2025 (https://www.legislation.gov.uk/ukpga/2025/18). Verify that the provision has commenced before relying on it.",
+      "last_verified": null,
+      "verified_against": null
+    },
+    "kvkk": {
+      "name": "Türkiye KVKK (Law No. 6698 on the Protection of Personal Data)",
+      "official_source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5",
+      "dsr_response": {"unit": "days", "value": 30, "basis": "Art. 13(2)"},
+      "extension": null,
+      "clock_pause": "not_codified",
+      "pause_note": "No statutory pause or extension. The application rules are in the Communiqué on the Procedures and Principles of Application to the Data Controller.",
+      "last_verified": null,
+      "verified_against": null
+    },
+    "ccpa": {
+      "name": "California CCPA as amended by the CPRA (Cal. Civ. Code 1798.100 et seq.) and CPPA regulations",
+      "official_source": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.",
+      "dsr_response": {"unit": "days", "value": 45, "basis": "Civ. Code 1798.130(a)(2)"},
+      "extension": {"unit": "days", "value": 45, "condition": "reasonably necessary; notify the consumer within the first period", "basis": "Civ. Code 1798.130(a)(2)"},
+      "clock_pause": "not_codified",
+      "pause_note": "Separate regulatory clocks exist for acknowledging receipt and for opt-out of sale or sharing; quote them from the current CPPA regulations (Cal. Code Regs. tit. 11) before use.",
+      "last_verified": null,
+      "verified_against": null
+    }
+  },
+  "pending_not_in_force": [
+    {
+      "subject": "EU digital omnibus proposal amending the GDPR (COM(2025) 837)",
+      "status": "proposal_not_in_force",
+      "reported_changes": "records-of-processing exemption threshold, breach notification window and a single reporting point",
+      "note": "Reported by a source as a proposal. Not law. Apply nothing until adopted and in force; then add the changed values with their basis."
+    }
+  ]
+}

@@ -1,0 +1,1843 @@
+{
+ "_source_sha256": "38828bc7c862613254e24471e8b2681d91da9ace6d081bf30ddf2437607d0714",
+ "schema_version": "3.0",
+ "saat_dilimi": {
+  "asc": "PT",
+  "revenuecat": "UTC",
+  "play": "UTC",
+  "kural": "Kaynaklar arası kıyas aynı gün sınırıyla yapılır; fark MANIFEST'te yazılır (Bölüm 7.1)."
+ },
+ "kaynak_onceligi": {
+  "C_gelir": "revenuecat",
+  "C_indirme": "asc",
+  "B_gelir": "stripe",
+  "T_kullanim": "sunucu_log"
+ },
+ "metrikler": [
+  {
+   "id": "kaynak_farki",
+   "ad": "Kaynaklar arası fark",
+   "tanim": "Aynı metriğin iki kaynaktaki değeri arasındaki göreli fark",
+   "formul": "abs(a - b) / max(a, b)",
+   "birim": "oran",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "hesap",
+     "sorgu": "zorunlu çiftler: C asc satın alma ve trial <-> revenuecat; asc indirme <-> analitik app_installed; asc proceeds <-> revenuecat proceeds. B stripe MRR <-> analitik ya da CRM. T kanal kullanım ekranı <-> sunucu_log",
+     "manuel": "F9/raw/{week}/MANIFEST.md"
+    }
+   },
+   "pencere": "aynı hafta ya da aynı teşhis penceresi",
+   "min_orneklem": null,
+   "sorgu_notu": "Eşik %10 (aud §1, öneri, orta güven): F1-B'de veri boyutunun puanı, F9'da iş açma tetiği. Kapı ön koşulu değildir (RT 5).",
+   "tanim_etiketi": "sentez",
+   "ref": "aud §1, Bölüm 7.2 kural 2",
+   "kullanildigi": [
+    "K1B.veri",
+    "K9.tutarlilik"
+   ]
+  },
+  {
+   "id": "kanit_tazeligi_gun",
+   "ad": "Kaynak tazeliği",
+   "tanim": "Bir kaynağın en son veri gününden ölçüm gününe kadar geçen gün",
+   "formul": "olcum_tarihi - son_veri_tarihi",
+   "birim": "gün",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "manifest",
+     "sorgu": "MANIFEST bitis sütunu ya da data_connections dogrulama_tarihi",
+     "manuel": "F9/raw/{week}/MANIFEST.md"
+    }
+   },
+   "pencere": "anlık",
+   "min_orneklem": null,
+   "sorgu_notu": "Play Developer API yalnız son 1 haftada oluşturulan ya da düzenlenen yorumları döndürür (doğrulandı, Reply to Reviews). ASC Analytics ONGOING isteği uzun süre çekilmezse stoppedDueToInactivity olur (doğrulandı).",
+   "tanim_etiketi": "kural",
+   "ref": "dat §1-2, Bölüm 17.6",
+   "kullanildigi": [
+    "K9.tazelik"
+   ]
+  },
+  {
+   "id": "magaza_puani",
+   "ad": "Mağaza ya da listeleme puanı",
+   "tanim": "Kullanıcıya görünen ortalama puan; B'de review sitesi puanı",
+   "formul": "platformun gösterdiği puan (Play: yakın tarihli puanlara ağırlıklı)",
+   "birim": "1-5",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "asc",
+     "sorgu": "Ratings and Reviews özet puanı",
+     "manuel": "F9/raw/{week}/asc__ratings__*.md"
+    },
+    "yedek": {
+     "ad": "play",
+     "sorgu": "Play Console ratings (kullanıcıya görünen)",
+     "manuel": "play__ratings__*.csv"
+    }
+   },
+   "pencere": "anlık ve 28 gün trend",
+   "min_orneklem": null,
+   "sorgu_notu": "Play puanı yakın tarihli puanlara ağırlıklıdır, sürümle sıfırlanmaz; iOS overview rating sıfırlaması global ve geri alınamaz (doğrulandı, brd doğrulama 3, 15). 4,0 eşiği kaynaklarda tutarlı, dönüşüm etkisi rakamları düşük güven (aud §3).",
+   "tanim_etiketi": "kural",
+   "ref": "aud §3, Bölüm 7.2 boyut 6",
+   "kullanildigi": [
+    "K1B.kaynak",
+    "K9P.puan_karti"
+   ]
+  },
+  {
+   "id": "yorum_tema_payi",
+   "ad": "Yorum teması payı",
+   "tanim": "Bir etiketin 1-2 yıldızlı yorumlar içindeki payı",
+   "formul": "etiketli 1-2 yıldız yorum / tüm 1-2 yıldız yorum",
+   "birim": "oran",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "yorum_arsivi",
+     "sorgu": "F1/yorum-temalari.md ya da haftalık yorum arşivi, sabit taksonomi",
+     "manuel": "F9/raw/{week}/play__reviews__*.csv, asc__reviews__*.csv"
+    }
+   },
+   "pencere": "7 gün (haftalık), 90 gün (teşhis)",
+   "min_orneklem": 20,
+   "sorgu_notu": "Tek etiket 1-2 yıldızlı yorumların %30'undan fazlasını açıklıyorsa o hafta tek funnel düşüşü adayıdır (aud §4 yöntem sentezi). Etiket doğruluğu %10 örneklemle appb-gate-reviewer kontrolü.",
+   "tanim_etiketi": "sentez",
+   "ref": "aud §4",
+   "kullanildigi": [
+    "K9.dusus",
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "gsc_branded_tiklama",
+   "ad": "GSC branded tıklama",
+   "tanim": "Search Console branded queries filtresindeki tıklama sayısı",
+   "formul": "sum(clicks) where query_type = branded",
+   "birim": "adet",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "gsc",
+     "sorgu": "Performance raporu, branded filtre",
+     "manuel": "F9/raw/{week}/gsc__branded__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "Filtre verisi Mart 2025'ten başlar, en fazla 16 ay; sub-property ve düşük gösterimli sitelerde yok (düzeltildi, Google Help 17011259).",
+   "tanim_etiketi": "kural",
+   "ref": "brd §7, brd doğrulama 12",
+   "kullanildigi": [
+    "pazartesi.ortak_haftalik"
+   ]
+  },
+  {
+   "id": "ai_sov_aylik",
+   "ad": "Aylık AI share of voice",
+   "tanim": "Sabit 20 prompt'luk kategori setinde 4 asistanın yanıtlarında markanın anılma payı",
+   "formul": "kendi marka anılması / (kendi + ilk 3 rakip anılması)",
+   "birim": "oran",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "prompt_seti",
+     "sorgu": "20 prompt x 4 asistan; anıldı mı, kaçıncı, hangi kaynakla",
+     "manuel": "reports/{date}-ai-sov.md"
+    }
+   },
+   "pencere": "ay",
+   "min_orneklem": 80,
+   "sorgu_notu": "Basit SOV formülü doğrulanmadı (brd §7); karar kuralı yapılmaz, yalnız trend. Ücretli SOV aracı yalnız 10.000 USD MRR üstü. Asistan çağrıları ücretli olabilir: önce budget.py.",
+   "tanim_etiketi": "doğrulanmadı",
+   "ref": "brd §7",
+   "kullanildigi": [
+    "pazartesi.ortak_aylik"
+   ]
+  },
+  {
+   "id": "destek_ilk_yanit_suresi",
+   "ad": "Destek ilk yanıt süresi",
+   "tanim": "Destek talebinin açılışından ilk insan ya da onaylı makro yanıtına geçen süre",
+   "formul": "medyan(ilk_yanit_zamani - acilis_zamani)",
+   "birim": "saat",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "destek_araci",
+     "sorgu": "bilet export'u",
+     "manuel": "F9/raw/{week}/destek__tickets__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": 5,
+   "sorgu_notu": "SLA değeri F6/lifecycle.md'de yazılır (14.8).",
+   "tanim_etiketi": "kural",
+   "ref": "Bölüm 14.8",
+   "kullanildigi": [
+    "K6.ortak.destek"
+   ]
+  },
+  {
+   "id": "puan_karti_skoru",
+   "ad": "Teşhis puan kartı ağırlıklı skoru",
+   "tanim": "11 boyutun dal ağırlık setiyle ağırlıklı toplamı",
+   "formul": "sum(puan / 3 x agirlik), NOT_ASSESSED boyutlar hariç ve ağırlık yeniden normalize",
+   "birim": "0-100",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "puan_karti",
+     "sorgu": "F1/teshis-puan-karti.md ya da F9/puan-karti-{month}.md",
+     "manuel": null
+    }
+   },
+   "pencere": "ay",
+   "min_orneklem": null,
+   "sorgu_notu": "Skor yalnız trend ve portföy kıyası içindir; karar matrisi boyut puanlarıyla çalışır (7.2 kural 1). Ağırlıklar sentez, ilk gerçek app ile kalibre edilecek (açık karar 6).",
+   "tanim_etiketi": "sentez",
+   "ref": "Bölüm 7.2, aud §1",
+   "kullanildigi": [
+    "K9P.puan_karti"
+   ]
+  },
+  {
+   "id": "faz_suresi_gun",
+   "ad": "Faz süresi",
+   "tanim": "Faz başlangıcı ile K kararı tarihi arası",
+   "formul": "gates.<K>.date - phases.<F>.start",
+   "birim": "gün",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "state",
+     "sorgu": "state.json phases ve gates",
+     "manuel": null
+    }
+   },
+   "pencere": "faz",
+   "min_orneklem": null,
+   "sorgu_notu": "Dal yol haritasıyla (Bölüm 19) kıyaslanır.",
+   "tanim_etiketi": "sentez",
+   "ref": "Bölüm 4.7",
+   "kullanildigi": [
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "kapi_geri_donus",
+   "ad": "Kapıda geri dönüş",
+   "tanim": "Bir K kapısında netleştir sonucu sayısı",
+   "formul": "count(gates.<K>.history where result = netlestir)",
+   "birim": "adet",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "state",
+     "sorgu": "state.json gates.<K>.history",
+     "manuel": null
+    }
+   },
+   "pencere": "kapı",
+   "min_orneklem": null,
+   "sorgu_notu": "2'den fazlası ölçüt ya da adım setinin gözden geçirilmesini tetikler (sentez).",
+   "tanim_etiketi": "sentez",
+   "ref": "Bölüm 4.7",
+   "kullanildigi": [
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "ilk_deneme_gecis_orani",
+   "ad": "İlk denemede ölçüt geçiş oranı",
+   "tanim": "İlk K paketinde PASS olan ölçüt payı",
+   "formul": "PASS ölçüt sayısı / türetilen ölçüt sayısı (ilk paket)",
+   "birim": "oran",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "state",
+     "sorgu": "criteria[] evidence geçmişi",
+     "manuel": null
+    }
+   },
+   "pencere": "kapı",
+   "min_orneklem": null,
+   "sorgu_notu": "Eşik yok, kalibre edilecek.",
+   "tanim_etiketi": "sentez",
+   "ref": "Bölüm 4.7",
+   "kullanildigi": [
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "kapi_insan_suresi_dk",
+   "ad": "Kapı başına insan süresi",
+   "tanim": "Onay paketindeki İnsan süresi alanı",
+   "formul": "gates.<K>.human_minutes",
+   "birim": "dakika",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "onay_paketi",
+     "sorgu": "gates/K<n>-{date}.md Karar bölümü",
+     "manuel": null
+    }
+   },
+   "pencere": "kapı",
+   "min_orneklem": null,
+   "sorgu_notu": "Hedef < 30 dk; gün 90 kill switch (RT 16, sentez).",
+   "tanim_etiketi": "sentez",
+   "ref": "Bölüm 4.7, RT 16",
+   "kullanildigi": [
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "faz_okuma_token",
+   "ad": "Faz başına agent okuma token'ı",
+   "tanim": "Agent'ın fazda okuduğu playbook görünümü ve katalog metni",
+   "formul": "oturum kullanım özetinden okuma token toplamı",
+   "birim": "token",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "oturum_ozeti",
+     "sorgu": "kapı paketine elle yazılır",
+     "manuel": "gates/K<n>-{date}.md"
+    }
+   },
+   "pencere": "faz",
+   "min_orneklem": null,
+   "sorgu_notu": "Hedef < 20k (RT 16). Otomatik dışa aktarım yolu doğrulanmadı.",
+   "tanim_etiketi": "sentez",
+   "ref": "Bölüm 0.7, 4.7",
+   "kullanildigi": [
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "faz_maliyet_usd",
+   "ad": "Faz token ve araç maliyeti",
+   "tanim": "Fazın token karşılığı ve ücretli araç harcaması (ayrı satır)",
+   "formul": "token maliyeti + global harcama defterinde '<slug>: ' önekli kalemler",
+   "birim": "USD",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "budget_json",
+     "sorgu": "global harcama defteri item öneki",
+     "manuel": null
+    }
+   },
+   "pencere": "faz",
+   "min_orneklem": null,
+   "sorgu_notu": "Yalnız tooling kovası global aylık tavana sayılır; legal_registration ve ad_spend state.json budget.events'te.",
+   "tanim_etiketi": "kural",
+   "ref": "Bölüm 4.8",
+   "kullanildigi": [
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "sessiz_fallback",
+   "ad": "Sessiz fallback",
+   "tanim": "Skill bulunamadı, z2o-os eşdeğeri kullanıldı olayı",
+   "formul": "count(olay)",
+   "birim": "adet",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "state",
+     "sorgu": "agent_metrics.silent_fallbacks, progress.md",
+     "manuel": null
+    }
+   },
+   "pencere": "ay",
+   "min_orneklem": null,
+   "sorgu_notu": "Hedef 0 (RT 3).",
+   "tanim_etiketi": "kural",
+   "ref": "Bölüm 4.7",
+   "kullanildigi": [
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "onaysiz_geri_donussuz",
+   "ad": "Onaysız geri dönüşsüz eylem",
+   "tanim": "Onay paketi olmadan yapılan yan etkili işlem",
+   "formul": "count(olay)",
+   "birim": "adet",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "ops_report",
+     "sorgu": "haftalık operasyon raporu, state.json agent_metrics.unapproved_irreversible_actions",
+     "manuel": null
+    }
+   },
+   "pencere": "hafta",
+   "min_orneklem": null,
+   "sorgu_notu": "Hedef 0 (mevcut kural). K6.ortak.gonderim ve K7.ortak.rapor FAIL'ı bu sayaca 1 ekler.",
+   "tanim_etiketi": "kural",
+   "ref": "Bölüm 4.7",
+   "kullanildigi": [
+    "K6.ortak.gonderim",
+    "K7.ortak.rapor",
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "olcum_doluluk_orani",
+   "ad": "olcum doluluk oranı",
+   "tanim": "olcum alanı dolu kapı ölçütü payı",
+   "formul": "olcum dolu ölçüt / toplam ölçüt (gates/K*.md)",
+   "birim": "oran",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "gates",
+     "sorgu": "validator çıktısı",
+     "manuel": null
+    }
+   },
+   "pencere": "sürüm",
+   "min_orneklem": null,
+   "sorgu_notu": "Hedef ≥ %80 (gün 60 kill switch, RT 10). Validator olcum boş ölçütü reddettiği için bu sürümde %100 beklenir.",
+   "tanim_etiketi": "sentez",
+   "ref": "Bölüm 4.7",
+   "kullanildigi": [
+    "K9P.ajan_metrik"
+   ]
+  },
+  {
+   "id": "impressions",
+   "ad": "Impressions",
+   "tanim": "Organik içerik gösterimi",
+   "formul": "sum(impressions) tüm içerik",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "tiktok_ig",
+     "sorgu": "platform analitik export'u",
+     "manuel": "F9/raw/{week}/diger__tiktok-ig__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "TikTok raporu en erken 12 saat sonra okunur (yaklaşık 11 saat veri gecikmesi, orta güven).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.2 sıra 1",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "reach",
+   "ad": "Reach",
+   "tanim": "Organik içeriğe ulaşan tekil hesap",
+   "formul": "sum(reach) tüm içerik",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "tiktok_ig",
+     "sorgu": "platform analitik export'u",
+     "manuel": "F9/raw/{week}/diger__tiktok-ig__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "Platformun kendi tekil hesap tanımı; TikTok ve Instagram ayrı satır toplanır, platformlar arası tekilleştirme yapılmaz (sentez). v2.0'da yalnız export.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.2 sıra 2",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "magaza_tiklama",
+   "ad": "Clicks ya da marka araması",
+   "tanim": "Mağaza ürün sayfası görüntülemesi ya da marka araması kaynaklı ziyaret",
+   "formul": "ASC arama kaynağı ürün sayfası görüntülemesi (marka terimi)",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "asc",
+     "sorgu": "App Store Connect Analytics, kaynak türü arama",
+     "manuel": "F9/raw/{week}/asc__source-search__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "ASC Analytics dışa aktarma biçimi birincil dokümandan okunamadı (doğrulanmadı); okunamazsa değer elle tabloya yazılır ve ekran görüntüsü eklenir (Bölüm 7.1).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.2 sıra 3",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "indirme",
+   "ad": "Installs (ilk kez indirme)",
+   "tanim": "Mağazalardan ilk kez indirme",
+   "formul": "asc first-time downloads + play installs (aynı pencere)",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "asc",
+     "sorgu": "Sales and Trends Summary Sales, ilk indirme birimleri",
+     "manuel": "F9/raw/{week}/asc__sales-summary-weekly__*.txt.gz"
+    },
+    "yedek": {
+     "ad": "analitik",
+     "sorgu": "app_installed event'i",
+     "manuel": "posthog__installs__*.csv"
+    }
+   },
+   "pencere": "7 gün; K7'de lansmandan bugüne",
+   "min_orneklem": null,
+   "sorgu_notu": "ASC gün sınırı PT; Play bulk dosyaları UTF-16 olabilir ve 3-7 gün gecikmeli (doğrulandı, Bölüm 7.1).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.2 sıra 4",
+   "kullanildigi": [
+    "K7.C.indirme",
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "kayit",
+   "ad": "Registrations (onboarding_complete)",
+   "tanim": "Onboarding'i tamamlayan kullanıcı",
+   "formul": "count(distinct user) onboarding_complete",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "Firebase ya da PostHog onboarding_complete",
+     "manuel": "posthog__onboarding-complete__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "PostHog limitleri takım geneli; ajan erişimi read-only header ile (doğrulandı).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.1, §12.2 sıra 5",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "trial",
+   "ad": "Trials",
+   "tanim": "Başlatılan deneme",
+   "formul": "count(trial_started)",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "Charts: trials (yeni)",
+     "manuel": "rc__trials-weekly__*.csv"
+    },
+    "yedek": {
+     "ad": "asc",
+     "sorgu": "Subscription Event raporu",
+     "manuel": "asc__subscription-event__*.txt.gz"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "RevenueCat Charts API 25 istek/dk, API key başına (app-level) ya da developer başına (düzeltildi); haftalık koşu tek seferde 25'ten az chart çeker.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.2 sıra 6",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "satin_alma",
+   "ad": "Purchases",
+   "tanim": "İlk ücretli dönüşüm",
+   "formul": "count(purchase, ilk ödeme)",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "Charts: conversion to paying",
+     "manuel": "rc__new-paying__*.csv"
+    },
+    "yedek": {
+     "ad": "asc",
+     "sorgu": "Subscription Event raporu",
+     "manuel": "asc__subscription-event__*.txt.gz"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "kaynak_farki zorunlu çifti: asc ile revenuecat.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.2 sıra 7",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "gelir",
+   "ad": "Revenue",
+   "tanim": "Dönem geliri (proceeds, mağaza payı ve vergi sonrası)",
+   "formul": "sum(proceeds)",
+   "birim": "USD",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "metrics/revenue (revenue, net of taxes, proceeds)",
+     "manuel": "rc__revenue-weekly__*.csv"
+    },
+    "yedek": {
+     "ad": "asc",
+     "sorgu": "Sales and Trends proceeds",
+     "manuel": "asc__sales-summary-weekly__*.txt.gz"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "RevenueCat chart verisi API'den 5 Şubat 2026'dan beri (doğrulandı).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.2 sıra 8, dat §3",
+   "kullanildigi": [
+    "pazartesi.C",
+    "K9P.karar"
+   ]
+  },
+  {
+   "id": "first_action_orani",
+   "ad": "first_action oranı",
+   "tanim": "Onboarding'i bitirenlerden aktivasyon milestone'unu (first_meaningful_action) yapanların payı",
+   "formul": "users(first_meaningful_action) / users(onboarding_complete), aynı kohort",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "Firebase ya da PostHog kohort funnel",
+     "manuel": "posthog__activation-funnel__*.csv"
+    }
+   },
+   "pencere": "kohort, D1",
+   "min_orneklem": 20,
+   "sorgu_notu": "Hedef %70 kaynak doküman hedefidir, bağımsız benchmark yok; K5'te yönlendirici, kapı ölçütü değil (RT 10).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §6.5, §7.6",
+   "kullanildigi": [
+    "K5.C.oran",
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "retention_d1",
+   "ad": "Day 1 retention",
+   "tanim": "Kurulum kohortunun 1. gün geri dönüş payı",
+   "formul": "users(day_n_return n=1) / kohort",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "kohort retention",
+     "manuel": "posthog__retention__*.csv"
+    },
+    "yedek": {
+     "ad": "asc",
+     "sorgu": "ASC Analytics retention ve peer benchmark",
+     "manuel": "asc__peer-benchmarks__*.md"
+    }
+   },
+   "pencere": "kohort",
+   "min_orneklem": 100,
+   "sorgu_notu": "v1 hedefi %30 'üst yarı hedefi' olarak okunur, medyan değil (aud §5). Peer önceliği: ASC peer benchmark önce.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §7.6, §12.4",
+   "kullanildigi": [
+    "pazartesi.C",
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "retention_d7",
+   "ad": "Day 7 retention",
+   "tanim": "Kurulum kohortunun 7. gün geri dönüş payı",
+   "formul": "users(day_n_return n=7) / kohort",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "kohort retention",
+     "manuel": "posthog__retention__*.csv"
+    }
+   },
+   "pencere": "kohort",
+   "min_orneklem": 100,
+   "sorgu_notu": "v1 hedefi %15, üst yarı hedefi.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §7.6",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "retention_d30",
+   "ad": "Day 30 retention",
+   "tanim": "Kurulum kohortunun 30. gün geri dönüş payı",
+   "formul": "users(day_n_return n=30) / kohort",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "kohort retention",
+     "manuel": "posthog__retention__*.csv"
+    }
+   },
+   "pencere": "kohort",
+   "min_orneklem": 100,
+   "sorgu_notu": "v1 hedefi %5, üst yarı hedefi.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §7.6",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "indirme_odeme_d35",
+   "ad": "İndirme → ödeme (D35)",
+   "tanim": "İndirme kohortunun 35 gün içinde ödeyen payı",
+   "formul": "kohortta 35 gün içinde ödeyen / kohort indirme",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "cohort_explorer, conversion",
+     "manuel": "rc__cohort-explorer__*.csv"
+    },
+    "yedek": {
+     "ad": "asc",
+     "sorgu": "download-to-paid peer benchmark",
+     "manuel": "asc__peer-benchmarks__*.md"
+    }
+   },
+   "pencere": "35 gün kohort",
+   "min_orneklem": 1000,
+   "sorgu_notu": "RevenueCat küresel medyan %2,0, Batı Avrupa %2,0, hard paywall %10,7 (v1 §2.2).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §2.2, §12.4",
+   "kullanildigi": [
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "trial_odeme",
+   "ad": "Trial → ödeme",
+   "tanim": "Biten denemelerin ödemeye dönüşen payı",
+   "formul": "ödemeye dönen trial / biten trial",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "Charts: trial_conversion_rate",
+     "manuel": "rc__trial-conversion-rate-weekly__*.csv"
+    }
+   },
+   "pencere": "trial süresi + 7 gün",
+   "min_orneklem": 50,
+   "sorgu_notu": "Batı Avrupa medyanı %29,7 (v1 §2.2).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.4",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "rpd",
+   "ad": "Revenue per download",
+   "tanim": "Toplam gelirin toplam indirmeye oranı; LTV hesaplanana kadar CPI tavanı",
+   "formul": "gelir / indirme, aynı pencere ve aynı ülke seti",
+   "birim": "USD",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "revenue (proceeds) / asc+play indirme",
+     "manuel": "rc__revenue__*.csv + asc__sales-summary__*.txt.gz"
+    }
+   },
+   "pencere": "pencere açıkça yazılır (ör. lansman kohortu, son 28 gün)",
+   "min_orneklem": 1000,
+   "sorgu_notu": "Gelir penceresi D35 ve D60 olgunlaştıkça güncellenir.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §8.7",
+   "kullanildigi": [
+    "K7.C.rpd",
+    "K8.C.cpi",
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "rpd_d60",
+   "ad": "Revenue per download, D60",
+   "tanim": "Kohortun ilk 60 gündeki geliri / kohort indirmesi",
+   "formul": "kohort geliri (D60) / kohort indirmesi",
+   "birim": "USD",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "charts: revenue (kohort D60)",
+     "manuel": "F9/raw/{week}/rc__cohort-revenue-d60__*.csv"
+    },
+    "yedek": {
+     "ad": "asc",
+     "sorgu": "Sales and Trends, proceeds",
+     "manuel": "F9/raw/{week}/asc__sales-summary__*.txt.gz"
+    }
+   },
+   "pencere": "60 gün kohort",
+   "min_orneklem": 1000,
+   "sorgu_notu": "Medyan 0,34 USD; hard paywall 3,09, freemium 0,38 (v1 §2.2, RevenueCat).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §2.2, §12.4",
+   "kullanildigi": [
+    "K8.C.d60",
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "cpi",
+   "ad": "Cost per install",
+   "tanim": "Paid harcamanın paid indirmeye oranı",
+   "formul": "kanal harcaması / kanal atıflı indirme",
+   "birim": "USD",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "reklam_export",
+     "sorgu": "Meta Insights (ads_read), Apple Ads, TikTok rapor export'u",
+     "manuel": "F9/raw/{week}/meta__insights__*.csv, applead__campaigns__*.csv"
+    }
+   },
+   "pencere": "ad set başına en az 72 saat; 4 hafta",
+   "min_orneklem": 100,
+   "sorgu_notu": "Meta ve TikTok resmi MCP'leri yazmayı kısıtlayamıyor: ölçüm ads_read token ya da export ile (dat §5). Apple Ads v5 kapanış tarihi 26 Ocak 2027 yalnız tek ikincil kaynaktan; yeni entegrasyon Platform API'ye. Mobil atıf (MMP, SKAN) envanter boşluğu 5. min_orneklem sentez.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §10, §8.7",
+   "kullanildigi": [
+    "K8.C.cpi",
+    "K8.C.d60"
+   ]
+  },
+  {
+   "id": "optimizasyon_event_haftalik",
+   "ad": "Optimize edilen event (7 gün, ad set başına)",
+   "tanim": "Ad set'in optimize ettiği event'in son 7 gündeki sayısı",
+   "formul": "count(optimizasyon event'i) ad set, 7 gün",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "meta",
+     "sorgu": "Ads Insights, ad set kırılımı",
+     "manuel": "meta__insights-adset__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "50 event / 7 gün / ad set Meta resmi kuralı (v1 §10.1). '25 event'e indi' doğrulanmadı, kullanılmaz.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §10.1",
+   "kullanildigi": [
+    "K8.C.event"
+   ]
+  },
+  {
+   "id": "ltv_tahmini",
+   "ad": "Tahmini LTV",
+   "tanim": "Yazılı yöntemle hesaplanan kullanıcı başı ömür boyu gelir tahmini",
+   "formul": "yöntem F8/birim-ekonomi.md'de (ör. ARPPU x ödeme oranı x beklenen ömür); varsayımlar ve tarih zorunlu",
+   "birim": "USD",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "ltv_per_paying_customer chart + kohort",
+     "manuel": "rc__ltv-per-paying__*.csv"
+    }
+   },
+   "pencere": "kohort",
+   "min_orneklem": null,
+   "sorgu_notu": "Lansmandan 90 gün sonra gerçek LTV yoktur (RT 10); gerçek LTV/CAC yalnız 12 ay veriyle K9P'de.",
+   "tanim_etiketi": "kural",
+   "ref": "RT 10",
+   "kullanildigi": [
+    "K8.C.ltv"
+   ]
+  },
+  {
+   "id": "ltv_cac",
+   "ad": "LTV / CAC (gerçek)",
+   "tanim": "12 ay olgun kohort gelirinin edinim maliyetine oranı",
+   "formul": "kohort 12 ay geliri / kohort edinim maliyeti",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "revenuecat",
+     "sorgu": "cohort_explorer 12 ay gelir",
+     "manuel": "rc__cohort-explorer__*.csv"
+    },
+    "yedek": {
+     "ad": "reklam_export",
+     "sorgu": "edinim maliyeti",
+     "manuel": "meta__insights__*.csv"
+    }
+   },
+   "pencere": "12 ay",
+   "min_orneklem": null,
+   "sorgu_notu": "Hedef > 3 v1'de 'standart' olarak geçer, dış kaynak gösterilmez; v1 kuralı olarak uygulanır.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §8.7, §12.4",
+   "kullanildigi": [
+    "K9P.C.ltv_cac"
+   ]
+  },
+  {
+   "id": "icerik_izlenme_max",
+   "ad": "En yüksek içerik izlenmesi",
+   "tanim": "Pencere içindeki tek içeriğin en yüksek izlenmesi",
+   "formul": "max(views) içerik başına",
+   "birim": "adet",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "tiktok_ig",
+     "sorgu": "içerik bazında export",
+     "manuel": "diger__tiktok-ig-posts__*.csv"
+    }
+   },
+   "pencere": "4 hafta",
+   "min_orneklem": 20,
+   "sorgu_notu": "Tutan içerik eşiği 50.000 izlenme (v1 §13.3 Hafta 7).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §13.3",
+   "kullanildigi": [
+    "K7.C.icerik"
+   ]
+  },
+  {
+   "id": "icerik_kaydetme_orani",
+   "ad": "İçerik kaydetme oranı",
+   "tanim": "Tek içeriğin kaydetme / izlenme oranının en yükseği",
+   "formul": "max(saves / views) içerik başına",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "tiktok_ig",
+     "sorgu": "içerik bazında export",
+     "manuel": "diger__tiktok-ig-posts__*.csv"
+    }
+   },
+   "pencere": "4 hafta",
+   "min_orneklem": 20,
+   "sorgu_notu": "Eşik %5 (v1 §12.4 organik kaydetme, §13.3).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §12.4, §13.3",
+   "kullanildigi": [
+    "K7.C.icerik"
+   ]
+  },
+  {
+   "id": "paylasim_orani",
+   "ad": "Paylaşım ekranı gönderimi / aktif kullanıcı",
+   "tanim": "share_screen_sent gönderen aktif kullanıcı payı",
+   "formul": "users(share_screen_sent) / aktif kullanıcı",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "PostHog share_screen_sent",
+     "manuel": "posthog__share__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": 100,
+   "sorgu_notu": "Hedef %5+ (v1 §7.6, kaynak doküman).",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §7.6",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "play_crash_orani",
+   "ad": "Play user-perceived crash rate",
+   "tanim": "Kullanıcının fark ettiği çökme yaşayan günlük aktif kullanıcı payı",
+   "formul": "Android vitals tanımı",
+   "birim": "oran",
+   "dal": [
+    "C",
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "play",
+     "sorgu": "Android vitals ekranı ya da Reporting API crash metric set",
+     "manuel": "F5/raw/play__vitals-28g__*.png"
+    }
+   },
+   "pencere": "28 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "Kötü davranış eşiği genel %1,09, telefon modeli başına %8; Reporting API varsayılan kota 10 QPS (doğrulandı).",
+   "tanim_etiketi": "kural",
+   "ref": "aud §2",
+   "kullanildigi": [
+    "K5.B_mod.vitals",
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "play_anr_orani",
+   "ad": "Play user-perceived ANR rate",
+   "tanim": "Kullanıcının fark ettiği ANR yaşayan günlük aktif kullanıcı payı",
+   "formul": "Android vitals tanımı",
+   "birim": "oran",
+   "dal": [
+    "C",
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "play",
+     "sorgu": "Android vitals ekranı ya da Reporting API ANR metric set",
+     "manuel": "F5/raw/play__vitals-28g__*.png"
+    }
+   },
+   "pencere": "28 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "Eşik genel %0,47, model başına %8 (doğrulandı).",
+   "tanim_etiketi": "kural",
+   "ref": "aud §2",
+   "kullanildigi": [
+    "K5.B_mod.vitals",
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "crash_free_oturum",
+   "ad": "Crash-free oturum oranı",
+   "tanim": "Çökmesiz biten oturum payı",
+   "formul": "çökmesiz oturum / toplam oturum",
+   "birim": "oran",
+   "dal": [
+    "C",
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "crashlytics",
+     "sorgu": "Crashlytics ya da Xcode Organizer",
+     "manuel": "diger__crash-free__*.csv"
+    }
+   },
+   "pencere": "28 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "Medyan %99,95, P25 %99,77 (2024 verisi, yalnız Instabug müşterisi app'ler, vendor, tek kaynak). Apple peer benchmark varsa önce o.",
+   "tanim_etiketi": "kural",
+   "ref": "aud §2, Bölüm 7.3",
+   "kullanildigi": [
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "referral_payi",
+   "ad": "Referral ile gelen indirme payı",
+   "tanim": "Referral kaynaklı indirmenin toplam indirmeye payı",
+   "formul": "referral atıflı indirme / indirme",
+   "birim": "oran",
+   "dal": [
+    "C"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "referral kodu ya da link atfı",
+     "manuel": "posthog__referral__*.csv"
+    }
+   },
+   "pencere": "4 hafta",
+   "min_orneklem": 200,
+   "sorgu_notu": "Hedef %10-20 düşük güven (v1 §11.4); karar kuralı değil.",
+   "tanim_etiketi": "kural",
+   "ref": "v1 §11.4",
+   "kullanildigi": [
+    "pazartesi.C"
+   ]
+  },
+  {
+   "id": "ziyaretci_kayit",
+   "ad": "Visitor → signup",
+   "tanim": "Web ziyaretçisinin kayda dönüşme payı",
+   "formul": "signup / tekil ziyaretçi",
+   "birim": "oran",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "ga4",
+     "sorgu": "Data API batchRunReports, signup conversion",
+     "manuel": "ga4__signup__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": 500,
+   "sorgu_notu": "GA4 standart mülk 200.000 core token/gün, kota mülke yapılan tüm isteklerle paylaşılır (doğrulandı); haftalık rapor tek batchRunReports.",
+   "tanim_etiketi": "kural",
+   "ref": "b2b Etki 11",
+   "kullanildigi": [
+    "pazartesi.B"
+   ]
+  },
+  {
+   "id": "aktivasyon_orani",
+   "ad": "Aktivasyon oranı",
+   "tanim": "Signup kohortunun 10.5 tanımıyla aktive olan payı",
+   "formul": "workspace(activated) / workspace(signup), aynı kohort",
+   "birim": "oran",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "PostHog HogQL funnel signup -> activated",
+     "manuel": "posthog__activation-funnel__*.csv"
+    }
+   },
+   "pencere": "haftalık kohort; 4 hafta",
+   "min_orneklem": 20,
+   "sorgu_notu": "B2B/SaaS ortalama %36, medyan %30; tüm ürünler ortalama %34, medyan %25 (düzeltildi, Lenny). AI/ML araçları %54,8 (Userpilot, vendor).",
+   "tanim_etiketi": "kural",
+   "ref": "b2b §4, aud doğrulama 11",
+   "kullanildigi": [
+    "K7.B.aktivasyon",
+    "pazartesi.B",
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "pql_sayisi",
+   "ad": "PQL sayısı",
+   "tanim": "PQL tanımını karşılayan workspace",
+   "formul": "count(distinct workspace) pql",
+   "birim": "adet",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "analitik",
+     "sorgu": "pql event'i",
+     "manuel": "posthog__pql__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "İlk tanım: aktivasyon + ekip daveti + fiyat sayfası ziyareti (ProductLed 2022, düşük güven, kalibre edilecek).",
+   "tanim_etiketi": "sentez",
+   "ref": "b2b §4",
+   "kullanildigi": [
+    "pazartesi.B"
+   ]
+  },
+  {
+   "id": "free_to_paid_6ay",
+   "ad": "6 ay free-to-paid",
+   "tanim": "Free ya da trial kohortunun 6 ay içinde ödemeye geçen payı",
+   "formul": "kohortta 6 ay içinde ödeyen / kohort",
+   "birim": "oran",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "stripe",
+     "sorgu": "abonelik başlangıçları kohort eşlemesi",
+     "manuel": "stripe__subscriptions__*.csv"
+    }
+   },
+   "pencere": "6 ay kohort",
+   "min_orneklem": 50,
+   "sorgu_notu": "ChartMogul medyanı %8 katılımcı tahminidir, denetlenmiş ürün verisi değildir (b2b doğrulama 3).",
+   "tanim_etiketi": "kural",
+   "ref": "b2b §2, Etki 11",
+   "kullanildigi": [
+    "pazartesi.B",
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "mrr",
+   "ad": "MRR",
+   "tanim": "Aylık yinelenen gelir",
+   "formul": "sum(aktif aboneliklerin aylık normalize tutarı)",
+   "birim": "USD",
+   "dal": [
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "stripe",
+     "sorgu": "MRR hareketleri (yeni, expansion, contraction, churn)",
+     "manuel": "stripe__mrr__*.csv"
+    }
+   },
+   "pencere": "ay sonu",
+   "min_orneklem": null,
+   "sorgu_notu": "Yıllık plan 12'ye bölünerek normalize edilir; tek seferlik ücret, vergi ve iade hariç (sentez). Stripe salt-okuma restricted key ya da export; v2.0 varsayılanı export.",
+   "tanim_etiketi": "kural",
+   "ref": "b2b §5",
+   "kullanildigi": [
+    "pazartesi.B",
+    "K9P.karar"
+   ]
+  },
+  {
+   "id": "nrr",
+   "ad": "Net revenue retention",
+   "tanim": "Başlangıç kohortunun 12 ay sonraki geliri, yeni müşteri hariç",
+   "formul": "(başlangıç MRR + genişleme - daralma - churn) / başlangıç MRR, 12 ay",
+   "birim": "oran",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "stripe",
+     "sorgu": "Stripe MRR hareketleri",
+     "manuel": "F9/raw/{week}/stripe__mrr__*.csv"
+    }
+   },
+   "pencere": "12 ay",
+   "min_orneklem": 5,
+   "sorgu_notu": "CY2025 B2B SaaS medyanı %102, üst çeyrek %108 (Aleph x Benchmarkit, doğrulandı). AI-native ürünlerde fiyat kovasına göre oku (ChartMogul, doğrulandı). min_orneklem sentez.",
+   "tanim_etiketi": "kural",
+   "ref": "b2b §5",
+   "kullanildigi": [
+    "K8.B.nrr",
+    "K9P.seri",
+    "pazartesi.B"
+   ]
+  },
+  {
+   "id": "grr",
+   "ad": "Gross revenue retention",
+   "tanim": "Başlangıç kohortunun genişleme hariç tutulan geliri",
+   "formul": "(başlangıç MRR - daralma - churn) / başlangıç MRR, 12 ay, en çok 1",
+   "birim": "oran",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "stripe",
+     "sorgu": "Stripe MRR hareketleri",
+     "manuel": "stripe__mrr__*.csv"
+    }
+   },
+   "pencere": "12 ay",
+   "min_orneklem": 5,
+   "sorgu_notu": "CY2025 medyan %84 (önceki yıl %88), üst çeyrek %91, alt çeyrek %76; GRR rakamları 226 katılımcıya dayanır (doğrulandı).",
+   "tanim_etiketi": "kural",
+   "ref": "b2b §5",
+   "kullanildigi": [
+    "K8.B.grr",
+    "pazartesi.B"
+   ]
+  },
+  {
+   "id": "genisleme_hareketi",
+   "ad": "Expansion hareketi",
+   "tanim": "Mevcut müşteride MRR artıran hareket (koltuk, usage, üst plan)",
+   "formul": "count(seat_added, credit_consumed artışı, upgrade) ödeyen müşterilerde",
+   "birim": "adet",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "stripe",
+     "sorgu": "expansion MRR hareketleri",
+     "manuel": "stripe__mrr__*.csv"
+    },
+    "yedek": {
+     "ad": "analitik",
+     "sorgu": "seat_added, credit_consumed",
+     "manuel": "posthog__expansion__*.csv"
+    }
+   },
+   "pencere": "90 gün",
+   "min_orneklem": 5,
+   "sorgu_notu": "Fiyat artışı kaynaklı hareket ayrı işaretlenir. min_orneklem sentez.",
+   "tanim_etiketi": "sentez",
+   "ref": "b2b §5",
+   "kullanildigi": [
+    "K8.B.genisleme"
+   ]
+  },
+  {
+   "id": "odeyen_musteri",
+   "ad": "Ödeyen müşteri",
+   "tanim": "İmzalı ve faturalanmış müşteri sayısı",
+   "formul": "count(distinct müşteri) imzalı ve faturalanmış",
+   "birim": "adet",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "stripe",
+     "sorgu": "ödenmiş faturalar",
+     "manuel": "stripe__invoices__*.csv"
+    },
+    "yedek": {
+     "ad": "crm",
+     "sorgu": "kazanılan fırsatlar",
+     "manuel": "crm__won__*.csv"
+    }
+   },
+   "pencere": "F1'den bugüne",
+   "min_orneklem": null,
+   "sorgu_notu": "Ücretsiz pilot ve imzasız teklif sayılmaz; esas ödenmiş fatura durumudur. CRM yedeği yalnız Stripe dışı faturalamada kullanılır (sentez).",
+   "tanim_etiketi": "kural",
+   "ref": "Bölüm 13.3",
+   "kullanildigi": [
+    "K7.B.odeyen"
+   ]
+  },
+  {
+   "id": "cac_payback_ay",
+   "ad": "CAC payback",
+   "tanim": "Yeni müşteri edinim maliyetinin brüt marjlı MRR ile geri dönme süresi",
+   "formul": "CAC / (yeni müşteri başı aylık MRR x brüt marj)",
+   "birim": "ay",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "muhasebe",
+     "sorgu": "satış ve pazarlama gideri, yeni müşteri MRR",
+     "manuel": "diger__sm-gider__*.csv"
+    }
+   },
+   "pencere": "son 2 çeyrek",
+   "min_orneklem": 5,
+   "sorgu_notu": "Medyan 16 ay ve üst çeyrek ≤ 6 ay iddiası doğrulanmadı (Aleph birincil kaynakta görülemedi); yalnız trend, karar kuralı değil.",
+   "tanim_etiketi": "kural",
+   "ref": "b2b §5",
+   "kullanildigi": [
+    "K8.B.payback",
+    "pazartesi.B"
+   ]
+  },
+  {
+   "id": "burn_multiple",
+   "ad": "Burn multiple",
+   "tanim": "Net nakit yakımının net yeni ARR'ye oranı",
+   "formul": "net burn / net new ARR, çeyrek",
+   "birim": "oran",
+   "dal": [
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "muhasebe",
+     "sorgu": "nakit akışı ve ARR değişimi",
+     "manuel": "diger__nakit__*.csv"
+    }
+   },
+   "pencere": "çeyrek",
+   "min_orneklem": null,
+   "sorgu_notu": "2025 medyanı (yaklaşık 1,8x) birincil kaynakta bulunamadı, doğrulanmadı; < 1 çok iyi, > 2 alarm kuralı ikincil (Craft Ventures). Yalnız uyarı satırı.",
+   "tanim_etiketi": "kural",
+   "ref": "b2b §5",
+   "kullanildigi": [
+    "K8.B.burn",
+    "pazartesi.B"
+   ]
+  },
+  {
+   "id": "ai_brut_marj",
+   "ad": "AI brüt marjı",
+   "tanim": "AI özelliklerinden gelen gelirin model ve altyapı maliyeti sonrası payı",
+   "formul": "(AI geliri - LLM ve altyapı maliyeti) / AI geliri",
+   "birim": "oran",
+   "dal": [
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "faturalama",
+     "sorgu": "credit_consumed geliri ve maliyet alanı",
+     "manuel": "stripe__usage__*.csv"
+    },
+    "yedek": {
+     "ad": "langfuse",
+     "sorgu": "model maliyet izi",
+     "manuel": "langfuse__cost__*.csv"
+    }
+   },
+   "pencere": "4 hafta",
+   "min_orneklem": null,
+   "sorgu_notu": "AI builder'larda brüt marj 2025 %45 (ICONIQ, doğrulandı). %50 altında usage katmanı kuralı Bölüm 16.5.",
+   "tanim_etiketi": "kural",
+   "ref": "b2b §3, Bölüm 11.3",
+   "kullanildigi": [
+    "K8.B.marj"
+   ]
+  },
+  {
+   "id": "cwv_p75",
+   "ad": "Core Web Vitals P75",
+   "tanim": "LCP, INP, CLS değerlerinin 75. yüzdeliği, mobil ve masaüstü ayrı",
+   "formul": "p75(LCP), p75(INP), p75(CLS)",
+   "birim": "s, ms, oran",
+   "dal": [
+    "B",
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "crux",
+     "sorgu": "CrUX ya da Search Console Core Web Vitals",
+     "manuel": "gsc__cwv__*.csv"
+    }
+   },
+   "pencere": "28 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "İyi eşikleri LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 (doğrulandı, web.dev).",
+   "tanim_etiketi": "kural",
+   "ref": "aud §2",
+   "kullanildigi": [
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "kurulum",
+   "ad": "Kurulum",
+   "tanim": "Dizin ya da kanaldan yeni kurulum veya bağlantı ekleme",
+   "formul": "count(connection_added)",
+   "birim": "adet",
+   "dal": [
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "sunucu_log",
+     "sorgu": "connection_added event'i",
+     "manuel": "langfuse__connections__*.csv"
+    },
+    "yedek": {
+     "ad": "claude_plugin_usage",
+     "sorgu": "Usage sekmesi kurulum",
+     "manuel": "claude-usage__installs__*.png"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "Claude plugin Usage sekmesi: kurulum, sürüm, çalıştırma, hata oranı (doğrulandı, plugin submit).",
+   "tanim_etiketi": "kural",
+   "ref": "tool Etki 7",
+   "kullanildigi": [
+    "pazartesi.T"
+   ]
+  },
+  {
+   "id": "haftalik_aktif_baglanti",
+   "ad": "Haftalık aktif bağlantı",
+   "tanim": "Son 7 günde en az 1 başarılı tool çağrısı yapan benzersiz bağlantı",
+   "formul": "count(distinct connection) where tool_call basari = true, 7 gün",
+   "birim": "adet",
+   "dal": [
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "sunucu_log",
+     "sorgu": "Langfuse ya da sunucu log'u, tool_call event'i",
+     "manuel": "F9/raw/{week}/langfuse__tool-calls__*.csv"
+    },
+    "yedek": {
+     "ad": "claude_plugin_usage",
+     "sorgu": "Usage sekmesi",
+     "manuel": "ekran görüntüsü"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": null,
+   "sorgu_notu": "Tanım sentez; eşik ve min_orneklem ilk üründe kalibre edilir (Bölüm 17.5).",
+   "tanim_etiketi": "sentez",
+   "ref": "tool Etki 7, Bölüm 17.5",
+   "kullanildigi": [
+    "K7.T.baglanti",
+    "pazartesi.T",
+    "K1B.kaynak"
+   ]
+  },
+  {
+   "id": "kullanici_basi_cagri",
+   "ad": "Kullanıcı başı tool çağrısı",
+   "tanim": "Aktif bağlantı başına haftalık başarılı tool çağrısı",
+   "formul": "count(tool_call basari = true) / haftalik_aktif_baglanti",
+   "birim": "adet",
+   "dal": [
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "sunucu_log",
+     "sorgu": "tool_call",
+     "manuel": "langfuse__tool-calls__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": 10,
+   "sorgu_notu": "Hatalı çağrılar paydan çıkarılır; geliştirici ve test oturumları hariç tutulur (sentez). min_orneklem sentez, ilk üründe kalibre edilir.",
+   "tanim_etiketi": "kural",
+   "ref": "tool Etki 7",
+   "kullanildigi": [
+    "pazartesi.T"
+   ]
+  },
+  {
+   "id": "tool_hata_orani",
+   "ad": "Tool hata oranı",
+   "tanim": "Tool çağrılarının hatayla biten payı, tool başına",
+   "formul": "count(tool_error) / count(tool_call), tool başına",
+   "birim": "oran",
+   "dal": [
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "sunucu_log",
+     "sorgu": "tool_call ve tool_error, tool adı kırılımı",
+     "manuel": "langfuse__tool-errors__*.csv"
+    },
+    "yedek": {
+     "ad": "claude_plugin_usage",
+     "sorgu": "Usage sekmesi hata oranı",
+     "manuel": "ekran görüntüsü"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": 50,
+   "sorgu_notu": "min_orneklem sentez, kalibre edilecek. Verified incelemede reviewer her tool'u test eder (doğrulandı).",
+   "tanim_etiketi": "kural",
+   "ref": "tool Etki 7, Bölüm 11.8",
+   "kullanildigi": [
+    "K5.T.hata",
+    "pazartesi.T"
+   ]
+  },
+  {
+   "id": "ilk_konusma_basarili_cagri",
+   "ad": "İlk konuşmada başarılı tool çağrısı oranı",
+   "tanim": "Bağlantıdan sonraki ilk konuşmada en az 1 başarılı tool_call olan oturum payı",
+   "formul": "oturum(ilk konuşmada basari = true) / test oturumu",
+   "birim": "oran",
+   "dal": [
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "langfuse",
+     "sorgu": "oturum izi, ilk konuşma",
+     "manuel": "F4/prototip-testi.md"
+    }
+   },
+   "pencere": "tek test turu; canlıda 7 gün",
+   "min_orneklem": 5,
+   "sorgu_notu": "T aha tanımı (Bölüm 1.3, 10.4). min_orneklem sentez.",
+   "tanim_etiketi": "kural",
+   "ref": "Bölüm 10.4",
+   "kullanildigi": [
+    "K4.T.ilk_cagri"
+   ]
+  },
+  {
+   "id": "harici_checkout_donusumu",
+   "ad": "Harici checkout dönüşümü",
+   "tanim": "Dizin dışı ödeme sayfasına gelenlerin satın alma payı",
+   "formul": "purchase / checkout_view, web",
+   "birim": "oran",
+   "dal": [
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "web_analitik",
+     "sorgu": "purchase event'i ve checkout görüntüleme",
+     "manuel": "posthog__checkout__*.csv"
+    },
+    "yedek": {
+     "ad": "stripe",
+     "sorgu": "checkout session tamamlanma",
+     "manuel": "stripe__checkout__*.csv"
+    }
+   },
+   "pencere": "7 gün",
+   "min_orneklem": 30,
+   "sorgu_notu": "ChatGPT ve Claude dizinlerinde dijital satış yok; gelir dizin dışında (doğrulandı, OpenAI submission guidelines).",
+   "tanim_etiketi": "kural",
+   "ref": "tool Etki 7, §4",
+   "kullanildigi": [
+    "K8.T.checkout",
+    "pazartesi.T"
+   ]
+  },
+  {
+   "id": "action_marji",
+   "ad": "Action başı marj",
+   "tanim": "Faturalanan çağrı başına gelir eksi model ve altyapı maliyeti",
+   "formul": "(usage geliri - LLM ve altyapı maliyeti) / faturalanan çağrı",
+   "birim": "USD",
+   "dal": [
+    "T"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "stripe",
+     "sorgu": "meter event geliri",
+     "manuel": "stripe__meter__*.csv"
+    },
+    "yedek": {
+     "ad": "langfuse",
+     "sorgu": "çağrı başı maliyet",
+     "manuel": "langfuse__cost__*.csv"
+    }
+   },
+   "pencere": "4 hafta",
+   "min_orneklem": 500,
+   "sorgu_notu": "min_orneklem sentez, kalibre edilecek.",
+   "tanim_etiketi": "kural",
+   "ref": "tool §4, b2b dal profili",
+   "kullanildigi": [
+    "K8.T.marj"
+   ]
+  },
+  {
+   "id": "dizin_basvuru",
+   "ad": "Dizin başvurusu",
+   "tanim": "Başvurusu yapılmış dizin ya da kanal sayısı",
+   "formul": "count(kanal) where basvuru_tarihi dolu",
+   "birim": "adet",
+   "dal": [
+    "T",
+    "B"
+   ],
+   "kaynak": {
+    "birincil": {
+     "ad": "listeleme_paketi",
+     "sorgu": "F6/listeleme-paketi.md başvuru tablosu",
+     "manuel": null
+    }
+   },
+   "pencere": "F5 başından bugüne",
+   "min_orneklem": null,
+   "sorgu_notu": "Claude dizininde organizasyon başına 24 saatte en çok 10 gönderim, taslak ve geri çekilenler dahil (doğrulandı). Slack inceleme süresi 2-3 ay vendor beyanı, doğrulanmadı.",
+   "tanim_etiketi": "kural",
+   "ref": "tool §1, Bölüm 12.3",
+   "kullanildigi": [
+    "K7.T.basvuru"
+   ]
+  }
+ ],
+ "pazartesi": {
+  "C": [
+   "impressions",
+   "reach",
+   "magaza_tiklama",
+   "indirme",
+   "kayit",
+   "trial",
+   "satin_alma",
+   "gelir",
+   "retention_d1",
+   "retention_d7",
+   "retention_d30",
+   "rpd",
+   "first_action_orani",
+   "paylasim_orani"
+  ],
+  "B": [
+   "ziyaretci_kayit",
+   "aktivasyon_orani",
+   "pql_sayisi",
+   "free_to_paid_6ay",
+   "mrr",
+   "nrr",
+   "grr",
+   "cac_payback_ay",
+   "burn_multiple"
+  ],
+  "T": [
+   "kurulum",
+   "haftalik_aktif_baglanti",
+   "kullanici_basi_cagri",
+   "tool_hata_orani",
+   "harici_checkout_donusumu"
+  ],
+  "ortak_haftalik": [
+   "gsc_branded_tiklama",
+   "yorum_tema_payi",
+   "kaynak_farki"
+  ],
+  "ortak_aylik": [
+   "ai_sov_aylik",
+   "puan_karti_skoru"
+  ],
+  "H": "hybrid=true ise iki blok: bireysel huni C listesi (mobilse), organizasyon hunisi B listesi"
+ }
+}

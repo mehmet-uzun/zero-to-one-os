@@ -1,0 +1,64 @@
+{
+  "name": "Form submission to notification",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {"path": "form-submit", "httpMethod": "POST", "responseMode": "responseNode"}
+    },
+    {
+      "name": "Has Required Fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [460, 300],
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2},
+          "conditions": [
+            {"id": "email", "leftValue": "={{ $json.body.email }}", "rightValue": "", "operator": {"type": "string", "operation": "notEmpty", "singleValue": true}},
+            {"id": "name", "leftValue": "={{ $json.body.name }}", "rightValue": "", "operator": {"type": "string", "operation": "notEmpty", "singleValue": true}}
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "name": "Map Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [680, 200],
+      "parameters": {
+        "assignments": {"assignments": [
+          {"id": "a1", "name": "user_email", "value": "={{ $json.body.email }}", "type": "string"},
+          {"id": "a2", "name": "user_name", "value": "={{ $json.body.name }}", "type": "string"},
+          {"id": "a3", "name": "received_at", "value": "={{ $now.toISO() }}", "type": "string"}
+        ]}
+      }
+    },
+    {
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 200],
+      "parameters": {"respondWith": "json", "responseBody": "={{ {status: 'success'} }}", "options": {"responseCode": 200}}
+    },
+    {
+      "name": "Respond Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [680, 420],
+      "parameters": {"respondWith": "json", "responseBody": "={{ {status: 'error', message: 'missing email or name'} }}", "options": {"responseCode": 400}}
+    }
+  ],
+  "connections": {
+    "Webhook": {"main": [[{"node": "Has Required Fields", "type": "main", "index": 0}]]},
+    "Has Required Fields": {"main": [
+      [{"node": "Map Fields", "type": "main", "index": 0}],
+      [{"node": "Respond Bad Request", "type": "main", "index": 0}]
+    ]},
+    "Map Fields": {"main": [[{"node": "Respond OK", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"}
+}

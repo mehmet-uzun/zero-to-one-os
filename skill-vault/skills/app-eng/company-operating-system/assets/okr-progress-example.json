@@ -1,0 +1,63 @@
+{
+  "period_start": "2026-01-01",
+  "period_end": "2026-03-31",
+  "as_of": "2026-02-15",
+  "objectives": [
+    {
+      "id": "C1",
+      "level": "company",
+      "owner": "CEO",
+      "parent": null,
+      "key_results": [
+        {
+          "name": "Paying customers",
+          "type": "numeric",
+          "baseline": 0,
+          "target": 50,
+          "current": 20
+        },
+        {
+          "name": "Net revenue retention",
+          "type": "numeric",
+          "baseline": 95,
+          "target": 110,
+          "current": 104
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "level": "team",
+      "owner": "Sales lead",
+      "parent": "C1",
+      "key_results": [
+        {
+          "name": "New logos",
+          "type": "numeric",
+          "baseline": 0,
+          "target": 15,
+          "current": 3
+        },
+        {
+          "name": "Pricing page shipped",
+          "type": "boolean",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "level": "team",
+      "owner": "Engineering lead",
+      "parent": "C2",
+      "key_results": [
+        {
+          "name": "API milestones",
+          "type": "milestone",
+          "milestones_hit": 2,
+          "milestones_total": 4
+        }
+      ]
+    }
+  ]
+}

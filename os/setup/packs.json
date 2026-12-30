@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "description": "Installable packs covering all 14 core business workloads. Each pack = curated plugin skills (primary) + vault starter skills; companions in companions.json are pulled automatically within budget. Everything else stays in the vault at 0 startup tokens until `z2o_setup.py need`.",
+  "core": {
+    "label": "Core (always on)",
+    "plugin_skills": [
+      "z2o-router/which-skill",
+      "z2o-os/zero-to-one-os",
+      "z2o-os/z2o-setup"
+    ],
+    "vault_skills": []
+  },
+  "packs": {
+    "founder-discovery": {
+      "label": "Idea validation and discovery (F0-F2)",
+      "plugin_skills": [
+        "z2o-startup-founder/startup-0to1-blueprint",
+        "z2o-startup-founder/product-discovery-prd"
+      ],
+      "vault_skills": [
+        "customer-discovery",
+        "plan-grilling",
+        "pricing-strategy",
+        "competitive-intel"
+      ],
+      "pillars": [
+        "startup-founder"
+      ]
+    },
+    "strategy-board": {
+      "label": "Strategy, board and compliance",
+      "plugin_skills": [
+        "z2o-startup-founder/csuite-board-advisor",
+        "z2o-startup-founder/legal-privacy-compliance"
+      ],
+      "vault_skills": [
+        "goal-setting-okr",
+        "board-investor-pack",
+        "company-operating-system",
+        "privacy-compliance",
+        "contract-review"
+      ],
+      "pillars": [
+        "startup-founder"
+      ]
+    },
+    "ops-rhythm": {
+      "label": "Founder operating rhythm and gates",
+      "plugin_skills": [
+        "z2o-os/founder-operating-rhythm",
+        "z2o-os/gate-and-integrity-auditor"
+      ],
+      "vault_skills": [
+        "kpi-scorecard",
+        "session-handoff"
+      ],
+      "pillars": [
+        "startup-founder"
+      ]
+    },
+    "product-build": {
+      "label": "Build and ship code (F4-F5)",
+      "plugin_skills": [
+        "z2o-app-eng/test-driven-development",
+        "z2o-app-eng/systematic-debugging",
+        "z2o-app-eng/verification-before-completion"
+      ],
+      "vault_skills": [
+        "acceptance-gates",
+        "safe-refactor"
+      ],
+      "pillars": [
+        "app-eng"
+      ]
+    },
+    "ui-design": {
+      "label": "UI, UX and design systems",
+      "plugin_skills": [
+        "z2o-ui-studio/frontend-design",
+        "z2o-ui-studio/shadcn-ui",
+        "z2o-ui-studio/web-design-guidelines"
+      ],
+      "vault_skills": [
+        "f4-product-ux",
+        "ui-design-system",
+        "ui-ux-pro-max",
+        "banner-social-graphics"
+      ],
+      "pillars": [
+        "ui-studio"
+      ]
+    },
+    "ai-agents": {
+      "label": "AI agents, LLM apps and MCP",
+      "plugin_skills": [
+        "z2o-app-eng/mcp-and-skill-builder",
+        "z2o-app-eng/dispatching-parallel-agents"
+      ],
+      "vault_skills": [
+        "agent-spec-design",
+        "llm-eval-gatekeeper",
+        "rag-pipeline"
+      ],
+      "pillars": [
+        "app-eng"
+      ]
+    },
+    "mobile": {
+      "label": "Mobile apps, UI and App Store ASO",
+      "plugin_skills": [
+        "z2o-app-eng/mobile-app-studio"
+      ],
+      "vault_skills": [
+        "aso-metadata-pack",
+        "aso-keyword-researcher",
+        "mobile-app-ui"
+      ],
+      "pillars": [
+        "app-eng",
+        "outreach-growth"
+      ]
+    },
+    "security": {
+      "label": "Security review, hardening and KVKK/GDPR",
+      "plugin_skills": [
+        "z2o-security/differential-review",
+        "z2o-security/sharp-edges-and-defaults",
+        "z2o-security/supply-chain-risk-auditor"
+      ],
+      "vault_skills": [
+        "security-review",
+        "threat-model"
+      ],
+      "pillars": [
+        "security-intel"
+      ]
+    },
+    "devops": {
+      "label": "Infra, CI/CD and backend services",
+      "plugin_skills": [
+        "z2o-media-ops/devops-cloud-supabase",
+        "z2o-media-ops/github-repo-ops"
+      ],
+      "vault_skills": [
+        "docker-development",
+        "ci-cd-pipeline-builder"
+      ],
+      "pillars": [
+        "devops-cloud"
+      ]
+    },
+    "growth": {
+      "label": "Launch, CRO, SEO and AI-GEO growth (F6-F8)",
+      "plugin_skills": [
+        "z2o-outreach-growth/cro-pricing-launch",
+        "z2o-outreach-growth/seo-and-ai-geo"
+      ],
+      "vault_skills": [
+        "launch-strategy",
+        "copywriting",
+        "landing-page-generator",
+        "seo-seo",
+        "seo-geo"
+      ],
+      "pillars": [
+        "outreach-growth"
+      ]
+    },
+    "paid-ads": {
+      "label": "Meta, Google, TikTok & LinkedIn paid ads, creatives and ROAS tracking",
+      "plugin_skills": [
+        "z2o-outreach-growth/paid-media-creative"
+      ],
+      "vault_skills": [
+        "paid-ads",
+        "paid-media-ops",
+        "ad-audit-worker"
+      ],
+      "pillars": [
+        "outreach-growth"
+      ]
+    },
+    "sales": {
+      "label": "B2B outreach and closing (drafts only)",
+      "plugin_skills": [
+        "z2o-outreach-growth/b2b-outreach-pipeline",
+        "z2o-outreach-growth/sales-closing-meddpicc"
+      ],
+      "vault_skills": [
+        "cold-outreach",
+        "prospect-researcher",
+        "proposal-writer",
+        "discovery-call-guide"
+      ],
+      "pillars": [
+        "outreach-growth"
+      ]
+    },
+    "social-publishing": {
+      "label": "Instagram, LinkedIn and multi-platform organic social pipeline (drafts only)",
+      "plugin_skills": [],
+      "vault_skills": [
+        "instagram-playbook",
+        "social-content-system",
+        "social-post-writing",
+        "banner-social-graphics",
+        "writing-voice-profile",
+        "ai-writing-pattern-editor",
+        "linkedin-carousel"
+      ],
+      "pillars": [
+        "outreach-growth",
+        "ui-studio"
+      ]
+    },
+    "agency-delivery": {
+      "label": "Client SOW, WBS effort estimation, proposals and delivery QA",
+      "plugin_skills": [
+        "z2o-outreach-growth/sales-closing-meddpicc"
+      ],
+      "vault_skills": [
+        "effort-scope-estimation",
+        "customer-delivery-docs",
+        "contract-and-proposal-writer",
+        "proposal-writer",
+        "mu-artifact-qa"
+      ],
+      "pillars": [
+        "startup-founder",
+        "outreach-growth"
+      ]
+    },
+    "office-docs": {
+      "label": "Executive decks (PPTX/HTML), financial models (XLSX), contracts (DOCX) and PDFs",
+      "plugin_skills": [],
+      "vault_skills": [
+        "docx-documents",
+        "xlsx-spreadsheets",
+        "pptx-presentations",
+        "pdf-toolkit",
+        "html-slides"
+      ],
+      "pillars": [
+        "app-eng",
+        "ui-studio"
+      ]
+    },
+    "media": {
+      "label": "Reels, video production, captions and audio mixing",
+      "plugin_skills": [
+        "z2o-media-ops/reels-tr-studio",
+        "z2o-media-ops/hyperframes",
+        "z2o-media-ops/video-use"
+      ],
+      "vault_skills": [
+        "video-preproduction",
+        "video-captions-overlays",
+        "audio-speech-mixing"
+      ],
+      "pillars": [
+        "media-video",
+        "outreach-growth"
+      ]
+    },
+    "game": {
+      "label": "Browser and 3D games",
+      "plugin_skills": [
+        "z2o-game-3d/threejs-world-studio",
+        "z2o-game-3d/web-game-architect"
+      ],
+      "vault_skills": [
+        "game-design-system",
+        "threejs-gameplay-systems",
+        "threejs-game-director"
+      ],
+      "pillars": [
+        "game-3d"
+      ]
+    },
+    "payments": {
+      "label": "Payments, subscriptions and SaaS unit economics",
+      "plugin_skills": [],
+      "vault_skills": [
+        "stripe-integration-expert",
+        "payments-integration",
+        "saas-unit-economics",
+        "pricing-and-offers",
+        "supabase"
+      ],
+      "pillars": [
+        "app-eng",
+        "startup-founder"
+      ]
+    },
+    "vision-edge-kiosk": {
+      "label": "Multimodal computer vision, pose/action perception & edge AI kiosks",
+      "plugin_skills": [],
+      "vault_skills": [
+        "edge-vision-perception",
+        "computer-vision-pipeline",
+        "senior-computer-vision"
+      ],
+      "pillars": [
+        "app-eng"
+      ]
+    },
+    "edtech-learning": {
+      "label": "EdTech pedagogy, curriculum mapping, COPPA/GDPR-K & school pilots",
+      "plugin_skills": [],
+      "vault_skills": [
+        "edtech-curriculum-compliance",
+        "learning-session-formats",
+        "tutoring-workspace",
+        "privacy-compliance"
+      ],
+      "pillars": [
+        "startup-founder"
+      ]
+    },
+    "rnd-grants": {
+      "label": "R&D grants, Technopark / Siparis Ar-Ge / TUBITAK / Horizon work packages",
+      "plugin_skills": [],
+      "vault_skills": [
+        "rnd-grant-workpackages",
+        "effort-scope-estimation",
+        "scientific-writing",
+        "experiment-study-design"
+      ],
+      "pillars": [
+        "startup-founder"
+      ]
+    },
+    "vertical-commerce": {
+      "label": "AI guided-selling assistants, diagnostic quizzes & vertical retail/QSR SaaS",
+      "plugin_skills": [],
+      "vault_skills": [
+        "guided-selling-vertical-saas",
+        "saas-unit-economics",
+        "pricing-and-offers",
+        "lifecycle-messaging"
+      ],
+      "pillars": [
+        "startup-founder",
+        "outreach-growth"
+      ]
+    },
+    "hardware-procurement": {
+      "label": "Hardware/camera BOM landed cost, supplier RFQ & two-layer quote isolation",
+      "plugin_skills": [],
+      "vault_skills": [
+        "hardware-bom-sourcing",
+        "vendor-risk-review",
+        "rfp-response",
+        "commercial-terms-governance"
+      ],
+      "pillars": [
+        "startup-founder"
+      ]
+    },
+    "consumer-retention": {
+      "label": "Consumer mobile habit loops, RevenueCat/Superwall paywalls & regional billing",
+      "plugin_skills": [],
+      "vault_skills": [
+        "subscription-habit-paywall",
+        "payments-integration",
+        "aso-metadata-pack",
+        "churn-prevention"
+      ],
+      "pillars": [
+        "outreach-growth",
+        "app-eng"
+      ]
+    }
+  }
+}

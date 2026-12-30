@@ -1,0 +1,7 @@
+{
+  "name": "z2o-game-3d",
+  "description": "Three.js 3D dunyalar, tarayici oyun mimarisi ve Unity 2D/3D/URP oyun gelistirme koprusu.",
+  "author": {
+    "name": "zero-to-one-os"
+  }
+}

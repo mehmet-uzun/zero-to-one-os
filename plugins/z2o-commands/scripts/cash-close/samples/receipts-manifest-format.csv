@@ -1,0 +1,4 @@
+source,date,vendor,doc_type,number,description,amount,currency,category
+inbox/scan_0412.pdf,2026-09-14,Acme Hosting,Invoice,INV-1042,Monthly hosting,129.00,USD,software
+inbox/IMG_2207.jpg,2026-09-03,Acme Office Supply,Receipt,,Printer paper,42.50,USD,office
+inbox/invoice(1).pdf,,Acme Legal,Invoice,L-77,Contract review,900.00,USD,professional-services

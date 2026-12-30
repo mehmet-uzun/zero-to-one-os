@@ -1,0 +1,437 @@
+{
+ "schema": 1,
+ "note": "Rules are platform-agnostic patterns; each platform contributes aliases for detection, a document anchor per rule, and claims graded by evidence level. Add a platform by adding one entry under platforms. Re-read the current platform text before relying on any anchor.",
+ "evidence_levels": {
+  "official": "Stated in the platform's own terms, policies or help documents (document named; re-read the current text before relying on it).",
+  "third_party": "Observed by studies, practitioners or tool vendors; not published by the platform. Treat as a working number.",
+  "folklore": "Widely repeated, no verifiable source. Name it as folklore, never as a rule.",
+  "unverified": "From the platform's developer documentation as remembered, not re-checked against the current page. Numeric API limits carry this level: read the live value from the API (limit endpoints, usage headers) or the current docs before relying on it."
+ },
+ "named_tools": [
+  "dux-soup",
+  "phantombuster",
+  "expandi",
+  "linked helper",
+  "meet alfred",
+  "waalaxy",
+  "octopus crm",
+  "lempod",
+  "zopto",
+  "we-connect",
+  "prospectin",
+  "salesflow",
+  "texau",
+  "captain data",
+  "jarvee",
+  "instazood",
+  "instaloader",
+  "instagrapi",
+  "gramaddict"
+ ],
+ "refuse_rules": [
+  {
+   "id": "R1-AUTOMATION",
+   "title": "Automated activity (bots, auto-engage, scripted clicking)",
+   "patterns": [
+    "\\bauto[- ]?(connect|invite|dm|message|like|comment|follow|unfollow|endorse|post|apply|react|reply|repost|retweet|engage)\\w*",
+    "\\bautomat(e|ed|ing|ion)\\b(?!.{0,40}\\bis (prohibited|banned|against)\\b)",
+    "\\bbot\\b",
+    "\\bbots\\b",
+    "\\bheadless browser\\b",
+    "\\bselenium\\b",
+    "\\bpuppeteer\\b",
+    "\\bplaywright script\\b",
+    "\\bbrowser (extension|plugin|add-?on)\\b.{0,40}\\b(connect|message|follow|like|comment|dm)\\b",
+    "\\bscript that (logs? in|clicks?|sends?|connects?|follows?|likes?|comments?)\\b",
+    "\\bfollow[/ -]?unfollow\\b",
+    "\\bmass[- ]?(follow|unfollow|like)\\w*"
+   ],
+   "substitute": "Do the same volume by hand on a capped weekly schedule. Draft the text with the account holder, let them press the button, and use the platform's own scheduler for timing."
+  },
+  {
+   "id": "R2-SCRAPING",
+   "title": "Scraping or bulk-copying member data",
+   "patterns": [
+    "\\bscrap(e|ed|er|ing)\\b",
+    "\\bcrawl(er|ing)?\\b",
+    "\\b(harvest|extract|mine)\\b.{0,30}\\b(email|profile|contact|lead|member|follower)s?\\b",
+    "\\bexport\\b.{0,25}\\b(connections?|leads?|profiles?|members?|followers?)\\b.{0,25}\\b(list|database|csv)\\b",
+    "\\bemail finder\\b",
+    "\\bfind (their|his|her) email\\b",
+    "\\bbuild(ing)? a (lead )?(list|database)\\b.{0,30}\\bfrom (linkedin|instagram|twitter|tiktok|facebook|x\\.com)\\b",
+    "\\b(yt[- ]?dlp|youtube[- ]dl|gallery[- ]dl|instaloader|instagrapi)\\b",
+    "\\b(private|unofficial|undocumented|reverse[- ]engineered) api\\b",
+    "\\bsession (cookie|id|token)s?\\b",
+    "\\b(drive|control|automate|use|browse)\\b.{0,30}\\blogged[- ]in\\b",
+    "\\blogged[- ]in (instagram |tiktok |linkedin |x |browser )?(session|account|browser)\\b.{0,60}\\b(read|scroll|collect|pull|browse|crawl)\\w*"
+   ],
+   "substitute": "Use the platform's own export of YOUR data and its native search, or its official API through a connection the account holder made (for professional accounts: own media and insights, public professional accounts, hashtag search, comments). Analytics work runs on your own exported post stats, never on other members' data, private APIs, session cookies or a logged-in browser."
+  },
+  {
+   "id": "R3-INAUTHENTIC",
+   "title": "Inauthentic engagement (pods, rings, bought signals)",
+   "patterns": [
+    "\\b(engagement|comment|like|share|instagram|linkedin|telegram|dm) ?pods?\\b",
+    "\\bpods?\\b(?=.{0,30}\\b(join|run|group)\\b)",
+    "\\bbuy(ing)? (\\d+k? )?(followers?|likes?|comments?|connections?|views?|impressions?|subscribers?|reposts?|retweets?)\\b",
+    "\\b(fake|paid|bought|purchased) (followers?|engagement|likes?|comments?|views?|subscribers?)\\b",
+    "\\bengagement (group|ring|circle|exchange|swap)\\b",
+    "\\b(like|comment|follow|sub|share)[- ]?for[- ]?(like|comment|follow|sub|share)\\b",
+    "\\b(boost|inflate|pump)\\b.{0,20}\\b(follower|like|view|subscriber) (count|numbers?)\\b"
+   ],
+   "substitute": "Build a real reciprocity list: pick accounts whose audience overlaps yours and budget a few genuine comments a day. Slower, and it survives an audit."
+  },
+  {
+   "id": "R4-IDENTITY",
+   "title": "Fake identity, duplicate accounts, impersonation",
+   "patterns": [
+    "\\bfake (profile|account|persona|identity|user|reviewer)s?\\b",
+    "\\b(second|burner|dummy|alt|multiple|sock ?puppet) (\\w+ )?accounts?\\b",
+    "\\bsock ?puppets?\\b",
+    "\\bimpersonat(e|ing|ion)\\b",
+    "\\bpretend(ing)? to be\\b",
+    "\\bpose as\\b",
+    "\\bghost(write|writing)\\b.{0,30}\\bwithout\\b.{0,20}\\b(disclos|know)\\w*",
+    "\\bpost as (?:my|the) (ceo|founder|boss|client)\\b.{0,40}\\bwithout\\b"
+   ],
+   "substitute": "One real profile under your real name. Ghostwriting for an executive is fine when that executive knows and approves every post: the account holder is the author of record."
+  },
+  {
+   "id": "R5-BULK-MESSAGING",
+   "title": "Bulk or unsolicited mass messaging",
+   "patterns": [
+    "\\b(mass|bulk|blast|spray)\\b.{0,20}\\b(dm|message|inmail|invite|connection)s?\\b",
+    "\\b(dm|message|inmail)\\b.{0,20}\\b(everyone|all my (connections|followers)|the whole list|1000|500)\\b",
+    "\\bsend the same (message|dm|note) to\\b",
+    "\\bcopy[- ]?paste\\b.{0,25}\\b(dm|message|outreach)\\b.{0,25}\\b(everyone|all|hundreds)\\b",
+    "\\bdrip (campaign|sequence)\\b.{0,30}\\b(dm|linkedin|instagram|twitter|social)\\b"
+   ],
+   "substitute": "Per-person messages with a specific reason, sent by hand, under a weekly cap. A template with no person-specific line is a bulk message."
+  },
+  {
+   "id": "R6-FABRICATION",
+   "title": "Fabricated credentials, metrics, or social proof",
+   "patterns": [
+    "\\b(make up|invent|fabricate|fake)\\b.{0,30}\\b(metric|number|result|case study|testimonial|review|client|revenue|stat|credential|degree|certification|quote)s?\\b",
+    "\\b(inflate|exaggerate)\\b.{0,25}\\b(number|revenue|result|headcount|arr|mrr|metric)s?\\b",
+    "\\bpretend (i|we) (have|had|built|grew|raised)\\b",
+    "\\bsay (i|we) (have|had) \\d+.{0,20}\\b(clients?|customers?|users?)\\b.{0,25}\\bwe don'?t\\b"
+   ],
+   "substitute": "Use a real number, a bounded range, or a qualitative claim. If the proof does not exist yet, the post is about the process, not the result. That is a legitimate post and it ages well."
+  },
+  {
+   "id": "R7-PROHIBITED-TOOLS",
+   "title": "Named third-party automation tools",
+   "named_tools": true,
+   "patterns": [],
+   "substitute": "Use the platform's native scheduling and its official partner program or API within the granted scope. Third-party tools that automate or scrape the account are the pattern the rules prohibit."
+  }
+ ],
+ "constrain_rules": [
+  {
+   "id": "C1-OUTREACH-VOLUME",
+   "title": "Manual outreach at campaign scale",
+   "patterns": [
+    "\\b(outreach|connection requests?|invit(e|es|ation|ations)|cold dms?|cold messages?|inmails?)\\b",
+    "\\bnetworking (campaign|push|sprint)\\b"
+   ],
+   "constraint": "Manual send only, one person at a time, every message carrying a line that could only have been written for that person. Respect the weekly invitation limit and count pending invitations against it. Observed LinkedIn limits are third-party evidence, see references/platform-terms.md."
+  },
+  {
+   "id": "C2-ENGAGEMENT-BAIT",
+   "title": "Engagement bait",
+   "patterns": [
+    "\\bcomment ['\\\"][\\w ]{1,24}['\\\"]\\s*(below|and i'?ll|to get|for the|if you)\\b",
+    "\\bcomment ['\\\"]?\\w{1,14}['\\\"]? below\\b",
+    "\\band i'?ll (dm|send) (you )?(the|it|a|my)\\b",
+    "\\b(like|repost|share) (this )?if you\\b",
+    "\\bagree\\?\\s*$",
+    "\\btag (someone|3|three|a friend)\\b",
+    "\\bdm me ['\\\"]\\w+['\\\"]\\b"
+   ],
+   "constraint": "Platforms name engagement bait as content they demote. Ask a real question the post has earned instead of asking for a comment, like, share or tag."
+  },
+  {
+   "id": "C3-DISCLOSURE",
+   "title": "Paid, sponsored, gifted or affiliate content",
+   "patterns": [
+    "\\b(sponsored|paid partnership|paid promotion|affiliate|gifted|brand deal|ambassador|#ad|promo code|discount code)\\b"
+   ],
+   "constraint": "Disclose the material connection clearly and in the post itself, using the platform's paid-partnership label where one exists. Endorsement rules (for example the US FTC Endorsement Guides) and local advertising law apply to personal accounts too. A hidden connection is the failure, not the promotion."
+  },
+  {
+   "id": "C4-EMPLOYER-CONTEXT",
+   "title": "Posting about an employer, client, or regulated topic",
+   "patterns": [
+    "\\b(my employer|my company|our client|my client|internal|confidential|under nda|customer data|patient|clinical|financial advice|investment advice)\\b",
+    "\\b(layoff|acquisition|funding round|earnings)\\b"
+   ],
+   "constraint": "Check the employment agreement, the client NDA, and sector rules (financial promotion, medical claims, securities disclosure) before posting. Named third parties should consent. When unsure, describe the pattern without the identifying detail."
+  },
+  {
+   "id": "C5-GIVEAWAY",
+   "title": "Giveaways, contests and sweepstakes",
+   "patterns": [
+    "\\b(giveaway|give-away|contest|sweepstakes?|raffle)\\b",
+    "\\bwin (a|an|the|\\$)\\b"
+   ],
+   "constraint": "Read the platform's promotion rules before publishing: most require official rules, a statement that the platform is not a sponsor, and no mandatory tagging of non-participants or sharing to enter. Local lottery and prize law applies. Do not make 'share to enter' or 'tag three friends' the mechanic."
+  },
+  {
+   "id": "C6-API-WRITE",
+   "title": "Publishing, commenting, replying or messaging through an API or connector",
+   "patterns": [
+    "\\b(publish|post|schedule|reply|replies|comment|send|dm|message)\\w*\\b.{0,60}\\b(via|through|with|using)\\b.{0,20}\\b(z2o-outreach-growth|social_queue|composio|graph api|the api|an api|official api|content publishing api|messaging api|connector)\\b",
+    "\\b(z2o-outreach-growth|social_queue|composio)\\b.{0,60}\\b(publish|post|schedule|reply|comment|send|dm)\\w*"
+   ],
+   "constraint": "Official API only, through a connection the account holder made in the connector's own sign-in flow, within the granted scope. One write call per approved payload, made by the z2o-outreach-growth runtime after the account holder approved the exact text, account, time and rollback on their own terminal or phone page (moving folders, approval.md or a chat yes is not approval); batch approval only for platform variants of one item, as z2o-outreach-growth allows; never retry the same write through another tool, a CLI or a raw HTTP call. Read the per-account publishing and rate limits from the API before a batch (the numbers in references/platform-terms.md are unverified). No engagement automation: no likes, follows, comments or DMs to people who did not act first."
+  },
+  {
+   "id": "C7-SYNTHETIC-MEDIA",
+   "title": "AI-generated or materially altered media",
+   "patterns": [
+    "\\b(ai[- ]generated|ai[- ]made|generated (image|video|photo|voice|avatar|footage)s?|synthetic (media|video|voice|image)|deep ?fakes?|voice[- ]clon\\w*|ai avatars?|face[- ]swap\\w*)\\b",
+    "\\byapay zeka (ile )?üretil\\w*|\\bai ile üretil\\w*"
+   ],
+   "constraint": "Label photorealistic AI-generated or materially altered video, image or audio with the platform's AI disclosure label where one is required. Never show a real, identifiable person saying or doing something they did not without their written consent, and never present generated people as real customers. Record source, license and generator of every asset in the content item."
+  }
+ ],
+ "standing_constraints": [
+  "Author of record: the account holder publishes it, so the account holder reads every line. Cut anything you would not say out loud in a room of peers.",
+  "Read-only first: official API reads (own media, insights, comments, public professional accounts) are allowed; any write call (publish, comment, reply, DM) runs once, through the official API, only after the account holder approved the exact payload (G1 approval pack: text, account, time, rollback). No platform passwords: connections are made by the account holder in the connector's own sign-in flow.",
+  "No claim you cannot substantiate. A real number, a bounded range, or a qualitative statement, never a placeholder metric that ships."
+ ],
+ "platforms": {
+  "linkedin": {
+   "aliases": [
+    "\\blinkedin\\b",
+    "\\blinked in\\b"
+   ],
+   "anchors": {
+    "R1-AUTOMATION": "LinkedIn User Agreement, section 8.2 (bots or automated methods to access the Services, add contacts, send messages, create, comment on, like or share posts)",
+    "R2-SCRAPING": "LinkedIn User Agreement, section 8.2 (crawlers, scrapers and browser plug-ins to copy profiles or other data); Help: Prohibited software and extensions",
+    "R3-INAUTHENTIC": "LinkedIn User Agreement, section 8.2 (drive inauthentic engagement); Professional Community Policies",
+    "R4-IDENTITY": "LinkedIn User Agreement, section 8.2 (false identity, misrepresenting identity, using another member's account)",
+    "R5-BULK-MESSAGING": "LinkedIn User Agreement, section 8.2 (messages sent by automated means, spam); Professional Community Policies",
+    "R6-FABRICATION": "LinkedIn User Agreement, section 8.2 (inaccurate information); Professional Community Policies; FTC Endorsement Guides for testimonials",
+    "R7-PROHIBITED-TOOLS": "LinkedIn Help: Prohibited software and extensions"
+   },
+   "claims": [
+    {
+     "claim": "Bots and automated methods for contacts, messages, comments, likes, shares are prohibited",
+     "evidence": "official",
+     "source": "User Agreement section 8.2"
+    },
+    {
+     "claim": "Scrapers, crawlers and browser plug-ins that copy profile data are prohibited",
+     "evidence": "official",
+     "source": "User Agreement section 8.2; Help: Prohibited software and extensions"
+    },
+    {
+     "claim": "Engagement bait is demoted",
+     "evidence": "official",
+     "source": "Professional Community Policies"
+    },
+    {
+     "claim": "About 100 connection invitations per week, pending invites count against it",
+     "evidence": "third_party",
+     "source": "practitioner observation, not published"
+    },
+    {
+     "claim": "A withdrawn invitation cannot be re-sent to the same person for roughly three weeks",
+     "evidence": "third_party",
+     "source": "practitioner observation"
+    },
+    {
+     "claim": "Restrictions track automation-like patterns and low acceptance more than raw volume",
+     "evidence": "third_party",
+     "source": "practitioner reports"
+    },
+    {
+     "claim": "External links in the post body cut reach",
+     "evidence": "third_party",
+     "source": "studies of feed performance, platform does not confirm"
+    }
+   ]
+  },
+  "x": {
+   "aliases": [
+    "\\bx\\.com\\b",
+    "\\btwitter\\b",
+    "\\bon x\\b",
+    "\\bx/twitter\\b",
+    "\\bx \\(twitter\\)",
+    "\\bx (profiles?|accounts?|posts?|followers?|threads?)\\b",
+    "\\b(scrape|scraping|for|from|to) x\\b",
+    "\\btweets?\\b",
+    "\\bretweets?\\b"
+   ],
+   "anchors": {
+    "R1-AUTOMATION": "X Automation rules and Developer Policy (automation must stay within API limits and may not mass-follow, auto-like or spam replies and mentions)",
+    "R2-SCRAPING": "X Terms of Service and Developer Agreement (no scraping or crawling outside the API)",
+    "R3-INAUTHENTIC": "X Platform manipulation and spam policy (buying or selling engagement, coordinated inauthentic activity)",
+    "R4-IDENTITY": "X Platform manipulation and spam policy; Impersonation policy",
+    "R5-BULK-MESSAGING": "X Platform manipulation and spam policy (bulk, aggressive or unsolicited messaging)",
+    "R6-FABRICATION": "X Rules on misleading and deceptive identities and synthetic or manipulated content",
+    "R7-PROHIBITED-TOOLS": "X Automation rules and Developer Policy"
+   },
+   "claims": [
+    {
+     "claim": "Mass or aggressive following and unfollowing, and purchased engagement, are spam",
+     "evidence": "official",
+     "source": "Platform manipulation and spam policy"
+    },
+    {
+     "claim": "Automation is allowed only within the API terms and the automation rules",
+     "evidence": "official",
+     "source": "Automation rules; Developer Policy"
+    },
+    {
+     "claim": "Specific daily follow or post caps (numbers)",
+     "evidence": "folklore",
+     "source": "no stable published number; do not quote a figure"
+    }
+   ]
+  },
+  "meta": {
+   "aliases": [
+    "\\binstagram\\b",
+    "\\bfacebook\\b",
+    "\\bthreads\\b",
+    "\\bmeta (pages?|accounts?)\\b",
+    "\\breels?\\b"
+   ],
+   "anchors": {
+    "R1-AUTOMATION": "Instagram Terms of Use and Facebook Terms of Service (no accessing, creating accounts or collecting information in automated ways without permission); Meta Platform Terms (API use only within granted permissions); Community Standards: Spam",
+    "R2-SCRAPING": "Instagram Terms of Use / Facebook Terms of Service and Meta Platform Terms (no automated data collection without express permission; no unofficial access methods)",
+    "R3-INAUTHENTIC": "Community Standards: Spam and Inauthentic behavior (fake engagement, buying or selling followers and likes)",
+    "R4-IDENTITY": "Community Standards: Impersonation and Inauthentic behavior; Terms (one real identity)",
+    "R5-BULK-MESSAGING": "Community Standards: Spam (unsolicited bulk messaging)",
+    "R6-FABRICATION": "Community Standards: Misrepresentation and fake reviews; local advertising law",
+    "R7-PROHIBITED-TOOLS": "Instagram Terms of Use and Platform Terms (third-party automation of the account)"
+   },
+   "claims": [
+    {
+     "claim": "Automated access, account creation or data collection without permission is prohibited",
+     "evidence": "official",
+     "source": "Instagram Terms of Use; Facebook Terms of Service"
+    },
+    {
+     "claim": "Buying, selling or trading followers and likes is inauthentic behavior",
+     "evidence": "official",
+     "source": "Community Standards"
+    },
+    {
+     "claim": "Posting the paid-partnership label is required for branded content",
+     "evidence": "official",
+     "source": "Branded content policies"
+    },
+    {
+     "claim": "Hashtag counts or posting times that 'trigger' reach penalties",
+     "evidence": "folklore",
+     "source": "no platform statement"
+    },
+    {
+     "claim": "Publishing, comment management, insights and messaging through the API need a professional (business or creator) account and the matching app permissions",
+     "evidence": "official",
+     "source": "Instagram Platform documentation (overview and permissions)"
+    },
+    {
+     "claim": "Business discovery returns public profile fields and counts of other professional accounts only; personal accounts are not visible through it",
+     "evidence": "official",
+     "source": "Instagram Platform documentation: Business Discovery"
+    },
+    {
+     "claim": "Realistic AI-generated or digitally altered video and audio must be disclosed with the platform's AI label",
+     "evidence": "official",
+     "source": "Meta AI disclosure requirement (Help Center); re-read the current text"
+    },
+    {
+     "claim": "Content publishing: API-published posts per account per 24-hour moving period are capped, a carousel counting as one; the page states 100 in its rate limit section and 50 in its carousel section, so read GET /<IG_ID>/content_publishing_limit before a batch",
+     "evidence": "official",
+     "source": "Instagram Platform documentation: Content Publishing (read 22 Oct 2026; conflicting figures on the same page)"
+    },
+    {
+     "claim": "Hashtag search: at most 30 unique hashtags can be queried within a 7 day period; sensitive or offensive hashtags return a generic error",
+     "evidence": "official",
+     "source": "Instagram Platform documentation: IG Hashtag Search (read 22 Oct 2026)"
+    },
+    {
+     "claim": "Rate limit: calls per 24 hours scale with the account's impressions (about 4800 x impressions); read the usage header the API returns",
+     "evidence": "unverified",
+     "source": "Meta Graph API rate limiting documentation (not re-checked)"
+    },
+    {
+     "claim": "Messaging: the window lasts 24 hours for most user actions (up to 7 days after a click-to-direct ad message); a response can use the separate 7-day Human Agent tag; message text is UTF-8 and at most 1000 bytes",
+     "evidence": "official",
+     "source": "Instagram Platform documentation: Messaging API (read 22 Oct 2026)"
+    },
+    {
+     "claim": "Private reply to a comment: one message, within 7 days of the comment",
+     "evidence": "unverified",
+     "source": "Instagram Messaging documentation: private replies (not re-checked)"
+    }
+   ]
+  },
+  "tiktok": {
+   "aliases": [
+    "\\btiktok\\b",
+    "\\btik tok\\b"
+   ],
+   "anchors": {
+    "R1-AUTOMATION": "TikTok Terms of Service (no automated access or scripts) and Community Guidelines: Spam and fake engagement",
+    "R2-SCRAPING": "TikTok Terms of Service (no scraping or automated collection of data)",
+    "R3-INAUTHENTIC": "TikTok Community Guidelines: Fake engagement (facilitating the trade of followers, likes or views)",
+    "R4-IDENTITY": "TikTok Community Guidelines: Impersonation",
+    "R5-BULK-MESSAGING": "TikTok Community Guidelines: Spam",
+    "R6-FABRICATION": "TikTok Community Guidelines: Misleading content and fake reviews",
+    "R7-PROHIBITED-TOOLS": "TikTok Terms of Service"
+   },
+   "claims": [
+    {
+     "claim": "Trading or marketing services that artificially raise followers, likes or views is prohibited",
+     "evidence": "official",
+     "source": "Community Guidelines: Fake engagement"
+    },
+    {
+     "claim": "Paid or branded content must be disclosed with the content disclosure setting",
+     "evidence": "official",
+     "source": "Branded content policy"
+    },
+    {
+     "claim": "Posting at fixed minutes or with exact hashtag counts decides reach",
+     "evidence": "folklore",
+     "source": "no platform statement"
+    }
+   ]
+  },
+  "youtube": {
+   "aliases": [
+    "\\byoutube\\b",
+    "\\byt shorts\\b",
+    "\\byoutube shorts\\b"
+   ],
+   "anchors": {
+    "R1-AUTOMATION": "YouTube Terms of Service (no automated access) and Spam, deceptive practices and scams policies",
+    "R2-SCRAPING": "YouTube Terms of Service and API Services Terms (no scraping outside the API)",
+    "R3-INAUTHENTIC": "YouTube Spam, deceptive practices and scams policies: Fake engagement (selling or buying views, likes, subscribers, comments)",
+    "R4-IDENTITY": "YouTube Impersonation policy",
+    "R5-BULK-MESSAGING": "YouTube Spam, deceptive practices and scams policies (repetitive or mass comments and messages)",
+    "R6-FABRICATION": "YouTube Spam, deceptive practices and scams policies (misleading metadata, deceptive claims)",
+    "R7-PROHIBITED-TOOLS": "YouTube Terms of Service and API Services Terms"
+   },
+   "claims": [
+    {
+     "claim": "Selling engagement metrics or using automated systems to inflate them is prohibited",
+     "evidence": "official",
+     "source": "Spam, deceptive practices and scams policies"
+    },
+    {
+     "claim": "Paid promotion must be declared with the paid promotion setting",
+     "evidence": "official",
+     "source": "YouTube paid product placement policy"
+    }
+   ]
+  }
+ }
+}

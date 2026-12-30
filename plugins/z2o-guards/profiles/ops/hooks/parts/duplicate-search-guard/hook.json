@@ -1,0 +1,4 @@
+{"hooks": {
+  "PreToolUse": [{"matcher": "^WebSearch$|^mcp__.*(firecrawl|searxng|exa|tavily|brave|perplexity).*search.*$", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/duplicate-search-guard.py\"", "timeout": 5}]}],
+  "PostToolUse": [{"matcher": "^WebSearch$|^mcp__.*(firecrawl|searxng|exa|tavily|brave|perplexity).*search.*$", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/duplicate-search-guard.py\"", "timeout": 5}]}]
+}}

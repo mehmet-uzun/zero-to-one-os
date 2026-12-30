@@ -1,0 +1,7 @@
+{
+  "name": "z2o-mcp",
+  "description": "Proje bazli 15 MCP sunucu yapilandirma sablonu (magaza, abonelik, analitik, hata izleme, SEO, dokuman).",
+  "author": {
+    "name": "zero-to-one-os"
+  }
+}

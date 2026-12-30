@@ -1,0 +1,7 @@
+{
+  "name": "z2o-guards",
+  "displayName": "Zero-to-One Deterministic Runtime Guards",
+  "version": "1.0.0",
+  "description": "5 korkuluk profili (code, content, social, devlint, ops) ve sizinti kapisi kurallari.",
+  "suggestedPrompts": []
+}

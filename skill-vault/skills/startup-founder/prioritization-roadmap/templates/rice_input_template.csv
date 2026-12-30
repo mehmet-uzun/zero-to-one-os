@@ -1,0 +1,8 @@
+name,reach,impact,confidence,effort,description
+Onboarding checklist,20000,massive,high,s,Guide new users to first value
+Search improvements,15000,high,high,m,Better ranking and filters
+Social login,12000,high,medium,m,Third-party sign in
+Dark mode,8000,medium,high,s,Theme option
+Team collaboration,4000,massive,low,xl,Shared workspaces
+Export to PDF,3000,medium,low,s,Report export
+API rate limiting,2000,low,high,xs,Protect the API

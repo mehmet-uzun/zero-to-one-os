@@ -1,0 +1,4 @@
+{"hooks": {
+  "PreToolUse": [{"matcher": "^(Bash|Write|Edit|MultiEdit|mcp__.*)$", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/ad-mutation-guard.py\"", "timeout": 5}]}],
+  "PostToolUse": [{"matcher": "^(Bash|mcp__.*)$", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/ad-mutation-guard.py\"", "timeout": 5}]}]
+}}

@@ -1,0 +1,51 @@
+{
+ "ad": "debug-leftover-guard",
+ "tur": "hook",
+ "kume": "debug",
+ "paket": "guards-code",
+ "katman": "-",
+ "tetik": "Stop hook: scans lines added to the uncommitted diff (and untracked files) for tagged debug logs, breakpoint(), set_trace, debugpy or debugger statements and asks for cleanup before the turn ends. Runs automatically. debug leftovers, stray breakpoint; debug kalıntısı, debug temizlik kontrolü",
+ "anahtar": [
+  "debug leftovers",
+  "stray breakpoint",
+  "debug log",
+  "debug Stop hook",
+  "debug cleanup check",
+  "set_trace",
+  "debug kalıntısı",
+  "debug temizlik kontrolü",
+  "unutulan breakpoint"
+ ],
+ "amac": "Stop olayında git diff HEAD ile commit edilmemiş değişikliklere EKLENEN satırları ve izlenmeyen (gitignore dışı) dosyaları tarar; debug kalıntısı bulursa dosya:satır ve tür listesini (en fazla 10, fazlası sayı olarak; satır içeriği verilmez) hookSpecificOutput.additionalContext ile ajana bildirir, ajan turu bitirmeden temizler. Desenler: [DEBUG-<id>] etiketli loglar (regex \\[DEBUG-[0-9A-Za-z]{2,16}\\], debug-root-cause ile ortak sözleşme; kod, betik ve CI dosyalarında), Python breakpoint(...), pdb/ipdb/pudb/remote-pdb set_trace, pdb.post_mortem/pm, debugpy.listen/wait_for_client/breakpoint; JS/TS debugger ifadesi; betiklerde (package.json, shell, Makefile, Dockerfile, CI yaml) --inspect-brk ve -m debugpy/-m pdb/--wait-for-client; Rust dbg!, Ruby binding.pry/irb/break ve byebug, Go runtime.Breakpoint(), PHP xdebug_break/dd, Elixir IEx.pry, C/C++ __debugbreak/__builtin_debugtrap/raise(SIGTRAP). Yorum satırları, belgeler (.md, .rst, .txt), vendor/node_modules/.venv/dist, .vscode ve minify dosyalar atlanır; 'debug-leftover: ok' yorumlu satır bilinçli sayılır. Aynı bulgu kümesi oturum başına bir kez bildirilir (temp dizininde küçük durum dosyası), böylece bilinçli kalıntı her turda devam döngüsü açmaz. stop_hook_active true ya da plan modunda hemen çıkar; git dışı dizinde, git yokken, hata ya da zaman aşımında sessizce çıkar (fail-open). Kapatma: MASTER_DEBUG_GUARD_OFF=1; yalnız diff: MASTER_DEBUG_GUARD_UNTRACKED=0; ek hariç tutma: MASTER_DEBUG_GUARD_IGNORE=glob,glob. Elle ya da pre-commit kullanım: 'scan [DIR] [--json]' (bulgu varsa exit 1); '--self-test' 40 durum. evaluate(payload) fonksiyonu, tek dispatcher kararı verilirse politika modülü olarak bağlanabilsin diye ayrı tutuldu.",
+ "bagimlilik": "git ve python3 (yalnız stdlib). Ağ yok. Script içi zaman bütçesi 400 ms (ölçülen uçtan uca yaklaşık 100 ms, python başlangıcı dahil), hook.json timeout 5 sn. Yalnız sistem temp dizinine (master-debug-guard/) küçük dedupe durum dosyası yazar; yazamazsa dedupe olmadan çalışır.",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-26__mattpocock__skills::skills/engineering/diagnosing-bugs/SKILL.md",
+   "repo": "github.com/mattpocock/skills",
+   "sha": "d81f3a183412e71a5b1e84ca21bc1a35eea03a60",
+   "yol": "skills/engineering/diagnosing-bugs/SKILL.md",
+   "ne": "Phase 4 benzersiz önekli debug log etiketi sözleşmesi ([DEBUG-a4f2] biçimi; etiketli log ölür, etiketsiz kalır) ve Phase 6 temizlik ölçütü (önek grep'iyle tüm enstrümantasyonun kaldırılması). Hook bu tavsiyeyi deterministik kapıya çevirir; etiket regex'i debug-root-cause ile ortak. Redact ilkesinden: bildirimde satır içeriği değil yalnız dosya:satır ve tür verilir."
+  },
+  {
+   "anahtar": "A7-12__NousResearch__hermes-agent::skills/software-development/python-debugpy/SKILL.md",
+   "repo": "github.com/NousResearch/hermes-agent",
+   "sha": "6ec05205a943cf813bd56c3c79d64bcf922dac67",
+   "yol": "skills/software-development/python-debugpy/SKILL.md",
+   "ne": "Kalıntı desenleri: breakpoint(), set_trace( (pdb ve remote-pdb from-import biçimi dahil), pdb.post_mortem, debugpy.listen, wait_for_client ve debugpy.breakpoint, -m debugpy --wait-for-client başlatıcısı; gerekçe: non-TTY ya da CI bağlamında unutulan breakpoint süreci asar. Ağ ayarı, ptrace değiştirme ve kuruluma özgü talimatlar alınmadı."
+  },
+  {
+   "anahtar": "A7-19__openclaw__openclaw::skills/python-debugpy/SKILL.md",
+   "repo": "github.com/openclaw/openclaw",
+   "sha": "a8703d701ed1d6935e6a3452b1106490b1dc4663",
+   "yol": "skills/python-debugpy/SKILL.md",
+   "ne": "Commit öncesi rg taraması fikri (breakpoint, pdb.set_trace, debugpy) ve post-mortem ile python3 -m pdb kalıpları. Hook tüm depo yerine yalnız eklenen diff satırlarına ve izlenmeyen dosyalara bakarak yanlış pozitifi azaltır; scan modu aynı taramayı elle ya da pre-commit için verir."
+  },
+  {
+   "anahtar": "A7-19__openclaw__openclaw::skills/node-inspect-debugger/SKILL.md",
+   "repo": "github.com/openclaw/openclaw",
+   "sha": "a8703d701ed1d6935e6a3452b1106490b1dc4663",
+   "yol": "skills/node-inspect-debugger/SKILL.md",
+   "ne": "JS tarafı kalıntılar: betiklere ya da NODE_OPTIONS'a bırakılmış --inspect-brk bayrağı; eklenmiş 'debugger' ifadesi tasarım gereği eklendi. --inspect-brk yalnız betik dosyalarında aranır, JS kaynağında meşru debugger araçlarını yanlış işaretlediği görüldü."
+  }
+ ]
+}

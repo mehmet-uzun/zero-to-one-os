@@ -1,0 +1,6479 @@
+{
+ "_source_sha256": "03e0ecc8d64f23c00f26829c02fd8a3323561a0b0828b4a434d91a507147857a",
+ "schema_version": "3.0",
+ "katalog": {
+  "ad": "z2o-startup-founder workflow kataloğu",
+  "surum": "3.0.0",
+  "playbook_surum": "2.0"
+ },
+ "enum": {
+  "faz": [
+   "F0",
+   "F1-A",
+   "F1-B",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8",
+   "F9"
+  ],
+  "kapi": [
+   "K0",
+   "K1A",
+   "K1B",
+   "K2",
+   "K3",
+   "K4",
+   "K5",
+   "K6",
+   "K7",
+   "K8",
+   "K9",
+   "K9P"
+  ],
+  "faz_kapi": {
+   "F0": [
+    "K0"
+   ],
+   "F1-A": [
+    "K1A"
+   ],
+   "F1-B": [
+    "K1B"
+   ],
+   "F2": [
+    "K2"
+   ],
+   "F3": [
+    "K3"
+   ],
+   "F4": [
+    "K4"
+   ],
+   "F5": [
+    "K5"
+   ],
+   "F6": [
+    "K6"
+   ],
+   "F7": [
+    "K7"
+   ],
+   "F8": [
+    "K8"
+   ],
+   "F9": [
+    "K9",
+    "K9P"
+   ]
+  },
+  "sinir_kapisi": [
+   "K0",
+   "K1A",
+   "K1B",
+   "K2",
+   "K3",
+   "K4",
+   "K5",
+   "K6",
+   "K7",
+   "K8",
+   "K9",
+   "K9P",
+   "G0",
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "OP",
+   "AA"
+  ],
+  "alt_workflow_tur": [
+   "hazirlik",
+   "kapi",
+   "yurutme"
+  ],
+  "dal": [
+   "C",
+   "B",
+   "T"
+  ],
+  "mod": [
+   "A",
+   "B"
+  ],
+  "model_kademesi": [
+   "director",
+   "lead",
+   "specialist"
+  ],
+  "profil": [
+   "O",
+   "A",
+   "V",
+   "K",
+   "Y"
+  ],
+  "kova": [
+   "tooling",
+   "legal_registration",
+   "ad_spend"
+  ],
+  "rigor": [
+   "minimal",
+   "standard",
+   "full"
+  ],
+  "olgunluk": [
+   "dogrulanmis",
+   "taslak"
+  ],
+  "director": [
+   "appb-product-director",
+   "appb-tech-director",
+   "appb-growth-director"
+  ],
+  "tekrar_donem": [
+   "hafta",
+   "ay",
+   "paket"
+  ],
+  "olcut_tip": [
+   "deterministik",
+   "ayri_baglam"
+  ],
+  "karar_veren": [
+   "script",
+   "ajan",
+   "insan"
+  ],
+  "kapi_sonuc": [
+   "gec",
+   "netlestir",
+   "durdur"
+  ],
+  "olcut_degerlendirme": [
+   "PASS",
+   "CONCERNS",
+   "NOT_ASSESSED",
+   "FAIL"
+  ],
+  "kontrol_tur": {
+   "state_fields_set": "alanlar: [state yolu]; her alan null, boş metin ya da boş liste değil",
+   "state_equals": "alan: state yolu, deger: beklenen değer",
+   "file_exists": "yol: app klasörüne göre göreli yol (yer tutucular glob olur)",
+   "glob_count_min": "glob: app klasörüne göre glob, min: en az dosya sayısı",
+   "no_placeholder": "yol: dosya var ve şablon köşeli parantez alanı kalmamış",
+   "md_table_rows": "yol, baslik (isteğe bağlı), min: yer tutucusuz tablo veri satırı sayısı; anahtar, sonuc, beklenen (isteğe bağlı): beklenen anahtarı anahtar sütununda geçen satırın sonuc sütunu değere eşit olmalı",
+   "sha_match": "kapı paketindeki artefakt sha256 değerleri state ile eşit (parametre yok)",
+   "schema_valid": "yol: JSON dosyası, sema: .appbuilder altındaki şema dosyası",
+   "budget_caps_set": "üç kova tavanı dolu ve budget.caps_approved kaydı var (parametre yok)"
+  }
+ },
+ "kulvarlar": [
+  {
+   "faz": "F1-A",
+   "is": "Tasarım ortağı ve outbound",
+   "dal": "B",
+   "start_after": "K1A",
+   "start_after_metin": "F1 (K1A geç)"
+  },
+  {
+   "faz": "F5",
+   "is": "Dizin ve marketplace başvuruları",
+   "dal": "T",
+   "start_after": "F5:basi",
+   "start_after_metin": "F5 başı",
+   "alt_workflow": "F5-dizin"
+  },
+  {
+   "faz": "F8",
+   "is": "paid",
+   "dal": "C",
+   "start_after": "K7"
+  },
+  {
+   "faz": "F8",
+   "is": "referral",
+   "dal": "C",
+   "start_after": "K7"
+  },
+  {
+   "faz": "F8",
+   "is": "lifecycle",
+   "dal": "C",
+   "start_after": "K6",
+   "start_after_metin": "F6 (altyapı) → F8 (akış)",
+   "not": "altyapı F6, akış F8"
+  },
+  {
+   "faz": "F8",
+   "is": "destek",
+   "dal": "C",
+   "start_after": "K6",
+   "start_after_metin": "F6"
+  },
+  {
+   "faz": "F8",
+   "is": "outbound_tasarim_ortagi",
+   "dal": "B",
+   "start_after": "K1A",
+   "start_after_metin": "F1 (K1A geç)"
+  },
+  {
+   "faz": "F8",
+   "is": "satis_hatti",
+   "dal": "B",
+   "start_after": "K2",
+   "start_after_metin": "F2"
+  },
+  {
+   "faz": "F8",
+   "is": "soc2_karari",
+   "dal": "B",
+   "start_after": "K2",
+   "start_after_metin": "F2"
+  },
+  {
+   "faz": "F8",
+   "is": "paid",
+   "dal": "B",
+   "start_after": "K6",
+   "start_after_metin": "F6"
+  },
+  {
+   "faz": "F8",
+   "is": "marketplace",
+   "dal": "B",
+   "start_after": "esik:ilk müşteri eşiği (Slack/HubSpot: 10 workspace / 3 kurulum)",
+   "start_after_metin": "ilk müşteri eşiği"
+  },
+  {
+   "faz": "F8",
+   "is": "lifecycle",
+   "dal": "B",
+   "start_after": "K6",
+   "start_after_metin": "F6"
+  },
+  {
+   "faz": "F8",
+   "is": "dizin_basvurusu",
+   "dal": "T",
+   "start_after": "F5:basi",
+   "start_after_metin": "F5 başı"
+  },
+  {
+   "faz": "F8",
+   "is": "paid_sponsorluk",
+   "dal": "T",
+   "start_after": "K6",
+   "start_after_metin": "F6"
+  },
+  {
+   "faz": "F8",
+   "is": "lifecycle",
+   "dal": "T",
+   "start_after": "K6",
+   "start_after_metin": "F6"
+  }
+ ],
+ "fazlar": [
+  {
+   "faz": "F0",
+   "ad": "Giriş ve sınıflandırma",
+   "olgunluk": "dogrulanmis",
+   "director": "appb-product-director",
+   "playbook_bolum": 5,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "Kapsam dışı işi veriye dokunmadan ayırmak; ürünü sınıflandırmak; app iskeletini ve state.json'u kurmak; K0 kapı paketini hazırlamak",
+   "on_kosul": null,
+   "start_after": {
+    "C": null,
+    "B": null,
+    "T": null
+   },
+   "girdi": [
+    "kullanıcı cevapları (sohbet)",
+    ".appbuilder/gates/K0.yaml",
+    ".appbuilder/state.schema.json",
+    "templates/sinif-karti.md",
+    "Mod B: repo yolu, App Store ID ve/veya package name (kullanıcı verir)"
+   ],
+   "paths": {
+    "C": [
+     "F0.1",
+     "F0.2",
+     "F0.3",
+     "F0.4",
+     "F0.5",
+     "F0.6",
+     "F0.7",
+     "F0.8",
+     "F0.9"
+    ],
+    "B": [
+     "F0.1",
+     "F0.2",
+     "F0.3",
+     "F0.4",
+     "F0.5",
+     "F0.6",
+     "F0.7",
+     "F0.8",
+     "F0.9"
+    ],
+    "T": [
+     "F0.1",
+     "F0.2",
+     "F0.3",
+     "F0.4",
+     "F0.5",
+     "F0.6",
+     "F0.7",
+     "F0.8",
+     "F0.9"
+    ]
+   },
+   "rigor": {
+    "minimal": "all",
+    "standard": "all",
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": 0
+    },
+    "legal_registration": {
+     "tahmin_usd": 0,
+     "not": "tavan bu fazda girilir"
+    },
+    "ad_spend": {
+     "tahmin_usd": 0,
+     "not": "tavan ve haftalık limit bu fazda girilir"
+    }
+   },
+   "veri_kaynagi": {
+    "ortak": [
+     "kullanıcı cevapları",
+     "Mod B: iTunes Search API lookup (anonim GET)",
+     "Mod B: Google Play listing sayfası (anonim GET)",
+     "Mod B: yerel repo (git, salt-okuma)"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F0.status",
+    "gates.K0 (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F0-cikis",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "not": "veri okunmaz; çıkışta faz biter, artefakt yazılmaz",
+     "adimlar": [
+      {
+       "id": "F0.1",
+       "is": "Deterministik yalıtılmış kapsam reddi (yol/ad dizesi), S1b ve S1 çıkış soruları",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "scope_exit",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": null,
+       "not": "Çıkışta faz biter, artefakt yazılmaz; cevaplar init sonrası F0/00-sinif.md'ye"
+      }
+     ]
+    },
+    {
+     "id": "F0-intake",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F0.2",
+       "is": "Klasör açılışı (yalnız yeni dosya), S0 mod, ürün kısa tanımı, S10 brand.entity ve kural paketi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "intake_brief",
+       "destek_slotlar": [
+        "brand_voice_card"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F0/urun-kisa-tanim.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/urun-kisa-tanim.md"
+      },
+      {
+       "id": "F0.3",
+       "is": "data_mode seçimi (yalnız Mod B; varsayılan manuel)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "state_update",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F0-hedef",
+     "tur": "hazirlik",
+     "mod": [
+      "B"
+     ],
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F0.4",
+       "is": "G0 hedef kanıtı: iTunes lookup, anonim Play listing GET, git rev-parse / remote / son commit; mağaza hesabı insan beyanı",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "target_proof",
+       "destek_slotlar": [
+        "aso_metadata"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F0/g0-hedef-kaniti.md"
+       ],
+       "insan_kapisi": null,
+       "mod": [
+        "B"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F0-siniflandirma",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "G0",
+       "kosul": "mode = B"
+      }
+     ],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F0.5",
+       "is": "Sınıflandırma S4, S2, S3, S5-S9 (Bölüm 3.1); öneri sunar, kullanıcı seçer",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "classification",
+       "destek_slotlar": [
+        "pricing"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F0/00-sinif.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/sinif-karti.md"
+      },
+      {
+       "id": "F0.6",
+       "is": "TK tutarlılık kontrolü (Bölüm 3.6) ve 00-sinif.md TK bölümü",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "consistency_check",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": null,
+       "not": "Sonuç F0/00-sinif.md TK bölümüne yazılır"
+      }
+     ]
+    },
+    {
+     "id": "F0-kapi",
+     "tur": "kapi",
+     "uretir": "K0",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K0"
+     ],
+     "adimlar": [
+      {
+       "id": "F0.7",
+       "is": "K0 kapı paketi: kuru çalıştırma dosya listesi, ölçüt türetme ve hash, bütçe kova tavanları (onaylayan girer), TK uyarı gerekçeleri",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [
+        "budget_check"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K0-{date}.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F0-iskelet",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K0",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F0.8",
+       "is": "Yürütme: gates.K0 kararını ve tarihini state.json'a yaz (yalnız onaylı), faz klasörlerini aç, progress.md ilk paragraf",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "state_update",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F0.9",
+       "is": "Sonraki faza yönlendirme: mode A → F1-A (Bölüm 6), mode B → F1-B (Bölüm 7)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "state_update",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F1-A",
+   "ad": "Keşif ve doğrulama",
+   "olgunluk": "dogrulanmis",
+   "director": "appb-product-director",
+   "playbook_bolum": 6,
+   "mod": [
+    "A"
+   ],
+   "amac": "Fikri kapı öncesi sınamak: problem ve his / iş acısı / host ve çağıran, konsantrasyon, sendability / Day One / tool-first; önceden yazılmış kill kriterleriyle K1A kararı",
+   "on_kosul": {
+    "kapi": "K0",
+    "sonuc": "gec",
+    "mod": "A"
+   },
+   "start_after": {
+    "C": "K0",
+    "B": "K0",
+    "T": "K0"
+   },
+   "girdi": [
+    "state.json",
+    "F0/00-sinif.md",
+    ".appbuilder/gates/K1A.yaml",
+    "Mod B yeniden girişi: F1/yorum-temalari.md, F1/teshis-puan-karti.md"
+   ],
+   "paths": {
+    "C": [
+     "F1A.0",
+     "F1A.1",
+     "F1A.2",
+     "F1A.3",
+     "F1A.4",
+     "F1A.5",
+     "F1A.8"
+    ],
+    "B": [
+     "F1A.0",
+     "F1A.1",
+     "F1A.2",
+     "F1A.3",
+     "F1A.4",
+     "F1A.5",
+     "F1A.6",
+     "F1A.8"
+    ],
+    "T": [
+     "F1A.0",
+     "F1A.1",
+     "F1A.2",
+     "F1A.3",
+     "F1A.4",
+     "F1A.5",
+     "F1A.7",
+     "F1A.8"
+    ]
+   },
+   "rigor": {
+    "minimal": [
+     "F1A.0",
+     "F1A.1",
+     "F1A.2",
+     "F1A.3",
+     "F1A.5",
+     "F1A.8"
+    ],
+    "standard": [
+     "F1A.0",
+     "F1A.1",
+     "F1A.2",
+     "F1A.3",
+     "F1A.4",
+     "F1A.5",
+     "F1A.6",
+     "F1A.7",
+     "F1A.8"
+    ],
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": 0,
+     "not": "Similarweb, AppTweak, DataForSEO seçilirse önce budget.py"
+    },
+    "legal_registration": {
+     "tahmin_usd": 0,
+     "not": "Hafta 0 hesap ücretleri resmi sayfadan okunur; dal: T"
+    },
+    "ad_spend": {
+     "tahmin_usd": 0
+    }
+   },
+   "veri_kaynagi": {
+    "ortak": [
+     "web araması (slot:web_research)",
+     "sayfa okuma (slot:web_research)"
+    ],
+    "C": [
+     "iTunes Search API",
+     "rakip app yorumları (App Store, Play; Play elle)",
+     "hedef persona tepkileri (en az 5)"
+    ],
+    "B": [
+     "ICP görüşme notları (kişisel veri, üçüncü tarafa gitmez)",
+     "AI asistan cevapları (5 sorgu × 4 asistan, elle)",
+     "G2 ve Capterra profilleri"
+    ],
+    "T": [
+     "Claude dizini",
+     "ChatGPT dizini",
+     "MCP registry",
+     "host marketplace sayfaları",
+     "host dokümantasyonu"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F1-A.status",
+    "gates.K1A (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F1A-hazirlik",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K0",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F1A.0",
+       "is": "Ölçüt türetme (gates/K1A.md → criteria[] + sha256) ve kill kriterlerini faz başında yazma",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F1/firsat-degerlendirme.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/firsat-degerlendirme.md",
+       "not": "Kill kriterleri faz başında firsat-degerlendirme.md kill bölümüne yazılır"
+      },
+      {
+       "id": "F1A.1",
+       "is": "Problem ve his (C) / JTBD, acı ve alıcı rolleri (B) / host, iş akışı ve çağıran (T)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "intake_brief",
+       "destek_slotlar": [
+        "web_research",
+        "product_discovery"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F1/problem.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/problem.md",
+       "not": "B: görüşme notları F1/gorusmeler/ altında"
+      },
+      {
+       "id": "F1A.2",
+       "is": "Konsantrasyon testi (v1 §3.4) ve dal sinyalleri; rakip matrisi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "competitive_research",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F1/rakip-matrisi.md"
+       ],
+       "insan_kapisi": null,
+       "paralel": true,
+       "sablon": "templates/rakip-matrisi.md",
+       "not": "paralel: minimal hayır, standard evet, full evet"
+      },
+      {
+       "id": "F1A.3",
+       "is": "Sendability (C) / Day One (B) / tool-first (T) testi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "stress_test",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "F1/test-sonucu.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/pre-mortem.md"
+      },
+      {
+       "id": "F1A.4",
+       "is": "Dalına uygun doğrulama döngüsü planı (6.5) ve faz eşlemesi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "product_discovery",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F1/dogrulama-plani.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F1A-kapi",
+     "tur": "kapi",
+     "uretir": "K1A",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K1A"
+     ],
+     "adimlar": [
+      {
+       "id": "F1A.5",
+       "is": "Fırsat değerlendirme özeti ve K1A kapı paketi; hash eşleşmesi; anlamsal ölçütlerin ayrı bağlam incelemesi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [
+        "independent_review"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K1A-{date}.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F1A-kulvar-B",
+     "tur": "yurutme",
+     "dal": [
+      "B"
+     ],
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K1A",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F1A.6",
+       "is": "Yürütme (B): 10 tasarım ortağı aday listesi ve davet taslakları; onay paketi; gönderimi insan yapar",
+       "dal": [
+        "B"
+       ],
+       "slot": "b2b_outbound",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F1/tasarim-ortaklari.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F1A-hesap-T",
+     "tur": "yurutme",
+     "dal": [
+      "T"
+     ],
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K1A",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "OP"
+     ],
+     "adimlar": [
+      {
+       "id": "F1A.7",
+       "is": "Yürütme (T): Hafta 0 hesap doğrulama kontrol listesi; hesap açma ve doğrulamayı insan yapar",
+       "dal": [
+        "T"
+       ],
+       "slot": "agent_distribution",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F1/hesap-dogrulama.md"
+       ],
+       "insan_kapisi": [
+        "OP"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F1A-kapanis",
+     "tur": "yurutme",
+     "dal": [
+      "C",
+      "B",
+      "T"
+     ],
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K1A",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F1A.8",
+       "is": "Kapanış: gates.K1A kararını state.json'a yaz (yalnız onaylı), progress.md, sonraki faz (geç → F2, durdur → F9 portföy kaydı)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "state_update",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F1-B",
+   "ad": "Mevcut app teşhisi",
+   "olgunluk": "dogrulanmis",
+   "director": "appb-product-director",
+   "playbook_bolum": 7,
+   "mod": [
+    "B"
+   ],
+   "amac": "Mevcut app'i salt-okuma veriyle 11 boyutta puanla, karar matrisini uygula, yeniden giriş fazını 7.8 kuralıyla seç",
+   "on_kosul": {
+    "kapi": "K0",
+    "sonuc": "gec",
+    "mod": "B",
+    "g0_kaniti": "F0/00-sinif.md"
+   },
+   "start_after": {
+    "C": "K0",
+    "B": "K0",
+    "T": "K0"
+   },
+   "start_after_not": {
+    "not": "F1B-connect yalnız G0 + G4 sonrası; F1B-teshis F1B-veri tamamlanınca"
+   },
+   "girdi": [
+    "state.json",
+    "F0/00-sinif.md",
+    "F1/raw/",
+    ".appbuilder/gates/K1B.yaml",
+    "{plugin_root}/docs/playbook/07-*.md"
+   ],
+   "paths": {
+    "C": [
+     "F1B.0",
+     "F1B.1",
+     "F1B.3",
+     "F1B.4",
+     "F1B.5",
+     "F1B.6",
+     "F1B.2",
+     "F1B.7",
+     "F1B.D1",
+     "F1B.D2",
+     "F1B.D3",
+     "F1B.D4"
+    ],
+    "B": [
+     "F1B.0",
+     "F1B.1",
+     "F1B.3",
+     "F1B.4",
+     "F1B.5",
+     "F1B.6",
+     "F1B.2",
+     "F1B.7",
+     "F1B.D1",
+     "F1B.D2",
+     "F1B.D3",
+     "F1B.D4"
+    ],
+    "T": [
+     "F1B.0",
+     "F1B.1",
+     "F1B.3",
+     "F1B.4",
+     "F1B.5",
+     "F1B.6",
+     "F1B.2",
+     "F1B.7",
+     "F1B.D1",
+     "F1B.D2",
+     "F1B.D3",
+     "F1B.D4"
+    ]
+   },
+   "rigor": {
+    "minimal": [
+     "F1B.0|F1B.1",
+     "F1B.5",
+     "F1B.2",
+     "F1B.7",
+     "F1B.D1",
+     "F1B.D2",
+     "F1B.D3",
+     "F1B.D4"
+    ],
+    "standard": [
+     "F1B.0|F1B.1",
+     "F1B.3",
+     "F1B.4",
+     "F1B.5",
+     "F1B.2",
+     "F1B.7",
+     "F1B.D1",
+     "F1B.D2",
+     "F1B.D3",
+     "F1B.D4"
+    ],
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "not": "ücretli rakip ya da ASO verisi (AppTweak, Appfigures, Similarweb kredisi); önce budget.py"
+    },
+    "legal_registration": {
+     "tahmin_usd": 0
+    },
+    "ad_spend": {
+     "tahmin_usd": 0
+    },
+    "not": [
+     "Composio ya da bulut araca veri çıkarsa UYARI (dış veri)"
+    ]
+   },
+   "veri_kaynagi": {
+    "C": [
+     "ASC Sales and Trends (.txt.gz, PT)",
+     "ASC Subscription ve Subscription Event",
+     "ASC Analytics + peer benchmark",
+     "RevenueCat Charts CSV",
+     "Play bulk raporları (gs://pubsite_prod_rev_...)",
+     "Android vitals 28 gün",
+     "Xcode Organizer",
+     "ASC ve Play yorumları"
+    ],
+    "B": [
+     "Stripe MRR/churn/expansion",
+     "PostHog ya da Amplitude (read-only)",
+     "CRM pipeline",
+     "destek bilet etiketleri",
+     "GSC (branded)",
+     "G2/Capterra",
+     "CrUX/Core Web Vitals"
+    ],
+    "T": [
+     "Claude plugin Usage sekmesi",
+     "connector sağlık ve kullanım metrikleri",
+     "LLM iz aracı (ör. Langfuse)",
+     "sunucu logu",
+     "harici checkout (Stripe)",
+     "GitHub issue"
+    ],
+    "baglanti": [
+     "RevenueCat MCP read-only key",
+     "PostHog MCP x-posthog-read-only",
+     "Play service account (View app information)"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F1-B.status",
+    "gates.K1B (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F1B-veri-manuel",
+     "tur": "hazirlik",
+     "kosul": "data_mode = manuel",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F1B.0",
+       "is": "Export talimatı, dosya kontrolü ve MANIFEST",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "data_profiling",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F1/raw/MANIFEST.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/MANIFEST.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "dal zorunlu paketi tam; aralık ≥ 90 gün; başlık satırı şablona uyuyor; sha256 eşleşiyor; UTF-16 dosyalar _norm/ altında UTF-8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F1B-veri-connect",
+     "tur": "yurutme",
+     "kosul": "data_mode = baglanti",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "G0",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "G4"
+     ],
+     "adimlar": [
+      {
+       "id": "F1B.1",
+       "is": "Salt-okuma bağlantı kurulumu ve doğrulama (F1B-connect)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "data_connection",
+       "destek_slotlar": [
+        "ci_cd",
+        "mcp_build"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F1/veri-baglantilari.md"
+       ],
+       "insan_kapisi": [
+        "G4"
+       ],
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her kaynak whoami/list döner; yazma denemesi 403 ya da tool yok; ASC bağlantısı yok (açık karar 8, seçenek a)"
+        }
+       ],
+       "not": "Composio kullanılırsa her koşuda UYARI (dış veri)"
+      }
+     ]
+    },
+    {
+     "id": "F1B-teshis",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "not": "F1B-veri tamam (MANIFEST kontrolü yeşil ya da bağlantı doğrulaması yeşil)",
+     "adimlar": [
+      {
+       "id": "F1B.3",
+       "is": "Yorum madenciliği (6 adım)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "aso_audit",
+       "destek_slotlar": [
+        "independent_review",
+        "competitive_research"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F1/yorum-temalari.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "1-2 yıldızlı yorumların ≥ %70'i etiketli"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "%10 örneklem etiket doğruluğu",
+         "ajan": "appb-gate-reviewer"
+        }
+       ],
+       "not": "Düzenli yorum toplama otomasyonu envanter boşluğu 15; skillset adayı (durum: yok)"
+      },
+      {
+       "id": "F1B.4",
+       "is": "Teknik sağlık, güvenlik ve platform zorunlulukları kontrol listesi (7.3)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "security_review",
+       "destek_slotlar": [
+        "requirements_spec",
+        "privacy_compliance"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F1/teknik-kontrol.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/risk-kaydi.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "7.3 tablosunun her satırı yeşil/kırmızı/uygulanmaz + kanıt dosyası; bloklayıcı bulgu alanı dolu"
+        }
+       ]
+      },
+      {
+       "id": "F1B.5",
+       "is": "Funnel ve peer kıyası, tek funnel düşüşü adayı (7.5)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "product_analytics",
+       "destek_slotlar": [
+        "paid_media_audit",
+        "data_report"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F1/funnel-peer.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her funnel adımı kaynak dosyalı; peer katmanı (1/2/3) yazılı; tek düşüş adayı bir tane"
+        }
+       ]
+      },
+      {
+       "id": "F1B.6",
+       "is": "Rakip kıyası (7.6)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "competitive_research",
+       "destek_slotlar": [
+        "aso_metadata",
+        "aso_audit"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F1/rakip-kiyasi.md"
+       ],
+       "insan_kapisi": null,
+       "paralel": true,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "3-5 rakip, aynı metrik seti; üçüncü taraf tahminleri 'tahmin' etiketli"
+        }
+       ],
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": 0,
+        "not": "AppTweak, Appfigures ya da Similarweb seçilirse önce budget.py"
+       }
+      },
+      {
+       "id": "F1B.2",
+       "is": "11 boyutlu puan kartı (7.2)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "audit_360",
+       "destek_slotlar": [
+        "unit_economics",
+        "aso_metadata",
+        "paid_media_audit",
+        "product_analytics"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F1/teshis-puan-karti.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/puan-karti-360.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "11 satır; her satırda puan ya da NOT_ASSESSED (≤ 2), kaynak dosya, pencere, okuma tarihi, etiket; kaynaklar arası fark hesaplandı ve boyut 11'e yazıldı"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "puan bantları 7.2 tablosuyla tutarlı; doğrulanmamış eşik puan nedeni olarak kullanılmamış",
+         "ajan": "appb-gate-reviewer"
+        }
+       ],
+       "not": "ağırlık seti: C 7.2_C, B 7.2_B, T 7.2_T, H iki kart (C + B)"
+      }
+     ]
+    },
+    {
+     "id": "F1B-kapi",
+     "tur": "kapi",
+     "uretir": "K1B",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K1B"
+     ],
+     "adimlar": [
+      {
+       "id": "F1B.7",
+       "is": "Karar matrisi ve yeniden giriş (7.7, 7.8)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "stress_test",
+       "destek_slotlar": [
+        "gate_package",
+        "independent_review"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F1/karar.md",
+        "gates/K1B-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "karar 7.7 sırasıyla ilk eşleşen satır; reentry_phase 7.8 kural 1-5 ile yeniden hesaplanınca aynı; Ek H ön işleri listelendi; criteria_source.sha256 güncel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F1B-devir",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K1B",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F1B.D1",
+       "is": "state.reentry_phase ve reentry_queue yaz (yalnız K1B onayından sonra)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "reentry_planning",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F1/yeniden-giris-plani.md"
+       ],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F1B.D2",
+       "is": "F2 30 dk hızlı konum kontrolünü seçilen fazın hazırlığına ekle (7.8 kural 6)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "reentry_planning",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F1/yeniden-giris-plani.md"
+       ],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F1B.D3",
+       "is": "Ek H ön işlerini seçilen fazın hazırlık alt workflow'una ekle",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "reentry_planning",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F1/yeniden-giris-plani.md"
+       ],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F1B.D4",
+       "is": "G1 aday listesini seçilen fazın yürütme alt workflow'una devret",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "reentry_planning",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F1/yeniden-giris-plani.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F2",
+   "ad": "Strateji, konumlandırma ve monetizasyon hipotezi",
+   "olgunluk": "dogrulanmis",
+   "director": "appb-product-director",
+   "playbook_bolum": 8,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "Değer önerisi, GTM dosyası (Hexagon / ICP / host-persona), ürün anayasası ve monetizasyon hipotezini üretip K2 KONUM kapısından geçirmek",
+   "on_kosul": {
+    "mod": {
+     "A": {
+      "kapi": "K1A",
+      "sonuc": "gec"
+     },
+     "B": {
+      "kapi": "K1B",
+      "sonuc": "gec",
+      "not": "reentry_phase = F2 ise tam koşu; değilse yalnız F2.0 hızlı kontrol"
+     }
+    }
+   },
+   "start_after": {
+    "C": [
+     "K1A",
+     "K1B"
+    ],
+    "B": [
+     "K1A",
+     "K1B"
+    ],
+    "T": [
+     "K1A",
+     "K1B"
+    ]
+   },
+   "start_after_not": {
+    "mod_B": "K1B = gec ve reentry_phase hesaplandı"
+   },
+   "girdi": [
+    "state.json",
+    "F0/00-sinif.md",
+    "Mod A: F1/problem.md",
+    "Mod A: F1/firsat-degerlendirme.md",
+    "Mod A: F1/rakip-matrisi.md",
+    "Mod A: F1/test-sonucu.md",
+    "Mod B: F1/teshis-puan-karti.md",
+    "Mod B: F1/yorum-temalari.md",
+    "Mod B: F1/karar.md",
+    "Mod B: F1/raw/MANIFEST.md"
+   ],
+   "paths": {
+    "C": [
+     "F2.0",
+     "F2.1",
+     "F2.2",
+     "F2.3",
+     "F2.4",
+     "F2.5",
+     "F2.6",
+     "F2.7",
+     "F2.8",
+     "F2.9"
+    ],
+    "B": [
+     "F2.0",
+     "F2.1",
+     "F2.2",
+     "F2.3",
+     "F2.4",
+     "F2.5",
+     "F2.6",
+     "F2.7",
+     "F2.8",
+     "F2.9"
+    ],
+    "T": [
+     "F2.0",
+     "F2.1",
+     "F2.2",
+     "F2.3",
+     "F2.4",
+     "F2.5",
+     "F2.6",
+     "F2.7",
+     "F2.8",
+     "F2.9"
+    ]
+   },
+   "rigor": {
+    "minimal": [
+     "F2.0",
+     "F2.1",
+     "F2.2",
+     "F2.4",
+     "F2.5",
+     "F2.7",
+     "F2.8",
+     "F2.9"
+    ],
+    "standard": [
+     "F2.0",
+     "F2.1",
+     "F2.2",
+     "F2.3",
+     "F2.4",
+     "F2.5",
+     "F2.6",
+     "F2.7",
+     "F2.8",
+     "F2.9"
+    ],
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "not": "varsayılan 0; ücretli rakip ya da pazar verisi (Similarweb kredisi, DataForSEO) seçilirse önce budget.py"
+    },
+    "legal_registration": {
+     "tahmin_usd": 0
+    },
+    "ad_spend": {
+     "tahmin_usd": 0
+    }
+   },
+   "veri_kaynagi": {
+    "ortak": [
+     "F1 artefaktları",
+     "web araması (slot:web_research)",
+     "sayfa okuma (slot:web_research)"
+    ],
+    "C": [
+     "iTunes Search API",
+     "F1 rakip matrisi"
+    ],
+    "B": [
+     "review siteleri ve rakip fiyat sayfaları (web, salt-okuma)",
+     "tasarım ortağı görüşme notları"
+    ],
+    "T": [
+     "Claude ve ChatGPT dizin sayfaları (web, salt-okuma)",
+     "MCP registry"
+    ],
+    "mod_B": [
+     "F1/raw/ manuel export'lar (data_mode: manuel)",
+     "F1/teshis-puan-karti.md"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F2.status",
+    "gates.K2 (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F2-hazirlik",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F2.0",
+       "is": "Mod B 30 dakikalık hızlı konum kontrolü (8.6 tablosu)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "stress_test",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "F2/hizli-konum-kontrolu-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "mod": [
+        "B"
+       ],
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "5 sorunun her birinde girdi dosya yolu ve evet/hayır var"
+        }
+       ]
+      },
+      {
+       "id": "F2.1",
+       "is": "Değer önerisi cümlesi (dal şablonu, 8.1)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "positioning",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F2/deger-onerisi.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/deger-onerisi.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "dal şablonundaki tüm köşeli parantez alanları dolu; cümle tek"
+        }
+       ]
+      },
+      {
+       "id": "F2.2",
+       "is": "GTM dosyası: C Hexagon, B ICP + Dunford konumlandırma + GTM hareketi, T host listesi + persona + birincil çağıran",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "positioning",
+       "destek_slotlar": [
+        "competitive_research"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F2/gtm.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/konumlandirma.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "C: 6 satır dolu ve v1 §3.2 yanlış cevap kalıpları yok; B: 4 rol ve 5 konumlandırma bileşeni dolu, motion = state.product.motion; T: en az 1 birincil host, çağıran, fiyat birimi"
+        }
+       ]
+      },
+      {
+       "id": "F2.3",
+       "is": "Persona / ICP özgüllüğü ayrı bağlam incelemesi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "independent_review",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F2/persona-inceleme.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "persona tek ve özgül; 'herkes', 'tüm yetişkinler', 'KOBİ'ler' ve eşanlamlı genelleme yok",
+         "ajan": "appb-gate-reviewer"
+        }
+       ]
+      },
+      {
+       "id": "F2.4",
+       "is": "Ürün anayasası (ses, gizlilik, fiyat, yasak iddialar, AI şeffaflığı, rakam kaynağı)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "positioning",
+       "destek_slotlar": [
+        "privacy_compliance",
+        "claims_check"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F2/anayasa.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "6 ortak bölüm ve dal ek maddeleri dolu; kural paketi rakam kaynağı istiyorsa rakam kaynağı satırı karar kaydını gösteriyor"
+        }
+       ]
+      },
+      {
+       "id": "F2.5",
+       "is": "Monetizasyon hipotezi (8.4 şablonu) ve ilk deney tanımı",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "pricing",
+       "destek_slotlar": [
+        "unit_economics"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F2/monetizasyon-hipotezi.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/fiyat-modeli.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "model = state.product.monetization ve 3.6 tutarlılık tablosunda yasak kombinasyon yok; her benchmark rakamında link ve etiket var; kill eşiği dolu"
+        }
+       ]
+      },
+      {
+       "id": "F2.6",
+       "is": "Beachhead ve kanal hipotezi (8.5)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gtm_launch_plan",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F2/kanal-hipotezi.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/lansman-plani.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "tek beachhead, tek ilk kanal; ölçüt, süre, kill eşiği ve bütçe kovası dolu"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F2-kapi",
+     "tur": "kapi",
+     "uretir": "K2",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K2"
+     ],
+     "adimlar": [
+      {
+       "id": "F2.7",
+       "is": "K2 kapı paketi (ölçüt hash eşleşmesi, kanıt linkleri)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K2-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "criteria_source.sha256 = gates/K2.md güncel hash; her ölçütte evidence yolu var"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F2-yurutme",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K2",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F2.8",
+       "is": "state.json güncelleme ve dal kulvarlarını açma (B: satış hattı ve güvenlik anketi 14.5, SOC 2 Type I kararı 18.5)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "phases.F2.status = done; B ve motion != self-serve ise kulvar kaydı start_after = F2"
+        }
+       ]
+      },
+      {
+       "id": "F2.9",
+       "is": "Monetizasyon hipotezindeki ilk deneyi deney backlog'una taşıma",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "experiment_design",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F2/ilk-deney.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/deney-karti.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "deney kaydında hipotez, metrik, minimum örneklem, durum = planned"
+        }
+       ],
+       "not": "Deney experiments.json'a da işlenir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F3",
+   "ad": "Marka ve iletişim platformu",
+   "olgunluk": "taslak",
+   "director": "appb-product-director",
+   "playbook_bolum": 9,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "İsim kapısından geçmiş ad, nötr kalıcı tanımlayıcılar, brand.entity kural paketine uygun ses kartı, görsel kimlik ve iletişim mimarisini üretip K3 MARKA kapısından geçirmek; trademark ve domain işlerini onay paketiyle insana devretmek",
+   "on_kosul": {
+    "mod": {
+     "A": {
+      "kapi": "K2",
+      "sonuc": "gec"
+     },
+     "B": {
+      "kapi": "K2",
+      "sonuc": "gec",
+      "not": "reentry_phase = F3 ya da F2 kararı rebrand değerlendirmesi açtıysa"
+     }
+    }
+   },
+   "start_after": {
+    "C": "K2",
+    "B": "K2",
+    "T": "K2"
+   },
+   "start_after_not": {
+    "mod_B": "K2 = gec; rebrand yoksa yalnız F3.4 belgeleme koşar"
+   },
+   "girdi": [
+    "state.json",
+    "F2/deger-onerisi.md",
+    "F2/gtm.md",
+    "F2/anayasa.md",
+    "F2/kanal-hipotezi.md",
+    "Mod B: F1/teshis-puan-karti.md",
+    "Mod B: F1/raw/MANIFEST.md",
+    "Mod B: F2/hizli-konum-kontrolu-{date}.md"
+   ],
+   "paths": {
+    "C": [
+     "F3.1",
+     "F3.2",
+     "F3.3",
+     "F3.4",
+     "F3.5",
+     "F3.6",
+     "F3.7",
+     "F3.8",
+     "F3.9",
+     "F3.10",
+     "F3.11",
+     "F3.12",
+     "F3.13"
+    ],
+    "B": [
+     "F3.1",
+     "F3.2",
+     "F3.3",
+     "F3.4",
+     "F3.5",
+     "F3.6",
+     "F3.7",
+     "F3.8",
+     "F3.9",
+     "F3.10",
+     "F3.11",
+     "F3.12",
+     "F3.13"
+    ],
+    "T": [
+     "F3.1",
+     "F3.2",
+     "F3.3",
+     "F3.4",
+     "F3.5",
+     "F3.6",
+     "F3.7",
+     "F3.8",
+     "F3.9",
+     "F3.10",
+     "F3.11",
+     "F3.12",
+     "F3.13"
+    ]
+   },
+   "rigor": {
+    "minimal": [
+     "F3.1",
+     "F3.2",
+     "F3.3",
+     "F3.4",
+     "F3.8",
+     "F3.9",
+     "F3.10",
+     "F3.11",
+     "F3.13"
+    ],
+    "standard": [
+     "F3.1",
+     "F3.2",
+     "F3.3",
+     "F3.4",
+     "F3.5",
+     "F3.6",
+     "F3.7",
+     "F3.8",
+     "F3.9",
+     "F3.10",
+     "F3.11",
+     "F3.12",
+     "F3.13"
+    ],
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "not": "domain (global harcama defteri), ücretli logo ve görsel üretimi (slot:image_generation); önce budget.py; %80 UYARI (bütçe), %100 dur"
+    },
+    "legal_registration": {
+     "tahmin_usd": null,
+     "not": "trademark başvurusu; tavan F0'da state.json'a yazıldı; budget.py global aylık tavana saymaz ama kayıt state.budget.events'e"
+    },
+    "ad_spend": {
+     "tahmin_usd": null,
+     "not": "yalnız Mod B rebrand'de Apple Ads marka koruması (9.6 adım 5), always_ask"
+    }
+   },
+   "veri_kaynagi": {
+    "ortak": [
+     "web araması (slot:web_research)",
+     "trademark ofisi arama sayfaları (USPTO, EUIPO, TÜRKPATENT; web, salt-okuma)",
+     "domain kayıt sorgusu (web, salt-okuma)",
+     "sosyal profil URL kontrolü (web, salt-okuma)"
+    ],
+    "C": [
+     "iTunes Search API",
+     "Google Play web araması"
+    ],
+    "B": [
+     "review siteleri kategori sayfaları",
+     "LinkedIn şirket sayfası araması"
+    ],
+    "T": [
+     "Claude dizini",
+     "ChatGPT plugin dizini",
+     "MCP registry",
+     "npm / PyPI / GitHub ad sorgusu"
+    ],
+    "mod_B": [
+     "F1/raw/ ASC arama kaynağı export'u (data_mode: manuel)",
+     "Apple Ads marka keyword raporu (manuel export)"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F3.status",
+    "gates.K3 (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F3-hazirlik",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F3.1",
+       "is": "İsim adayları (en az 5) ve konumlandırmayla uyum gerekçesi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "brand_identity",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F3/isim-adaylari.md"
+       ],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F3.2",
+       "is": "İsim kapısı 5 adım (salt-okuma), aday başına paralel",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "name_check",
+       "destek_slotlar": [
+        "web_research",
+        "aso_metadata"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F3/isim-kapisi.md"
+       ],
+       "insan_kapisi": null,
+       "paralel": true,
+       "sablon": "templates/isim-kapisi.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her aday için 5 satır; her satırda sorgu, tarih, kanıt yolu; kırmızı varsa aday elendi işareti"
+        }
+       ]
+      },
+      {
+       "id": "F3.3",
+       "is": "Kalıcı tanımlayıcılar: bundle ID, package name, dizin slug'ı, paket adları",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "mobile_release",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F3/marka-platformu.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "tanımlayıcılarda marka adı geçmiyor (büyük-küçük harf duyarsız eşleşme)"
+        }
+       ],
+       "not": "Kalıcı tanımlayıcılar bölümü"
+      },
+      {
+       "id": "F3.4",
+       "is": "Marka platformu tek sayfa ve ses kartı (brand.entity kural paketi)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "brand_voice_card",
+       "destek_slotlar": [
+        "brand_voice_check"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F3/marka-platformu.md",
+        "F3/ses-karti.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/ses-karti.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "kural paketinin yasakladığı başka marka ses kartı kullanılmıyor; kural paketi rakam kaynağı istiyorsa karar kaydı var"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "3 örnek metin, eşik 8",
+         "ajan": "appb-gate-reviewer"
+        }
+       ]
+      },
+      {
+       "id": "F3.5",
+       "is": "Görsel kimlik: token'lar, logo, ikon, favicon; maskot kararı",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "brand_identity",
+       "destek_slotlar": [
+        "image_generation"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F3/gorsel-kimlik.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "ikon boyutları platform dokümanından okunan listeyle eşleşiyor; maskot varsa bağlı retention mekaniği yazılı"
+        }
+       ]
+      },
+      {
+       "id": "F3.6",
+       "is": "İletişim mimarisi: mesaj hiyerarşisi, kitle katmanları, kanal başına ton",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "narrative_messaging",
+       "destek_slotlar": [
+        "positioning"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F3/iletisim-mimarisi.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "1 ana mesaj, ≤ 3 destek mesajı, her destek mesajında kanıt yolu"
+        }
+       ]
+      },
+      {
+       "id": "F3.7",
+       "is": "Mod B rebrand etki analizi (9.6 adım 3, 6, 7; erteleme kuralı)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "rebrand",
+       "destek_slotlar": [
+        "aso_metadata",
+        "aso_audit"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F3/rebrand-etki-analizi.md"
+       ],
+       "insan_kapisi": null,
+       "mod": [
+        "B"
+       ],
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "addaki keyword trafik payı kaynaklı; puan sıfırlama kararı 9.6 adım 6 kuralına göre yazılı"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F3-kapi",
+     "tur": "kapi",
+     "uretir": "K3",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K3"
+     ],
+     "adimlar": [
+      {
+       "id": "F3.8",
+       "is": "K3 kapı paketi + legal_registration ve tooling onay paketleri",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K3-{date}.md",
+        "F3/onay-paketi-trademark.md",
+        "F3/onay-paketi-domain.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "criteria_source.sha256 = gates/K3.md; legal_registration tutarı state.json kova tavanı içinde"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F3-yurutme",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K3",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "OP"
+     ],
+     "not": "F3.9 ve F3.10 yan etkili ve insan adımıdır; alt workflow'un ilk adımlarıdır",
+     "adimlar": [
+      {
+       "id": "F3.9",
+       "is": "Trademark başvurusu ve ödemesi (insan)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F3/trademark-kaydi.md"
+       ],
+       "insan_kapisi": [
+        "OP"
+       ],
+       "insan_adimi": true,
+       "maliyet": {
+        "kova": "legal_registration",
+        "tahmin_usd": null
+       },
+       "not": "agent yalnız F3.8 paketini sunar ve sonucu kaydeder; başvuru ve ödeme insanda; UYARI (geri dönüşsüz): trademark başvuru ücreti ödemesi"
+      },
+      {
+       "id": "F3.10",
+       "is": "Domain satın alma ve handle edinimi (insan)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F3/varliklar.md"
+       ],
+       "insan_kapisi": [
+        "OP"
+       ],
+       "insan_adimi": true,
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": null,
+        "not": "global harcama defteri; önce budget.py"
+       }
+      },
+      {
+       "id": "F3.11",
+       "is": "Onaylı ses kartının kaydı (yeni markada profil brands[] kaydını insan yapar)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "brand_voice_card",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F3/ses-karti-kaydi.md"
+       ],
+       "insan_kapisi": null,
+       "kosul": "brand.entity = new ve voice_card_approved = true",
+       "not": "Onaylı kartın profil brands[].voice yoluna kopyası insan tarafından yapılır"
+      },
+      {
+       "id": "F3.12",
+       "is": "Marka metinleri yayın paketi (duyuru, landing metni) ya da Mod B rebrand mağaza paketi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "content_pipeline",
+       "destek_slotlar": [
+        "aso_metadata"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F3/yayin-paketi-{date}.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F3-yayin",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K3",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "G1"
+     ],
+     "not": "G1 onaylı (onaylı paketler)",
+     "adimlar": [
+      {
+       "id": "F3.13",
+       "is": "Onaylı paketin yayını; mağaza metadata gönderimi insan tarafından",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "publish_handoff",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F3/yayin-kaydi-{date}.md"
+       ],
+       "insan_kapisi": [
+        "G1"
+       ],
+       "not": "App Store Connect ve Play Console gönderimi insan yapar (kesinleşmiş karar); slot:publish_handoff yalnız sosyal ve web yayını içindir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F4",
+   "ad": "Ürün, UX ve tasarım",
+   "olgunluk": "taslak",
+   "director": "appb-product-director",
+   "playbook_bolum": 10,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "Aktivasyona kadar olan yolu, core action'ı, tasarım sistemini, erişilebilirlik test matrisini ve retention mekaniğini EARS kabul ölçütlü, prototiple test edilmiş bir spec olarak F5'e teslim etmek. F4 kod yazmaz, yayın yapmaz.",
+   "on_kosul": {
+    "mod": {
+     "A": {
+      "kapi": "K3",
+      "sonuc": "gec"
+     },
+     "B": {
+      "kapi": "K1B",
+      "sonuc": "gec",
+      "kosul": "state.reentry_phase == F4 ve F2 30 dk hızlı kontrol yapıldı"
+     }
+    }
+   },
+   "start_after": {
+    "C": "K3",
+    "B": "K3",
+    "T": "K3"
+   },
+   "girdi": [
+    "state.json",
+    "F2/deger-onerisi.md",
+    "F2/gtm.md",
+    "F2/anayasa.md",
+    "F2/monetizasyon-hipotezi.md",
+    "F3/marka-platformu.md",
+    "state.brand.voice_card (ses kartı yolu)",
+    "Mod B: F1/teshis-puan-karti.md, F1/yorum-temalari.md, F1/raw/ (manuel export)"
+   ],
+   "paths": {
+    "C": [
+     "F4H.1",
+     "F4H.2",
+     "F4H.3",
+     "F4H.4",
+     "F4H.5",
+     "F4H.6",
+     "F4H.7",
+     "F4H.8",
+     "F4H.9",
+     "F4H.9b",
+     "F4H.10",
+     "F4H.11",
+     "F4H.12",
+     "F4Y.1",
+     "F4Y.2",
+     "F4C.1"
+    ],
+    "B": [
+     "F4H.1",
+     "F4H.2",
+     "F4H.3",
+     "F4H.4",
+     "F4H.5",
+     "F4H.6",
+     "F4H.7",
+     "F4H.8",
+     "F4H.9",
+     "F4H.10",
+     "F4H.11",
+     "F4H.12",
+     "F4Y.1",
+     "F4Y.2"
+    ],
+    "T": [
+     "F4H.1",
+     "F4H.2",
+     "F4H.3",
+     "F4H.4",
+     "F4H.5",
+     "F4H.6",
+     "F4H.7",
+     "F4H.8",
+     "F4H.9",
+     "F4H.10",
+     "F4H.11",
+     "F4H.12",
+     "F4Y.1",
+     "F4Y.2"
+    ]
+   },
+   "rigor": {
+    "minimal": [
+     "F4H.1",
+     "F4H.2",
+     "F4H.3",
+     "F4H.4",
+     "F4H.5",
+     "F4H.7",
+     "F4H.8",
+     "F4H.11",
+     "F4H.12",
+     "F4Y.1",
+     "F4Y.2",
+     "F4C.1"
+    ],
+    "standard": [
+     "F4H.1",
+     "F4H.2",
+     "F4H.3",
+     "F4H.4",
+     "F4H.5",
+     "F4H.6",
+     "F4H.7",
+     "F4H.8",
+     "F4H.9",
+     "F4H.11",
+     "F4H.12",
+     "F4Y.1",
+     "F4Y.2",
+     "F4C.1"
+    ],
+    "full": "all",
+    "kosullu": {
+     "F4H.10": "mode = B ve redesign kararı (7.9)",
+     "F4H.9b": "product.retention == habit ve içerik ağırlıklı"
+    }
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "not": "F4Y.1 ücretli görsel, video, ses ve tasarım üretimi; Figma koltuk/plan gerekiyorsa; budget.py global aylık tavana sayılır; app başına tavan F0'da state.json'a yazılır"
+    },
+    "legal_registration": {
+     "tahmin_usd": 0
+    },
+    "ad_spend": {
+     "tahmin_usd": 0
+    }
+   },
+   "veri_kaynagi": {
+    "ortak": [
+     "F2 ve F3 artefaktları",
+     "prototip test oturumu notları (insan yürütür)",
+     "web araması (slot:web_research) (desen araştırması)"
+    ],
+    "C": [
+     "iOS Simulator ekran görüntüleri (mevcut build varsa)"
+    ],
+    "B": [
+     "örnek veri seti",
+     "rakip uygulama kabuğu ekran görüntüleri (F1/rakip-matrisi.md)"
+    ],
+    "T": [
+     "host test konuşmaları",
+     "LLM iz aracı (ör. Langfuse)"
+    ],
+    "mod_B": [
+     "F1/raw/ manuel export (data_mode: manuel)",
+     "F1/yorum-temalari.md onboarding ve içerik kalitesi etiketleri",
+     "kod reposu (salt-okuma)"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F4.status",
+    "gates.K4",
+    "criteria[].passes, criteria[].evidence (yalnız işaretleme)",
+    "budget.events[] (F4Y.1)"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F4-hazirlik",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F4H.1",
+       "is": "PRD: gereksinim / tasarım / görev ayrımı, EARS kabul ölçütleri (10.1)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "requirements_spec",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "F4/prd.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/prd.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her gereksinim EARS kalıbına uyuyor (regex); her gereksinimin kimliği var"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "PRD metni F2/anayasa.md yasak iddialarını içermiyor",
+         "ajan": "appb-gate-reviewer"
+        }
+       ]
+      },
+      {
+       "id": "F4H.2",
+       "is": "Navigasyon / uygulama kabuğu / tool adlandırma (10.2)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "ux_design",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F4/navigasyon.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "C: tab sayısı ≤ 5; T: her tool'da title + readOnlyHint|destructiveHint; ad ≤ 100, tek satır ≤ 200, açıklama ≤ 2000 karakter"
+        }
+       ]
+      },
+      {
+       "id": "F4H.3",
+       "is": "Onboarding akışı ve mikro metin, kelime reframe listesi (10.3)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "conversion_cro",
+       "destek_slotlar": [
+        "ux_design"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F4/onboarding.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "C: ≤ 3 adım; reframe listesinde ≥ 5 buton; v1 §14.3 alanları dolu"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "ses kartına uyum ≥ 8/10",
+         "ajan": "appb-gate-reviewer"
+        }
+       ]
+      },
+      {
+       "id": "F4H.4",
+       "is": "Aha ekranı ve tıklanabilir prototip (10.4)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "design_variants",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F4/aha-ttv.md"
+       ],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F4H.5",
+       "is": "Aktivasyon milestone, PQL ve aktif bağlantı tanımı; event adları (10.5)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "product_analytics",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F4/aktivasyon.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "event adı 11.8 listesindeki ad ile birebir; B'de pql tanımı 3 bileşenli"
+        }
+       ]
+      },
+      {
+       "id": "F4H.6",
+       "is": "Yazmayı sil: silinen sürtünme adımı (10.6)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "usability_review",
+       "destek_slotlar": [
+        "requirements_spec"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F4/prd.md"
+       ],
+       "insan_kapisi": null,
+       "not": "prd.md silinen adım bölümü"
+      },
+      {
+       "id": "F4H.7",
+       "is": "Tasarım sistemi ve DTCG 2025.10 token dosyası (10.7)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "ux_design",
+       "destek_slotlar": [
+        "design_system"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F4/tokens.json",
+        "F4/tasarim-sistemi.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "tokens.json DTCG 2025.10 şemasına uyuyor; light/dark ve yüksek kontrast modları var; renk ve font F3 kaynaklı"
+        }
+       ]
+      },
+      {
+       "id": "F4H.8",
+       "is": "Erişilebilirlik test matrisi, WCAG 2.2 AA (10.8)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "usability_review",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F4/a11y-matrisi.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her kritik akış (onboarding, core action, ödeme, hesap silme) x ayar satırı var; WCAG 2.2 yeni maddeleri ayrı satır; C iOS'ta Reduce Transparency ve Increase Contrast satırı"
+        }
+       ]
+      },
+      {
+       "id": "F4H.9",
+       "is": "Retention mekaniği ve tetik event'i (10.9)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "retention_mechanics",
+       "destek_slotlar": [
+        "lifecycle_messaging",
+        "conversion_cro",
+        "product_analytics"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F4/retention-mekanikleri.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "kaybetme korkusu ve sosyal baskı metinleri suçlayıcı değil, anayasaya uygun",
+         "ajan": "appb-gate-reviewer"
+        }
+       ]
+      },
+      {
+       "id": "F4H.9b",
+       "is": "Ürün içi içerik planı: takvim, üretim hattı, iddia kontrolü, metrik (10.11)",
+       "dal": [
+        "C"
+       ],
+       "slot": "content_pipeline",
+       "destek_slotlar": [
+        "localization",
+        "claims_check"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F4/icerik-plani.md"
+       ],
+       "insan_kapisi": null,
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": 0
+       }
+      },
+      {
+       "id": "F4H.10",
+       "is": "Redesign planı: parite listesi, opt-in beta, staged rollout, geri dönüş (10.10)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "requirements_spec",
+       "destek_slotlar": [
+        "mobile_release"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F4/redesign-plani.md"
+       ],
+       "insan_kapisi": null,
+       "mod": [
+        "B"
+       ]
+      },
+      {
+       "id": "F4H.11",
+       "is": "Prototip testi: C 5 kişi 60 sn aha; B ilk çıktı ≤ 5 dk; T ilk konuşmada ilk başarılı çağrı",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "product_discovery",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F4/prototip-testi.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "katılımcı sayısı ≥ min_orneklem; her katılımcı için süre ve sonuç satırı"
+        }
+       ],
+       "veri_kaynagi": [
+        "test oturumu kayıtları (insan yürütür, agent sentezler)",
+        "T: host test konuşmaları, LLM iz aracı (ör. Langfuse)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F4-kapi",
+     "tur": "kapi",
+     "uretir": "K4",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K4"
+     ],
+     "adimlar": [
+      {
+       "id": "F4H.12",
+       "is": "K4 kapı paketi (ölçütler gates/K4.md'den türetilir, hash eşleşmesi)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [
+        "independent_review"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K4-{date}.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F4-yurutme",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K4",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "OP"
+     ],
+     "adimlar": [
+      {
+       "id": "F4Y.1",
+       "is": "Ücretli tasarım, görsel, ses ve video üretimi (varsa): budget.py kontrolü, üretim, kayıt",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "image_generation",
+       "destek_slotlar": [
+        "budget_check",
+        "video_production"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F4/varlik-uretimi-{date}.md"
+       ],
+       "insan_kapisi": [
+        "OP"
+       ],
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": null,
+        "not": "adım başında budget.py ile yazılır"
+       },
+       "not": "tavanın %80'i: UYARI (bütçe); %100: dur ve onaylayana sor"
+      },
+      {
+       "id": "F4Y.2",
+       "is": "F5 devri: PRD görevleri → features.json tohumu, tokens.json → kod reposunda ayrı branch (push yok)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "implementation_plan",
+       "destek_slotlar": [
+        "implementation"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "features.json"
+       ],
+       "insan_kapisi": null,
+       "not": "kod reposunda ayrı oturum; state.json okunarak devam edilir"
+      }
+     ]
+    },
+    {
+     "id": "F4-icerik-yayin",
+     "tur": "yurutme",
+     "kosul": "F4H.9b koştu ve içerik CMS'ten canlıya alınıyor",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K4",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "G1"
+     ],
+     "adimlar": [
+      {
+       "id": "F4C.1",
+       "is": "Onaylı içerik partisini CMS'te canlıya alma (onay paketi onay paketi dosyası)",
+       "dal": [
+        "C"
+       ],
+       "slot": "publish_handoff",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F4/icerik-yayin-{date}.md"
+       ],
+       "insan_kapisi": [
+        "G1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F5",
+   "ad": "Mimari ve geliştirme",
+   "olgunluk": "taslak",
+   "director": "appb-tech-director",
+   "playbook_bolum": 11,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "Core action servisi ve dal yüzeyleriyle çalışan build; aktivasyon event'i test panelinde uçtan uca görünür; güvenlik ve bağımlılık kapıları yeşil; T'de dizin başvuru kulvarı açık.",
+   "on_kosul": {
+    "kapi": "K4",
+    "sonuc": "gec"
+   },
+   "start_after": {
+    "C": "K4",
+    "B": "K4",
+    "T": "K4"
+   },
+   "girdi": [
+    "state.json",
+    "F2/anayasa.md",
+    "F2/monetizasyon-hipotezi.md",
+    "F4/prd.md",
+    "F4/onboarding.md",
+    "F4/aktivasyon.md",
+    "F4/tokens.json",
+    "F4/a11y-matrisi.md",
+    "F5/mimari.md",
+    "Mod B: F1/teshis-puan-karti.md, F1/karar.md, F1/raw/"
+   ],
+   "paths": {
+    "C": [
+     "F5.0",
+     "F5.1",
+     "F5.2",
+     "F5.3",
+     "F5.4",
+     "F5.6",
+     "F5.7",
+     "F5.8",
+     "F5.9",
+     "F5.10",
+     "F5.11",
+     "F5.12",
+     "F5.13",
+     "F5.14",
+     "F5.15",
+     "F5.16",
+     "F5.17"
+    ],
+    "B": [
+     "F5.0",
+     "F5.1",
+     "F5.2",
+     "F5.3",
+     "F5.4",
+     "F5.6",
+     "F5.7",
+     "F5.8",
+     "F5.9",
+     "F5.10",
+     "F5.11",
+     "F5.12",
+     "F5.13",
+     "F5.14",
+     "F5.15",
+     "F5.16",
+     "F5.17"
+    ],
+    "T": [
+     "F5.0",
+     "F5.1",
+     "F5.2",
+     "F5.3",
+     "F5.4",
+     "F5.5",
+     "F5.D1",
+     "F5.6",
+     "F5.7",
+     "F5.8",
+     "F5.9",
+     "F5.10",
+     "F5.11",
+     "F5.12",
+     "F5.13",
+     "F5.14",
+     "F5.15",
+     "F5.17"
+    ]
+   },
+   "rigor": {
+    "minimal": {
+     "C": [
+      "F5.0",
+      "F5.1",
+      "F5.3",
+      "F5.4",
+      "F5.6",
+      "F5.7",
+      "F5.8",
+      "F5.9",
+      "F5.11",
+      "F5.13",
+      "F5.14",
+      "F5.15",
+      "F5.17"
+     ],
+     "B": [
+      "F5.0",
+      "F5.1",
+      "F5.3",
+      "F5.4",
+      "F5.6",
+      "F5.7",
+      "F5.8",
+      "F5.9",
+      "F5.11",
+      "F5.13",
+      "F5.14",
+      "F5.15",
+      "F5.17"
+     ],
+     "T": [
+      "F5.0",
+      "F5.1",
+      "F5.3",
+      "F5.4",
+      "F5.5",
+      "F5.D1",
+      "F5.6",
+      "F5.7",
+      "F5.8",
+      "F5.9",
+      "F5.10",
+      "F5.11",
+      "F5.14",
+      "F5.15",
+      "F5.17"
+     ]
+    },
+    "standard": {
+     "C": [
+      "F5.0",
+      "F5.1",
+      "F5.2",
+      "F5.3",
+      "F5.4",
+      "F5.6",
+      "F5.7",
+      "F5.8",
+      "F5.9",
+      "F5.10",
+      "F5.11",
+      "F5.12",
+      "F5.13",
+      "F5.14",
+      "F5.15",
+      "F5.16",
+      "F5.17"
+     ],
+     "B": [
+      "F5.0",
+      "F5.1",
+      "F5.2",
+      "F5.3",
+      "F5.4",
+      "F5.6",
+      "F5.7",
+      "F5.8",
+      "F5.9",
+      "F5.10",
+      "F5.11",
+      "F5.12",
+      "F5.13",
+      "F5.14",
+      "F5.15",
+      "F5.17"
+     ],
+     "T": [
+      "F5.0",
+      "F5.1",
+      "F5.2",
+      "F5.3",
+      "F5.4",
+      "F5.5",
+      "F5.D1",
+      "F5.6",
+      "F5.7",
+      "F5.8",
+      "F5.9",
+      "F5.10",
+      "F5.11",
+      "F5.12",
+      "F5.14",
+      "F5.15",
+      "F5.17"
+     ]
+    },
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "kalemler": [
+      "LLM API",
+      "altyapı abonelikleri (Supabase/Firebase, PostHog, RevenueCat)",
+      "Expo EAS / CI",
+      "ücretli test ve gözlemlenebilirlik aracı"
+     ]
+    },
+    "legal_registration": {
+     "tahmin_usd": null,
+     "kalemler": [
+      "Apple Developer Program",
+      "Google Play geliştirici hesabı",
+      "Chrome Web Store kaydı (T)"
+     ]
+    },
+    "ad_spend": {
+     "tahmin_usd": 0
+    },
+    "not": [
+     "Claude aboneliği",
+     "z2o-os:security-scan token tüketimi (maliyet onayıyla)"
+    ]
+   },
+   "veri_kaynagi": {
+    "C": [
+     "Firebase Analytics / DebugView",
+     "Meta SDK test olayları",
+     "RevenueCat sandbox",
+     "Crashlytics ya da Sentry",
+     "Mod B: Play vitals ve ASC export (manuel)"
+    ],
+    "B": [
+     "PostHog",
+     "Stripe test modu",
+     "Core Web Vitals (web.dev ölçümü)"
+    ],
+    "T": [
+     "Sunucu logları",
+     "LLM iz aracı (ör. Langfuse)",
+     "Claude plugin Usage sekmesi ve connector sağlık metrikleri",
+     "z2o-os:mcp-server-eval raporu"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F5.status",
+    "gates.K5",
+    "criteria[].passes, criteria[].evidence (yalnız işaretleme)",
+    "budget.events[] (tooling, legal_registration)"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F5-hazirlik",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F5.0",
+       "is": "Repo ve ortam kanıtı (salt-okuma): repo, branch, bundle ID / package name, mağaza ve dizin hesabı, ortamlar",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "architecture",
+       "destek_slotlar": [
+        "requirements_spec"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F5/hedef-kaniti.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "git remote, branch ve kimlik alanları salt-okuma komut çıktısıyla dolu"
+        }
+       ]
+      },
+      {
+       "id": "F5.1",
+       "is": "Mimari kararı ve ADR: yüzey, stack, backend, local-first, agentic adaptörler (11.1, 11.4, 11.5, 11.6)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "architecture",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "F5/mimari.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/adr.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "v1 §14.4 alanlarının hepsi dolu; 3.6 tutarlılık kontrolüyle çelişki yok"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "core action UI'dan bağımsız mı, adaptörler ince mi",
+         "ajan": "appb-gate-reviewer"
+        }
+       ]
+      },
+      {
+       "id": "F5.2",
+       "is": "AI yönlendirme ve maliyet modeli: değer etiketi, cache, kota; kullanıcı başı ve (B) workspace başı maliyet (11.3, 11.11)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "llm_integration",
+       "destek_slotlar": [
+        "unit_economics"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/ai-yonlendirme.md",
+        "F5/maliyet-modeli.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "fiyat satırlarında kaynak linki ve okuma tarihi; B'de brüt marj hesabı ve %50 eşiği"
+        }
+       ],
+       "veri_kaynagi": [
+        "Anthropic, OpenAI, Google fiyat sayfaları (o günkü tarih yazılır)"
+       ]
+      },
+      {
+       "id": "F5.3",
+       "is": "Event şeması: ortak 5 event + dal seti, her event için test senaryosu (11.8)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "analytics_instrumentation",
+       "destek_slotlar": [
+        "mobile_attribution",
+        "product_analytics"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/event-semasi.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/event-semasi.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her event metrics.yaml (Ek D) satırına bağlı; aktivasyon event'i adı dal ile eşleşiyor"
+        }
+       ]
+      },
+      {
+       "id": "F5.4",
+       "is": "EARS ölçütlerinden features.json türetme ve uygulama planı (11.6 kural 6-7)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "implementation_plan",
+       "destek_slotlar": [
+        "requirements_spec"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/features.json"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her öğe bir EARS ölçütüne bağlı; tümü passes:false; öğe sayısı = F4 ölçüt sayısı"
+        }
+       ]
+      },
+      {
+       "id": "F5.5",
+       "is": "T dizin başvuru paketi taslağı: listeleme metni, örnek prompt, tool annotation checklist, test hesabı, gizlilik politikası, ikon ve görseller",
+       "dal": [
+        "T"
+       ],
+       "slot": "mcp_build",
+       "destek_slotlar": [
+        "seo_geo"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/dizin-basvuru-paketi.md"
+       ],
+       "insan_kapisi": null,
+       "paralel": true,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "Claude limitleri: ad ≤ 100, tek satır ≤ 200, açıklama ≤ 2.000 karakter, 1-5 kategori; her tool'da title + readOnlyHint/destructiveHint; ChatGPT listeleme adında 'MCP' ya da 'plugin' yok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F5-dizin",
+     "tur": "yurutme",
+     "dal": [
+      "T"
+     ],
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "G1"
+     ],
+     "not": "F5 başı (F5.5 tamam)",
+     "adimlar": [
+      {
+       "id": "F5.D1",
+       "is": "İnsan başvuruyu gönderir (Claude portal, OpenAI Platform, MCP registry); agent yalnız gönderim kaydını state.json'a ve takvime yazar",
+       "dal": [
+        "T"
+       ],
+       "slot": "verification",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F5/dizin-basvuru-kaydi.md"
+       ],
+       "insan_kapisi": [
+        "G1"
+       ],
+       "not": "listeleme onayı K5 ya da K7 ölçütü değildir (üçüncü taraf süresi); takip F7'de (13.3)"
+      }
+     ]
+    },
+    {
+     "id": "F5-build",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "G0",
+       "kosul": "mode = B"
+      }
+     ],
+     "sinir_kapisi": [
+      "G4"
+     ],
+     "adimlar": [
+      {
+       "id": "F5.6",
+       "is": "CI, hook ve tarama yapılandırması (secret, bağımlılık, RLS testi ve mimari fitness kontrolü her build'de)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "ci_cd",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/ci-yapilandirma.md"
+       ],
+       "insan_kapisi": [
+        "G4"
+       ],
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "pipeline bir kez koştu; üç tarama çıktısı log'da"
+        },
+        {
+         "tip": "deterministik",
+         "kontrol": "fitness CI'da exit 0; kasıtlı ihlal koşusu exit 1 ve log'u; adr_lint temiz; üç satır F5/mimari.md Mimari kanıtı tablosunda (K5.mimari)"
+        }
+       ],
+       "not": "yan etki türü: kalici_yapilandirma"
+      },
+      {
+       "id": "F5.7",
+       "is": "Feature döngüsü: oturum başına tek feature, TDD, uçtan uca test, commit, progress.md",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "implementation",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/features.json"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "passes:true olan her öğede uçtan uca test kanıtı; öğe sayısı değişmedi (hash)"
+        }
+       ],
+       "not": "passes ve evidence alanları güncellenir"
+      },
+      {
+       "id": "F5.8",
+       "is": "Ödeme ve faturalama: C IAP + abonelik SDK + sunucu bildirimi; B Stripe abonelik/usage; T Stripe meter (11.7)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "iap_billing",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/odeme-uygulamasi.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/paywall-spec.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "sandbox satın alma ve iade akışı test edildi; entitlement yalnız sunucu bildirimiyle açılıyor"
+        }
+       ]
+      },
+      {
+       "id": "F5.9",
+       "is": "Enstrümantasyon: event'lerin kodu ve test senaryoları; T'de Langfuse izi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "analytics_instrumentation",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/olcum-uygulamasi.md"
+       ],
+       "insan_kapisi": null,
+       "not": "Kod repoda; özet bu dosyada"
+      },
+      {
+       "id": "F5.10",
+       "is": "Agentic adaptörler: App Intent (C), AppFunction şeması (C Android), MCP tool (T birincil, B entegrasyon)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "mobile_release",
+       "destek_slotlar": [
+        "mcp_build",
+        "mcp_eval"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/agentic-yuzeyler.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "T: mcp-server-eval raporu var; host test matrisi (Claude, ChatGPT, VS Code) dolu"
+        }
+       ]
+      },
+      {
+       "id": "F5.11",
+       "is": "Güvenlik denetimi (11.9 kontrol listesi)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "security_review",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/guvenlik-raporu-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "açık high/critical = 0; secret bulgusu = 0; RLS negatif testleri geçti; yeni paketlerin hepsi registry kontrollü ve onaylı"
+        }
+       ]
+      },
+      {
+       "id": "F5.12",
+       "is": "Kod incelemesi (ayrı bağlam)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "code_review",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/inceleme-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "axes": [
+        "architecture",
+        "spec"
+       ]
+      },
+      {
+       "id": "F5.13",
+       "is": "Build ve dağıtım paketi: G2 deploy/push paketi (diff, deploy planı, rollback komutu) ve G1 beta binary paketi (TestFlight, Play internal test); gönderilmez",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "mobile_release",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F5/beta-paketi-{date}.md",
+        "F5/deploy-paketi-{date}.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F5-dagitim",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "G1",
+      "G2"
+     ],
+     "adimlar": [
+      {
+       "id": "F5.14",
+       "is": "İnsan deploy/push ve beta binary yüklemesini yapar; agent teslim edilen yanıtı anonim ölçer (curl -D-, test paneli)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "verification",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F5/canli-dogrulama-{date}.md"
+       ],
+       "insan_kapisi": [
+        "G1",
+        "G2"
+       ],
+       "not": "geri dönüşü zor adımda: UYARI (geri dönüşsüz) satırı; yerelde çalışıyor deploy kanıtı değildir"
+      },
+      {
+       "id": "F5.15",
+       "is": "Aktivasyon event'i uçtan uca doğrulama ve dal ölçümleri (C kohort oranı yönlendirici, T hata oranı)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "product_analytics",
+       "destek_slotlar": [
+        "data_profiling"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F5/aktivasyon-olcumu-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "veri_kaynagi": [
+        "C: Firebase DebugView / Analytics",
+        "C: PostHog",
+        "C: RevenueCat sandbox",
+        "B: PostHog (project secret key ya da MCP + x-posthog-read-only)",
+        "B: Stripe test modu",
+        "T: Sunucu logları",
+        "T: LLM iz aracı (ör. Langfuse)",
+        "T: Claude plugin Usage sekmesi"
+       ]
+      },
+      {
+       "id": "F5.16",
+       "is": "Mobil gözlemlenebilirlik: crash, ANR, crash-free oran; Mod B'de Play core vitals export'u",
+       "dal": [
+        "C",
+        "B"
+       ],
+       "slot": "mobile_observability",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F5/stabilite-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "veri_kaynagi": [
+        "Crashlytics ya da Sentry",
+        "Play Console Android vitals export (data_mode: manuel)",
+        "App Store Connect Organizer"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F5-kapi",
+     "tur": "kapi",
+     "uretir": "K5",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K5"
+     ],
+     "not": "F5-dagitim tamam (F5.14-F5.16)",
+     "adimlar": [
+      {
+       "id": "F5.17",
+       "is": "K5 kapı paketi: türetilmiş ölçütler, kanıt linkleri, hash eşleşmesi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [
+        "independent_review"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K5-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "criteria_source.sha256 = gates/K5.md güncel hash; her ölçütte olcum dolu"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F6",
+   "ad": "Lansman hazırlığı: görünürlük, listeleme ve uyum",
+   "olgunluk": "taslak",
+   "director": "appb-growth-director",
+   "playbook_bolum": 12,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "Mağaza, web/GEO, tool dizini, uyum, lifecycle, ölçüm, yerelleştirme ve kreatif paketlerini kanıtlı ve gönderime hazır üretmek; gönderim, deploy ve kalıcı bağlantıyı kapılı yürütme alt workflow'larına bırakmak.",
+   "on_kosul": {
+    "kapi": "K5",
+    "sonuc": "gec"
+   },
+   "start_after": {
+    "C": "K5",
+    "B": "K5",
+    "T": "K5"
+   },
+   "start_after_not": {
+    "kulvar_notlari": [
+     "T: dizin ve marketplace başvuruları F5 başında açılır (12.3); F6 paketi tamamlar",
+     "B: Slack/HubSpot marketplace başvurusu kurulum eşiği dolunca (10 workspace / 3 kurulum)",
+     "B, T: paid edinim start_after F6 (Bölüm 14.1)"
+    ]
+   },
+   "girdi": [
+    "state.json",
+    "F2/deger-onerisi.md",
+    "F2/gtm.md",
+    "F2/anayasa.md",
+    "F3/marka-platformu.md",
+    "F3/isim-kapisi.md",
+    "F4/prd.md",
+    "F4/a11y-matrisi.md",
+    "F5/event-semasi.md",
+    "F5/guvenlik-raporu-{date}.md",
+    "F1/yorum-temalari.md"
+   ],
+   "paths": {
+    "C": [
+     "F6.1a",
+     "F6.1b",
+     "F6.2",
+     "F6.3",
+     "F6.4",
+     "F6.6",
+     "F6.7",
+     "F6.8",
+     "F6.9",
+     "F6.10",
+     "F6.11",
+     "F6.12",
+     "F6.13",
+     "F6.14",
+     "F6.15"
+    ],
+    "B": [
+     "F6.1a",
+     "F6.1b",
+     "F6.2",
+     "F6.3",
+     "F6.4",
+     "F6.5",
+     "F6.6",
+     "F6.7",
+     "F6.8",
+     "F6.9",
+     "F6.10",
+     "F6.11",
+     "F6.12",
+     "F6.13",
+     "F6.14",
+     "F6.15"
+    ],
+    "T": [
+     "F6.1a",
+     "F6.1b",
+     "F6.2",
+     "F6.3",
+     "F6.4",
+     "F6.5",
+     "F6.6",
+     "F6.7",
+     "F6.8",
+     "F6.9",
+     "F6.10",
+     "F6.11",
+     "F6.12",
+     "F6.13",
+     "F6.14",
+     "F6.15"
+    ]
+   },
+   "rigor": {
+    "minimal": {
+     "C": [
+      "F6.1a",
+      "F6.1b",
+      "F6.2",
+      "F6.6",
+      "F6.7",
+      "F6.9",
+      "F6.10",
+      "F6.11",
+      "F6.12",
+      "F6.13",
+      "F6.14",
+      "F6.15"
+     ],
+     "B": [
+      "F6.4",
+      "F6.6",
+      "F6.7",
+      "F6.9",
+      "F6.10",
+      "F6.11",
+      "F6.12",
+      "F6.13",
+      "F6.14",
+      "F6.15"
+     ],
+     "T": [
+      "F6.5",
+      "F6.6",
+      "F6.7",
+      "F6.9",
+      "F6.11",
+      "F6.12",
+      "F6.13",
+      "F6.14",
+      "F6.15"
+     ]
+    },
+    "standard": {
+     "C": [
+      "F6.1a",
+      "F6.1b",
+      "F6.2",
+      "F6.3",
+      "F6.4",
+      "F6.6",
+      "F6.7",
+      "F6.8",
+      "F6.9",
+      "F6.10",
+      "F6.11",
+      "F6.12",
+      "F6.13",
+      "F6.14",
+      "F6.15"
+     ],
+     "B": [
+      "F6.4",
+      "F6.5",
+      "F6.6",
+      "F6.7",
+      "F6.8",
+      "F6.9",
+      "F6.10",
+      "F6.11",
+      "F6.12",
+      "F6.13",
+      "F6.14",
+      "F6.15"
+     ],
+     "T": [
+      "F6.4",
+      "F6.5",
+      "F6.6",
+      "F6.7",
+      "F6.8",
+      "F6.9",
+      "F6.10",
+      "F6.11",
+      "F6.12",
+      "F6.13",
+      "F6.14",
+      "F6.15"
+     ]
+    },
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "kalemler": [
+      "Astro ya da AppTweak (ASO verisi)",
+      "SEO veri aracı (ücretli)",
+      "görsel üretim aracı (slot:image_generation)",
+      "video üretim aracı (slot:video_production)",
+      "OneSignal/Loops/Customer.io ücretli kademe"
+     ]
+    },
+    "legal_registration": {
+     "tahmin_usd": null,
+     "kalemler": [
+      "Chrome Web Store kayıt ücreti (tutar doğrulanmadı) ve diğer dizin kayıtları; çoğu F5'te açılır"
+     ]
+    },
+    "ad_spend": {
+     "tahmin_usd": 0
+    },
+    "not": [
+     "budget.py yalnız tooling'i global aylık tavana sayar; tavanlar F0'da state.json'a yazılır"
+    ]
+   },
+   "veri_kaynagi": {
+    "C": [
+     "iTunes Search API",
+     "ASC Analytics ve Sales (manuel export)",
+     "Play Console istatistik, acquisition arama terimi, yorumlar (manuel export)",
+     "RevenueCat Charts (manuel export)"
+    ],
+    "B": [
+     "GSC",
+     "ürün analitiği (PostHog/Amplitude salt-okuma ya da export)",
+     "web araması",
+     "sayfa okuma aracı",
+     "SEO veri aracı"
+    ],
+    "T": [
+     "MCP tools/list",
+     "Claude plugin Usage",
+     "connector sağlık metrikleri",
+     "LLM iz aracı (ör. Langfuse)",
+     "GSC"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F6.status",
+    "gates.K6 (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F6-hazirlik",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F6.1a",
+       "is": "ASO tarama (herkese açık mağaza ve web verisi): keyword adayları, rakip listelemeleri, arama sonuçları",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "aso_audit",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/aso-tarama.md"
+       ],
+       "insan_kapisi": null,
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": 0
+       },
+       "veri_kaynagi": [
+        "iTunes Search API",
+        "Play Console arama terimi raporu (manuel export)",
+        "F1/yorum-temalari.md (Mod B)"
+       ]
+      },
+      {
+       "id": "F6.1b",
+       "is": "Keyword haritası, locale başına metadata, CPP/CSL eşlemesi, istem anları, In-App Event takvimi (kendi verisiyle; F6.1a çıktısını kullanır)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "aso_metadata",
+       "destek_slotlar": [
+        "aso_audit"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/aso-paketi.md"
+       ],
+       "insan_kapisi": null,
+       "profil": "V",
+       "sablon": "templates/aso-metadata.md",
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": 0
+       },
+       "veri_kaynagi": [
+        "iTunes Search API",
+        "Play Console arama terimi raporu (manuel export)",
+        "F1/yorum-temalari.md (Mod B)"
+       ]
+      },
+      {
+       "id": "F6.2",
+       "is": "Metadata ve listing limit, tekrar, yasak ifade, rakip adı kontrolü (Apple, Play, dizinler)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "aso_audit",
+       "destek_slotlar": [
+        "store_compliance"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F6/aso-paketi.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her alan limit içinde; keyword tekrarı 0; Play başlık/ikon yasak ifade 0"
+        }
+       ],
+       "not": "Kontrol tablosu bölümü"
+      },
+      {
+       "id": "F6.3",
+       "is": "Mağaza kreatifi: screenshot seti, preview brief'i, creative asset, event medyası",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "image_generation",
+       "destek_slotlar": [
+        "video_production"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/magaza-kreatif-brifi.md"
+       ],
+       "insan_kapisi": null,
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": null,
+        "not": "önce budget.py; keşif Lite/Fast ve batch"
+       }
+      },
+      {
+       "id": "F6.4",
+       "is": "Web, SEO, GEO: landing, programatik sayfalar (C), karşılaştırma/alternatif/entegrasyon/fiyat/güvenlik sayfaları (B), doküman sitesi (T), llms.txt",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "seo_geo",
+       "destek_slotlar": [
+        "narrative_messaging"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/web-geo-paketi.md"
+       ],
+       "insan_kapisi": null,
+       "veri_kaynagi": [
+        "web araması (slot:web_research)",
+        "sayfa okuma (slot:web_research)",
+        "SEO veri aracı (DataForSEO ücretli, budget.py)",
+        "GSC"
+       ]
+      },
+      {
+       "id": "F6.5",
+       "is": "Tool listeleme paketi ve 10 satırlık kontrol listesi; Verified sinyali için kalite ölçümü",
+       "dal": [
+        "T",
+        "B"
+       ],
+       "slot": "mcp_build",
+       "destek_slotlar": [
+        "narrative_messaging",
+        "agent_distribution",
+        "mcp_eval"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/listeleme-paketi.md"
+       ],
+       "insan_kapisi": null,
+       "veri_kaynagi": [
+        "MCP tools/list çıktısı",
+        "Claude portal",
+        "OpenAI Platform Dashboard"
+       ]
+      },
+      {
+       "id": "F6.6",
+       "is": "Uyum checklist'i U1-U15, satır başına kanıt",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "store_compliance",
+       "destek_slotlar": [
+        "gate_package",
+        "security_review",
+        "privacy_compliance",
+        "claims_check",
+        "legal_review"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/uyum-checklist.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/uyum-kontrol-listesi.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "uygulanan her satırda durum yeşil ve kanıt linki dolu"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "U8 yasak iddia ve U9 AI etiket satırları",
+         "ajan": "appb-gate-reviewer"
+        }
+       ]
+      },
+      {
+       "id": "F6.7",
+       "is": "Lifecycle araç seçimi, teslim edilebilirlik D1-D6, push izin anı, destek kanalı",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "lifecycle_messaging",
+       "destek_slotlar": [
+        "push_orchestration",
+        "support_ops"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/lifecycle.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "dig TXT ile SPF ve DMARC; test e-postasında dkim=pass"
+        }
+       ],
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": null,
+        "not": "OneSignal/Loops ücretli kademe budget.py"
+       }
+      },
+      {
+       "id": "F6.8",
+       "is": "Kreatif ve içerik bankası: hook bankası (C), kavram matrisi, kanıt varlıkları (B), prompt seti ve demo (T), AI etiket sütunu",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "content_pipeline",
+       "destek_slotlar": [
+        "brand_voice_card",
+        "brand_voice_check",
+        "humanize",
+        "social_content",
+        "ad_creative"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/kreatif-bankasi.md"
+       ],
+       "insan_kapisi": null,
+       "not": "slot:content_pipeline G1'de durur; F6'da yalnız banka üretilir, yayın F7'de"
+      },
+      {
+       "id": "F6.9",
+       "is": "Ölçüm hazırlığı M1-M7: export şablonları, event görünürlüğü, GSC, SOV tabanı, tool metrikleri, toplama planı",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "analytics_instrumentation",
+       "destek_slotlar": [
+        "seo_geo",
+        "data_connection",
+        "product_analytics"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F6/olcum-plani.md"
+       ],
+       "insan_kapisi": null,
+       "veri_kaynagi": [
+        "ASC/Play/RevenueCat manuel export",
+        "GSC",
+        "Claude plugin Usage",
+        "connector sağlık metrikleri",
+        "LLM iz aracı (ör. Langfuse)"
+       ]
+      },
+      {
+       "id": "F6.10",
+       "is": "Yerelleştirme: locale haritası, terim sözlüğü, metadata, uygulama içi metin, yasal metin, QA",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "localization",
+       "destek_slotlar": [
+        "brand_voice_card",
+        "aso_metadata",
+        "aso_audit"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F6/yerellestirme.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F6-kapi",
+     "tur": "kapi",
+     "uretir": "K6",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K6"
+     ],
+     "adimlar": [
+      {
+       "id": "F6.11",
+       "is": "K6 kapı paketi ve G1 onay paketi taslağı (approval.md: metin, görsel, sürüm notu, kontrol listesi, geri alma)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [
+        "independent_review"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K6-{date}.md",
+        "F6/magaza-gonderim-paketi.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/magaza-gonderim-paketi.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "criteria_source.sha256 == sha256(.appbuilder/gates/K6.md)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F6-yurutme-gonderim",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K6",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "G1"
+     ],
+     "adimlar": [
+      {
+       "id": "F6.12",
+       "is": "İnsan gönderir: ASC metadata/CPP/creative asset/IAP+event, Play Console listing/CSL, dizin portalları (agent gönderim yapmaz)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [],
+       "insan_kapisi": [
+        "G1"
+       ],
+       "insan_adimi": true,
+       "not": "yürütme alt workflow'unun ilk adımı; G1 onayı olmadan başlamaz"
+      },
+      {
+       "id": "F6.13",
+       "is": "Gönderim sonrası salt-okuma doğrulama: listing canlı mı, metin onaylı paketle aynı mı, review durumu",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "aso_audit",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F6/gonderim-dogrulama-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "veri_kaynagi": [
+        "iTunes Search API lookup",
+        "listing URL'leri (curl -D-)",
+        "insanın verdiği ASC/Play ekran görüntüsü"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F6-yurutme-deploy",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K6",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "G2"
+     ],
+     "adimlar": [
+      {
+       "id": "F6.14",
+       "is": "Landing/site deploy (G2 onay paketiyle insan) ve canlı doğrulama",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "site_audit_fix",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F6/deploy-dogrulama-{date}.md"
+       ],
+       "insan_kapisi": [
+        "G2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F6-yurutme-baglanti",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K6",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "G4"
+     ],
+     "adimlar": [
+      {
+       "id": "F6.15",
+       "is": "Kalıcı salt-okuma veri bağlantısı, ASC hariç (RevenueCat MCP read-only, PostHog MCP read-only, Play service account); kurulum gerçek kurguda (v2.0'da varsayılan değil)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "data_connection",
+       "destek_slotlar": [
+        "ci_cd",
+        "mcp_build"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F6/veri-baglantilari.md"
+       ],
+       "insan_kapisi": [
+        "G4"
+       ],
+       "kosul": "data_mode = baglanti; ASC kaynağı hariç (açık karar 8 seçenek a: .p8 agent tarafından okunmaz); n8n job sonraki sürüm adayı",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "whoami döner; yazma denemesi 403 ya da tool yok"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F7",
+   "ad": "Lansman ve ilk dağıtım",
+   "olgunluk": "taslak",
+   "director": "appb-growth-director",
+   "playbook_bolum": 13,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "K6 onaylı paketleri G1 üzerinden yayına almak, dal başına ilk dağıtım sırasını yürütmek, yorum ve topluluk döngüsünü başlatmak ve K7 traksiyon ölçütlerini Pazartesi tablosundan kanıtlamak.",
+   "on_kosul": {
+    "kapi": "K6",
+    "sonuc": "gec"
+   },
+   "start_after": {
+    "C": "K6",
+    "B": "K6",
+    "T": "K6"
+   },
+   "start_after_not": {
+    "kulvar_notlari": [
+     "C: paid edinim start_after K7 (Bölüm 14.1)",
+     "B: satış hattı start_after F2 (Bölüm 14.5); LinkedIn TLA start_after F6"
+    ]
+   },
+   "girdi": [
+    "state.json",
+    "F6/kreatif-bankasi.md",
+    "F6/aso-paketi.md",
+    "F6/listeleme-paketi.md",
+    "F6/lifecycle.md",
+    "F6/olcum/",
+    "F2/gtm.md",
+    "F1/karar.md"
+   ],
+   "paths": {
+    "C": [
+     "F7.1",
+     "F7.2",
+     "F7.3",
+     "F7.4",
+     "F7.5",
+     "F7.6",
+     "F7.7a",
+     "F7.7b",
+     "F7.9",
+     "F7.10",
+     "F7.11",
+     "F7.12",
+     "F7.8"
+    ],
+    "B": [
+     "F7.1",
+     "F7.2",
+     "F7.3",
+     "F7.4",
+     "F7.5",
+     "F7.6",
+     "F7.7a",
+     "F7.7b",
+     "F7.9",
+     "F7.10",
+     "F7.11",
+     "F7.12",
+     "F7.8"
+    ],
+    "T": [
+     "F7.1",
+     "F7.2",
+     "F7.3",
+     "F7.4",
+     "F7.5",
+     "F7.6",
+     "F7.7a",
+     "F7.7b",
+     "F7.9",
+     "F7.10",
+     "F7.11",
+     "F7.12",
+     "F7.8"
+    ]
+   },
+   "rigor": {
+    "minimal": {
+     "C": [
+      "F7.1",
+      "F7.2",
+      "F7.3",
+      "F7.5",
+      "F7.7a",
+      "F7.7b",
+      "F7.8",
+      "F7.9",
+      "F7.10",
+      "F7.11",
+      "F7.12"
+     ],
+     "B": [
+      "F7.1",
+      "F7.5",
+      "F7.7a",
+      "F7.7b",
+      "F7.8",
+      "F7.9",
+      "F7.10",
+      "F7.11",
+      "F7.12"
+     ],
+     "T": [
+      "F7.1",
+      "F7.4",
+      "F7.5",
+      "F7.7a",
+      "F7.7b",
+      "F7.8",
+      "F7.9",
+      "F7.10",
+      "F7.11",
+      "F7.12"
+     ]
+    },
+    "standard": {
+     "C": [
+      "F7.1",
+      "F7.2",
+      "F7.3",
+      "F7.4",
+      "F7.5",
+      "F7.6",
+      "F7.7a",
+      "F7.7b",
+      "F7.8",
+      "F7.9",
+      "F7.10",
+      "F7.11",
+      "F7.12"
+     ],
+     "B": [
+      "F7.1",
+      "F7.2",
+      "F7.3",
+      "F7.4",
+      "F7.5",
+      "F7.6",
+      "F7.7a",
+      "F7.7b",
+      "F7.8",
+      "F7.9",
+      "F7.10",
+      "F7.11",
+      "F7.12"
+     ],
+     "T": [
+      "F7.1",
+      "F7.2",
+      "F7.3",
+      "F7.4",
+      "F7.5",
+      "F7.6",
+      "F7.7a",
+      "F7.7b",
+      "F7.8",
+      "F7.9",
+      "F7.10",
+      "F7.11",
+      "F7.12"
+     ]
+    },
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "kalemler": [
+      "görsel üretim aracı (slot:image_generation)",
+      "video üretim aracı (slot:video_production)",
+      "Volume (seçilirse)"
+     ]
+    },
+    "legal_registration": {
+     "tahmin_usd": 0
+    },
+    "ad_spend": {
+     "tahmin_usd": null,
+     "kalemler": [
+      "micro creator görüntüleme başı ödeme (C)",
+      "Reddit Ads (gerekirse)"
+     ]
+    },
+    "not": [
+     "self-host zamanlayıcı tooling dışı; budget.py yalnız tooling'i sayar"
+    ]
+   },
+   "veri_kaynagi": {
+    "C": [
+     "ASC Analytics ve Sales (manuel export)",
+     "Play Console (manuel export)",
+     "RevenueCat Charts (manuel export)",
+     "TikTok/Instagram analitik export'u",
+     "zamanlayıcı gönderi kayıtları"
+    ],
+    "B": [
+     "ürün analitiği",
+     "CRM ve sözleşme kaydı",
+     "GSC",
+     "G2/Capterra profil"
+    ],
+    "T": [
+     "Claude plugin Usage",
+     "connector sağlık metrikleri",
+     "LLM iz aracı (ör. Langfuse)",
+     "GitHub (yıldız, issue)",
+     "MCP registry kaydı"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F7.status",
+    "gates.K7 (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F7-hazirlik",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F7.1",
+       "is": "Lansman planı: kanal kural tablosu (13.2), dal başına ilk dağıtım sırası (13.3), gün takvimi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gtm_launch_plan",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "F7/lansman-plani.md"
+       ],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F7.2",
+       "is": "Organik içerik taslakları: C slideshow + kısa video, B vaka/teknik içerik, T geliştirici içeriği; G1 paketlerine kadar",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "content_pipeline",
+       "destek_slotlar": [
+        "humanize",
+        "social_content",
+        "image_generation",
+        "video_production"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F7/icerik-paketi-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": null,
+        "not": "görsel ve video üretim araçları önce budget.py"
+       }
+      },
+      {
+       "id": "F7.3",
+       "is": "İçerik takvimi ve kadans (v1 §9.5); tekrar planı (hook ve ilk slayt değişir)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "social_content",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F7/icerik-takvimi.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/icerik-takvimi.md"
+      },
+      {
+       "id": "F7.4",
+       "is": "Lansman kanalı taslakları: PH listing ve ilk yorum, Show HN başlık ve ilk yorum, Reddit katılım planı, basın bülteni",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gtm_launch_plan",
+       "destek_slotlar": [
+        "narrative_messaging",
+        "community_creators"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F7/kanal-taslaklari.md"
+       ],
+       "insan_kapisi": null,
+       "not": "agent Reddit, HN ve PH'ye kendisi gönderim yapmaz"
+      },
+      {
+       "id": "F7.5",
+       "is": "İlk dağıtım yürütme planı (dal başına)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gtm_launch_plan",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "F7/ilk-dagitim.md"
+       ],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F7.6",
+       "is": "Topluluk kanalı açılış kontrolü (eşik) ve moderasyon kuralları",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "community_creators",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F7/topluluk.md"
+       ],
+       "insan_kapisi": null
+      },
+      {
+       "id": "F7.7a",
+       "is": "Herkese açık yorum taraması: tema etiketi ve kriz tetikleyici kontrolü",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "store_reviews",
+       "destek_slotlar": [
+        "aso_audit"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F7/yorum-taramasi-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "profil": "A",
+       "veri_kaynagi": [
+        "ASC yorum export'u (insan)",
+        "Play yorumları (son 7 gün, export)",
+        "G2/Capterra (B)",
+        "GitHub issues (T)"
+       ]
+      },
+      {
+       "id": "F7.7b",
+       "is": "Yorum döngüsü (export): tema etiketi, yanıt taslakları (Play 350 karakter), kriz tetikleyici kontrolü; F7.7a çıktısını kullanır",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "store_reviews",
+       "destek_slotlar": [
+        "aso_audit"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F7/yorum-dongusu-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "veri_kaynagi": [
+        "ASC yorum export'u (insan)",
+        "Play yorumları (son 7 gün, export)",
+        "G2/Capterra (B)",
+        "GitHub issues (T)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F7-yurutme-yayin",
+     "tur": "yurutme",
+     "tekrar": {
+      "donem": "paket",
+      "not": "lansman penceresi boyunca her onaylı paket için"
+     },
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "G1"
+     ],
+     "adimlar": [
+      {
+       "id": "F7.9",
+       "is": "Onaylı paketin yayını: slot:publish_handoff (onaylı paketten zamanlayıcı taslağı) (yalnız onaylı paketten)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "publish_handoff",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F7/yayin-kaydi-{packet}.md"
+       ],
+       "insan_kapisi": [
+        "G1"
+       ],
+       "not": "yürütme alt workflow'unun ilk adımı; PH, HN, Reddit gönderimi insan"
+      },
+      {
+       "id": "F7.10",
+       "is": "Onaylı yorum yanıtlarını insan girer (ASC, Play Console); agent gönderilen yanıtı salt-okuma doğrular",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G1"
+       ],
+       "insan_adimi": true
+      },
+      {
+       "id": "F7.11",
+       "is": "Yayın sonrası salt-okuma izleme: gönderi canlı mı, platform etiketi doğru mu, ilk 72 saat metrikleri",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "channel_analytics",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F7/yayin-izleme-{packet}.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F7-yurutme-harcama",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "AA"
+     ],
+     "adimlar": [
+      {
+       "id": "F7.12",
+       "is": "ad_spend kalemleri: micro creator ödemesi (C), Reddit Ads (gerekirse); always_ask, haftalık limit",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [],
+       "insan_kapisi": [
+        "AA"
+       ],
+       "insan_adimi": true,
+       "maliyet": {
+        "kova": "ad_spend",
+        "tahmin_usd": null,
+        "not": "always_ask; state.budget.ad_spend tavan ve haftalık limit"
+       }
+      }
+     ]
+    },
+    {
+     "id": "F7-kapi",
+     "tur": "kapi",
+     "uretir": "K7",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K7"
+     ],
+     "not": "F7-yurutme-yayin en az 1 hafta koştu",
+     "adimlar": [
+      {
+       "id": "F7.8",
+       "is": "Lansman raporu ve K7 kapı paketi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "report_writing",
+       "destek_slotlar": [
+        "gate_package",
+        "independent_review",
+        "product_analytics"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F7/lansman-raporu-{date}.md",
+        "gates/K7-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/faz-raporu.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F8",
+   "ad": "Büyüme motoru",
+   "olgunluk": "taslak",
+   "director": "appb-growth-director",
+   "playbook_bolum": 14,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "Organik tutmayı kanıtlanmış ürünü dal başına ölçülebilir edinim, tutundurma ve genişleme motoruna çevir; birim ekonomiyi K8 ile kanıtla",
+   "on_kosul": {
+    "kapi": "K7",
+    "sonuc": "gec",
+    "not": "B: kulvarlar start_after ile daha önce açılır; T: dizin başvuruları F5 başında",
+    "ek_h": "K5.event PASS"
+   },
+   "start_after": {
+    "C": "K7",
+    "B": "K7",
+    "T": "K7"
+   },
+   "start_after_not": {
+    "not": "kulvarlar daha önce açılır (bkz. kulvarlar)"
+   },
+   "girdi": [
+    "state.json",
+    "F2/deger-onerisi.md",
+    "F2/gtm.md",
+    "F2/anayasa.md",
+    "F5/event-semasi.md",
+    "F6/kreatif-bankasi.md",
+    "F7/lansman-raporu-{date}.md",
+    "F9/pazartesi-{week}.md",
+    ".appbuilder/gates/K8.yaml",
+    "{plugin_root}/docs/playbook/14-*.md"
+   ],
+   "paths": {
+    "C": [
+     "F8.1",
+     "F8.2",
+     "F8.3",
+     "F8.4",
+     "F8.5",
+     "F8.6",
+     "F8.7",
+     "F8.10",
+     "F8.Y1",
+     "F8.Y2",
+     "F8.Y3",
+     "F8.11",
+     "F8.12",
+     "F8.13"
+    ],
+    "B": [
+     "F8.1",
+     "F8.2",
+     "F8.3",
+     "F8.4",
+     "F8.5",
+     "F8.6",
+     "F8.7",
+     "F8.8",
+     "F8.9",
+     "F8.10",
+     "F8.Y1",
+     "F8.Y2",
+     "F8.Y3",
+     "F8.Y4",
+     "F8.11",
+     "F8.12",
+     "F8.13"
+    ],
+    "T": [
+     "F8.1",
+     "F8.2",
+     "F8.3",
+     "F8.4",
+     "F8.5",
+     "F8.6",
+     "F8.7",
+     "F8.9",
+     "F8.10",
+     "F8.Y1",
+     "F8.Y2",
+     "F8.Y3",
+     "F8.11",
+     "F8.12",
+     "F8.13"
+    ]
+   },
+   "rigor": {
+    "minimal": {
+     "C": [
+      "F8.1",
+      "F8.2",
+      "F8.4",
+      "F8.6",
+      "F8.11",
+      "F8.13",
+      "F8.Y1",
+      "F8.Y2",
+      "F8.Y3"
+     ],
+     "B": [
+      "F8.1",
+      "F8.5",
+      "F8.6",
+      "F8.8",
+      "F8.11",
+      "F8.13",
+      "F8.Y1",
+      "F8.Y2",
+      "F8.Y3",
+      "F8.Y4"
+     ],
+     "T": [
+      "F8.1",
+      "F8.3",
+      "F8.6",
+      "F8.9",
+      "F8.11",
+      "F8.13",
+      "F8.Y1",
+      "F8.Y2",
+      "F8.Y3"
+     ]
+    },
+    "standard": {
+     "C": [
+      "F8.1",
+      "F8.2",
+      "F8.3",
+      "F8.4",
+      "F8.6",
+      "F8.7",
+      "F8.10",
+      "F8.11",
+      "F8.12",
+      "F8.13",
+      "F8.Y1",
+      "F8.Y2",
+      "F8.Y3"
+     ],
+     "B": [
+      "F8.1",
+      "F8.2",
+      "F8.3",
+      "F8.5",
+      "F8.6",
+      "F8.7",
+      "F8.8",
+      "F8.9",
+      "F8.11",
+      "F8.12",
+      "F8.13",
+      "F8.Y1",
+      "F8.Y2",
+      "F8.Y3",
+      "F8.Y4"
+     ],
+     "T": [
+      "F8.1",
+      "F8.2",
+      "F8.3",
+      "F8.5",
+      "F8.6",
+      "F8.7",
+      "F8.9",
+      "F8.10",
+      "F8.11",
+      "F8.12",
+      "F8.13",
+      "F8.Y1",
+      "F8.Y2",
+      "F8.Y3"
+     ]
+    },
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "not": "görsel ve video üretim araçları (slot:image_generation, slot:video_production), lifecycle araç aboneliği, ücretli ASO/SEO verisi; global aylık tavan, önce budget.py"
+    },
+    "legal_registration": {
+     "tahmin_usd": null,
+     "not": "SOC 2 denetimi (B, tek seferlik kalem, onay paketi; kova genişletmesi skillset kurulumunda onaylanır)"
+    },
+    "ad_spend": {
+     "tahmin_usd": null,
+     "not": "reklam, creator ödemesi, sponsorluk; tavan ve haftalık limit state.json; budget.py saymaz; always_ask"
+    },
+    "not": [
+     "Composio ile reklam verisi çekilirse UYARI (dış veri)"
+    ]
+   },
+   "veri_kaynagi": {
+    "C": [
+     "Meta Ads Manager export",
+     "Apple Ads raporu",
+     "TikTok Ads export",
+     "RevenueCat Charts",
+     "ASC Sales and Trends (manuel)",
+     "PostHog ya da Firebase"
+    ],
+    "B": [
+     "LinkedIn Campaign Manager export",
+     "Google Ads (resmi MCP salt-okuma ya da export)",
+     "CRM pipeline",
+     "Stripe",
+     "PostHog ya da Amplitude (read-only)",
+     "destek bilet etiketleri"
+    ],
+    "T": [
+     "Claude plugin Usage sekmesi",
+     "connector sağlık ve kullanım metrikleri",
+     "LLM iz aracı (ör. Langfuse)",
+     "Stripe meter",
+     "GitHub issue"
+    ],
+    "baglanti": [
+     "manuel export F9/raw/{week}/; bağlantı yalnız Bölüm 17 kurulumu sonrası (G4)"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F8.status",
+    "gates.K8 (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "alt_workflowlar": [
+    {
+     "id": "F8-plan",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F8.1",
+       "is": "Kanal planı ve birim ekonomi modeli (CPI, RPD, D60, tahmini LTV yöntemi; B NRR/GRR/payback; T action başı marj)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "paid_ads",
+       "destek_slotlar": [
+        "positioning",
+        "unit_economics",
+        "mobile_attribution"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F8/kanal-plani.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her kanal satırında dal, start_after, kova, haftalık limit, çıkış ölçütü; ad_spend toplamı state.budget.ad_spend tavanını aşmıyor"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "doğrulanmamış eşik (folklor, vendor) karar kuralı olarak kullanılmamış",
+         "ajan": "appb-gate-reviewer"
+        }
+       ],
+       "maliyet": {
+        "kova": "ad_spend",
+        "tahmin_usd": null,
+        "not": "plan; harcama yok"
+       }
+      },
+      {
+       "id": "F8.2",
+       "is": "Paid edinim kurgusu: C Meta merdiveni + Apple Ads (CPP eşli); B TLA + arama + retargeting; T sponsorluk",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "paid_ads",
+       "destek_slotlar": [
+        "analytics_instrumentation"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F8/paid-kurgu.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "C: ad set başına haftalık event hedefi 50 ile karşılaştırıldı; optimizasyon basamağı v1 §10.2 tablosundan; her ad group bir CPP'ye bağlı"
+        }
+       ]
+      },
+      {
+       "id": "F8.3",
+       "is": "Kreatif kavram matrisi ve haftalık kota",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "ad_creative",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F8/kreatif-matrisi.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her kavram persona, hook türü, format, duygu alanları dolu; tutorial ve testimonial sütunları var; C'de CPP/CSL eşlemesi"
+        }
+       ]
+      },
+      {
+       "id": "F8.4",
+       "is": "Referral ve paylaşım ekranı tasarımı (C); workspace daveti (B); paylaşılabilir çıktı (T)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "referral_program",
+       "destek_slotlar": [],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F8/referral.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "ödül iki taraflı ve indirim değil; tetik first_meaningful_action; ödül maliyeti ≤ ilk ay brüt kâr hesabı yazılı; referral_source alanı event şemasında"
+        }
+       ]
+      },
+      {
+       "id": "F8.5",
+       "is": "Lifecycle akışları: C push + winback + In-App Events; B onboarding/trial dizisi; T kurulum yardım dizisi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "lifecycle_messaging",
+       "destek_slotlar": [
+        "push_orchestration",
+        "conversion_cro"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F8/lifecycle-akislari.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her tetik davranış tabanlı; push izin istemi aha sonrası; SPF/DKIM/DMARC K6 kanıtı güncel; araç maliyeti tooling kovasına yazıldı"
+        }
+       ]
+      },
+      {
+       "id": "F8.6",
+       "is": "Destek ve müşteri başarısı planı (yardım merkezi, SLA, etiket taksonomisi, makrolar; B sağlık skoru ve expansion)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "support_ops",
+       "destek_slotlar": [
+        "store_reviews"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F8/destek-cs.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "taksonomi 14.8 listesiyle aynı; SLA dal ve plan başına yazılı; iade/iptal yanıtında hukuki taahhüt yok (18.6 bağlantısı)"
+        }
+       ]
+      },
+      {
+       "id": "F8.7",
+       "is": "PR ve topluluk planı (basın sırası, kanal açılış kapıları)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gtm_launch_plan",
+       "destek_slotlar": [
+        "narrative_messaging",
+        "community_creators"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F8/pr-topluluk.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "Discord açılışı 100 aktif kullanıcı kapısına bağlı; Reddit için agent post adımı yok; rakamlar brand.entity paketinin izin verdiği kaynaktan"
+        }
+       ]
+      },
+      {
+       "id": "F8.8",
+       "is": "Satış hattı: PQL tanımı, demo, POC/FDE, güvenlik anketi kütüphanesi, SOC 2 kararı",
+       "dal": [
+        "B"
+       ],
+       "slot": "b2b_sales",
+       "destek_slotlar": [
+        "b2b_outbound",
+        "llm_integration",
+        "legal_review"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F8/satis-hatti.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "PQL tanımı event şemasındaki pql ile aynı; anket kütüphanesinde her cevap kaynak dokümana bağlı; SOC 2 kararı Type I/II ve kova satırıyla"
+        }
+       ]
+      },
+      {
+       "id": "F8.9",
+       "is": "Marketplace ve partnerlik planı (eşik, ücret, inceleme süresi, başvuru sırası)",
+       "dal": [
+        "B",
+        "T"
+       ],
+       "slot": "positioning",
+       "destek_slotlar": [
+        "seo_geo",
+        "agent_distribution",
+        "mcp_build",
+        "mcp_eval"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F8/marketplace-plani.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her kanal satırında eşik, ücret, inceleme süresi ve kanıt etiketi; doğrulanmamış süreler takvim tamponu olarak işaretli"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F8-uretim",
+     "tur": "hazirlik",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F8.10",
+       "is": "İçerik ve paket üretimi: kreatif varyantlar, lifecycle metinleri, outbound dizileri, makrolar, PR metni → onay bekleyen paketler",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "content_pipeline",
+       "destek_slotlar": [
+        "brand_voice_card",
+        "brand_voice_check",
+        "image_generation",
+        "video_production",
+        "ad_creative",
+        "claims_check"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F8/icerik-paketi-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "karakter limitleri; etiketleme tablosu satırı işaretli; Maliyet satırı dolu; ses kontrolü (slot:brand_voice_check) ≥ 8"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "iddia ürün anayasası ve reklam iddiaları kontrolünden geçti",
+         "ajan": "appb-gate-reviewer"
+        }
+       ],
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": null,
+        "not": "paket başına approval.md Maliyet satırı; budget.py"
+       }
+      }
+     ]
+    },
+    {
+     "id": "F8-yayin",
+     "tur": "yurutme",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "AA",
+      "G1"
+     ],
+     "not": "always_ask: reklam_harcamasi, fiyat_degisikligi, kalici_yapilandirma; ad_spend onay paketi (gates/ad-spend-{week}.md)",
+     "adimlar": [
+      {
+       "id": "F8.Y1",
+       "is": "İnsan reklamı yükler ve bütçeyi açar (agent yazmaz); ad_spend olayı state.budget.events[]",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "AA"
+       ],
+       "insan_adimi": true,
+       "maliyet": {
+        "kova": "ad_spend",
+        "tahmin_usd": null,
+        "not": "always_ask; haftalık limit"
+       }
+      },
+      {
+       "id": "F8.Y2",
+       "is": "Organik ve PR yayını: slot:publish_handoff (onaylı paketten zamanlayıcı taslağı), yalnız onaylı paketten",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "publish_handoff",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F8/yayin-kaydi-{date}.md"
+       ],
+       "insan_kapisi": [
+        "G1"
+       ]
+      },
+      {
+       "id": "F8.Y3",
+       "is": "Lifecycle akışını insan canlıya alır (onaylı şablondan)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G1"
+       ],
+       "insan_adimi": true
+      },
+      {
+       "id": "F8.Y4",
+       "is": "Outbound gönderimi insan yapar",
+       "dal": [
+        "B"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G1"
+       ],
+       "insan_adimi": true
+      }
+     ]
+    },
+    {
+     "id": "F8-dongu",
+     "tur": "hazirlik",
+     "tekrar": {
+      "donem": "hafta",
+      "not": "haftalık; varyant gerekiyorsa F8-uretim → F8-yayin (yeniden G1)"
+     },
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F8.11",
+       "is": "Haftalık performans okuma ve yorgunluk sinyali (export → düşük performans → varyant önerisi)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "channel_analytics",
+       "destek_slotlar": [
+        "paid_media_audit",
+        "data_profiling"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F8/haftalik-performans-{week}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "kaynak export F9/raw/{week} altında; yorgunluk sinyali 'öneri' olarak işaretli, karar alanı insan için boş"
+        }
+       ]
+      },
+      {
+       "id": "F8.12",
+       "is": "Ölçek, durdurma ve bütçe değişikliği önerisi (72 saat kuralı, merdiven basamağı)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "paid_ads",
+       "destek_slotlar": [
+        "paid_media_audit"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "gates/ad-spend-{week}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her öneride ne, hangi hesap, ne kadar, geri alma; haftalık limit ve aylık tavan kontrolü; 72 saat dolmadan kapatma önerisi yok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F8-kapi",
+     "tur": "kapi",
+     "uretir": "K8",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K8"
+     ],
+     "not": "en az 4 haftalık yürütme verisi ve F9 tablosu sonrası",
+     "adimlar": [
+      {
+       "id": "F8.13",
+       "is": "K8 kapı paketi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [
+        "independent_review",
+        "unit_economics"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F8/birim-ekonomi-{date}.md",
+        "gates/K8-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "criteria_source.sha256 güncel; her ölçütte olcum dolu; K5.event PASS referansı"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "faz": "F9",
+   "ad": "Ölçüm, öğrenme ve portföy kararı (haftalık döngü + aylık portföy)",
+   "olgunluk": "taslak",
+   "director": "appb-growth-director",
+   "playbook_bolum": 15,
+   "mod": [
+    "A",
+    "B"
+   ],
+   "amac": "Haftalık ölçüm, tek düşüş ve deney kararıyla öğrenme döngüsünü çevir; ayda bir portföy kararı ver; gerekiyorsa sunset protokolünü kapılı yürüt",
+   "on_kosul": {
+    "mod": {
+     "A": {
+      "kapi": "K8",
+      "sonuc": [
+       "gec",
+       "netlestir"
+      ],
+      "not": "netlestir'de F9 tek düşüş döngüsü K8 eksiğine odaklanır"
+     },
+     "B": {
+      "kapi": "K1B",
+      "sonuc": "gec",
+      "not": "reentry_phase F9 ise doğrudan; değilse yeniden giriş fazı sonrası"
+     }
+    },
+    "ek_h": "K9 → K6.ortak.olcum PASS; K9P K8 serisi → K5.event PASS"
+   },
+   "start_after": {
+    "C": [
+     "K8",
+     "K1B"
+    ],
+    "B": [
+     "K8",
+     "K1B"
+    ],
+    "T": [
+     "K8",
+     "K1B"
+    ]
+   },
+   "start_after_not": {
+    "not": "Pazartesi tablosu boş haliyle F6'da (12.7) çalışır durumda olmalıdır; F9 döngüsü K7'den itibaren veri toplar, K8 sonrası kapı olarak işler"
+   },
+   "girdi": [
+    "state.json",
+    "F9/raw/{week}/",
+    "F5/event-semasi.md",
+    "F8/kanal-plani.md",
+    "experiments.json",
+    "F1/teshis-puan-karti.md",
+    ".appbuilder/gates/K9.yaml",
+    ".appbuilder/gates/K9P.yaml",
+    ".appbuilder/metrics.yaml",
+    "{plugin_root}/docs/playbook/15-*.md"
+   ],
+   "paths": {
+    "C": [
+     "F9.1",
+     "F9.2",
+     "F9.3",
+     "F9.4",
+     "F9.5",
+     "F9.6",
+     "F9.Y1",
+     "F9.7",
+     "F9.8",
+     "F9.9",
+     "F9.10",
+     "F9.11",
+     "F9.Y2",
+     "F9.Y3",
+     "F9.Y4",
+     "F9.Y5",
+     "F9.Y6",
+     "F9.Y7",
+     "F9.12"
+    ],
+    "B": [
+     "F9.1",
+     "F9.2",
+     "F9.3",
+     "F9.4",
+     "F9.5",
+     "F9.6",
+     "F9.Y1",
+     "F9.7",
+     "F9.8",
+     "F9.9",
+     "F9.10",
+     "F9.11",
+     "F9.Y2",
+     "F9.Y3",
+     "F9.Y4",
+     "F9.Y5",
+     "F9.Y6",
+     "F9.Y7",
+     "F9.12"
+    ],
+    "T": [
+     "F9.1",
+     "F9.2",
+     "F9.3",
+     "F9.4",
+     "F9.5",
+     "F9.6",
+     "F9.Y1",
+     "F9.7",
+     "F9.8",
+     "F9.9",
+     "F9.10",
+     "F9.11",
+     "F9.Y2",
+     "F9.Y3",
+     "F9.Y4",
+     "F9.Y5",
+     "F9.Y6",
+     "F9.Y7",
+     "F9.12"
+    ]
+   },
+   "rigor": {
+    "minimal": {
+     "haftalik": [
+      "F9.1",
+      "F9.3",
+      "F9.4",
+      "F9.6",
+      "F9.7",
+      "F9.Y1"
+     ],
+     "aylik": [
+      "F9.9",
+      "F9.10",
+      "F9.11",
+      "F9.Y2",
+      "F9.Y3",
+      "F9.Y4",
+      "F9.Y5",
+      "F9.Y6",
+      "F9.Y7",
+      "F9.12"
+     ]
+    },
+    "standard": {
+     "haftalik": [
+      "F9.1",
+      "F9.2",
+      "F9.3",
+      "F9.4",
+      "F9.5",
+      "F9.6",
+      "F9.7",
+      "F9.Y1"
+     ],
+     "aylik": [
+      "F9.8",
+      "F9.9",
+      "F9.10",
+      "F9.11",
+      "F9.Y2",
+      "F9.Y3",
+      "F9.Y4",
+      "F9.Y5",
+      "F9.Y6",
+      "F9.Y7",
+      "F9.12"
+     ]
+    },
+    "full": "all"
+   },
+   "butce_kovasi": {
+    "tooling": {
+     "tahmin_usd": null,
+     "not": "ücretli ölçüm ya da SOV aracı, API ile SOV koşusu; önce budget.py"
+    },
+    "legal_registration": {
+     "tahmin_usd": 0
+    },
+    "ad_spend": {
+     "tahmin_usd": null,
+     "not": "ölçek kararında tavan artırma önerisi (always_ask); bakımda sıfır"
+    },
+    "not": [
+     "Composio ya da bulut araca veri çıkarsa UYARI (dış veri); sunset geri dönüşsüz adımlarında UYARI (geri dönüşsüz)"
+    ]
+   },
+   "veri_kaynagi": {
+    "C": [
+     "ASC Sales and Trends, abonelik, Analytics + peer (manuel)",
+     "RevenueCat Charts",
+     "Play Console istatistik, vitals, yorum export'u",
+     "Firebase/GA4 ya da PostHog",
+     "reklam export'ları",
+     "GSC",
+     "Xcode Organizer"
+    ],
+    "B": [
+     "Stripe",
+     "PostHog ya da Amplitude (read-only)",
+     "CRM pipeline",
+     "GA4",
+     "GSC",
+     "destek bilet etiketleri",
+     "G2/Capterra"
+    ],
+    "T": [
+     "Claude plugin Usage sekmesi",
+     "connector sağlık ve kullanım metrikleri",
+     "LLM iz aracı (ör. Langfuse)",
+     "Stripe meter",
+     "GitHub issue"
+    ],
+    "baglanti": [
+     "Bölüm 17; Pazartesi elle tetiklenen workflow; ASC hariç"
+    ]
+   },
+   "durum_guncelleme": [
+    "phases.F9.status",
+    "gates.K9|K9P (yalnız onaylı)",
+    "criteria[].passes, criteria[].evidence"
+   ],
+   "portfoy_dallari": {
+    "olcek": "F8 bütçe ve kanal önerisi → F8-onay (always_ask: reklam_harcamasi)",
+    "kurtar": "Mod B yeniden giriş: 7.8 kuralıyla faz seçimi (F2 30 dk konum kontrolü dahil); 8 haftalık stabilite + ASO döngüsü",
+    "bakim": "state.status = maintenance; F9 yalnız sağlık ve yorum satırları",
+    "pivot": "yeni {artifact_root}/<yeni-slug>/ ile Mod A F0, sonra F1-A; eski app için bakım ya da sunset",
+    "oldur": "F9-sunset-hazirlik"
+   },
+   "alt_workflowlar": [
+    {
+     "id": "F9-veri",
+     "tur": "hazirlik",
+     "kosul": "manuel: export kontrolü; baglanti: Pazartesi insan tetikler (zamanlanmış toplama yok, n8n sonraki sürüm adayı)",
+     "tekrar": {
+      "donem": "hafta"
+     },
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F9.1",
+       "is": "Export kontrolü ve MANIFEST (manuel) ya da elle tetiklenen API toplama (bağlantı)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "data_profiling",
+       "destek_slotlar": [
+        "data_connection"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F9/raw/{week}/MANIFEST.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "dal zorunlu dosyaları var; pencere son 7 gün (yorum) ve son 28 gün (vitals) kapsıyor; sha256 yazıldı; ASC dosyası manuel"
+        }
+       ],
+       "not": "Composio kullanılırsa UYARI (dış veri)"
+      }
+     ]
+    },
+    {
+     "id": "F9-analiz",
+     "tur": "hazirlik",
+     "tekrar": {
+      "donem": "hafta"
+     },
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F9.2",
+       "is": "Yorum ve destek etiketlemesi (%30 kuralı adayı)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "store_reviews",
+       "destek_slotlar": [
+        "independent_review",
+        "aso_audit"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F9/yorum-haftalik-{week}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "1-2 yıldız yorumların ≥ %70'i etiketli; taksonomi 14.8 ile aynı"
+        }
+       ]
+      },
+      {
+       "id": "F9.3",
+       "is": "Pazartesi tablosu (dal şablonu) ve tutarlılık hesabı",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "kpi_report",
+       "destek_slotlar": [
+        "product_analytics"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F9/pazartesi-{week}.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/kpi-haftalik.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "her satırda kaynak dosya ve okuma tarihi; tutarlılık çiftleri |a-b|/max(a,b) hesaplandı; > %10 satırları 'ölçüm güveni düşük' ve experiments.json tur: olcum öğesi"
+        }
+       ]
+      },
+      {
+       "id": "F9.4",
+       "is": "Tek funnel düşüşü seçimi ve deney önerisi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "experiment_design",
+       "destek_slotlar": [
+        "metric_loop"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F9/deney-secimi-{week}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "tam olarak bir düşüş seçildi; yeni deneyde min_orneklem ve pencere dolu; agent karar ve karar_veren alanlarına yazmadı; silinen öğe yok"
+        }
+       ],
+       "not": "Deney önerisi experiments.json'a da işlenir"
+      },
+      {
+       "id": "F9.5",
+       "is": "Marka satırları: GSC branded, mağaza markalı arama; ayın ilk haftası AI SOV (20 prompt, 4 asistan)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "seo_geo",
+       "destek_slotlar": [
+        "web_research"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F9/marka-olcum-{week}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "prompt seti sabit ve sürümlü; her asistan için tarih; SOV satırı 'eşik yok' notlu"
+        }
+       ],
+       "maliyet": {
+        "kova": "tooling",
+        "tahmin_usd": 0,
+        "not": "API ile koşarsa önce budget.py; gözetimsiz koşuda çalışmaz"
+       }
+      }
+     ]
+    },
+    {
+     "id": "F9-kapi",
+     "tur": "kapi",
+     "uretir": "K9",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K9"
+     ],
+     "adimlar": [
+      {
+       "id": "F9.6",
+       "is": "K9 kapı paketi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [
+        "independent_review"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K9-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "criteria_source.sha256 güncel; K6.ortak.olcum PASS referansı; her ölçütte olcum dolu"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F9-deney-yurutme",
+     "tur": "yurutme",
+     "tekrar": {
+      "donem": "hafta"
+     },
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K9",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "AA"
+     ],
+     "not": "always_ask: fiyat_degisikligi",
+     "adimlar": [
+      {
+       "id": "F9.Y1",
+       "is": "İnsan flag ya da kampanya değişikliğini uygular (rollout, kill, yeni deney)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "AA"
+       ],
+       "insan_adimi": true
+      },
+      {
+       "id": "F9.7",
+       "is": "Deney durumu güncellemesi (insan kararından sonra) ve sonraki hafta iskeleti",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "experiment_design",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F9/deney-kararlari-{week}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "karar alanları yalnız onay kaydıyla eşleşiyor; durum geçişleri izinli sırada"
+        }
+       ],
+       "not": "experiments.json durumları güncellenir"
+      }
+     ]
+    },
+    {
+     "id": "F9-aylik",
+     "tur": "hazirlik",
+     "tekrar": {
+      "donem": "ay",
+      "not": "ayın ilk Pazartesisi, K9 sonrası"
+     },
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F9.8",
+       "is": "Mod B teşhis puan kartının aylık yeniden skorlanması",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "audit_360",
+       "destek_slotlar": [
+        "unit_economics",
+        "product_analytics"
+       ],
+       "model_kademesi": "lead",
+       "cikti": [
+        "F9/puan-karti-{month}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "11 boyut aynı şablon ve ağırlık setiyle; önceki ayla fark sütunu"
+        }
+       ]
+      },
+      {
+       "id": "F9.9",
+       "is": "Aylık K8 skor serisi, karar matrisi önerisi, kill switch ve agent ekip metrikleri",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "stress_test",
+       "destek_slotlar": [
+        "report_writing",
+        "unit_economics",
+        "data_report"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F9/portfoy-karari-{month}.md"
+       ],
+       "insan_kapisi": null,
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "K8 ölçütleri aynı olcum tanımıyla ay sütunlarında; matris satırı sırayla ilk eşleşen; ilk 12 ayda LTV/CAC NOT_ASSESSED"
+        },
+        {
+         "tip": "ayri_baglam",
+         "kontrol": "doğrulanmamış eşik karar nedeni olarak kullanılmamış",
+         "ajan": "appb-gate-reviewer"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "F9-kapi-aylik",
+     "tur": "kapi",
+     "uretir": "K9P",
+     "giris_kapisi": [],
+     "sinir_kapisi": [
+      "K9P"
+     ],
+     "adimlar": [
+      {
+       "id": "F9.10",
+       "is": "K9P kapı paketi",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "gate_package",
+       "destek_slotlar": [],
+       "model_kademesi": "director",
+       "cikti": [
+        "gates/K9P-{date}.md"
+       ],
+       "insan_kapisi": null
+      }
+     ]
+    },
+    {
+     "id": "F9-sunset-hazirlik",
+     "tur": "hazirlik",
+     "kosul": "K9P kararı oldur ya da pivot",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K9P",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F9.11",
+       "is": "Sunset planı ve onay paketleri (S1-S9)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "sunset_plan",
+       "destek_slotlar": [
+        "approval_package",
+        "narrative_messaging",
+        "lifecycle_messaging",
+        "privacy_compliance",
+        "legal_review",
+        "consumer_subscription_law"
+       ],
+       "model_kademesi": "director",
+       "cikti": [
+        "F9/sunset-plani.md",
+        "F9/sunset-duyuru-paketi.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/sunset-plani.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "S1-S9 satırları dal başına dolu ya da 'uygulanmaz'; her geri dönüşsüz adımda UYARI (geri dönüşsüz) ve ayrı paket; hukuki süre satırları 18.6 referanslı ve 'doğrulanmadı' etiketli"
+        }
+       ],
+       "not": "S4-S8 adımlarının her biri kendi onay paketiyle (record-approval) yürür"
+      }
+     ]
+    },
+    {
+     "id": "F9-sunset-duyuru",
+     "tur": "yurutme",
+     "kosul": "K9P kararı oldur ya da pivot",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K9P",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "G1"
+     ],
+     "adimlar": [
+      {
+       "id": "F9.Y2",
+       "is": "İnsan sunset duyurusunu yayınlar (S3)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G1"
+       ],
+       "insan_adimi": true
+      }
+     ]
+    },
+    {
+     "id": "F9-sunset-yurutme",
+     "tur": "yurutme",
+     "kosul": "K9P kararı oldur ya da pivot",
+     "uretir": null,
+     "giris_kapisi": [
+      {
+       "kapi": "K9P",
+       "kosul": null
+      }
+     ],
+     "sinir_kapisi": [
+      "G2"
+     ],
+     "not": "her alt adım kendi G2 paketiyle ve UYARI (geri dönüşsüz) satırıyla; agent yürütmez",
+     "adimlar": [
+      {
+       "id": "F9.Y3",
+       "is": "S4 satış durdurma",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G2"
+       ],
+       "insan_adimi": true
+      },
+      {
+       "id": "F9.Y4",
+       "is": "S5 yenileme kapatma ve iade",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G2"
+       ],
+       "insan_adimi": true
+      },
+      {
+       "id": "F9.Y5",
+       "is": "S6 veri silme (KVKK/GDPR)",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G2"
+       ],
+       "insan_adimi": true
+      },
+      {
+       "id": "F9.Y6",
+       "is": "S7 mağaza ve dizinlerden kaldırma",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G2"
+       ],
+       "insan_adimi": true
+      },
+      {
+       "id": "F9.Y7",
+       "is": "S8 alan adı ve hesapların durumu",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "human_step_record",
+       "destek_slotlar": [],
+       "model_kademesi": "specialist",
+       "cikti": [],
+       "insan_kapisi": [
+        "G2"
+       ],
+       "insan_adimi": true
+      }
+     ]
+    },
+    {
+     "id": "F9-kapanis",
+     "tur": "hazirlik",
+     "kosul": "sunset tamamlandı",
+     "uretir": null,
+     "giris_kapisi": [],
+     "sinir_kapisi": [],
+     "adimlar": [
+      {
+       "id": "F9.12",
+       "is": "Kapanış raporu, state güncellemesi ve ders adayı",
+       "dal": [
+        "C",
+        "B",
+        "T"
+       ],
+       "slot": "lesson_capture",
+       "destek_slotlar": [
+        "report_writing"
+       ],
+       "model_kademesi": "specialist",
+       "cikti": [
+        "F9/sunset-raporu-{date}.md"
+       ],
+       "insan_kapisi": null,
+       "sablon": "templates/post-mortem.md",
+       "dogrulama": [
+        {
+         "tip": "deterministik",
+         "kontrol": "state.status = stopped yalnız K9P onay kaydıyla; ders adayı kayıtlı (slot:lesson_capture)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

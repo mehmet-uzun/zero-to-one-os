@@ -1,0 +1,17 @@
+# veritabani
+
+Şema, sorgu, migration, SQL
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `bulk-data-movement-tuning` | skill | Existing ingestion, backfill job, export, ETL or table sync is too slow and must get faster with proof of correctness: bottleneck split, benchmark, batch size, row-count reconciliation. Yavaş toplu… | read and follow `library/veritabani/bulk-data-movement-tuning/SKILL.md` |
+| `data-modeling` | skill | Design a data model from requirements: entities and relationships, ERD, normalization vs denormalization, multi-tenancy, polymorphic relations, SQL vs NoSQL choice. Veri modeli tasarla, varlık… | read and follow `library/veritabani/data-modeling/SKILL.md` |
+| `data-pipeline-etl` | skill | Design and build a new ETL/ELT pipeline into an analytics store: incremental load, CDC, watermark, schema evolution, idempotent tasks, quality gates, orchestration, batch vs streaming. Veri hattı… | read and follow `library/veritabani/data-pipeline-etl/SKILL.md` |
+| `database-reviewer` | agent | Separate-context read-only review of SQL, schema, migration or ORM diffs before merge, or a dev database health check: data loss, locking, security, missing indexes, performance risk. Veritabanı… | read and follow `library/veritabani/database-reviewer/SKILL.md` |
+| `nosql-engine-patterns` | skill | Model and tune non-relational stores: document schema, key-value design, partition key and hot spots, TTL and eviction, secondary indexes, consistency, in-memory data structures. Belge veritabanı… | read and follow `library/veritabani/nosql-engine-patterns/SKILL.md` |
+| `orm-patterns` | skill | Write or debug ORM data-layer code: N+1 queries, eager loading, select/include, bulk write pitfalls, ORM transactions and timeouts, client singleton, serverless connections. ORM ile veri katmanı, N+1… | read and follow `library/veritabani/orm-patterns/SKILL.md` |
+| `safe-dynamic-sql` | skill | Code builds and runs SQL from dynamic or untrusted input: parameterization, identifier and LIKE escaping, LLM-generated or text-to-SQL, least-privilege role. SQL injection önleme, dinamik SQL… | read and follow `library/veritabani/safe-dynamic-sql/SKILL.md` |
+| `safe-schema-migrations` | skill | Write, review, apply or roll back schema and data migrations safely: expand-contract, zero-downtime, concurrent index, batched backfill, rollback, drift. Şema migration'ı, veri migration'ı… | read and follow `library/veritabani/safe-schema-migrations/SKILL.md` |
+| `sql-engine-patterns` | skill | Engine-specific rules for PostgreSQL, MySQL/MariaDB, SQLite: data types, DDL, index types, constraints, partitioning, RLS, JSONB, pooling, replicas, config, backup. Motora özgü veri tipi, indeks… | read and follow `library/veritabani/sql-engine-patterns/SKILL.md` |
+| `sql-query-writing-tuning` | skill | Write correct SQL or speed up a slow query: natural language to SQL, EXPLAIN ANALYZE, index suggestions, sargable rewrites, keyset pagination, window functions, deadlocks. SQL sorgusu yaz, yavaş… | read and follow `library/veritabani/sql-query-writing-tuning/SKILL.md` |
+| `seed-data` | command (registered) | /seed-data: generate a deterministic synthetic seed script for a dev or test database in FK order, covering all enums and edge cases, then run locally and verify counts. Seed verisi üret, test… | `/z2o-commands:seed-data` (user-invoked: suggest the command to the user) |

@@ -1,0 +1,15 @@
+{
+  "as_of": "YYYY-MM-DD",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "source": "copy the numbers from the provider's current pricing page and set as_of to that day",
+  "models": {
+    "<model-id-or-prefix>": {
+      "input": null,
+      "output": null,
+      "cache_write_5m": null,
+      "cache_write_1h": null,
+      "cache_read": null
+    }
+  }
+}

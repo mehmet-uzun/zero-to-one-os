@@ -1,0 +1,29 @@
+{
+  "app": "Acme Notes",
+  "build": "1.4 (212)",
+  "device": "iPhone simulator, smallest supported size",
+  "capture": "simulator",
+  "date": "2026-01-15",
+  "screens": [
+    {
+      "name": "Notes list",
+      "screenshots": {
+        "default": "shots/notes-list.png",
+        "dark": "shots/notes-list-dark.png",
+        "ax-xxxl": "shots/notes-list-ax-xxxl.png"
+      },
+      "scores": {
+        "typography": {"score": 8, "evidence": "Title uses Large Title, rows use Body and Footnote text styles", "to_ten": "row dates in Footnote secondary color instead of Caption 2, which is hard to read"},
+        "spacing": {"score": 9, "evidence": "16 pt margins, 8 pt rhythm inside rows", "to_ten": "section header bottom padding matches the 8 pt grid (currently 10 pt)"},
+        "color": {"score": 8, "evidence": "Semantic label colors; tint used only on the compose button", "to_ten": "swipe action red reserved for delete only (archive also red today)"},
+        "touch_targets": {"score": 6, "evidence": "Filter icon button measures 30x30 pt in the navigation bar", "to_ten": "every control at least 44x44 pt", "fix": "give the filter button a 44x44 pt frame with contentShape", "tradeoff": "none visible, the glyph stays the same size"},
+        "states": {"score": 7, "evidence": "Empty list shows a message and a compose button; no loading state seen", "to_ten": "skeleton rows while syncing, inline retry when sync fails"},
+        "accessibility": {"score": 7, "evidence": "VoiceOver reads rows; at AX XXXL the date wraps under the title cleanly", "to_ten": "label the compose button ('New note' instead of 'square.and.pencil')"},
+        "motion": {"na": "static list, no custom animation on this screen"},
+        "idiom": {"score": 9, "evidence": "NavigationStack, List with swipe actions, searchable", "to_ten": "add a context menu on rows for long press"},
+        "density": {"score": 8, "evidence": "Seven rows above the fold on the smallest phone", "to_ten": "drop the redundant 'Notes' subtitle under the large title"},
+        "generic_patterns": {"score": 9, "evidence": "No placeholder data, no imported Android patterns", "to_ten": "replace the stock gradient in the empty-state illustration"}
+      }
+    }
+  ]
+}

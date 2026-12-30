@@ -1,0 +1,194 @@
+{
+  "_readme": "Platform limits as parameters. Every scripted check reads this file instead of hard-coding a platform. Evidence levels: official (platform documentation), third-party (stable, widely documented, no official page), folklore (repeated advice without measurement). Re-verify before relying on any number for a decision; edit this file, not the scripts.",
+  "evidence_levels": {
+    "official": "Stated in the platform's own help or documentation.",
+    "third-party": "Documented by third parties for years; the platform publishes no limits page.",
+    "folklore": "Circulating advice. Name it as folklore in the output, never as a rule."
+  },
+  "platforms": {
+    "linkedin": {
+      "label": "LinkedIn",
+      "post_max": 3000,
+      "comment_max": 1250,
+      "fold_mobile": 140,
+      "fold_desktop": 210,
+      "hashtags_recommended_max": 3,
+      "link_policy": "Put the link in the first comment and say so in the post.",
+      "profile": {
+        "headline_label": "headline",
+        "headline_max": 220,
+        "preview_chars": 60,
+        "about_label": "About section",
+        "about_max": 2600,
+        "about_fold": 265,
+        "skip_checks": []
+      },
+      "newsletter_min_followers": 150,
+      "evidence_override": {
+        "newsletter_min_followers": "official",
+        "hashtags_recommended_max": "folklore"
+      }
+    },
+    "x": {
+      "label": "X",
+      "post_max": 280,
+      "post_max_note": "Standard accounts. Paid tiers allow longer posts; the limit changes by tier, check the current documentation.",
+      "fold_mobile": 280,
+      "hashtags_recommended_max": 2,
+      "url_length": 23,
+      "link_policy": "Put the link in the first reply, not in the post body.",
+      "profile": {
+        "headline_label": "bio",
+        "headline_max": 160,
+        "preview_chars": 60,
+        "skip_checks": [
+          "about",
+          "credentials",
+          "social_proof"
+        ]
+      },
+      "evidence_override": {
+        "post_max": "official",
+        "hashtags_recommended_max": "folklore",
+        "url_length": "third-party"
+      }
+    },
+    "instagram": {
+      "label": "Instagram",
+      "post_max": 2200,
+      "fold_mobile": 125,
+      "fold_note": "About 125 characters show before '... more'; the real cut moves with device, font and line breaks, so end the first thought with a margin.",
+      "hashtags_max": 5,
+      "hashtags_recommended_max": 5,
+      "link_policy": "Caption links are not clickable: put the link in the bio, a story link sticker or the DM that delivers it, and say where it is.",
+      "caption_rules": {
+        "first_line_no_tag": true,
+        "tags_below_fold": true,
+        "one_ask": true,
+        "emoji_per_100_max": 4,
+        "keyword_cta_allowed": true,
+        "filler_hashtags": [
+          "#viral",
+          "#fyp",
+          "#foryou",
+          "#foryoupage",
+          "#explore",
+          "#explorepage",
+          "#trending",
+          "#instagood",
+          "#love",
+          "#follow",
+          "#like4like",
+          "#reels",
+          "#reelsinstagram",
+          "#viralreels",
+          "#instadaily",
+          "#keşfet",
+          "#kesfet",
+          "#keşfetteyiz"
+        ]
+      },
+      "profile": {
+        "headline_label": "bio",
+        "headline_max": 150,
+        "preview_chars": 60,
+        "name_max": 30,
+        "links_max": 5,
+        "rubric": "instagram",
+        "skip_checks": [
+          "about",
+          "credentials"
+        ]
+      },
+      "evidence_override": {
+        "hashtags_max": "official",
+        "fold_mobile": "third-party",
+        "caption_rules": "third-party",
+        "name_max": "third-party",
+        "links_max": "third-party"
+      }
+    },
+    "tiktok": {
+      "label": "TikTok",
+      "post_max": 4000,
+      "fold_mobile": 150,
+      "hashtags_max": 5,
+      "hashtags_recommended_max": 5,
+      "profile": {
+        "headline_label": "bio",
+        "headline_max": 80,
+        "preview_chars": 60,
+        "skip_checks": [
+          "about",
+          "banner",
+          "credentials"
+        ]
+      }
+    },
+    "youtube": {
+      "label": "YouTube",
+      "title_max": 100,
+      "title_visible": 70,
+      "post_max": 5000,
+      "post_max_note": "Video description.",
+      "fold_mobile": 100,
+      "hashtags_max": 15,
+      "hashtags_note": "Above the maximum the platform ignores all hashtags. The first three appear above the title.",
+      "hashtags_recommended_max": 5,
+      "profile": {
+        "headline_label": "channel tagline",
+        "headline_max": 100,
+        "preview_chars": 60,
+        "skip_checks": [
+          "credentials"
+        ]
+      }
+    },
+    "facebook": {
+      "label": "Facebook",
+      "post_max": 63206,
+      "hashtags_recommended_max": 2,
+      "profile": {
+        "headline_label": "intro",
+        "headline_max": 101,
+        "preview_chars": 60,
+        "skip_checks": [
+          "about",
+          "credentials"
+        ]
+      },
+      "evidence_override": {
+        "headline_max": "third-party"
+      }
+    },
+    "pinterest": {
+      "label": "Pinterest",
+      "title_max": 100,
+      "post_max": 500,
+      "post_max_note": "Pin description.",
+      "fold_mobile": 50,
+      "hashtags_max": 20,
+      "hashtags_recommended_max": 5,
+      "hashtags_note": "Hashtags are de-emphasised; write keywords as natural sentences."
+    },
+    "threads": {
+      "label": "Threads",
+      "post_max": 500,
+      "post_max_note": "A text attachment extends this to roughly 10,000 characters.",
+      "hashtags_max": 1,
+      "hashtags_recommended_max": 1,
+      "link_policy": "One topic tag per post; the feed is not hashtag driven."
+    },
+    "generic": {
+      "label": "Generic profile",
+      "post_max": null,
+      "profile": {
+        "headline_label": "bio",
+        "headline_max": 160,
+        "preview_chars": 60,
+        "skip_checks": []
+      },
+      "note": "No platform limits are known. Supply the limits you verified or use the checks that do not depend on them."
+    }
+  }
+}

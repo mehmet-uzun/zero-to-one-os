@@ -1,0 +1,44 @@
+# App klasörü
+
+Bu klasör `app-builder-init` ile kuruldu ve tek bir app ya da tool'un iş yaşam döngüsünü taşır. Tek doğruluk kaynağı `state.json`'dır; ilerleme dosya varlığından okunur. Giriş: `/z2o-startup-founder:app-builder` ("app'e devam", "app durumu").
+
+## Düzen
+
+| Yol | Ne |
+|---|---|
+| `state.json` | App durumu: mod, faz, kapı kararları, onaylar, bütçe. Yalnız plugin script'leri yazar (`state.py`, `gate.py`, `budget.py`) |
+| `progress.md` | Üst paragrafı sen yazarsın; işaretler arasındaki blok `state.py progress --write` ile üretilir, elle düzenlenmez |
+| `.appbuilder/` | Kurulumda sabitlenmiş spesifikasyon kopyası: katalog, kapı ölçütleri, state şeması, metrik sözlüğü, slot haritası. Değiştirme: kapı hash kontrolü buna bakar |
+| `templates/` | Artefakt şablonları; adımlar bunlardan dosya üretir |
+| `F0/` ... `F9/` | Faz artefaktları; adım çıktıları faz klasörüne yazılır. `<F>/_slot/` ana oturumun yöntem çıktılarıdır |
+| `gates/` | Kapı paketleri `gates/<K>-{date}.md` ve onay paketleri |
+| `F1/raw/`, `F9/raw/` | Manuel export klasörleri (veri modu `manuel`); git dışı |
+
+Export dosya adı kuralı: `<kaynak>__<rapor>__<baslangic>_<bitis>__<indirme>.<uzanti>`. Her export klasöründe bir `MANIFEST.md` hangi dosyanın nereden ve ne zaman indirildiğini yazar; `metrics.py manifest-check` bunu denetler.
+
+Kod reposu bu klasörden ayrıdır; init ve agent'lar kod reposuna bu klasörden dosya yazmaz. Kod reposu yolu G0 hedef kanıtından sonra `state.json` `target.repo` alanında durur.
+
+## Dosya sahipliği
+
+| Kim | Ne yazar |
+|---|---|
+| Sen | `progress.md` üst paragrafı, kapı kararları (geç, netleştir, durdur), onay cümleleri, insan adımları (yayın, mağaza gönderimi, ödeme) |
+| Ana oturum | `state.json` (script'lerle), `_slot/` çıktıları, onay ve doğrulama kayıtları |
+| Agent'lar | Kendi adımlarının faz klasöründeki çıktıları; `state.json`'a yazmaz |
+| Plugin | `.appbuilder/` (yalnız kurulumda) |
+
+## İnsan kapıları
+
+- K kapıları (K0 ... K9P): her fazın sonunda kapı paketi hazırlanır, kararı sen verirsin. Geç kararı yalnız bu oturumdaki açık cümlenle kaydedilir.
+- G0 hedef kanıtı: Mod B'de ve her veri bağlantısından önce salt-okuma sorgu çıktısı.
+- G1 yayın ve gönderim: içerik onay paketiyle; mağaza metadata ve binary gönderimini her zaman sen yaparsın.
+- G2 deploy ve push: agent dal ve PR hazırlar, push ve deploy yapmaz.
+- G3 kural terfisi: ders yalnız aday olarak yazılır.
+- G4 kalıcı yapılandırma: veri bağlantısı, zamanlanmış iş.
+- OP ve AA: ödeme, geri dönüşsüz işlem, reklam bütçesi ve fiyat değişikliği onay paketinden geçer.
+
+Onay modları profildeki `appbuilder.gates` ve `approval_gates` değerlerinden gelir; değerler yalnız sıkılaşır.
+
+## Geri alma
+
+Kurulumun oluşturduğu ve hâlâ değişmemiş dosyalar için `trash` komutu: `appbuilder_init.py --target <bu klasör> --rollback-cmd`. Değişmiş dosyalar listede kalmaz.

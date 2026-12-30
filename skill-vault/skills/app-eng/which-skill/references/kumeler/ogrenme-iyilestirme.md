@@ -1,0 +1,14 @@
+# ogrenme-iyilestirme
+
+Ders çıkarma, kural terfisi, self-improvement, retro
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `agent-session-retro` | workflow (registered) | Evidence-based diagnosis of one agent session or the last N days, from transcripts: why it took too long or cost so much, why the skill never fired, why the plan was skipped. Read-only, every finding… | Workflow tool, name `z2o-os:agent-session-retro` or scriptPath `<core>/workflows/agent-session-retro.js` (Claude Code only; elsewhere read the script) |
+| `lesson-capture` | skill (registered) | Use when the user corrects you, states a lasting preference, or a recurring bug's root cause is found: distill ONE rule candidate into the lesson queue, never into rules. TR: 'hayır yanlış', 'bir… | registered skill `z2o-os:lesson-capture` (Skill tool), file `skills/lesson-capture/SKILL.md` |
+| `lesson-compile` | workflow (registered) | Weekly lesson candidate compile: feedback memory, ledger failure clusters, transcript corrections and the Pending Review queue are merged into a few candidates, challenged by a skeptic and written to… | Workflow tool, name `z2o-os:lesson-compile` or scriptPath `<core>/workflows/lesson-compile.js` (Claude Code only; elsewhere read the script) |
+| `step-back` | skill (registered) | Use when a conversation is lost in details: pause, reread from the original goal, recheck direction, assumptions and bias, end with Continue/Pivot/Stop. Not a debug loop; for repeated failing… | registered skill `z2o-os:step-back` (Skill tool), file `skills/step-back/SKILL.md` |
+| `critical-thinking-nudge` | skill | After a consequential answer the user will act on (advice, forecast, plan, draft, data reading), append 2-3 specific check questions, at most once per conversation; silent for code, lookups, creative… | read and follow `library/ogrenme-iyilestirme/critical-thinking-nudge/SKILL.md` |
+| `failure-postmortem` | skill | Blameless, evidence-based review after a real-world project, launch, decision, goal or process fails: rigorous 5 Whys, root vs contributing cause, missed signals, owned changes. Not agent sessions or… | read and follow `library/ogrenme-iyilestirme/failure-postmortem/SKILL.md` |
+| `coach` | command (registered) | /coach: data-based work coach from your own notes, tasks, event log, outbox and spend: productivity, growth, sustainability, missed opportunities; at most 3 recommendations, follow-up on earlier… | `/z2o-commands:coach` (user-invoked: suggest the command to the user) |
+| `learning-review` | command (registered) | Run /learning-review periodically to triage the lesson queue and rules: stale or conflicting entries, patterns, evidence-weighted promotion to rule, test, hook or skill, applied only on approval. TR… | `/z2o-commands:learning-review` (user-invoked: suggest the command to the user) |

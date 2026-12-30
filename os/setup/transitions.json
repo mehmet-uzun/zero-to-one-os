@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "description": "Universal business personalization archetypes, compliance overlays, 9 end-to-end journeys, and 19-goal skillset transition graph with unskipped-prerequisite checks and bridge skills.",
+  "archetypes": {
+    "web-saas": {
+      "label": "B2B / Web SaaS Product",
+      "keywords": ["saas", "web app", "web uygulamasi", "nextjs", "next.js", "react", "supabase", "multi-tenant", "b2b platform", "dashboard", "abonelik"],
+      "workspace_files": ["package.json", "next.config.js", "next.config.mjs", "next.config.ts", "supabase"],
+      "default_role": "founder",
+      "default_journey": "saas-0to1",
+      "recommended_packs": ["founder-discovery", "product-build", "ui-design", "growth"],
+      "default_overlays": ["kvkk-gdpr"]
+    },
+    "mobile-consumer": {
+      "label": "Mobile App & Consumer Subscription",
+      "keywords": ["mobil", "mobile", "ios", "android", "swiftui", "expo", "react native", "flutter", "app store", "play store", "paywall", "revenuecat", "superwall", "habit"],
+      "workspace_files": ["ios", "android", "app.json", "pubspec.yaml", "Podfile"],
+      "default_role": "developer",
+      "default_journey": "mobile-subscription",
+      "recommended_packs": ["mobile", "consumer-retention", "product-build"],
+      "default_overlays": ["kvkk-gdpr"]
+    },
+    "creator-brand": {
+      "label": "Growth Marketing, Social & Content Studio",
+      "keywords": ["instagram", "reels", "carousel", "karusel", "sosyal medya", "icerik", "content", "youtube", "tiktok", "linkedin", "pazarlama", "growth marketing", "reklam", "seo", "ai-geo"],
+      "workspace_files": [],
+      "default_role": "creator",
+      "default_journey": "growth-content-engine",
+      "recommended_packs": ["social-publishing", "media", "growth", "paid-ads"],
+      "default_overlays": ["draft-lock-outreach"]
+    },
+    "agency-b2b": {
+      "label": "B2B Agency, Consulting & Client Delivery",
+      "keywords": ["ajans", "agency", "danismanlik", "consulting", "musteri projesi", "sow", "wbs", "teklif", "proposal", "outreach", "meddpicc", "freelance"],
+      "workspace_files": [],
+      "default_role": "agency",
+      "default_journey": "agency-client-delivery",
+      "recommended_packs": ["agency-delivery", "sales", "office-docs", "ops-rhythm"],
+      "default_overlays": ["draft-lock-outreach", "margin-isolation"]
+    },
+    "ai-agent": {
+      "label": "AI Agent, LLM & MCP Platform",
+      "keywords": ["ai agent", "yapay zeka ajani", "ajan", "llm", "rag", "mcp", "adk", "genai", "langgraph", "multi-agent", "chatbot"],
+      "workspace_files": ["pyproject.toml", "mcp.json"],
+      "default_role": "ai-builder",
+      "default_journey": "ai-agent-platform",
+      "recommended_packs": ["ai-agents", "product-build", "security"],
+      "default_overlays": ["kvkk-gdpr"]
+    },
+    "edge-hardware": {
+      "label": "Edge Computer Vision, Kiosk & Hardware BOM",
+      "keywords": ["edge ai", "edge kamera", "computer vision", "bilgisayarli goru", "pose", "mediapipe", "yolo", "onnx", "tensorrt", "jetson", "kiosk", "bom", "donanim", "rfq"],
+      "workspace_files": ["CMakeLists.txt"],
+      "default_role": "ai-builder",
+      "default_journey": "edge-hardware-delivery",
+      "recommended_packs": ["vision-edge-kiosk", "hardware-procurement", "product-build"],
+      "default_overlays": ["edge-latency-hil", "margin-isolation"]
+    },
+    "edtech": {
+      "label": "EdTech Learning Product & School Pilots",
+      "keywords": ["edtech", "egitim", "mufredat", "okul", "ogrenci", "cocuk", "coppa", "common core", "classroom", "pedagogy", "ders"],
+      "workspace_files": [],
+      "default_role": "founder",
+      "default_journey": "edtech-rnd-launch",
+      "recommended_packs": ["edtech-learning", "product-build", "security"],
+      "default_overlays": ["coppa-kids", "kvkk-gdpr"]
+    },
+    "rnd-deeptech": {
+      "label": "DeepTech R&D Grant, Technopark & TUBITAK",
+      "keywords": ["tubitak", "teknokent", "siparis ar-ge", "horizon europe", "hibe", "ar-ge", "is paketi", "adam-ay", "grant"],
+      "workspace_files": [],
+      "default_role": "founder",
+      "default_journey": "edtech-rnd-launch",
+      "recommended_packs": ["rnd-grants", "office-docs", "strategy-board"],
+      "default_overlays": ["margin-isolation"]
+    },
+    "vertical-commerce": {
+      "label": "Guided-Selling AI Commerce & Vertical Retail/QSR SaaS",
+      "keywords": ["guided selling", "urun onerici", "teshis quizi", "butik", "qsr", "franchise", "sube", "e-ticaret", "ecommerce", "randevu", "stok"],
+      "workspace_files": [],
+      "default_role": "founder",
+      "default_journey": "vertical-guided-commerce",
+      "recommended_packs": ["vertical-commerce", "product-build", "payments"],
+      "default_overlays": ["kvkk-gdpr"]
+    },
+    "game-3d": {
+      "label": "3D Web & Interactive Game Studio",
+      "keywords": ["oyun", "game", "unity", "threejs", "three.js", "webgl", "shader", "3d dunya", "urp", "godot"],
+      "workspace_files": ["ProjectSettings", "Assets"],
+      "default_role": "game-dev",
+      "default_journey": "game-3d-studio",
+      "recommended_packs": ["game", "media"],
+      "default_overlays": []
+    }
+  },
+  "channels": {
+    "instagram": ["instagram", "carousel", "karusel", "story", "ig"],
+    "linkedin": ["linkedin", "b2b icerik", "thought leadership"],
+    "reels-video": ["reels", "reel", "shorts", "tiktok", "video", "youtube", "hyperframes"],
+    "seo-geo": ["seo", "geo", "ai-seo", "organik trafik", "chatgpt alintilanma", "arama motoru"],
+    "paid-ads": ["meta ads", "google ads", "reklam", "paid ads", "roas", "ppc", "tiktok ads"],
+    "cold-email": ["cold email", "soguk e-posta", "outreach", "outbound", "lead", "prospekt"],
+    "app-store": ["app store", "play store", "aso", "testflight"]
+  },
+  "overlays": {
+    "coppa-kids": {
+      "label": "Child Privacy & EdTech Lock (COPPA/KVKK)",
+      "keywords": ["cocuk", "ogrenci", "okul oncesi", "13 yas", "coppa", "kids", "under 13", "preschool", "classroom", "veli", "ebeveyn"],
+      "exclude_phrases": ["child component", "child process", "child node", "child element"],
+      "pinned_skills": ["privacy-compliance"],
+      "guardrail": "Cocuk/ogrenci urunlerinde sifir davranissal reklam/izleme, karanlik desen yasak, veli/okul onayi ve veri minimizasyonu zorunlu."
+    },
+    "kvkk-gdpr": {
+      "label": "KVKK / GDPR Data Privacy",
+      "keywords": ["kvkk", "gdpr", "dpia", "kisisel veri", "gizlilik", "hipaa", "saglik verisi", "pii"],
+      "exclude_phrases": [],
+      "pinned_skills": ["privacy-compliance"],
+      "guardrail": "Kisisel veriyi dis servise gondermeden once UYARI (dis veri) bildir ve veri isleme/silme haklarini dogrula."
+    },
+    "draft-lock-outreach": {
+      "label": "Strict Draft Lock (Outreach, Social & Ads)",
+      "keywords": ["outreach", "cold email", "soguk e-posta", "instagram", "linkedin", "reklam", "ads", "sosyal medya", "yayin", "kampanya"],
+      "exclude_phrases": [],
+      "pinned_skills": ["ai-writing-pattern-editor"],
+      "guardrail": "KESIN TASLAK KILIDI: G1 insan onayi olmadan hicbir e-posta, sosyal gonderi, yorum veya reklam canliya alinmaz."
+    },
+    "margin-isolation": {
+      "label": "Supplier Cost & Margin Isolation",
+      "keywords": ["bom", "tedarikci", "rfq", "alis fiyati", "toptan", "landed cost", "sow", "teklif", "marj"],
+      "exclude_phrases": [],
+      "pinned_skills": ["effort-scope-estimation"],
+      "guardrail": "Ic tedarikci alis maliyeti ve marj sutunu musteriye giden teklif/SOW dosyasina asla dahil edilmez."
+    },
+    "edge-latency-hil": {
+      "label": "Edge Privacy & Latency/HIL Gate",
+      "keywords": ["jetson", "tensorrt", "onnx", "edge kamera", "kiosk", "mediapipe", "pose", "bilgisayarli goru", "computer vision"],
+      "exclude_phrases": [],
+      "pinned_skills": ["edge-vision-perception"],
+      "guardrail": "Ham kamera karesi varsayilan olarak diske yazilmaz; >= %20 gecikme payi ve hedef cihaz HIL kaniti olmadan dagitim yapilmaz."
+    }
+  },
+  "journeys": {
+    "saas-0to1": {
+      "label": "Zero-to-One SaaS (Fikir -> MVP -> Gelir -> Guvenlik -> Lansman -> Buyume)",
+      "stages": ["validate-idea", "build-mvp", "monetize", "harden", "launch", "paid-growth", "grow"]
+    },
+    "mobile-subscription": {
+      "label": "Mobile Consumer App (Kesif -> Mobil Insa -> Paywall/Aliskanlik -> Guvenlik -> Lansman -> Sosyal/Reels -> Reklam)",
+      "stages": ["validate-idea", "ship-mobile", "retention-paywall", "harden", "launch", "social-posts", "content", "paid-growth"]
+    },
+    "growth-content-engine": {
+      "label": "Growth Marketing & Multi-Channel Content (Lansman/Konumlandirma -> Organik Sosyal -> Video/Reels -> SEO & Reklam -> B2B Buyume)",
+      "stages": ["launch", "social-posts", "content", "paid-growth", "grow"]
+    },
+    "agency-client-delivery": {
+      "label": "B2B Agency & Client Delivery (Outreach -> SOW/WBS Teklif -> Sunum/Excel -> Insa -> Denetim/Teslim)",
+      "stages": ["grow", "client-delivery", "produce-docs", "build-mvp", "harden"]
+    },
+    "ai-agent-platform": {
+      "label": "AI Agent & MCP Platform (Kesif -> Ajan/MCP Insa -> Guvenlik/Eval -> Lansman -> B2B Buyume)",
+      "stages": ["validate-idea", "build-mvp", "harden", "launch", "grow"]
+    },
+    "edge-hardware-delivery": {
+      "label": "Edge Vision & Hardware BOM (Donanim BOM/RFQ -> Edge Goru Hatti -> Guvenlik/HIL -> Musteri Teslim)",
+      "stages": ["hardware-bom", "edge-vision", "harden", "client-delivery"]
+    },
+    "edtech-rnd-launch": {
+      "label": "EdTech & R&D Grant (Ar-Ge/Hibe Dosyasi -> EdTech Urun/COPPA -> Guvenlik -> Okul Pilot & Lansman)",
+      "stages": ["rnd-grant", "edtech-product", "harden", "launch", "social-posts"]
+    },
+    "vertical-guided-commerce": {
+      "label": "Vertical Guided-Selling SaaS (Kesif -> Dikey Ticaret Insa -> Odeme -> Lansman -> Buyume)",
+      "stages": ["validate-idea", "vertical-saas", "monetize", "harden", "launch", "paid-growth"]
+    },
+    "game-3d-studio": {
+      "label": "3D Web & Game Studio (Konsept -> Oyun Prototipi -> Fragman/Reels -> Lansman -> Sosyal Buyume)",
+      "stages": ["validate-idea", "build-mvp", "content", "launch", "social-posts"]
+    }
+  },
+  "checks": {
+    "spec_before_code": {
+      "label": "Kod Oncesi Spec / Kabul Kriteri (K4)",
+      "action_if_missing": "Kod yazmadan once spec.md veya PRD.md uzerinde kabul kriterlerini sabitle (requirements-spec / acceptance-gates).",
+      "bridge_skills": ["requirements-spec", "acceptance-gates"]
+    },
+    "measurement_before_channels": {
+      "label": "Kanal Oncesi Olcum & Analitik Plani",
+      "action_if_missing": "Trafik/reklam/lansman oncesi event izleme ve KPI tablosunu kur (marketing-measurement / product-metrics).",
+      "bridge_skills": ["marketing-measurement", "product-metrics"]
+    },
+    "brand_voice_before_content": {
+      "label": "Icerik Oncesi Marka Sesi & Yasakli Iddia Karti",
+      "action_if_missing": "Ilk icerik veya outreach taslagindan once marka sesi profilini belirle (writing-voice-profile + ai-writing-pattern-editor).",
+      "bridge_skills": ["writing-voice-profile", "ai-writing-pattern-editor"]
+    },
+    "security_before_launch": {
+      "label": "Lansman Oncesi Guvenlik & Gizlilik Denetimi",
+      "action_if_missing": "Canliya cikmadan once KVKK/GDPR ve tehdit/zafiyet kontrolunu tamamla (threat-model + privacy-compliance).",
+      "bridge_skills": ["threat-model", "privacy-compliance"]
+    },
+    "margin_isolation_lock": {
+      "label": "Tedarikci Maliyet & Marj Izolasyonu",
+      "action_if_missing": "Ic maliyet tablosunu musteriye gidecek teklif/SOW belgesinden ayir (effort-scope-estimation).",
+      "bridge_skills": ["effort-scope-estimation"]
+    },
+    "child_privacy_lock": {
+      "label": "Cocuk Gizliligi & Pedagojik Guvenlik Kilidi",
+      "action_if_missing": "COPPA/KVKK cocuk veri korumasi ve sifir reklam/karanlik desen kuralini dogrula (privacy-compliance).",
+      "bridge_skills": ["privacy-compliance"]
+    }
+  },
+  "goals": {
+    "validate-idea": {
+      "title": "Fikir Dogrulama, ICP & Kill Kriteri (F0-F2)",
+      "deliverable": "ICP tanimi, rakip haritasi, fiyat hipotezi ve kill/go karari",
+      "gate_question": "Gercek odeme sinyali veya net dogrulama kaniti toplandi mi?",
+      "requires_checks": [],
+      "bridge_skills": ["plan-grilling", "brand-product-context"],
+      "sample_prompts": [
+        "Yeni urun fikrimiz icin ICP, rakip analizi ve kill kriteri raporu cikar",
+        "Bu is modeli icin fiyatlandirma ve birim ekonomi varsayimlarini stres testine sok"
+      ],
+      "next_goals": [
+        {"to": "build-mvp", "when": "Fikir dogrulandi ve web/SaaS MVP insasina geciliyor", "handoff": "ICP, deger onerisi ve cekirdek kapsam spec.md icine aktarilir"},
+        {"to": "ship-mobile", "when": "Mobil uygulama gelistirmeye geciliyor", "handoff": "Cekirdek akis ve onboarding hedefleri mobil spec'e aktarilir"},
+        {"to": "vertical-saas", "when": "Guided-selling veya dikey perakende/QSR SaaS insa ediliyor", "handoff": "Katalog kurallari ve sube is akislari aktarilir"},
+        {"to": "raise", "when": "Once yatirimci / kurul sunumu ve strateji dosyasi hazirlaniyor", "handoff": "Pazar buyuklugu ve birim ekonomi varsayimlari pitch'e tasinir"}
+      ]
+    },
+    "build-mvp": {
+      "title": "Atomik MVP Insa, Spec & TDD (F4-F5)",
+      "deliverable": "Onayli spec.md, calisan MVP, yesil testler ve temel arayuz",
+      "gate_question": "Kabul testleri ve canli akis kanitlandi mi?",
+      "requires_checks": ["spec_before_code"],
+      "bridge_skills": ["requirements-spec", "acceptance-gates", "verify-before-done"],
+      "sample_prompts": [
+        "Cekirdek ozellik icin once kabul kriterlerini yazip TDD ile gelistirelim",
+        "Dashboard arayuzunu modern tasarim sistemiyle kur ve hatalari debug et"
+      ],
+      "next_goals": [
+        {"to": "monetize", "when": "MVP calisiyor, simdi odeme ve abonelik baglanacak", "handoff": "Kullanici/plan veri modeli odeme webhook katmanina aktarilir"},
+        {"to": "harden", "when": "Canliya cikmadan once guvenlik, RLS ve CI/CD sertlestirilecek", "handoff": "Kod tabani ve API yuzeyi guvenlik denetimine devredilir"},
+        {"to": "launch", "when": "Urun hazir, lansman sayfasi ve ilk kullanicilara acilacak", "handoff": "Calisan ozellik listesi landing metni ve lansman planina aktarilir"}
+      ]
+    },
+    "ship-mobile": {
+      "title": "Mobil Uygulama Insa, Build & ASO (F4-F5)",
+      "deliverable": "iOS/Android derlemesi, simulator dogrulamasi ve magaza metadata paketi",
+      "gate_question": "TestFlight/build sorunsuz ve magaza kurallari temiz mi?",
+      "requires_checks": ["spec_before_code"],
+      "bridge_skills": ["requirements-spec", "acceptance-gates"],
+      "sample_prompts": [
+        "iOS SwiftUI ve Expo akisini kur, simulator uzerinde ekranlari dogrula",
+        "App Store ve Play Store icin ASO anahtar kelime ve metadata paketi hazirla"
+      ],
+      "next_goals": [
+        {"to": "retention-paywall", "when": "Abonelik paywall, deneme donusumu ve aliskanlik dongusu eklenecek", "handoff": "Mobil ekran akislari paywall ve retention deneylerine aktarilir"},
+        {"to": "harden", "when": "Yayin oncesi gizlilik, veri guvenligi ve test kapsami denetlenecek", "handoff": "Uygulama izinleri ve API uclari guvenlik denetimine devredilir"},
+        {"to": "launch", "when": "Magaza lansmani ve buyume kanallari acilacak", "handoff": "Uygulama deger onerisi lansman ve sosyal iceriklere aktarilir"}
+      ]
+    },
+    "monetize": {
+      "title": "Odeme, Abonelik & Fiyatlandirma Katmani (F5)",
+      "deliverable": "Checkout/webhook akisi, plan sinirlari ve birim ekonomi hesabi",
+      "gate_question": "Test odeme ve iptal/iade senaryolari kanitlandi mi?",
+      "requires_checks": ["spec_before_code"],
+      "bridge_skills": ["pricing-and-offers", "saas-unit-economics"],
+      "sample_prompts": [
+        "Stripe abonelik, webhook idempotency ve plan yetki kontrollerini kur",
+        "Fiyat katmanlarini ve aylik/yillik paket marjlarini hesapla"
+      ],
+      "next_goals": [
+        {"to": "harden", "when": "Odeme katmani tamam, canli oncesi guvenlik denetimi yapilacak", "handoff": "Webhook ve odeme akisi guvenlik incelemesine girer"},
+        {"to": "launch", "when": "Lansman ve donusum sayfasina geciliyor", "handoff": "Fiyat paketleri ve deger onerisi landing/CRO'ya tasinir"}
+      ]
+    },
+    "harden": {
+      "title": "Guvenlik, KVKK/GDPR & Uretim Sertlestirme (F6)",
+      "deliverable": "Sifir kritik/major zafiyet, gizlilik/KVKK kontrolu, CI ve geri alma plani",
+      "gate_question": "Siziinti, auth/RLS ve geri alma plani dogrulandi mi?",
+      "requires_checks": [],
+      "bridge_skills": ["threat-model", "privacy-compliance", "verify-before-done"],
+      "sample_prompts": [
+        "PR oncesi guvenlik denetimi yap, SQLi, auth bypass ve gizli anahtar tara",
+        "Supabase RLS, Docker deploy ve KVKK veri gizliligi kontrol listesini dogrula"
+      ],
+      "next_goals": [
+        {"to": "launch", "when": "Sistem canliya hazir, kontrollu lansmana geciliyor", "handoff": "Uyum/guvenlik kaniti ve telemetri lansman kapisina devredilir"},
+        {"to": "client-delivery", "when": "Musteri teslimi ve kabul paketi hazirlaniyor", "handoff": "QA ve guvenlik kanitlari teslim dosyasina eklenir"}
+      ]
+    },
+    "launch": {
+      "title": "Kontrollu Lansman, Landing CRO & SEO/GEO (F6-F7)",
+      "deliverable": "Landing sayfasi, olcum plani, teknik SEO/AI-GEO ve lansman kontrol listesi",
+      "gate_question": "Ilk gercek kullanicilar akisi hatasiz tamamladi ve olaylar olculuyor mu?",
+      "requires_checks": ["measurement_before_channels", "security_before_launch"],
+      "bridge_skills": ["marketing-measurement", "brand-product-context", "writing-voice-profile"],
+      "sample_prompts": [
+        "Lansman landing metnini, CRO donusum hipotezlerini ve Product Hunt planini hazirla",
+        "Teknik SEO, schema markup ve ChatGPT/Perplexity AI-GEO gorunurlugunu denetle"
+      ],
+      "next_goals": [
+        {"to": "social-posts", "when": "Lansman hikayesi Instagram ve LinkedIn karusellerine donusturulecek", "handoff": "Urun konumlandirmasi, kanitlar ve marka sesi sosyal iceriklere aktarilir"},
+        {"to": "content", "when": "Lansman icin kisa video ve Turkce Reels serisi uretilecek", "handoff": "Hook fikirleri ve marka sesi Reels/Hyperframes hattina aktarilir"},
+        {"to": "paid-growth", "when": "SEO/AI-GEO ve ucretli reklam kampanyalariyla trafik olceklenecek", "handoff": "Landing URL'leri ve olcum olaylari reklam/SEO hunisine aktarilir"},
+        {"to": "grow", "when": "B2B soguk e-posta ve satis boru hatti acilacak", "handoff": "ICP ve vaka kanitlari outreach taslaklarina aktarilir"}
+      ]
+    },
+    "social-posts": {
+      "title": "Organik Sosyal Medya, Instagram & LinkedIn Icerik Hatti (F8)",
+      "deliverable": "Marka sesi karti, haftalik takvim, Instagram/LinkedIn karusel taslaklari ve gorseller",
+      "gate_question": "Tum gonderiler post_lint, AI izi temizligi ve insan taslak onayindan gecti mi?",
+      "requires_checks": ["brand_voice_before_content", "measurement_before_channels"],
+      "bridge_skills": ["writing-voice-profile", "ai-writing-pattern-editor", "social-platform-policy-gate"],
+      "sample_prompts": [
+        "Marka sesimize uygun haftalik Instagram post ve karusel serisi taslaklarini hazirla",
+        "Kurucu perspektifiyle yuksek kaydetme getiren LinkedIn karusel ve caption yaz"
+      ],
+      "next_goals": [
+        {"to": "content", "when": "En iyi performans veren postlar Reels/Shorts videosuna donusturulecek", "handoff": "Kazanan hook'lar ve mesajlar 5 rollu video hattina aktarilir"},
+        {"to": "paid-growth", "when": "Organikte calisan kreatifler Meta/LinkedIn reklamlarina tasinacak", "handoff": "En yuksek etkilesimli kreatifler paid ads varyasyonlarina girer"},
+        {"to": "grow", "when": "Gelen yorum ve profil ilgisi B2B outreach/satisa baglanacak", "handoff": "Sosyal kanitlar ve icerik linkleri satis takip dizilerine eklenir"}
+      ]
+    },
+    "content": {
+      "title": "Reels, Kisa Video & Motion Produksiyon Studyosu (F8)",
+      "deliverable": "5 rollu onayli Reels kurgusu, altyazi/guvenli alan kontrolu ve Hyperframes motion taslagi",
+      "gate_question": "Guvenli alan, ritim/re-hook ve insan render onayi alindi mi?",
+      "requires_checks": ["brand_voice_before_content"],
+      "bridge_skills": ["writing-voice-profile", "ai-writing-pattern-editor"],
+      "sample_prompts": [
+        "Ham MP4 videodan Turkce altyazili ve re-hook kurgulu Instagram Reels hazirla",
+        "Hyperframes ile 60 fps urun lansman motion videosu olustur"
+      ],
+      "next_goals": [
+        {"to": "social-posts", "when": "Videolarin yanina destekleyici karusel ve yazili takvim eklenecek", "handoff": "Video ana fikri ve alintilar karusel/metin postlarina cevrilir"},
+        {"to": "paid-growth", "when": "Hazirlanan video kreatifler performans reklamlarinda test edilecek", "handoff": "3 saniyelik hook varyasyonlari Meta/TikTok reklam setine aktarilir"}
+      ]
+    },
+    "paid-growth": {
+      "title": "Performans Pazarlamasi, Reklam Kreatifleri & SEO/AI-GEO (F8)",
+      "deliverable": "Kanal hunisi, reklam kreatif varyasyonlari (taslak), arama terimi/SEO plani ve ROAS olcumu",
+      "gate_question": "Butce tavani, donusum izleme ve taslak onay kapisi dogrulandi mi?",
+      "requires_checks": ["measurement_before_channels", "brand_voice_before_content"],
+      "bridge_skills": ["marketing-measurement", "kpi-diagnosis-reporting", "writing-voice-profile"],
+      "sample_prompts": [
+        "Meta ads ve Google ads icin huni mimarisi ve reklam kreatif varyasyonlari tasarla",
+        "SEO trafik dususunu teshis et ve ChatGPT/Perplexity AI-GEO alintilanma plani cikar"
+      ],
+      "next_goals": [
+        {"to": "social-posts", "when": "Reklamdan ogrenilen kazanan mesajlar organik icerige yayilacak", "handoff": "Yuksek CTR hook'lar organik takvime aktarilir"},
+        {"to": "grow", "when": "Inbound/reklam lead'leri B2B satis kapanisina baglanacak", "handoff": "Lead kaynak verisi MEDDPICC satis hunisine aktarilir"},
+        {"to": "retention-paywall", "when": "Kazanilan trafigin abonelik/paywall donusumu optimize edilecek", "handoff": "Edinim CAC verisi paywall LTV/CAC deneylerine tasinir"}
+      ]
+    },
+    "grow": {
+      "title": "B2B Outreach, Satis Boru Hatti & Gelir Buyumesi (F8-F9)",
+      "deliverable": "Sinyal tabanli prospect listesi, taslak kilitli outreach dizisi ve MEDDPICC firsat skoru",
+      "gate_question": "Tum dis mesajlar taslakta ve G1 insan onayi bekliyor mu?",
+      "requires_checks": ["brand_voice_before_content", "measurement_before_channels"],
+      "bridge_skills": ["brand-product-context", "writing-voice-profile", "ai-writing-pattern-editor"],
+      "sample_prompts": [
+        "B2B ICP hedef kitlemiz icin sinyal bazli soguk e-posta ve LinkedIn outreach taslaklari hazirla",
+        "Acik kurumsal firsat icin MEDDPICC puanlamasi ve kesif gorusmesi sorulari cikar"
+      ],
+      "next_goals": [
+        {"to": "client-delivery", "when": "Musteri ilgilendi, simdi SOW/WBS efor ve teklif hazirlanacak", "handoff": "Kesif notlari ve musteri hedefleri WBS/SOW kapsamina aktarilir"},
+        {"to": "produce-docs", "when": "Yonetici sunumu veya finansal ROI Excel modeli istendi", "handoff": "Musteri verileri PPTX/HTML sunum ve XLSX modele aktarilir"},
+        {"to": "raise", "when": "Gelir ve buyume metrikleri kurul/yatirimci paketine girecek", "handoff": "Pipeline, CAC/LTV ve MRR verileri kurul raporuna tasinir"}
+      ]
+    },
+    "client-delivery": {
+      "title": "Musteri Kapsami, WBS Efor, SOW & Teslim QA (F2/Teslim)",
+      "deliverable": "WBS efor tahmini, SOW/sozlesme taslagi ve kabul testli musteri teslim paketi",
+      "gate_question": "Kapsam sinirlari, ic marj izolasyonu ve kabul olcutleri net mi?",
+      "requires_checks": ["margin_isolation_lock"],
+      "bridge_skills": ["effort-scope-estimation", "customer-delivery-docs"],
+      "sample_prompts": [
+        "Yeni musteri projesi icin SOW, WBS efor tahmini ve adam-ay kapsam hesabi cikar",
+        "Proje teslimi icin musteri kabul kriterleri ve handover dokumantasyonu hazirla"
+      ],
+      "next_goals": [
+        {"to": "produce-docs", "when": "Musteriye sunulacak PPTX/HTML sunum, DOCX sozlesme ve XLSX butce uretilecek", "handoff": "WBS kalemleri musteriye giden belgelere marjsiz aktarilir"},
+        {"to": "build-mvp", "when": "Teklif onaylandi ve uygulama gelistirmeye geciliyor", "handoff": "SOW kabul kriterleri spec.md icine aktarilir"},
+        {"to": "harden", "when": "Teslim oncesi guvenlik ve kalite denetimi yapilacak", "handoff": "Teslim kapsami QA ve guvenlik taramasina girer"}
+      ]
+    },
+    "produce-docs": {
+      "title": "Yonetici Sunumu (PPTX/HTML), Excel Modeli & Sozlesme (DOCX/PDF)",
+      "deliverable": "Formul dogrulamali XLSX, gorsel denetimli PPTX/HTML slayt ve temiz DOCX/PDF",
+      "gate_question": "Tum formul, sayfa duzeni ve son dosya ciktisi geri okunarak dogrulandi mi?",
+      "requires_checks": ["margin_isolation_lock"],
+      "bridge_skills": ["effort-scope-estimation"],
+      "sample_prompts": [
+        "3 yillik gelir ve nakit akisi projeksiyonunu formul denetimli Excel XLSX olarak olustur",
+        "Yatirimci veya musteri toplantisi icin HTML slayt ve PPTX yonetici sunumu hazirla"
+      ],
+      "next_goals": [
+        {"to": "raise", "when": "Hazirlanan sunum ve finansal model yatirimci/kurul surecine giriyor", "handoff": "XLSX model ve slaytlar board/investor paketine baglanir"},
+        {"to": "client-delivery", "when": "Belgeler musteri teslim/sozlesme paketine ekleniyor", "handoff": "DOCX/PDF belgeler kabul paketine dahil edilir"},
+        {"to": "build-mvp", "when": "Onay sonrasi uygulama asamasina geciliyor", "handoff": "Onaylanan kapsam ve hedefler spec.md'ye aktarilir"}
+      ]
+    },
+    "raise": {
+      "title": "Strateji, Yonetim Kurulu & Yatirim Hazirligi (F2/F9)",
+      "deliverable": "C-suite strateji sentezi, kurul paketi, birim ekonomi ve risk/uyum ozeti",
+      "gate_question": "Tum iddialar kaynakli, finansal sayilar tutarli ve riskler acik mi?",
+      "requires_checks": [],
+      "bridge_skills": ["saas-unit-economics", "kpi-diagnosis-reporting"],
+      "sample_prompts": [
+        "Yatirimci pitch deck anlatisini ve C-suite strateji degerlendirmesini hazirla",
+        "90 gunluk OKR, nakit omru ve risk/pivot senaryolarini cikar"
+      ],
+      "next_goals": [
+        {"to": "produce-docs", "when": "Kurul sunumu PPTX/HTML ve finansal model XLSX uretilecek", "handoff": "Strateji anlatisi ve metrikler belgelere aktarilir"},
+        {"to": "build-mvp", "when": "Onaylanan yol haritasiyla urun insasina geciliyor", "handoff": "Oncelikli hedefler urun spec'ine aktarilir"},
+        {"to": "grow", "when": "Buyume ve gelir hedeflerini gerceklestirmek icin satis/pazarlamaya geciliyor", "handoff": "Gelir hedefleri kanal ve outreach planina aktarilir"}
+      ]
+    },
+    "edge-vision": {
+      "title": "Edge Bilgisayarli Goru, Pose/Aksiyon & Kiosk AI (F4-F5)",
+      "deliverable": "FPS/gecikme butcesi (>=%20 pay), cihaz-ici gizlilik kapisi ve HIL saha kaniti",
+      "gate_question": "vision_latency_budget.py gecti ve ham kare gizliligi korundu mu?",
+      "requires_checks": ["spec_before_code"],
+      "bridge_skills": ["edge-vision-perception", "acceptance-gates"],
+      "sample_prompts": [
+        "Edge kamera ve MediaPipe/YOLO ile gercek zamanli hareket algilama gecikme butcesi cikar",
+        "TensorRT/ONNX kiosk model hatti icin cihaz-ici gizlilik ve HIL test plani tasarla"
+      ],
+      "next_goals": [
+        {"to": "hardware-bom", "when": "Hedef cihaz, kamera ve sensor BOM maliyeti/RFQ cikarilacak", "handoff": "Hesaplama/FPS gereksinimleri donanim BOM secimine aktarilir"},
+        {"to": "harden", "when": "Saha kurulumu oncesi guvenlik, telemetri ve hata toleransi denetlenecek", "handoff": "Edge cihaz mimarisi guvenlik ve SLO denetimine girer"},
+        {"to": "client-delivery", "when": "Saha pilotu veya musteri kurulum teslim paketi hazirlanacak", "handoff": "HIL sonuclari ve bakim kilavuzu teslim dosyasina eklenir"}
+      ]
+    },
+    "edtech-product": {
+      "title": "EdTech Mufredat Uyumu, Cocuk Gizliligi & Okul Pilotu (F4-F5)",
+      "deliverable": "Mufredat kazanim matrisi (%100 kapsama), COPPA/KVKK kilidi ve okul pilot plani",
+      "gate_question": "curriculum_coverage_check.py temiz ve sifir reklam/karanlik desen saglandi mi?",
+      "requires_checks": ["spec_before_code", "child_privacy_lock"],
+      "bridge_skills": ["edtech-curriculum-compliance", "privacy-compliance"],
+      "sample_prompts": [
+        "Cocuklar icin mufredat uyumlu ogrenme oyunu tasarla ve COPPA/KVKK gizlilik kontrolu yap",
+        "Okul pilotu icin kazanim kapsama matrisi ve ogretmen rapor akisini kur"
+      ],
+      "next_goals": [
+        {"to": "harden", "when": "Okul pilotu oncesi cocuk veri guvenligi ve erisilebilirlik denetlenecek", "handoff": "Gizlilik matrisi ve veri akisi uyum denetimine girer"},
+        {"to": "launch", "when": "Okul ve veli lansmanina geciliyor", "handoff": "Pedagojik kanitlar ve guvenlik ozeti lansman metinlerine aktarilir"},
+        {"to": "rnd-grant", "when": "EdTech AR-GE projesi icin TUBITAK/Teknokent dosyasi yazilacak", "handoff": "Yenilikci teknik mimari is paketlerine aktarilir"}
+      ]
+    },
+    "rnd-grant": {
+      "title": "Ar-Ge Hibe, Teknokent & TUBITAK Is Paketleri (F2)",
+      "deliverable": "Is paketi (WP) haritasi, adam-ay (<=1.0 FTE) dogrulamasi ve yenilikcilik/risk tablosu",
+      "gate_question": "workpackage_person_month_check.py gecti ve Ar-Ge ozgunlugu kanitlandi mi?",
+      "requires_checks": ["margin_isolation_lock"],
+      "bridge_skills": ["rnd-grant-workpackages", "effort-scope-estimation"],
+      "sample_prompts": [
+        "TUBITAK 1501 veya Teknokent projesi icin is paketleri ve adam-ay dagilimini dogrula",
+        "Siparis Ar-Ge veya Horizon Europe basvurusu icin teknik risk ve cikti matrisi hazirla"
+      ],
+      "next_goals": [
+        {"to": "produce-docs", "when": "Basvuru dosyasi DOCX/PDF ve butce tablosu XLSX uretilecek", "handoff": "Onayli is paketleri resmi dokumanlara aktarilir"},
+        {"to": "build-mvp", "when": "Ar-Ge prototip gelistirmesine baslaniyor", "handoff": "WP-1/WP-2 teknik hedefleri spec.md icine aktarilir"},
+        {"to": "edtech-product", "when": "Egitim teknolojisi urun gelistirme fazina geciliyor", "handoff": "Pedagojik Ar-Ge hedefleri mufredat matrisine aktarilir"}
+      ]
+    },
+    "vertical-saas": {
+      "title": "Guided-Selling AI Ticaret & Dikey Perakende/QSR SaaS (F4-F5)",
+      "deliverable": "Katalog-temelli teshis quizi, sube durum makinesi ve >=%75 brut marj hesabi",
+      "gate_question": "usage_pricing_margin_calc.py gecti ve katalog disi/tibbi iddia engeli kuruldu mu?",
+      "requires_checks": ["spec_before_code"],
+      "bridge_skills": ["guided-selling-vertical-saas", "pricing-and-offers"],
+      "sample_prompts": [
+        "Katalog temelli urun onerici teshis quizi ve per-interaction inference marj hesabi cikar",
+        "Butik veya cok subeli QSR operasyonlari icin dikey SaaS is akisi ve durum makinesi tasarla"
+      ],
+      "next_goals": [
+        {"to": "monetize", "when": "Sube basi abonelik + kullanim bazli faturalama baglanacak", "handoff": "Hesaplanan marj modeli odeme katmanina aktarilir"},
+        {"to": "launch", "when": "Pilot magazalarla lansmana geciliyor", "handoff": "Dikey vaka sonuclari lansman ve CRO sayfalarina aktarilir"},
+        {"to": "paid-growth", "when": "Dikey sektor reklamlari ve SEO/AI-GEO buyumesi baslatilacak", "handoff": "Sektor dili ve ROI kanitlari buyume hunisine aktarilir"}
+      ]
+    },
+    "hardware-bom": {
+      "title": "Donanim/Kamera BOM, Landed Cost & Tedarikci RFQ (F2)",
+      "deliverable": "Iki katmanli BOM (ic maliyet vs musteri teklifi), landed cost hesabi ve RFQ karsilastirmasi",
+      "gate_question": "bom_landed_cost_check.py gecti ve ic marj sutunu musteri dosyasindan ayrildi mi?",
+      "requires_checks": ["margin_isolation_lock"],
+      "bridge_skills": ["hardware-bom-sourcing", "effort-scope-estimation"],
+      "sample_prompts": [
+        "Kamera ve edge kiosk donanimi icin BOM, gumruk/kargo dahil landed cost ve RFQ hazirla",
+        "Ic tedarikci alis maliyetini ayirarak musteriye gidecek iki katmanli donanim teklifi cikar"
+      ],
+      "next_goals": [
+        {"to": "edge-vision", "when": "Secilen donanim uzerinde bilgisayarli goru hatti ve gecikme butcesi kurulacak", "handoff": "Secilen kamera/GPU/NPU ozellikleri edge latency butcesine aktarilir"},
+        {"to": "client-delivery", "when": "Donanim + yazilim birlesik musteri teklifi ve SOW hazirlanacak", "handoff": "Yalniz musteri katmani BOM fiyatlari SOW'a aktarilir"},
+        {"to": "produce-docs", "when": "Musteri teklif sunumu ve Excel fiyat tablosu uretilecek", "handoff": "Marjsiz musteri BOM satirlari XLSX/PPTX dosyasina aktarilir"}
+      ]
+    },
+    "retention-paywall": {
+      "title": "Tuketici Abonelik, Aliskanlik Dongusu & Paywall CRO (F7-F8)",
+      "deliverable": "Habit-loop haritasi, RevenueCat/Superwall/iyzico paywall A/B ve LTV/CAC simulasyonu",
+      "gate_question": "subscription_ltv_paywall_sim.py pozitif LTV/CAC gosterdi ve koyu desen yok mu?",
+      "requires_checks": ["measurement_before_channels"],
+      "bridge_skills": ["subscription-habit-paywall", "product-metrics"],
+      "sample_prompts": [
+        "Mobil abonelik uygulamamiz icin habit loop, paywall A/B testi ve LTV/CAC simulasyonu yap",
+        "RevenueCat ve yerel odeme (iyzico/Paddle) icin deneme donusumu ve churn onleme plani cikar"
+      ],
+      "next_goals": [
+        {"to": "social-posts", "when": "Organik sosyal icerikle ust huni indirme akisi buyutulecek", "handoff": "En iyi donusen deger onerisi sosyal postlara aktarilir"},
+        {"to": "content", "when": "Kisa Reels/TikTok UGC kurgulari uretilecek", "handoff": "Kullanici aliskanlik anlari video senaryolarina aktarilir"},
+        {"to": "paid-growth", "when": "Pozitif LTV/CAC ile ucretli indirme kampanyalari olceklenecek", "handoff": "Hedef CPI ve LTV tavanlari reklam kampanyalarina aktarilir"}
+      ]
+    }
+  }
+}

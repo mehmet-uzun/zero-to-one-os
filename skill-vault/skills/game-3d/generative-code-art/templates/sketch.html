@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  Bare p5.js 1.11.3 sketch for animations, video export and simple pieces.
+
+  Deterministic by construction:
+    - seed from ?seed=N (else CONFIG.seed); randomSeed + noiseSeed in init()
+    - time comes from the frame index, never millis(); t runs 0..1 and loops every CONFIG.loopSeconds
+    - renderFrame(t) is a pure function of (seed, t): any frame can be re-rendered on its own
+  ?capture=1   noLoop() + window._p5Ready for scripts/export-frames.js and scripts/render.sh
+  Keys: s save PNG, g save GIF (CONFIG.gifSeconds), space pause, r new seed (logged), d debug
+
+  Render a seamless 8 s loop:
+    bash scripts/render.sh sketch.html loop.mp4 --duration 8 --fps 30 --query "capture=1&seed=42"
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sketch</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+<!-- Optional addons (load only what the piece uses):
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/addons/p5.sound.min.js"></script>
+<script src="https://unpkg.com/p5.js-svg@1.6.0"></script>   SVG renderer, p5 1.x only
+-->
+<script>p5.disableFriendlyErrors = true;</script>
+<style>
+  html, body { margin: 0; padding: 0; background: #08080a; overflow: hidden; }
+  canvas { display: block; }
+  body:not(.capture) canvas { max-width: 100vw; max-height: 100vh; width: auto !important; height: auto !important; margin: auto; }
+</style>
+</head>
+<body>
+<script>
+// === Configuration ===
+const QUERY = new URLSearchParams(location.search);
+const CAPTURE = QUERY.has('capture');
+const CONFIG = {
+  seed: Number(QUERY.get('seed') ?? 42),
+  width: 1920,
+  height: 1080,
+  fps: 30,
+  loopSeconds: 8,
+  gifSeconds: 4,
+  rings: 46,
+};
+
+// === Palette (designed, 3-7 colors; never raw primaries) ===
+const PALETTE = { bg0: '#0b0d12', bg1: '#161c26', ink: ['#2f4a5c', '#4f7c8f', '#93b1a7', '#e3d5b8'], accent: '#e07a3f' };
+
+// === State ===
+let frame = 0, paused = false, debug = false;
+let rings = [];
+
+function setup() {
+  pixelDensity(1);
+  createCanvas(CONFIG.width, CONFIG.height);
+  frameRate(CONFIG.fps);
+  if (CAPTURE) document.body.classList.add('capture');
+  init(CONFIG.seed);
+  if (CAPTURE) { noLoop(); window._p5Ready = true; }
+}
+
+function init(seed) {
+  CONFIG.seed = seed;
+  randomSeed(seed);
+  noiseSeed(seed);
+  frame = 0;
+  rings = [];
+  const accentRing = floor(random(CONFIG.rings * 0.55, CONFIG.rings * 0.8));
+  for (let i = 0; i < CONFIG.rings; i++) {
+    rings.push({
+      r: map(i, 0, CONFIG.rings - 1, height * 0.06, height * 0.46),
+      amp: random(0.04, 0.16),
+      detail: random(0.6, 1.6),
+      ink: i === accentRing ? PALETTE.accent : PALETTE.ink[floor(map(i, 0, CONFIG.rings, 0, PALETTE.ink.length))],
+      w: i === accentRing ? 2.6 : (i % 6 === 0 ? 1.4 : 0.7),
+    });
+  }
+}
+
+function draw() {
+  const total = CONFIG.fps * CONFIG.loopSeconds;
+  const t = (frame % total) / total;           // 0..1, wraps exactly once per loop
+  renderFrame(t);
+  if (debug) drawDebug(t);
+  if (!paused) frame++;
+}
+
+// Pure function of (seed, t). Looping trick: walk a circle through noise space,
+// so t = 0 and t = 1 sample the same point and the loop has no seam.
+// It repaints every pixel and sets every style it uses: p5 state (fill, stroke, weight,
+// blend mode) carries over between frames, and frame 1 starts from the defaults.
+function renderFrame(t) {
+  const ctx = drawingContext;                   // raw canvas gradient, outside p5's style state
+  const g = ctx.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, width * 0.6);
+  g.addColorStop(0, PALETTE.bg1);
+  g.addColorStop(1, PALETTE.bg0);
+  ctx.save();
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
+
+  const loopX = cos(TWO_PI * t) * 0.9, loopY = sin(TWO_PI * t) * 0.9;
+  noFill();
+  push();
+  translate(width / 2, height / 2);
+  for (let i = 0; i < rings.length; i++) {
+    const ring = rings[i];
+    stroke(ring.ink);
+    strokeWeight(ring.w);
+    beginShape();
+    for (let k = 0; k <= 240; k++) {
+      const a = (k / 240) * TWO_PI;
+      const n = noise(cos(a) * ring.detail + loopX + 10, sin(a) * ring.detail + loopY + 10, i * 0.07);
+      const r = ring.r * (1 + (n - 0.5) * 2 * ring.amp);
+      vertex(cos(a) * r, sin(a) * r);
+    }
+    endShape(CLOSE);
+  }
+  pop();
+}
+
+function drawDebug(t) {
+  push();
+  noStroke(); fill(0, 170); rect(12, 12, 260, 46, 4);
+  fill(255); textFont('monospace'); textSize(14);
+  text(`seed ${CONFIG.seed}  t ${t.toFixed(3)}  fps ${frameRate().toFixed(0)}`, 22, 40);
+  pop();
+}
+
+function keyPressed() {
+  if (key === 's' || key === 'S') saveCanvas(`sketch-seed-${CONFIG.seed}-f${frame}`, 'png');
+  else if (key === 'g' || key === 'G') saveGif(`sketch-seed-${CONFIG.seed}`, CONFIG.gifSeconds);
+  else if (key === ' ') { paused = !paused; paused ? noLoop() : loop(); }
+  else if (key === 'r' || key === 'R') {
+    const s = Math.floor(Math.random() * 1e6);   // only picks the seed; the seed is logged
+    console.log('seed', s);
+    init(s);
+  } else if (key === 'd' || key === 'D') debug = !debug;
+  else return true;
+  return false;
+}
+</script>
+</body>
+</html>

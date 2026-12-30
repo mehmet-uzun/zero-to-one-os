@@ -1,0 +1,523 @@
+{
+ "schema": "z2o-outreach-growth/platform-spec@2",
+ "id": "linkedin_org",
+ "status": "ready",
+ "route": "linkedin_direct",
+ "executor": "linkedin_direct",
+ "verified_on": "2026-10-24",
+ "auth": {
+  "scopes": {
+   "value": [
+    "w_organization_social",
+    "r_organization_social",
+    "rw_organization_admin"
+   ],
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "note": "w_member_social is never requested"
+  },
+  "roles": {
+   "value": [
+    "ADMINISTRATOR",
+    "CONTENT_ADMINISTRATOR",
+    "DIRECT_SPONSORED_CONTENT_POSTER"
+   ],
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-access-control-by-role",
+   "note": "rw_organization_admin only for ADMINISTRATOR"
+  }
+ },
+ "kinds": {
+  "text": {
+   "count": {
+    "value": [
+     0,
+     0
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api"
+   }
+  },
+  "image": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api"
+   },
+   "formats": {
+    "value": [
+     "jpeg",
+     "gif",
+     "png"
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api"
+   },
+   "max_pixels": {
+    "value": 36152319,
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api",
+    "note": "fewer than 36,152,320 pixels"
+   },
+   "gif_max_frames": {
+    "value": 250,
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api"
+   },
+   "processing_s": {
+    "value": 60,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  },
+  "multi_image": {
+   "count": {
+    "value": [
+     2,
+     20
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api"
+   },
+   "formats": {
+    "value": [
+     "jpeg",
+     "gif",
+     "png"
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api"
+   },
+   "item_kinds": {
+    "image": "image"
+   },
+   "processing_s": {
+    "value": 120,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  },
+  "video": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/videos-api"
+   },
+   "formats": {
+    "value": [
+     "mp4"
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/videos-api"
+   },
+   "duration_s": {
+    "value": [
+     3,
+     1800
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/videos-api"
+   },
+   "min_bytes": {
+    "value": 76800,
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/videos-api"
+   },
+   "max_bytes": {
+    "value": 524288000,
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/videos-api",
+    "doc_alt": 5368709120,
+    "note": "initializeUpload field says 5 GB; strict value kept"
+   },
+   "chunk": {
+    "value": {
+     "part_bytes": 4194304
+    },
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/videos-api"
+   },
+   "processing_s": {
+    "value": 300,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  },
+  "document": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api"
+   },
+   "formats": {
+    "value": [
+     "pdf",
+     "ole",
+     "zip"
+    ],
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api",
+    "note": "PDF, PPT/DOC (OLE) and PPTX/DOCX (zip)"
+   },
+   "max_bytes": {
+    "value": 104857600,
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api"
+   },
+   "max_pages": {
+    "value": 300,
+    "verified": true,
+    "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api"
+   },
+   "processing_s": {
+    "value": 120,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  }
+ },
+ "text": {
+  "primary": {
+   "*": "commentary"
+  },
+  "fields": {
+   "commentary": {
+    "max": {
+     "value": 3000,
+     "verified": false,
+     "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/post-api-schema",
+     "note": "number only in a third-party schema"
+    },
+    "unit": "chars",
+    "api": "commentary"
+   },
+   "alt_text": {
+    "max": {
+     "value": 4086,
+     "verified": true,
+     "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api"
+    },
+    "unit": "chars",
+    "api": "content.media.altText",
+    "kinds": [
+     "image"
+    ]
+   },
+   "title": {
+    "max": {
+     "value": 400,
+     "verified": false,
+     "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api"
+    },
+    "unit": "chars",
+    "required": {
+     "value": true,
+     "verified": true,
+     "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api"
+    },
+    "api": "content.media.title",
+    "kinds": [
+     "document"
+    ]
+   }
+  },
+  "escape": {
+   "value": [
+    "|",
+    "{",
+    "}",
+    "@",
+    "[",
+    "]",
+    "(",
+    ")",
+    "<",
+    ">",
+    "#",
+    "\\",
+    "*",
+    "_",
+    "~"
+   ],
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format"
+  },
+  "hashtag_template": {
+   "value": "{hashtag|\\#|<value>}",
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format"
+  },
+  "mention_template": {
+   "value": "@[<exact name>](urn:li:organization:<id>)",
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format"
+  },
+  "dedupe_min_chars": {
+   "value": 40,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  }
+ },
+ "fields_sent": {
+  "text": [
+   "author",
+   "commentary",
+   "visibility",
+   "distribution",
+   "lifecycleState"
+  ],
+  "image": [
+   "author",
+   "commentary",
+   "visibility",
+   "distribution",
+   "lifecycleState",
+   "content.media.id",
+   "content.media.altText"
+  ],
+  "multi_image": [
+   "author",
+   "commentary",
+   "visibility",
+   "distribution",
+   "lifecycleState",
+   "content.multiImage.images"
+  ],
+  "video": [
+   "author",
+   "commentary",
+   "visibility",
+   "distribution",
+   "lifecycleState",
+   "content.media.id",
+   "content.media.title"
+  ],
+  "document": [
+   "author",
+   "commentary",
+   "visibility",
+   "distribution",
+   "lifecycleState",
+   "content.media.id",
+   "content.media.title"
+  ]
+ },
+ "schedule": {
+  "native": {
+   "value": false,
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api",
+   "note": "lifecycleState PUBLISHED only; the local tick publishes"
+  }
+ },
+ "rate": {
+  "app_calls_24h": {
+   "value": 500,
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "note": "Development tier"
+  },
+  "member_calls_24h": {
+   "value": 100,
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "note": "Development tier"
+  },
+  "batch_get": {
+   "value": false,
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "note": "BATCH_GET is forbidden in Development tier"
+  },
+  "reset": {
+   "value": "00:00 UTC",
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits"
+  }
+ },
+ "errors": [
+  {
+   "match": {
+    "http": 401
+   },
+   "class": "auth",
+   "src": "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits",
+   "verified": "partial"
+  },
+  {
+   "match": {
+    "http": 403,
+    "string_code": "ACCESS_DENIED"
+   },
+   "class": "auth",
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-access-control-by-role",
+   "verified": "partial"
+  },
+  {
+   "match": {
+    "http": 429
+   },
+   "class": "rate_wait",
+   "src": "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits",
+   "verified": true,
+   "post_class": "unknown"
+  },
+  {
+   "match": {
+    "http": 422,
+    "string_code": "DUPLICATE_POST"
+   },
+   "class": "duplicate_suspect",
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api",
+   "verified": false,
+   "note": "string code not verified"
+  }
+ ],
+ "normalize": {
+  "readback": [
+   "linkedin_template_unwrap",
+   "linkedin_unescape",
+   "crlf_lf",
+   "trim"
+  ]
+ },
+ "disclosure": {
+  "fields": {},
+  "required_decisions": [],
+  "render_text": {
+   "value": "caption_prefix",
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "no API field found; open question"
+  }
+ },
+ "steps": {
+  "text": [
+   {
+    "name": "posts.create",
+    "kind": "mutation"
+   }
+  ],
+  "image": [
+   {
+    "name": "images.initializeUpload",
+    "kind": "stage"
+   },
+   {
+    "name": "image.put",
+    "kind": "stage"
+   },
+   {
+    "name": "posts.create",
+    "kind": "mutation"
+   }
+  ],
+  "multi_image": [
+   {
+    "name": "images.initializeUpload",
+    "kind": "stage"
+   },
+   {
+    "name": "image.put",
+    "kind": "stage"
+   },
+   {
+    "name": "posts.create",
+    "kind": "mutation"
+   }
+  ],
+  "video": [
+   {
+    "name": "videos.initializeUpload",
+    "kind": "stage"
+   },
+   {
+    "name": "video.parts_put",
+    "kind": "stage"
+   },
+   {
+    "name": "videos.finalizeUpload",
+    "kind": "stage"
+   },
+   {
+    "name": "posts.create",
+    "kind": "mutation"
+   }
+  ],
+  "document": [
+   {
+    "name": "documents.initializeUpload",
+    "kind": "stage"
+   },
+   {
+    "name": "document.put",
+    "kind": "stage"
+   },
+   {
+    "name": "posts.create",
+    "kind": "mutation"
+   }
+  ]
+ },
+ "ux_required": [],
+ "retry_rule": "uploads repeat freely; posts.create is a single attempt, 429 honours Retry-After without repeating the mutation",
+ "unsupported": [
+  "organic_carousel",
+  "native_schedule",
+  "batch_get",
+  "article_scraping"
+ ],
+ "timeout": {
+  "base_s": {
+   "value": 60,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  },
+  "min_throughput_Bps": {
+   "value": 1048576,
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "pilot measures and writes the account value"
+  }
+ },
+ "src": [
+  "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api",
+  "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api",
+  "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/videos-api",
+  "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api",
+  "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api",
+  "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format",
+  "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-access-control-by-role",
+  "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits",
+  "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access"
+ ],
+ "api": {
+  "version": {
+   "value": "202610",
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api",
+   "note": "202511 sunsets on 2026-11-16"
+  },
+  "restli": {
+   "value": "2.0.0",
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api"
+  }
+ },
+ "target": {
+  "prefix": {
+   "value": "urn:li:organization:",
+   "verified": true,
+   "src": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api"
+  }
+ }
+}

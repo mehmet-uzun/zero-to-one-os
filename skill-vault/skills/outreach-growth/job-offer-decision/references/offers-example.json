@@ -1,0 +1,47 @@
+{
+  "working_days_per_year": 260,
+  "baseline_leave_days": 10,
+  "offers": [
+    {
+      "name": "Offer A",
+      "base": 150000,
+      "signing_bonus": 25000,
+      "target_bonus_pct": 15,
+      "equity_grant_total": 200000,
+      "vesting_years": 4,
+      "equity_risk_discount_pct": 0,
+      "retirement_match_pct": 4,
+      "health_employer": 15000,
+      "other_benefits": 1000,
+      "leave_days": 20,
+      "remote_savings": 3000,
+      "learning_budget": 2000
+    },
+    {
+      "name": "Offer B",
+      "base": 160000,
+      "signing_bonus": 10000,
+      "target_bonus_pct": 10,
+      "equity_grant_total": 300000,
+      "vesting_years": 4,
+      "equity_risk_discount_pct": 50,
+      "retirement_match_pct": 6,
+      "health_employer": 18000,
+      "other_benefits": 0,
+      "leave_days": 15,
+      "remote_savings": 0,
+      "learning_budget": 1000
+    }
+  ],
+  "weights": {
+    "Compensation": 25,
+    "Career growth": 25,
+    "Work-life": 20,
+    "Team and culture": 20,
+    "Location": 10
+  },
+  "scores": {
+    "Offer A": {"Compensation": 7, "Career growth": 7, "Work-life": 8, "Team and culture": 9, "Location": 8},
+    "Offer B": {"Compensation": 8, "Career growth": 8, "Work-life": 6, "Team and culture": 7, "Location": 5}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 ${Z2O_ROOT:-.}/harnesses/codex/load_context.py",
+            "timeout": 8,
+            "statusMessage": "Zero-to-One OS Codex baglam yukleyici"
+          }
+        ]
+      }
+    ]
+  }
+}

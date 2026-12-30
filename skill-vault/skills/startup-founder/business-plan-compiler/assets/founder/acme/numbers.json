@@ -1,0 +1,159 @@
+{
+ "schema": "launch-unit-economics/1",
+ "currency": "TRY",
+ "tax": {
+  "kind": "KDV",
+  "rate": 0.2,
+  "price_includes_tax": true,
+  "as_of": "2026-10-01",
+  "note": "general rate; confirm the rate for the product"
+ },
+ "fx": null,
+ "unit": {
+  "gross_price": 240.0,
+  "net_price": 200.0,
+  "variable_cost": 110.0,
+  "contribution": 90.0,
+  "margin": 0.45,
+  "tax_collected": 40.0
+ },
+ "fixed_monthly": 45000.0,
+ "startup_cost": 150000.0,
+ "break_even_units_per_day": 16.67,
+ "days_per_month": 30,
+ "monthly": [
+  {
+   "month": 1,
+   "units": 600,
+   "revenue_net": 120000.0,
+   "contribution": 54000.0,
+   "fixed": 45000.0,
+   "profit": 9000.0,
+   "cumulative": -141000.0
+  },
+  {
+   "month": 2,
+   "units": 750,
+   "revenue_net": 150000.0,
+   "contribution": 67500.0,
+   "fixed": 45000.0,
+   "profit": 22500.0,
+   "cumulative": -118500.0
+  },
+  {
+   "month": 3,
+   "units": 900,
+   "revenue_net": 180000.0,
+   "contribution": 81000.0,
+   "fixed": 45000.0,
+   "profit": 36000.0,
+   "cumulative": -82500.0
+  },
+  {
+   "month": 4,
+   "units": 1050,
+   "revenue_net": 210000.0,
+   "contribution": 94500.0,
+   "fixed": 45000.0,
+   "profit": 49500.0,
+   "cumulative": -33000.0
+  },
+  {
+   "month": 5,
+   "units": 1200,
+   "revenue_net": 240000.0,
+   "contribution": 108000.0,
+   "fixed": 45000.0,
+   "profit": 63000.0,
+   "cumulative": 30000.0
+  },
+  {
+   "month": 6,
+   "units": 1300,
+   "revenue_net": 260000.0,
+   "contribution": 117000.0,
+   "fixed": 45000.0,
+   "profit": 72000.0,
+   "cumulative": 102000.0
+  },
+  {
+   "month": 7,
+   "units": 1400,
+   "revenue_net": 280000.0,
+   "contribution": 126000.0,
+   "fixed": 45000.0,
+   "profit": 81000.0,
+   "cumulative": 183000.0
+  },
+  {
+   "month": 8,
+   "units": 1450,
+   "revenue_net": 290000.0,
+   "contribution": 130500.0,
+   "fixed": 45000.0,
+   "profit": 85500.0,
+   "cumulative": 268500.0
+  },
+  {
+   "month": 9,
+   "units": 1500,
+   "revenue_net": 300000.0,
+   "contribution": 135000.0,
+   "fixed": 45000.0,
+   "profit": 90000.0,
+   "cumulative": 358500.0
+  },
+  {
+   "month": 10,
+   "units": 1550,
+   "revenue_net": 310000.0,
+   "contribution": 139500.0,
+   "fixed": 45000.0,
+   "profit": 94500.0,
+   "cumulative": 453000.0
+  },
+  {
+   "month": 11,
+   "units": 1600,
+   "revenue_net": 320000.0,
+   "contribution": 144000.0,
+   "fixed": 45000.0,
+   "profit": 99000.0,
+   "cumulative": 552000.0
+  },
+  {
+   "month": 12,
+   "units": 1650,
+   "revenue_net": 330000.0,
+   "contribution": 148500.0,
+   "fixed": 45000.0,
+   "profit": 103500.0,
+   "cumulative": 655500.0
+  }
+ ],
+ "year1_profit": 805500.0,
+ "year1_after_startup": 655500.0,
+ "cash_needed": 150000.0,
+ "payback_months": 5,
+ "sensitivity": [
+  {
+   "case": "price -10%",
+   "year1_after_startup": 356500.0
+  },
+  {
+   "case": "volume -20%",
+   "year1_after_startup": 386400.0
+  },
+  {
+   "case": "cost +15%",
+   "year1_after_startup": 408825.0
+  }
+ ],
+ "red_flags": [
+  "Volume 20% below plan cuts year 1 after startup by about 41%; the plan leans on 1,000+ boxes a month from month 4."
+ ],
+ "inputs": {
+  "business": "Acme lunch boxes",
+  "unit": "box"
+ }
+}

@@ -1,0 +1,3 @@
+{"hooks": {
+  "ConfigChange": [{"matcher": "user_settings|project_settings|local_settings|skills", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/config-change-guard.py\"", "timeout": 5}]}]
+}}

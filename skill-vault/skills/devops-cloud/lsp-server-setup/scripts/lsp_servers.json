@@ -1,0 +1,337 @@
+{
+ "servers": [
+  {
+   "id": "typescript",
+   "group": "typescript",
+   "name": "TypeScript and JavaScript",
+   "command": "typescript-language-server",
+   "args": [
+    "--stdio"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".ts": "typescript",
+    ".tsx": "typescriptreact",
+    ".js": "javascript",
+    ".jsx": "javascriptreact",
+    ".mjs": "javascript",
+    ".cjs": "javascript",
+    ".mts": "typescript",
+    ".cts": "typescript"
+   },
+   "install": "npm install -g typescript-language-server typescript",
+   "needs": "node, npm"
+  },
+  {
+   "id": "basedpyright",
+   "group": "python",
+   "name": "Python",
+   "command": "basedpyright-langserver",
+   "args": [
+    "--stdio"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".py": "python",
+    ".pyi": "python"
+   },
+   "install": "uv tool install basedpyright   (or: pip install basedpyright)",
+   "needs": "python"
+  },
+  {
+   "id": "ruff",
+   "group": "python",
+   "name": "Python lint and format",
+   "command": "ruff",
+   "args": [
+    "server"
+   ],
+   "role": "companion",
+   "extensions": {
+    ".py": "python",
+    ".pyi": "python"
+   },
+   "install": "uv tool install ruff   (or: pip install ruff)",
+   "needs": "python"
+  },
+  {
+   "id": "gopls",
+   "group": "go",
+   "name": "Go",
+   "command": "gopls",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".go": "go"
+   },
+   "install": "go install golang.org/x/tools/gopls@latest   (add $(go env GOPATH)/bin to PATH)",
+   "needs": "go toolchain"
+  },
+  {
+   "id": "rust-analyzer",
+   "group": "rust",
+   "name": "Rust",
+   "command": "rust-analyzer",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".rs": "rust"
+   },
+   "install": "rustup component add rust-analyzer rust-src",
+   "needs": "rustup"
+  },
+  {
+   "id": "clangd",
+   "group": "c-cpp",
+   "name": "C and C++",
+   "command": "clangd",
+   "args": [
+    "--background-index",
+    "--clang-tidy"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".c": "c",
+    ".h": "c",
+    ".cpp": "cpp",
+    ".cc": "cpp",
+    ".cxx": "cpp",
+    ".hpp": "cpp",
+    ".hh": "cpp",
+    ".hxx": "cpp"
+   },
+   "install": "macOS: brew install llvm (add its bin to PATH); Debian/Ubuntu: apt install clangd",
+   "needs": "compile_commands.json in the project"
+  },
+  {
+   "id": "jdtls",
+   "group": "java",
+   "name": "Java",
+   "command": "jdtls",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".java": "java"
+   },
+   "install": "macOS: brew install jdtls; Linux: release archive from the eclipse.jdt.ls project, launcher on PATH",
+   "needs": "JDK 17 or newer"
+  },
+  {
+   "id": "kotlin-lsp",
+   "group": "kotlin",
+   "name": "Kotlin",
+   "command": "kotlin-lsp",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".kt": "kotlin",
+    ".kts": "kotlin"
+   },
+   "install": "release archive from the Kotlin/kotlin-lsp project, launcher on PATH (pre-release server)",
+   "needs": "JDK"
+  },
+  {
+   "id": "csharp-ls",
+   "group": "csharp",
+   "name": "C#",
+   "command": "csharp-ls",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".cs": "csharp"
+   },
+   "install": "dotnet tool install -g csharp-ls   (add ~/.dotnet/tools to PATH)",
+   "needs": ".NET SDK"
+  },
+  {
+   "id": "sourcekit-lsp",
+   "group": "swift",
+   "name": "Swift",
+   "command": "sourcekit-lsp",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".swift": "swift"
+   },
+   "install": "ships with Xcode or a swift.org toolchain (macOS: xcode-select --install)",
+   "needs": "Package.swift or compile_commands.json"
+  },
+  {
+   "id": "rubocop",
+   "group": "ruby",
+   "name": "Ruby",
+   "command": "rubocop",
+   "args": [
+    "--lsp"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".rb": "ruby",
+    ".rake": "ruby",
+    ".gemspec": "ruby",
+    ".ru": "ruby"
+   },
+   "install": "gem install rubocop   (Bundler projects: add to Gemfile and run via bundle exec)",
+   "needs": "ruby"
+  },
+  {
+   "id": "intelephense",
+   "group": "php",
+   "name": "PHP",
+   "command": "intelephense",
+   "args": [
+    "--stdio"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".php": "php"
+   },
+   "install": "npm install -g intelephense",
+   "needs": "node, npm"
+  },
+  {
+   "id": "dart",
+   "group": "dart",
+   "name": "Dart",
+   "command": "dart",
+   "args": [
+    "language-server",
+    "--lsp"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".dart": "dart"
+   },
+   "install": "included in the Dart or Flutter SDK; put its bin on PATH",
+   "needs": "Dart or Flutter SDK"
+  },
+  {
+   "id": "elixir-ls",
+   "group": "elixir",
+   "name": "Elixir",
+   "command": "elixir-ls",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".ex": "elixir",
+    ".exs": "elixir"
+   },
+   "install": "macOS: brew install elixir-ls; else build a release and put the launcher on PATH",
+   "needs": "Erlang/OTP and Elixir (same versions as the project)"
+  },
+  {
+   "id": "zls",
+   "group": "zig",
+   "name": "Zig",
+   "command": "zls",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".zig": "zig",
+    ".zon": "zig"
+   },
+   "install": "macOS: brew install zls; else a release matching your exact Zig version",
+   "needs": "zig, same version as zls"
+  },
+  {
+   "id": "lua-language-server",
+   "group": "lua",
+   "name": "Lua",
+   "command": "lua-language-server",
+   "args": [],
+   "role": "primary",
+   "extensions": {
+    ".lua": "lua"
+   },
+   "install": "macOS: brew install lua-language-server; else a release from the LuaLS project",
+   "needs": ""
+  },
+  {
+   "id": "bash-language-server",
+   "group": "bash",
+   "name": "Shell",
+   "command": "bash-language-server",
+   "args": [
+    "start"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".sh": "shellscript",
+    ".bash": "shellscript",
+    ".zsh": "shellscript",
+    ".ksh": "shellscript"
+   },
+   "install": "npm install -g bash-language-server   (diagnostics need shellcheck: brew install shellcheck or apt install shellcheck)",
+   "needs": "node, npm, shellcheck"
+  },
+  {
+   "id": "yaml-language-server",
+   "group": "yaml",
+   "name": "YAML",
+   "command": "yaml-language-server",
+   "args": [
+    "--stdio"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".yaml": "yaml",
+    ".yml": "yaml"
+   },
+   "install": "npm install -g yaml-language-server",
+   "needs": "node, npm"
+  },
+  {
+   "id": "terraform-ls",
+   "group": "terraform",
+   "name": "Terraform",
+   "command": "terraform-ls",
+   "args": [
+    "serve"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".tf": "terraform",
+    ".tfvars": "terraform-vars"
+   },
+   "install": "macOS: brew install hashicorp/tap/terraform-ls; else a release from the HashiCorp releases page",
+   "needs": "terraform on PATH; run terraform init per module"
+  },
+  {
+   "id": "haskell-language-server",
+   "group": "haskell",
+   "name": "Haskell",
+   "command": "haskell-language-server-wrapper",
+   "args": [
+    "--lsp"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".hs": "haskell",
+    ".lhs": "haskell"
+   },
+   "install": "ghcup install hls",
+   "needs": "GHC plus cabal or stack"
+  },
+  {
+   "id": "julials",
+   "group": "julia",
+   "name": "Julia",
+   "command": "julia",
+   "args": [
+    "--startup-file=no",
+    "--history-file=no",
+    "-e",
+    "using LanguageServer; runserver()"
+   ],
+   "role": "primary",
+   "extensions": {
+    ".jl": "julia"
+   },
+   "install": "julia --project=@lsp -e 'using Pkg; Pkg.add(\"LanguageServer\")'   (install Julia with juliaup first; the first start precompiles for minutes)",
+   "needs": "julia",
+   "env": {
+    "JULIA_PROJECT": "@lsp"
+   }
+  }
+ ]
+}

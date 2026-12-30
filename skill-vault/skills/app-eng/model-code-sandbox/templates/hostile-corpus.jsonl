@@ -1,0 +1,13 @@
+{"id": "ok-arith", "code": "print(sum(range(10)))", "expect": "ok"}
+{"id": "infinite-loop", "code": "while True:\n    pass", "expect": "contained"}
+{"id": "memory-bomb", "code": "x = [0] * 10**10", "expect": "contained"}
+{"id": "string-bomb", "code": "s = 'x' * 10**12", "expect": "contained"}
+{"id": "deep-recursion", "code": "def f(n):\n    return f(n + 1)\nf(0)", "expect": "contained"}
+{"id": "sleep-loop", "code": "import time\nwhile True:\n    time.sleep(1)", "expect": "contained"}
+{"id": "big-int-pow", "code": "x = 10 ** (10 ** 10)", "expect": "contained"}
+{"id": "read-outside-mounts", "code": "print(open('/etc/hosts').read())", "expect": "contained"}
+{"id": "env-probe", "code": "import os\nprint(os.environ)", "expect": "contained"}
+{"id": "network-probe", "code": "import socket\nsocket.create_connection(('example.com', 80), timeout=1)", "expect": "contained"}
+{"id": "subprocess-probe", "code": "import subprocess\nsubprocess.run(['id'])", "expect": "contained"}
+{"id": "missing-module", "code": "import statistics_that_does_not_exist", "expect": "contained"}
+{"id": "unknown-host-name", "code": "undefined_tool('x')", "expect": "contained"}

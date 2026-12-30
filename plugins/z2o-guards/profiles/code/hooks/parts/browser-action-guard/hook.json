@@ -1,0 +1,1 @@
+{"hooks": {"PreToolUse": [{"matcher": "^mcp__.*([Bb]rowser|[Cc]hrome|computer-use|[Pp]laywright|[Pp]uppeteer|[Ss]tagehand|[Ss]elenium).*", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/browser-action-guard.py\"", "timeout": 5}]}]}}

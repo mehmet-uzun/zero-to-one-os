@@ -1,0 +1,16 @@
+# yonlendirme
+
+Skill/agent seçimi, routing, tetik, niyet sınıflandırma
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `delegation-router` | skill (registered) | Decide who and where a task runs: stay here, subagent, smaller model tier, handoff to another provider; at a phase boundary continue, clear, compact or hand off. Kime devretmeli, subagent mı, model… | registered skill `z2o-os:delegation-router` (Skill tool), file `skills/delegation-router/SKILL.md` |
+| `which-skill` | skill (registered) | Find the right method among the 450+ library methods before any non-trivial task when no router suggestion appeared or none fits; browse the method catalog by cluster, pick the fitting method(s)… | registered skill `z2o-os:which-skill` (Skill tool), file `skills/which-skill/SKILL.md` |
+| `extension-placement-advisor` | agent | Read-only repo or workspace analysis recommending which new agent extension to add where: hook, skill, subagent, workflow, command, MCP or plugin; deterministic flow vs reasoning agent. Hangi… | read and follow `library/yonlendirme/extension-placement-advisor/SKILL.md` |
+| `routing-collision-audit` | skill | Static audit of the routing surface, not quality review: colliding or duplicate skill, agent and command names, overlapping triggers, items missing from the index, bloated routing files, registered… | read and follow `library/yonlendirme/routing-collision-audit/SKILL.md` |
+| `routing-eval` | skill | Measure whether the router picks the right method: write trigger fixtures (positive, adversarial, no-method), run offline top-1 and top-3 accuracy, block regressions. Yanlış skill seçildi, tetik… | read and follow `library/yonlendirme/routing-eval/SKILL.md` |
+| `jev-router-report` | command (registered) | /jev-router-report: compare the Jev engine with the local router from route-events: suggestion adoption, inject vs control arm difference, paired rank comparison, engine.jsonl latency and cost… | `/z2o-commands:jev-router-report` (user-invoked: suggest the command to the user) |
+| `setup` | command (registered) | /setup: first-run setup wizard of zero-to-one-os: dependency check, profile (language, dates, workspace, queues, isolated directories, budget, approval gates, optional sites, brands, apps, search… | `/z2o-commands:setup` (user-invoked: suggest the command to the user) |
+| `setup-doctor` | command (registered) | /setup-doctor: read-only check of missing dependencies (CLI, python package, browser binary, local service, platform) for installed skills and hooks; why a component fails on a clean machine. Eksik… | `/z2o-commands:setup-doctor` (user-invoked: suggest the command to the user) |
+| `sync-doctor` | command (registered) | /sync-doctor: read-only sync check of installed zero-to-one-os plugins against the marketplace clone and origin, old plugin cache versions, stale local router indexes; with --all the development… | `/z2o-commands:sync-doctor` (user-invoked: suggest the command to the user) |
+| `toggle` | command (registered) | /toggle: turn optional zero-to-one-os features on or off (jev-router shadow router, trail Map bridge, z2o-outreach-growth, z2o-game-3d, z2o-startup-founder) and show their status. Özelliği aç kapat, jev router… | `/z2o-commands:toggle` (user-invoked: suggest the command to the user) |

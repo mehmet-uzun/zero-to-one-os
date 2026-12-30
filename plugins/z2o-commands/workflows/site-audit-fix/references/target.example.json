@@ -1,0 +1,11 @@
+{
+  "url": "https://shop.example",
+  "type": "wp",
+  "env": "staging",
+  "ssh_alias": "acme-staging",
+  "remote_path": "/var/www/shop",
+  "theme": "acme-theme",
+  "fingerprint": "acme-shop-build",
+  "install_date": "2024-03-18T09:12:44",
+  "key": "acme-shop"
+}

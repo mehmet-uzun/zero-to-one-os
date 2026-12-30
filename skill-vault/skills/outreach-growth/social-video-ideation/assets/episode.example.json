@@ -1,0 +1,140 @@
+{
+  "episodes": [
+    {
+      "id": "queue-time-audit",
+      "title": "Why onboarding took 41 days",
+      "thesis": "Wait time between owners, not work time, is the delay.",
+      "runtime_seconds": 900,
+      "first_30_second_promise": "Show the handoff timeline: 41 days contract-to-use, 6 days of work, and the change that cut it to 4.",
+      "artifact": {
+        "type": "dashboard",
+        "demo_steps": [
+          "Open the handoff timeline export",
+          "Overlay work time against wait time per owner"
+        ]
+      },
+      "segments": [
+        {
+          "start_seconds": 0,
+          "end_seconds": 30
+        },
+        {
+          "start_seconds": 30,
+          "end_seconds": 120
+        },
+        {
+          "start_seconds": 120,
+          "end_seconds": 300
+        },
+        {
+          "start_seconds": 300,
+          "end_seconds": 600
+        },
+        {
+          "start_seconds": 600,
+          "end_seconds": 780
+        },
+        {
+          "start_seconds": 780,
+          "end_seconds": 900
+        }
+      ],
+      "claims": [
+        {
+          "text": "Median onboarding fell from 41 to 4 days",
+          "status": "achieved",
+          "proof_pointer": "quarterly measurement export"
+        },
+        {
+          "text": "Same fix will work elsewhere",
+          "status": "forecast"
+        }
+      ],
+      "panel_scores": {
+        "viral_hook": 92,
+        "search_potential": 92,
+        "creator_fit": 92,
+        "buyer_value": 92,
+        "differentiation": 92,
+        "shortform_yield": 92,
+        "engagement": 92,
+        "demoability": 95,
+        "payoff_integrity": 94
+      },
+      "proof_rung": 1,
+      "clip_atoms": [
+        {
+          "type": "data",
+          "text": "6 days of work vs 35 days of waiting"
+        },
+        {
+          "type": "story",
+          "text": "Five weeks automating the wrong step"
+        },
+        {
+          "type": "framework",
+          "text": "Instrument handoffs, not steps"
+        }
+      ],
+      "packages": [
+        {
+          "lane": "verdict",
+          "title": "Your onboarding is not slow, your queue is",
+          "thumbnail_copy": "QUEUE, NOT WORK",
+          "component_groups": [
+            "timeline chart",
+            "one number"
+          ],
+          "claim_status": "achieved",
+          "proof_pointer": "quarterly measurement export",
+          "scores": {
+            "fidelity": 9.4,
+            "identity_fit": 9.2,
+            "hook_stakes": 9.3,
+            "complementarity": 9.1,
+            "mobile_legibility": 9.2,
+            "evidence_differentiation": 9.0
+          }
+        },
+        {
+          "lane": "proof",
+          "title": "41 days to 4: the exact handoff fix",
+          "thumbnail_copy": "41 TO 4",
+          "component_groups": [
+            "timeline chart",
+            "one number"
+          ],
+          "claim_status": "achieved",
+          "proof_pointer": "quarterly measurement export",
+          "scores": {
+            "fidelity": 9.4,
+            "identity_fit": 9.2,
+            "hook_stakes": 9.3,
+            "complementarity": 9.1,
+            "mobile_legibility": 9.2,
+            "evidence_differentiation": 9.0
+          }
+        },
+        {
+          "lane": "utility",
+          "title": "Measure handoffs in one afternoon",
+          "thumbnail_copy": "",
+          "component_groups": [
+            "timeline chart",
+            "one number"
+          ],
+          "claim_status": "achieved",
+          "proof_pointer": "quarterly measurement export",
+          "scores": {
+            "fidelity": 9.4,
+            "identity_fit": 9.2,
+            "hook_stakes": 9.3,
+            "complementarity": 9.1,
+            "mobile_legibility": 9.2,
+            "evidence_differentiation": 9.0
+          }
+        }
+      ]
+    }
+  ]
+}

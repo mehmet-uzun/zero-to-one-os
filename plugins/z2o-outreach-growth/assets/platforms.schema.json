@@ -1,0 +1,457 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "z2o-outreach-growth/platform-spec@2",
+ "title": "z2o-outreach-growth platform spec",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "status",
+  "route",
+  "executor",
+  "verified_on",
+  "auth",
+  "kinds",
+  "text",
+  "fields_sent",
+  "schedule",
+  "rate",
+  "errors",
+  "normalize",
+  "disclosure",
+  "steps",
+  "ux_required",
+  "retry_rule",
+  "unsupported",
+  "timeout",
+  "src"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "z2o-outreach-growth/platform-spec@2"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9_]{1,40}$"
+  },
+  "status": {
+   "enum": [
+    "ready",
+    "manual",
+    "blocked_until_owner_approval"
+   ]
+  },
+  "route": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "executor": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "verified_on": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "auth": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/value"
+   }
+  },
+  "kinds": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "item_kinds": {
+      "type": "object"
+     },
+     "item_only": {
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": {
+     "$ref": "#/$defs/value"
+    }
+   }
+  },
+  "text": {
+   "type": "object",
+   "properties": {
+    "fields": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "unit",
+       "api"
+      ],
+      "properties": {
+       "max": {
+        "$ref": "#/$defs/value"
+       },
+       "forbidden": {
+        "$ref": "#/$defs/value"
+       },
+       "required": {
+        "$ref": "#/$defs/value"
+       },
+       "unit": {
+        "enum": [
+         "chars",
+         "bytes",
+         "utf16",
+         "yt_tags"
+        ]
+       },
+       "api": {
+        "type": "string"
+       },
+       "kinds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "kind_fields": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "unit",
+        "api"
+       ],
+       "properties": {
+        "max": {
+         "$ref": "#/$defs/value"
+        },
+        "forbidden": {
+         "$ref": "#/$defs/value"
+        },
+        "required": {
+         "$ref": "#/$defs/value"
+        },
+        "unit": {
+         "enum": [
+          "chars",
+          "bytes",
+          "utf16",
+          "yt_tags"
+         ]
+        },
+        "api": {
+         "type": "string"
+        },
+        "kinds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "primary": {
+     "type": [
+      "string",
+      "object"
+     ]
+    },
+    "url_rules": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/value"
+     }
+    },
+    "dedupe_min_chars": {
+     "$ref": "#/$defs/value"
+    }
+   }
+  },
+  "fields_sent": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "schedule": {
+   "type": "object",
+   "properties": {
+    "kinds": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+       "$ref": "#/$defs/value"
+      }
+     }
+    }
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/value"
+   }
+  },
+  "rate": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/value"
+   }
+  },
+  "timeout": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/value"
+   }
+  },
+  "api": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/value"
+   }
+  },
+  "target": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/value"
+   }
+  },
+  "errors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "match",
+     "class",
+     "src",
+     "verified"
+    ],
+    "properties": {
+     "match": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+       "enum": [
+        "http",
+        "code",
+        "subcode",
+        "string_code",
+        "reason",
+        "status",
+        "step"
+       ]
+      }
+     },
+     "class": {
+      "enum": [
+       "ok",
+       "rejected",
+       "auth",
+       "not_started",
+       "rate_wait",
+       "pending_cap",
+       "duplicate_suspect",
+       "unknown",
+       "post_step_failed"
+      ]
+     },
+     "post_class": {
+      "enum": [
+       "ok",
+       "rejected",
+       "auth",
+       "not_started",
+       "rate_wait",
+       "pending_cap",
+       "duplicate_suspect",
+       "unknown",
+       "post_step_failed"
+      ]
+     },
+     "alarm": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string"
+     },
+     "verified": {
+      "enum": [
+       true,
+       false,
+       "partial"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "normalize": {
+   "type": "object",
+   "required": [
+    "readback"
+   ],
+   "properties": {
+    "readback": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "array",
+       "items": {
+        "enum": [
+         "trim",
+         "crlf_lf",
+         "collapse_ws",
+         "linkedin_unescape",
+         "linkedin_template_unwrap"
+        ]
+       }
+      }
+     ]
+    },
+    "modes": {
+     "type": "object",
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "array",
+        "items": {
+         "enum": [
+          "trim",
+          "crlf_lf",
+          "collapse_ws",
+          "linkedin_unescape",
+          "linkedin_template_unwrap"
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "disclosure": {
+   "type": "object",
+   "required": [
+    "fields",
+    "required_decisions"
+   ]
+  },
+  "steps": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "required": [
+      "name",
+      "kind"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "kind": {
+       "enum": [
+        "stage",
+        "mutation",
+        "post_mutation"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "ux_required": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "retry_rule": {
+   "type": "string"
+  },
+  "unsupported": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "src": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "modes": {
+   "type": "object",
+   "required": [
+    "values",
+    "default"
+   ]
+  },
+  "options_limits": {
+   "type": "object"
+  },
+  "option_rules": {
+   "type": "array"
+  },
+  "notes": {
+   "$ref": "#/$defs/value"
+  },
+  "note": {
+   "type": "string"
+  }
+ },
+ "$defs": {
+  "value": {
+   "type": "object",
+   "required": [
+    "value",
+    "verified",
+    "src"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {},
+    "verified": {
+     "enum": [
+      true,
+      false,
+      "partial"
+     ]
+    },
+    "src": {
+     "type": "string",
+     "minLength": 1
+    },
+    "doc_alt": {},
+    "note": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "description": "Generated by sq_specs.py schema. The Python checker (schema_problems) is authoritative; it also checks step order, doc_alt strictness and kind references."
+}

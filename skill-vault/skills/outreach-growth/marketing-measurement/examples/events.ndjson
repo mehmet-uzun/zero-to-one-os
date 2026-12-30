@@ -1,0 +1,2 @@
+{"event": "signup_completed", "properties": {"method": "email", "user_id": "u_1"}}
+{"event": "checkout_completed", "properties": {"value": 99, "currency": "USD", "transaction_id": "t_1"}}

@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "firebase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-tools@15.33.0",
+        "mcp",
+        "--dir",
+        "${FIREBASE_PROJECT_DIR:-.}",
+        "--only",
+        "core,crashlytics,remoteconfig,messaging,auth,firestore,storage,functions,database,apphosting,dataconnect,apptesting"
+      ],
+      "env": {
+        "IS_FIREBASE_MCP": "true"
+      }
+    }
+  }
+}

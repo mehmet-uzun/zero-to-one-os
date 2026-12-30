@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-27",
+  "north_star_thesis": "[Tanimlanacak: 1 cumlelik ana strateji tezi]",
+  "target_segments": ["B2B SaaS", "AI Agent / Tool", "Mobile App"],
+  "runway_months": 12,
+  "weekly_focus_hours": 40,
+  "max_active_build_projects": 2,
+  "monthly_api_cap_usd": 500.0,
+  "kill_principles": [
+    "F1A sonunda 0 gercek odeme/niyet kaniti varsa F5 koduna gecme",
+    "Lansman sonrasi 4 hafta ust uste 0 aktif donen kullanici varsa pivot veya kill karari ver",
+    "Ayni anda 2'den fazla F5 insa projesi acma"
+  ],
+  "review_cadence": {
+    "daily": "z2o_os.py rhythm day-start / day-wrap",
+    "weekly": "z2o_os.py rhythm weekly-review",
+    "monthly": "templates/workflows/os_board_review.py"
+  }
+}

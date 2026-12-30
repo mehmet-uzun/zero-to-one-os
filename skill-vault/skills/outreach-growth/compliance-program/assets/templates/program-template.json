@@ -1,0 +1,9 @@
+{
+  "_notice": "DRAFT EXAMPLE ONLY. List only frameworks an authorized owner has decided to pursue.",
+  "program": "<program name, e.g. Acme integrated compliance program>",
+  "enabled_frameworks": [
+    "iso_27001",
+    "soc_2",
+    "gdpr"
+  ]
+}

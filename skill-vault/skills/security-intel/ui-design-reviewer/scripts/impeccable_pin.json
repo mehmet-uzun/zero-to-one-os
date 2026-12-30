@@ -1,0 +1,23 @@
+{
+ "engine_version": "0.1.14",
+ "npm_package": "impeccable@4.5.2",
+ "npm_platform_package": "@impeccable/cli-<os>-<arch>@0.1.14",
+ "source_repo": "github.com/pbakaus/impeccable",
+ "source_tag": "engine-v0.1.14",
+ "source_commit": "866f3557a13847bf450d8d09d23459243d2fb7c3",
+ "reviewed": "2026-10-14",
+ "sha256": {
+  "darwin-arm64": "abbd69d540532b91e9599c41d3a6127dfbaabae5e24bafd74ff7e2fb18f4f87c",
+  "darwin-x64": "dfa4570309939f49615a441baa9c73f1c2d339bf07494517a6c6eb2eb28aa0f5",
+  "linux-arm64": "396263ee694780db942483fc80933a012ef08bf981f5f26b0da5e16b6208c948",
+  "linux-x64": "3d31ec1a664ac35c815ea1d7c10abad1155ce364d0f461157eb837a34368efb6",
+  "windows-x64": "38e09451694973ba664a24e67e1502a6913e6d0e533a0a5ae1e04c5963a804b1"
+ },
+ "hash_sources": {
+  "darwin-arm64": "npm tarball binary and GitHub release asset digest agree",
+  "darwin-x64": "npm tarball binary and GitHub release asset digest agree",
+  "linux-arm64": "npm tarball binary and GitHub release asset digest agree",
+  "linux-x64": "GitHub release asset digest only (npm tarball not compared)",
+  "windows-x64": "npm tarball binary and GitHub release asset digest agree"
+ }
+}

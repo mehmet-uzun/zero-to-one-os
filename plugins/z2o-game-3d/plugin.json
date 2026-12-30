@@ -1,0 +1,7 @@
+{
+  "name": "z2o-game-3d",
+  "displayName": "Zero-to-One 3D World & Game Studio",
+  "version": "1.0.0",
+  "description": "Three.js 3D dunyalar, tarayici oyun mimarisi ve Unity 2D/3D/URP oyun gelistirme koprusu.",
+  "suggestedPrompts": []
+}

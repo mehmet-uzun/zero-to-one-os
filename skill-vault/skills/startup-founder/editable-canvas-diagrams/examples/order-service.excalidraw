@@ -1,0 +1,395 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "editable-canvas-diagrams",
+ "elements": [
+  {
+   "type": "rectangle",
+   "id": "zone_backend",
+   "x": 300,
+   "y": 90,
+   "width": 520,
+   "height": 260,
+   "backgroundColor": "#e5dbff",
+   "fillStyle": "solid",
+   "strokeColor": "#8b5cf6",
+   "strokeWidth": 1,
+   "opacity": 35,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "zone_label",
+   "x": 316,
+   "y": 98,
+   "text": "Backend",
+   "originalText": "Backend",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#6d28d9",
+   "autoResize": true
+  },
+  {
+   "type": "rectangle",
+   "id": "web",
+   "x": 60,
+   "y": 170,
+   "width": 180,
+   "height": 80,
+   "roundness": {
+    "type": 3
+   },
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#4a9eed",
+   "boundElements": [
+    {
+     "id": "t_web",
+     "type": "text"
+    },
+    {
+     "id": "a_web_api",
+     "type": "arrow"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_web",
+   "x": 70,
+   "y": 198.0,
+   "width": 160,
+   "height": 25,
+   "text": "Web app",
+   "originalText": "Web app",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "web",
+   "autoResize": true
+  },
+  {
+   "type": "arrow",
+   "id": "a_web_api",
+   "x": 240,
+   "y": 210,
+   "width": 100,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     0
+    ]
+   ],
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "solid",
+   "endArrowhead": "arrow",
+   "startBinding": {
+    "elementId": "web",
+    "fixedPoint": [
+     1,
+     0.5
+    ]
+   },
+   "endBinding": {
+    "elementId": "api",
+    "fixedPoint": [
+     0,
+     0.5
+    ]
+   },
+   "boundElements": [
+    {
+     "id": "t_a_web_api",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_a_web_api",
+   "x": 260.0,
+   "y": 190.0,
+   "width": 60,
+   "height": 20,
+   "text": "HTTPS",
+   "originalText": "HTTPS",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "a_web_api",
+   "autoResize": true
+  },
+  {
+   "type": "rectangle",
+   "id": "api",
+   "x": 340,
+   "y": 170,
+   "width": 180,
+   "height": 80,
+   "roundness": {
+    "type": 3
+   },
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeColor": "#8b5cf6",
+   "boundElements": [
+    {
+     "id": "t_api",
+     "type": "text"
+    },
+    {
+     "id": "a_web_api",
+     "type": "arrow"
+    },
+    {
+     "id": "a_api_db",
+     "type": "arrow"
+    },
+    {
+     "id": "a_api_q",
+     "type": "arrow"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_api",
+   "x": 350,
+   "y": 198.0,
+   "width": 160,
+   "height": 25,
+   "text": "Order API",
+   "originalText": "Order API",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "api",
+   "autoResize": true
+  },
+  {
+   "type": "arrow",
+   "id": "a_api_db",
+   "x": 520,
+   "y": 210,
+   "width": 100,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     0
+    ]
+   ],
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "solid",
+   "endArrowhead": "arrow",
+   "startBinding": {
+    "elementId": "api",
+    "fixedPoint": [
+     1,
+     0.5
+    ]
+   },
+   "endBinding": {
+    "elementId": "db",
+    "fixedPoint": [
+     0,
+     0.5
+    ]
+   },
+   "boundElements": [
+    {
+     "id": "t_a_api_db",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_a_api_db",
+   "x": 540.0,
+   "y": 190.0,
+   "width": 60,
+   "height": 20,
+   "text": "SQL",
+   "originalText": "SQL",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "a_api_db",
+   "autoResize": true
+  },
+  {
+   "type": "ellipse",
+   "id": "db",
+   "x": 620,
+   "y": 160,
+   "width": 180,
+   "height": 100,
+   "backgroundColor": "#c3fae8",
+   "fillStyle": "solid",
+   "strokeColor": "#06b6d4",
+   "boundElements": [
+    {
+     "id": "t_db",
+     "type": "text"
+    },
+    {
+     "id": "a_api_db",
+     "type": "arrow"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_db",
+   "x": 630,
+   "y": 198.0,
+   "width": 160,
+   "height": 25,
+   "text": "Orders DB",
+   "originalText": "Orders DB",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "db",
+   "autoResize": true
+  },
+  {
+   "type": "arrow",
+   "id": "a_api_q",
+   "x": 430,
+   "y": 250,
+   "width": 0,
+   "height": 130,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     130
+    ]
+   ],
+   "strokeColor": "#f59e0b",
+   "strokeStyle": "dashed",
+   "endArrowhead": "arrow",
+   "startBinding": {
+    "elementId": "api",
+    "fixedPoint": [
+     0.5,
+     1
+    ]
+   },
+   "endBinding": {
+    "elementId": "queue",
+    "fixedPoint": [
+     0.5,
+     0
+    ]
+   },
+   "boundElements": [
+    {
+     "id": "t_a_api_q",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_a_api_q",
+   "x": 400.0,
+   "y": 295.0,
+   "width": 60,
+   "height": 20,
+   "text": "publish",
+   "originalText": "publish",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "a_api_q",
+   "autoResize": true
+  },
+  {
+   "type": "rectangle",
+   "id": "queue",
+   "x": 340,
+   "y": 380,
+   "width": 180,
+   "height": 70,
+   "roundness": {
+    "type": 3
+   },
+   "backgroundColor": "#ffd8a8",
+   "fillStyle": "solid",
+   "strokeColor": "#f59e0b",
+   "boundElements": [
+    {
+     "id": "t_queue",
+     "type": "text"
+    },
+    {
+     "id": "a_api_q",
+     "type": "arrow"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_queue",
+   "x": 350,
+   "y": 403.0,
+   "width": 160,
+   "height": 25,
+   "text": "Event queue",
+   "originalText": "Event queue",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "queue",
+   "autoResize": true
+  },
+  {
+   "type": "text",
+   "id": "title",
+   "x": 220,
+   "y": 20,
+   "text": "Order service: request path",
+   "originalText": "Order service: request path",
+   "fontSize": 28,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": 20
+ },
+ "files": {}
+}

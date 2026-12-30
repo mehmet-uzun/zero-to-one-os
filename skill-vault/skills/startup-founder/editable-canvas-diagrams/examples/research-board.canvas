@@ -1,0 +1,86 @@
+{
+ "nodes": [
+  {
+   "id": "8e35c2cd3bf6641b",
+   "type": "text",
+   "x": 320,
+   "y": 180,
+   "width": 400,
+   "height": 200,
+   "text": "# Does caching cut checkout latency?\n\n- Where does p99 come from?\n- What breaks on invalidation?",
+   "color": "5"
+  },
+  {
+   "id": "382635c9325bf327",
+   "type": "file",
+   "x": 0,
+   "y": 0,
+   "width": 260,
+   "height": 150,
+   "file": "Literature/cache-consistency.pdf"
+  },
+  {
+   "id": "ab5aa97074c454a0",
+   "type": "file",
+   "x": 0,
+   "y": 200,
+   "width": 260,
+   "height": 150,
+   "file": "Notes/Load test 2026-03.md",
+   "subpath": "#p99 breakdown"
+  },
+  {
+   "id": "25a6634263c1b1f6",
+   "type": "link",
+   "x": 0,
+   "y": 400,
+   "width": 260,
+   "height": 100,
+   "url": "https://example.com/caching-guide"
+  },
+  {
+   "id": "8c39c63488260c31",
+   "type": "file",
+   "x": 780,
+   "y": 180,
+   "width": 300,
+   "height": 240,
+   "file": "Attachments/latency-histogram.png"
+  }
+ ],
+ "edges": [
+  {
+   "id": "71c83348eda1704d",
+   "fromNode": "382635c9325bf327",
+   "toNode": "8e35c2cd3bf6641b",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "supports"
+  },
+  {
+   "id": "d948a7538aff8940",
+   "fromNode": "ab5aa97074c454a0",
+   "toNode": "8e35c2cd3bf6641b",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "informs"
+  },
+  {
+   "id": "eac7389733e31c2c",
+   "fromNode": "25a6634263c1b1f6",
+   "toNode": "8e35c2cd3bf6641b",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "background",
+   "color": "6"
+  },
+  {
+   "id": "d256fa8922847620",
+   "fromNode": "8e35c2cd3bf6641b",
+   "toNode": "8c39c63488260c31",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "visualized by"
+  }
+ ]
+}

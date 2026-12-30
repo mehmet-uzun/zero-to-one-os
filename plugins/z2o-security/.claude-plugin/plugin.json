@@ -1,0 +1,7 @@
+{
+  "name": "z2o-security",
+  "description": "Trail of Bits + Semgrep guvenlik denetimi, differential review, tedarik zinciri, property-based testing ve false-positive eleme.",
+  "author": {
+    "name": "zero-to-one-os"
+  }
+}

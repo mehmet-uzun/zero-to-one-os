@@ -1,0 +1,23 @@
+{
+ "company": "Acme",
+ "stage": "growth",
+ "values": {
+  "financial": {
+   "runway": 14,
+   "burn_multiple": 1.6,
+   "gross_margin": 72
+  },
+  "revenue": {
+   "nrr": 104,
+   "pipeline_coverage": 1.8
+  },
+  "people": {
+   "attrition": 24,
+   "enps": 12
+  }
+ },
+ "trends": {
+  "people": "declining",
+  "financial": "stable"
+ }
+}

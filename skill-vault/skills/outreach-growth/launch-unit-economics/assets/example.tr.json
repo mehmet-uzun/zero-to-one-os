@@ -1,0 +1,36 @@
+{
+ "business": "Acme Kahve (example: a walk-in coffee shop in Istanbul)",
+ "unit": "cup",
+ "currency": "TRY",
+ "market": "TR",
+ "segment": "B2C",
+ "tax": {"kind": "KDV", "rate": 0.10, "price_includes_tax": true, "as_of": "2026-10-21", "note": "Example uses KDV 10%: cafe and restaurant food and drink service, list (II) B-24, eat-in and takeaway alike; alcoholic drinks are 20%. Source: GIB consolidated KDV rate decree. Confirm the rate for your product."},
+ "fx": {"USD_TRY": 41.5, "as_of": "2026-10-01", "source": "illustrative example only, not a market rate; replace with your bank's rate on the day"},
+ "price": 120,
+ "variable": [
+  {"label": "Imported coffee beans (18 g)", "cost": 0.40, "currency": "USD", "source": "quote"},
+  {"label": "Milk", "cost": 9.0, "source": "quote"},
+  {"label": "Cup, lid, sleeve", "cost": 4.5, "source": "quote"},
+  {"label": "Card fees (about 2% of price)", "cost": 2.4, "source": "comparable"}
+ ],
+ "fixed_monthly": [
+  {"label": "Rent", "cost": 85000, "source": "quote"},
+  {"label": "Two baristas incl. employer SGK", "cost": 110000, "source": "estimate"},
+  {"label": "Utilities", "cost": 12000, "source": "comparable"},
+  {"label": "POS and software", "cost": 3000, "source": "quote"},
+  {"label": "Accountant", "cost": 6000, "source": "quote"}
+ ],
+ "startup": [
+  {"label": "Lease deposit (3 months)", "cost": 255000, "source": "quote"},
+  {"label": "Fit-out", "cost": 400000, "source": "quote"},
+  {"label": "Espresso machine (imported)", "cost": 9000, "currency": "USD", "source": "quote"},
+  {"label": "Grinder, fridge, smallwares", "cost": 120000, "source": "quote"},
+  {"label": "Opening stock", "cost": 40000, "source": "estimate"},
+  {"label": "Signage", "cost": 35000, "source": "quote"},
+  {"label": "Launch promotion", "cost": 30000, "source": "estimate"}
+ ],
+ "days_per_month": 30,
+ "capacity_per_day": 400,
+ "plan_per_day": 215,
+ "ramp_per_day": [90, 110, 130, 150, 165, 180, 190, 200, 205, 210, 210, 215]
+}

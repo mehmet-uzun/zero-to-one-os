@@ -1,0 +1,9 @@
+# Windows only. Pin exact versions in your project after the first green run.
+pywinauto
+pytest
+pytest-html
+pytest-timeout
+Pillow
+# Optional
+pytest-repeat   # --count=N to detect flaky tests
+psutil          # reap orphaned app processes at exit (conftest.py)

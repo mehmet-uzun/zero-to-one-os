@@ -1,0 +1,33 @@
+{
+  "name": "instagram direct messages",
+  "daily_manual_ceiling": 25,
+  "refuse_daily": 40,
+  "minutes_per_dm": 6,
+  "caps": {
+    "dm": {
+      "free": 1000,
+      "premium": 1000
+    },
+    "followup": {
+      "free": 1000,
+      "premium": 1000
+    },
+    "request_note": {
+      "free": 1000,
+      "premium": 1000
+    },
+    "paid_message": {
+      "free": 1000,
+      "premium": 1000
+    }
+  },
+  "dm_comfort": 400,
+  "evidence": {
+    "caps": "official: message text is UTF-8 and at most 1000 bytes (Instagram Messaging API documentation, read 22 Oct 2026); Turkish letters take 2 bytes, so 1000 characters can exceed it",
+    "dm_comfort": "assumption: past about 400 characters a DM is a wall on a phone",
+    "daily_manual_ceiling": "assumption",
+    "refuse_daily": "assumption"
+  },
+  "send_rule": "Send it yourself, or after the G1 approval through the official messaging API, only to this person and only because they acted first (keyword comment, story reply, poll answer, their own message).",
+  "followup_rule": "Two follow-ups at most: +4 days with something new, +10 days to close the loop and say you will stop. Then stop."
+}

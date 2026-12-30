@@ -1,0 +1,28 @@
+[
+  {
+    "idea_id": "wait-time-beats-work-time",
+    "topic": "Onboarding delay is queue time, not work time",
+    "hook": "Onboarding took 41 days. The work was 6.",
+    "virality_score": 8.4,
+    "three_second_hook_score": 8.8,
+    "payoff_confidence": 8.0,
+    "yap_bullets": [
+      "We finally measured contract-to-first-use: 41 days.",
+      "Instrument each handoff, not each step.",
+      "Wait between owners was 35 days; one named owner fixed it."
+    ],
+    "complete_payoff": "Screen: handoff timeline chart; source: internal measurement export; do not generalise beyond this team.",
+    "proof_status": "verified",
+    "claim_status": "achieved",
+    "proof_pointer": "handoff-timing export, March measurement",
+    "cta_keyword": "HANDOFF",
+    "cta_destination": "the handoff worksheet",
+    "source_basis": [
+      {
+        "label": "handoff timing export",
+        "url": "file:handoff-timing.csv"
+      }
+    ],
+    "claim_caveat": "One team, one quarter."
+  }
+]

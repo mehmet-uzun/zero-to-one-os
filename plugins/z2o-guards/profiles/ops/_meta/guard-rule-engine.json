@@ -1,0 +1,92 @@
+{
+ "ad": "guard-rule-engine",
+ "tur": "hook",
+ "kume": "guvenlik-kapisi-hook",
+ "paket": "guards-ops",
+ "katman": "-",
+ "tetik": "Auto engine that enforces user-written Markdown guard rules (.claude/guard-rules/*.md, legacy hookify .local.md) on bash, file, stop, prompt and MCP events with warn/ask/block, no code needed; runs rules, does not author them. Kullanıcı tanımlı kural motoru, bildirimsel koruma kuralı.",
+ "anahtar": [
+  "rule engine",
+  "declarative guard rules",
+  "user-defined hook rules",
+  "warn ask block",
+  "local.md rules",
+  "kural motoru",
+  "kullanıcı tanımlı kural",
+  "bildirimsel kural"
+ ],
+ "amac": "Kullanıcının kod yazmadan tanımladığı Markdown kural dosyalarını PreToolUse, PostToolUse, UserPromptSubmit ve Stop olaylarında uygular; kurallar bir sonraki olayda yeniden başlatmadan etkinleşir. Kural yerleri: kullanıcı kapsamı ${CLAUDE_CONFIG_DIR:-~/.claude}/guard-rules/*.md (güvenilir), proje kapsamı <proje>/.claude/guard-rules/*.md ve eski biçim <proje>/.claude/hookify.*.local.md (güvenilmez). Olaylar bash (Bash ve PowerShell), file (Edit, Write, MultiEdit, NotebookEdit), mcp (mcp__*), stop, prompt, all; araç olaylarında when: pre|post (post kuralı output alanını görür), tool_matcher glob ile mcp__*__delete* gibi eşleme. Koşullar alan, operatör ve desen üçlüsü (regex_match, contains, equals, not_contains, starts_with, ends_with); alanlar command, file_path, new_text, old_text, content, tool_name, tool_input ve her tool_input anahtarı, output, user_prompt (gerçek prompt alanına eşlenir), last_assistant_message, transcript (son 50.000 karakter), cwd, permission_mode, agent_type. Eylemler warn, ask, block; allow eylemi yoktur. Olay başına etki: PreToolUse warn bağlam ve kullanıcı bildirimi, ask izin istemi, block deny; PostToolUse ask ve block geri bildirim; UserPromptSubmit block istemi reddeder, ask modele kullanıcıya doğrulat der; Stop block bir kez devam ettirir (stop_hook_active iken tekrar etmez), warn ve ask yalnız kullanıcı bildirimi. Güven: proje kuralının block ve ask kararı geçerli, mesajı 'güvenilmez proje kuralı metni' çerçevesiyle ve 600 karakterle modele gider; proje warn kuralı yalnız kullanıcıya gösterilir, kullanıcı config.json'da trust_project_rules açarsa modele de gider. Güven ortam değişkeninden okunmaz (repo settings env ile ayarlayabilir). Geçersiz ya da iç içe niceleyicili regex atlanır ve oturumda bir kez bildirilir. Fail-closed: action: block bildiren kural dosyası okunamazsa ya da etkin block kuralı varken motor hata verirse PreToolUse ask döner; max_match_chars (20.000) üstü girdide block kuralı yalnız başı denetleyebildiyse ask. YAML alt kümesi ayrıştırıcı çift tırnaklı kaçışları YAML'daki gibi işler, düz değerler olduğu gibi kalır; satır içi koşul sözlüğü yalnız bilinen anahtarlarla tanınır. Block ve ask kararları kuruluysa tamper-evident-audit-log defterine yazılır. Kipler: hook, --lint (kural tablosu, geçersizde exit 1), --self-test (34 durum). Örnek kurallar ve biçim başvurusu bileşen klasöründe (README.md, examples/).",
+ "bagimlilik": "python3 (yalnız stdlib). Ağ yok. Ölçülen değerlendirme 2-3 ms, hook.json timeout 5 sn. 'Bir kez bildir' durumu sistem temp dizininde (MASTER_GUARD_RULES_STATE_DIR ile değiştirilebilir). İsteğe bağlı: aynı scripts/ dizinindeki tamper-evident-audit-log.py varsa kararlar ona eklenir. Kapatma: MASTER_GUARD_RULES_OFF=1.",
+ "kaynaklar": [
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/hookify/hooks/hooks.json",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/hookify/hooks/hooks.json",
+   "ne": "Temel: dört olay dağıtıcısı (PreToolUse, PostToolUse, Stop, UserPromptSubmit) tek scripte toplandı. PreToolUse ve PostToolUse matcher'ı tüm araçlar yerine Bash, PowerShell, dosya araçları ve mcp__ ile sınırlandı."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/hookify/core/rule_engine.py",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/hookify/core/rule_engine.py",
+   "ne": "Kural motoru: tüm koşullar AND, block > warn birleştirme, operatör kümesi, transcript alanı, lru_cache ile regex derleme önbelleği, araç tipine göre alan çıkarımı. İyileştirmeler: ask eylemi, glob tool_matcher (mcp__* dahil), PostToolUse'da geçersiz permissionDecision yerine decision/reason, warn'un additionalContext ile modele ulaşması, user_prompt alanının gerçek prompt alanına eşlenmesi, when: pre|post ile çift tetiklenmenin önlenmesi, transcript'in yalnız kuyruğunun okunması, her hatada sessiz izin yerine block kuralında ask."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/hookify/core/config_loader.py",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/hookify/core/config_loader.py",
+   "ne": "Frontmatter ayrıştırıcı ve basit pattern alanının koşula dönüşümü. Düzeltmeler: '---' içeren desenlerde bozulmayan satır tabanlı ayırma, çift tırnak kaçışlarının YAML gibi işlenmesi, virgüllü regex'in satır içi sözlük sanılmaması."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/hookify/examples/",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/hookify/examples/",
+   "ne": "Örnek kurallar uyarlandı: console.log uyarısı (JS/TS dosya filtresiyle), hassas dosya düzenleme uyarısı, testsiz durma kuralı (varsayılan kapalı)."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/hookify/skills/writing-rules/SKILL.md",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/hookify/skills/writing-rules/SKILL.md",
+   "ne": "Alan, operatör ve olay başvurusu, YAML kaçış uyarısı ve regex test komutu README'ye özetlendi."
+  },
+  {
+   "anahtar": "A2-09__garrytan__gstack::careful/SKILL.md",
+   "repo": "github.com/garrytan/gstack",
+   "sha": "96764e80a641e28141ec8297223768029f5bf483",
+   "yol": "careful/SKILL.md",
+   "ne": "Proje ve kullanıcı kuralları yalnız ekler, yerleşik koruma kararını bastıramaz (motorda allow eylemi yok; deny/ask önceliği). Geçersiz regex satırı atlanır, motor kırılmaz; burada ayrıca oturumda bir kez bildirilir. Analitik satırı alınmadı."
+  },
+  {
+   "anahtar": "A2-04__davila7__claude-code-templates::cli-tool/components/mods/security/jev-auto-mode/.claude-plugin/plugin.json",
+   "repo": "github.com/davila7/claude-code-templates",
+   "sha": "e945056ea1826a54351f59d85ab95b41535d8d6c",
+   "yol": "cli-tool/components/mods/security/jev-auto-mode/.claude-plugin/plugin.json",
+   "ne": "Proje katmanı yalnız sıkılaştırır, güven yalnız kullanıcı dosyasından açılır (trustProjectAllow karşılığı trust_project_rules). hooks/rules.ts'den iç içe niceleyici reddi (riskyRegex deseni birebir) ve MAX_MATCH_CHARS 20.000 sınırında block kuralının ask'e düşmesi."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/delivery-gate/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/delivery-gate/SKILL.md",
+   "ne": "Stop olayında bahane kalıpları (pre-existing bug, skipping tests for now, will fix later, leaving the failing tests) için yalnız uyarı veren örnek kural; desenler hooks/quality-gate.py RATIONALIZE listesinden."
+  },
+  {
+   "anahtar": "D4-14__gitroomhq__postiz-app::.claude/settings.json",
+   "repo": "github.com/gitroomhq/postiz-app",
+   "sha": "2a46d88cf3b037ffefcf983118d7e55ebd40e3be",
+   "yol": ".claude/settings.json",
+   "ne": "Örnek kural paketi: .env için cat, less, more, head, tail, nano, vi, vim okumalarını block eden kural (izin listesindeki komut kümesi regex'e çevrildi)."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/hookify-rules/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/hookify-rules/SKILL.md",
+   "ne": "Fiil önekli kural adlandırma (warn-, block-, require-, prevent-, ask-) ve prompt olayında user_prompt alanının açıkça listelenmesi."
+  }
+ ]
+}

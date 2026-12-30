@@ -1,0 +1,359 @@
+{
+ "_source_sha256": "196f383070f200911b22270c5d497b349a53bad620c7df7ca2b7e09563571c97",
+ "id": "K3",
+ "ad": "MARKA",
+ "baslik": "K3 MARKA: marka ve iletişim platformu kapısı",
+ "faz": "F3",
+ "playbook_bolum": 9,
+ "mod": [
+  "A",
+  "B"
+ ],
+ "surum": "3.0.0",
+ "karar_veren": "insan",
+ "sonuc_degerleri": [
+  "gec",
+  "netlestir",
+  "durdur"
+ ],
+ "olcut_degerleri": [
+  "PASS",
+  "CONCERNS",
+  "NOT_ASSESSED",
+  "FAIL"
+ ],
+ "onay_paketi": "gates/K3-{date}.md",
+ "siklik": null,
+ "portfoy_kararlari": null,
+ "on_kosul_olcut": [],
+ "sonrasi": {
+  "gec": {
+   "A": "F4",
+   "B": "state.reentry_phase sırası (F3 yeniden giriş fazıysa F4 ya da F9)"
+  },
+  "netlestir": "kırmızı adıma ya da eksik ölçütün adımına dön (F3.1-F3.7)",
+  "durdur": "ad bulunamadı ya da tescil riski kabul edilemez: F2'ye dön (konum ya da kategori yeniden)"
+ },
+ "amac": "Seçilen adın isim kapısını geçtiğini, kalıcı tanımlayıcıların marka içermediğini, ses kartının `brand.entity` kural paketine uyduğunu ve trademark kararının `legal_registration` tavanı içinde yazılı olduğunu göstermek. Trademark başvurusu bu kapıdan sonraki yürütme alt workflow'unda, onay paketiyle yapılır. Ayrıntı: Bölüm 9.",
+ "kapi_sonucu": "Genel eşleme Ek C.3. Trademark ödemesi ve marka metni yayını kapı sonrası yürütme alt workflow'undadır (G1, `legal_registration`, onay paketi). Sonrası: `geç` → Mod A F4; Mod B `state.reentry_phase` sırası.",
+ "bagimliliklar": [
+  "Ön koşul kapı: K2 `geç` (Mod B: K2.B_mod.hizli PASS).",
+  "Ölçüt düzeyinde: K3.ortak.ses → K0.marka; K3.ortak.legal → K0.butce; K3.B_mod.rebrand → K1B.veri_paketi. Kapı içi: guardian → ses.",
+  "Bu kapıya bağlı: K6.ortak.metadata → K3.C.magaza (C); T'de metadata ön koşulu K4.T.annotation'dır, K3.T.dizin limitleri K6.ortak.metadata sorgusunda yeniden kontrol edilir."
+ ],
+ "notlar": [],
+ "yonlendirici": [],
+ "olcutler": [
+  {
+   "id": "K3.ortak.isim",
+   "olcut": "Seçilen ad isim kapısında 5/5 yeşil",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F3/isim-kapisi.md",
+    "sorgu": "seçilen adın 5 satırı yeşil; her satırda kanıt yolu ve tarih",
+    "min_orneklem": "5 adım",
+    "pencere": "kanıt tarihi kapı tarihinden en çok 14 gün önce"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (brd §1)",
+   "degerlendirme": {
+    "PASS": "5/5 yeşil, kanıt taze",
+    "CONCERNS": "Bir kanıt 15-30 gün eski (yeniden kontrol önerilir)",
+    "FAIL": "Bir adım kırmızı ya da kanıtsız",
+    "NOT_ASSESSED": "atlandi (Mod B, ad değişmiyor ve rebrand yok)"
+   }
+  },
+  {
+   "id": "K3.ortak.tanimlayici",
+   "olcut": "Bundle ID, package name ve dizin slug'ı marka adı içermiyor",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F3/marka-platformu.md kalıcı tanımlayıcılar bölümü",
+    "sorgu": "marka adı dizesi eşleşmesi 0",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (brd §2)",
+   "degerlendirme": {
+    "PASS": "Eşleşme 0",
+    "CONCERNS": "-",
+    "FAIL": "Eşleşme ≥ 1 (Mod B'de mevcut kimlik değiştirilmez, CONCERNS yazılır)",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K3.ortak.ses",
+   "olcut": "Ses kartı brand.entity kural paketine uygun; yeni markada insan onaylı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K0.marka"
+   ],
+   "olcum": {
+    "kaynak": "state.json brand, ses kartı dosyası",
+    "sorgu": "entity kural tablosu (21.6) kontrolü; kural paketi başka bir markanın ses kartını yasaklıyorsa voice_card o kartı göstermiyor; entity = new ise voice_card_approved = true",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (21.6, RT 14)",
+   "degerlendirme": {
+    "PASS": "Kural tablosuna uygun, gerekli onay var",
+    "CONCERNS": "kural paketi rakam kaynağı istiyor ve rakam kaynağı karar kaydı henüz bağlı değil",
+    "FAIL": "Kural ihlali ya da yeni markada onay yok",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K3.ortak.guardian",
+   "olcut": "Ses kartıyla yazılmış örnek metinler ses kontrolü (slot:brand_voice_check) ≥ 8",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K3.ortak.ses"
+   ],
+   "olcum": {
+    "kaynak": "F3/marka-platformu.md ekleri, ses kontrolü (slot:brand_voice_check) çıktısı",
+    "sorgu": "ses kontrolü (slot:brand_voice_check) puanı her örnekte",
+    "min_orneklem": "3 örnek metin",
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (eşik 8, env)",
+   "degerlendirme": {
+    "PASS": "Tüm örnekler ≥ 8",
+    "CONCERNS": "Bir örnek 7",
+    "FAIL": "Bir örnek ≤ 6 ya da örnek < 3",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K3.ortak.legal",
+   "olcut": "Trademark kararı yazılı (ofis, sınıf, tutar, kova) ya da başvurmama gerekçesi; tutar legal_registration tavanı içinde",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K0.butce"
+   ],
+   "olcum": {
+    "kaynak": "F3/onay-paketi-trademark.md, state.json budget",
+    "sorgu": "karar alanı dolu; tutar ≤ legal_registration.one_time_usd; tutar ofis tarifesinden okunmuş ve linkli",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (4.8)",
+   "degerlendirme": {
+    "PASS": "Karar ve tutar tavan içinde",
+    "CONCERNS": "Başvurmama kararı ve gerekçesi var, risk notu yazılı",
+    "FAIL": "Karar yok ya da tutar tavanı aşıyor",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K3.ortak.iletisim",
+   "olcut": "İletişim mimarisi 1 ana mesaj ve en çok 3 kanıtlı destek mesajı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F3/iletisim-mimarisi.md",
+    "sorgu": "destek mesajı sayısı ≤ 3; her birinde kanıt yolu",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (9.5)",
+   "degerlendirme": {
+    "PASS": "≤ 3 destek mesajı, hepsi kanıtlı",
+    "CONCERNS": "Bir destek mesajı kanıtı \"doğrulanmadı\" etiketli (mesajdan çıkarılır)",
+    "FAIL": "> 3 mesaj ya da kanıtsız",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K3.C.magaza",
+   "olcut": "App Store adı 2-30, alt başlık ≤ 30; Play başlığı ≤ 30; Play metadata yasak ifadeleri yok",
+   "dal": [
+    "C"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": "product.surfaces~ios veya product.surfaces~android",
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F3/isim-kapisi.md",
+    "sorgu": "karakter sayımı; yasak ifade listesi (9.1 Dal C, düzeltilmiş Play kapsamı) eşleşmesi 0",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "doğrulandı (Apple, Play; brd doğrulama 2, 14)",
+   "degerlendirme": {
+    "PASS": "Limitler içinde, yasak ifade 0",
+    "CONCERNS": "-",
+    "FAIL": "Limit aşımı ya da yasak ifade",
+    "NOT_ASSESSED": "uygulanmaz (mobil yüzey yok)"
+   }
+  },
+  {
+   "id": "K3.B.kategori",
+   "olcut": "Ad, kategori aramasında ve review sitelerinde karıştırılabilir bir ürünle çakışmıyor",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F3/isim-kapisi.md adım 1",
+    "sorgu": "kategori sorgusunun ilk 10 sonucunda çakışma 0",
+    "min_orneklem": "10 sonuç",
+    "pencere": "kapı tarihinden en çok 14 gün önce"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural",
+   "degerlendirme": {
+    "PASS": "Çakışma 0",
+    "CONCERNS": "Benzer ad farklı kategoride",
+    "FAIL": "Aynı kategoride çakışma",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K3.T.dizin",
+   "olcut": "Dizin slug'ı, ad (≤ 100), tek satır (≤ 200) yazılı; ad \"MCP\" ya da \"Plugin\" içermiyor",
+   "dal": [
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F3/marka-platformu.md",
+    "sorgu": "karakter sayımı ve yasak kelime eşleşmesi 0",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "doğrulandı (Claude submission; tool doğrulama Ek 2)",
+   "degerlendirme": {
+    "PASS": "Limitler içinde, yasak kelime 0",
+    "CONCERNS": "-",
+    "FAIL": "Aşım ya da yasak kelime",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K3.B_mod.rebrand",
+   "olcut": "Rebrand seçildiyse etki analizi tamam: keyword trafik payı ölçüldü, puan sıfırlama kararı 9.6 kuralına göre yazılı (iletişim takvimi 9.6 adım 8 kontrol listesidir, kapı ölçütü değil)",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B ve F1/karar.md#rebrand=evet",
+   "on_kosul": [
+    "K1B.veri_paketi"
+   ],
+   "olcum": {
+    "kaynak": "F3/rebrand-etki-analizi.md, F1/raw/",
+    "sorgu": "2 alan dolu; trafik payı kaynağı export dosyası",
+    "min_orneklem": null,
+    "pencere": "son 90 gün arama kaynağı verisi"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (9.6)",
+   "degerlendirme": {
+    "PASS": "2 alan dolu, kaynak export",
+    "CONCERNS": "Puan sıfırlama kararı \"sonra\" olarak ertelendi",
+    "FAIL": "Alan boş",
+    "NOT_ASSESSED": "uygulanmaz (rebrand yok)"
+   }
+  }
+ ]
+}

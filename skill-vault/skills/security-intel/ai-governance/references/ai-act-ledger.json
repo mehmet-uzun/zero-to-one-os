@@ -1,0 +1,69 @@
+{
+  "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+  "official_source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+  "how_to_verify": "Open the official source, then the consolidated versions list on the same EUR-Lex page. Compare each entry with Art. 111 and Art. 113 of the latest consolidated text and with any amending regulation. Record the check in last_verified (YYYY-MM-DD) and verified_against (URL).",
+  "max_age_days": 90,
+  "entries": [
+    {
+      "id": "chapters_i_ii",
+      "covers": "Chapters I and II: general provisions incl. Art. 4 AI literacy, and Art. 5 prohibited practices",
+      "applies_from": "2025-02-02",
+      "basis": "Art. 113, point (a)",
+      "status": "as_adopted",
+      "last_verified": null,
+      "verified_against": null
+    },
+    {
+      "id": "gpai_governance_penalties",
+      "covers": "Chapter III Section 4 (notifying authorities, notified bodies), Chapter V (general-purpose AI models), Chapter VII (governance), Chapter XII (penalties, except Art. 101) and Art. 78",
+      "applies_from": "2025-08-02",
+      "basis": "Art. 113, point (b)",
+      "status": "as_adopted",
+      "last_verified": null,
+      "verified_against": null
+    },
+    {
+      "id": "general_application",
+      "covers": "All other provisions: Annex III high-risk requirements and operator obligations, Art. 50 transparency, Arts. 72-73, Art. 101",
+      "applies_from": "2026-08-02",
+      "basis": "Art. 113, second paragraph",
+      "status": "as_adopted",
+      "last_verified": null,
+      "verified_against": null
+    },
+    {
+      "id": "article_6_1",
+      "covers": "Art. 6(1) (high-risk via Annex I products) and the corresponding obligations",
+      "applies_from": "2027-08-02",
+      "basis": "Art. 113, point (c)",
+      "status": "as_adopted",
+      "last_verified": null,
+      "verified_against": null
+    },
+    {
+      "id": "gpai_legacy_models",
+      "covers": "General-purpose AI models placed on the market before 2025-08-02: compliance deadline",
+      "applies_from": "2027-08-02",
+      "basis": "Art. 111(3)",
+      "status": "as_adopted",
+      "last_verified": null,
+      "verified_against": null
+    },
+    {
+      "id": "legacy_high_risk_public_authorities",
+      "covers": "High-risk systems placed on the market before 2026-08-02 and intended for use by public authorities: compliance deadline",
+      "applies_from": "2030-08-02",
+      "basis": "Art. 111(2)",
+      "status": "as_adopted",
+      "last_verified": null,
+      "verified_against": null
+    }
+  ],
+  "amendment_watch": [
+    {
+      "subject": "Amending act on AI Act application dates (reported as a digital omnibus)",
+      "status": "reported_unverified",
+      "note": "One source describes an adopted amending regulation that defers Annex III and Annex I high-risk dates and changes Art. 5. It was not verified against the Official Journal while this ledger was written, so no dates are recorded here. Check the consolidated text; when confirmed, update the affected entries (status: amended, basis: the amending article) and remove this item."
+    }
+  ]
+}

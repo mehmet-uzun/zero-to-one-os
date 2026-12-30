@@ -1,0 +1,57 @@
+{
+  "start": "2026-11-02",
+  "weeks": 4,
+  "pillars": [
+    {
+      "name": "Pillar A",
+      "share": 50
+    },
+    {
+      "name": "Pillar B",
+      "share": 40
+    },
+    {
+      "name": "Experiments",
+      "share": 10
+    }
+  ],
+  "platforms": [
+    {
+      "name": "linkedin",
+      "posts_per_week": 4,
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu"
+      ],
+      "connector": false
+    },
+    {
+      "name": "x",
+      "posts_per_week": 4,
+      "days": [
+        "Mon",
+        "Tue",
+        "Thu",
+        "Fri"
+      ],
+      "connector": false
+    }
+  ],
+  "promo": {
+    "per_week": 1,
+    "overdue_days": 21,
+    "max_share": 0.2,
+    "items": [
+      {
+        "name": "Offer A",
+        "last_promoted": "2026-10-05"
+      },
+      {
+        "name": "Project B",
+        "last_promoted": null
+      }
+    ]
+  }
+}

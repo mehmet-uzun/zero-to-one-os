@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+  Vertical carousel cards. One idea per card; cover first, summary + CTA last.
+  Cards are stacked in one column with no gaps, so a single capture of
+  1080 x (1440 x N) can be sliced into N cards:
+    python3 scripts/export_png.py carousel.html --size 1080x7200 --split-height 1440 --out exports/carousel.png
+  For 4:5 feeds use 1080x1350 cards (set --card-h and the split height).
+  Replace every {{...}} placeholder; duplicate .card.content as needed (3-18 cards in total).
+  Safe-zone check per card: run guardBoxes(document.getElementById("card-01")) in the
+  browser console for the --safe-box arguments of that card's [data-guard] elements.
+-->
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>{{topic}} - carousel</title>
+  <style>
+    :root {
+      --card-w: 1080px;
+      --card-h: 1440px;         /* 3:4; 1350px for 4:5 */
+      --pad: 108px;             /* ~10% side margin keeps text clear of feed UI */
+      --bg: #F4EFEA;            /* soft, low-saturation palette */
+      --ink: #2B2A28;
+      --muted: #6B6560;
+      --accent: #C9826B;
+      --font: "Brand Text", system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: var(--card-w); background: var(--bg); }
+    body { display: flex; flex-direction: column; gap: 0; }
+    .card {
+      position: relative; width: var(--card-w); height: var(--card-h); overflow: hidden;
+      padding: var(--pad); display: flex; flex-direction: column; justify-content: center;
+      background: var(--bg); color: var(--ink); font-family: var(--font);
+      border-radius: 0;          /* rounded elements inside, square card edges for clean slicing */
+    }
+    .tag { align-self: flex-start; padding: 10px 24px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 32px; font-weight: 700; }
+    .cover h1 { margin-top: 40px; font-size: 112px; line-height: 1.05; font-weight: 800; }
+    .cover p { margin-top: 32px; font-size: 40px; color: var(--muted); }
+    .content .n { font-size: 40px; font-weight: 700; color: var(--accent); }
+    .content h2 { margin-top: 24px; font-size: 72px; line-height: 1.12; font-weight: 800; }
+    .content p, .content li { margin-top: 32px; font-size: 40px; line-height: 1.5; }
+    .content ul { list-style: none; }
+    .content li::before { content: "- "; color: var(--accent); }
+    .summary h2 { font-size: 80px; line-height: 1.1; font-weight: 800; }
+    .summary ol { margin-top: 40px; padding-left: 1.2em; font-size: 40px; line-height: 1.6; }
+    .summary .cta { margin-top: 56px; align-self: flex-start; min-height: 88px; padding: 20px 44px; border-radius: 999px;
+                    background: var(--ink); color: var(--bg); font-size: 40px; font-weight: 700; }
+    .sig { position: absolute; right: var(--pad); bottom: 48px; font-size: 24px; color: var(--muted); }   /* optional */
+  </style>
+</head>
+<body>
+  <section class="card cover" id="card-01">
+    <span class="tag">{{hook-tag}}</span>
+    <h1 data-guard="title">{{title}}</h1>
+    <p>{{one-line-subtitle}}</p>
+    <span class="sig">{{author-or-date}}</span>
+  </section>
+
+  <section class="card content" id="card-02">
+    <span class="n">01</span>
+    <h2 data-guard="heading">{{point-1}}</h2>
+    <p>{{short-explanation}}</p>
+    <ul><li>{{example-1}}</li><li>{{example-2}}</li></ul>
+    <span class="sig">{{author-or-date}}</span>
+  </section>
+
+  <section class="card content" id="card-03">
+    <span class="n">02</span>
+    <h2 data-guard="heading">{{point-2}}</h2>
+    <p>{{short-explanation}}</p>
+    <ul><li>{{example-1}}</li></ul>
+    <span class="sig">{{author-or-date}}</span>
+  </section>
+
+  <section class="card content" id="card-04">
+    <span class="n">03</span>
+    <h2 data-guard="heading">{{point-3}}</h2>
+    <p>{{short-explanation}}</p>
+    <span class="sig">{{author-or-date}}</span>
+  </section>
+
+  <section class="card summary" id="card-05">
+    <h2 data-guard="heading">{{summary-title}}</h2>
+    <ol><li>{{point-1}}</li><li>{{point-2}}</li><li>{{point-3}}</li></ol>
+    <span class="cta" data-guard="cta">{{cta: save / follow / comment}}</span>
+    <span class="sig">{{author-or-date}}</span>
+  </section>
+  <script>
+    // --safe-box arguments for the [data-guard] elements of one card, in inclusive
+    // card-relative design pixels (x2 = right edge - 1).
+    window.guardBoxes = function (card) {
+      const base = card.getBoundingClientRect();
+      return Array.from(card.querySelectorAll("[data-guard]")).map(function (el) {
+        const r = el.getBoundingClientRect();
+        const box = [Math.floor(r.left - base.left), Math.floor(r.top - base.top),
+                     Math.ceil(r.right - base.left) - 1, Math.ceil(r.bottom - base.top) - 1];
+        return "--safe-box '" + el.dataset.guard + ":" + box.join(",") + "'";
+      }).join(" ");
+    };
+  </script>
+</body>
+</html>

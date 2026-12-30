@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  {
+   "id": "f8c0fa795e23002f",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "width": 300,
+   "height": 420,
+   "label": "To do",
+   "color": "1"
+  },
+  {
+   "id": "3de787278dc468b4",
+   "type": "group",
+   "x": 340,
+   "y": 0,
+   "width": 300,
+   "height": 420,
+   "label": "In progress",
+   "color": "3"
+  },
+  {
+   "id": "d75222a73ccf4cf5",
+   "type": "group",
+   "x": 680,
+   "y": 0,
+   "width": 300,
+   "height": 420,
+   "label": "Done",
+   "color": "4"
+  },
+  {
+   "id": "628b49d96dcde97a",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "width": 260,
+   "height": 100,
+   "text": "## Search filters\n\nFacets for price and brand"
+  },
+  {
+   "id": "c44474038d459e40",
+   "type": "text",
+   "x": 20,
+   "y": 160,
+   "width": 260,
+   "height": 100,
+   "text": "## Export to CSV\n\nAdmin report download"
+  },
+  {
+   "id": "cece8a9cecfb6c7e",
+   "type": "text",
+   "x": 360,
+   "y": 40,
+   "width": 260,
+   "height": 100,
+   "text": "## Checkout retry\n\nIdempotent payment retries",
+   "color": "2"
+  },
+  {
+   "id": "a2f1a68a3cf7bab1",
+   "type": "text",
+   "x": 700,
+   "y": 40,
+   "width": 260,
+   "height": 100,
+   "text": "## Session timeout\n\n~~Raise to 30 min~~"
+  }
+ ],
+ "edges": []
+}

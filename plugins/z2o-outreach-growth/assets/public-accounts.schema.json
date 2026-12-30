@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "z2o-outreach-growth/public-accounts@1",
+  "title": "z2o-outreach-growth public/accounts.public.json",
+  "description": "Public copy of the accounts the runtime knows, written from accounts.json without target, key or token fields. Keys match sq_core.PUBLIC_ACCOUNT_KEYS. 'mode' is the TikTok mode (inbox or direct) or the schedule mode (local or remote).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "alias",
+      "platform",
+      "enabled"
+    ],
+    "properties": {
+      "alias": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+      },
+      "platform": {
+        "enum": [
+          "facebook_page",
+          "instagram_business",
+          "youtube",
+          "tiktok",
+          "linkedin_org",
+          "linkedin_personal",
+          "x",
+          "threads"
+        ]
+      },
+      "kinds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z_]{1,40}$"
+        }
+      },
+      "enabled": {
+        "type": "boolean"
+      },
+      "executor": {
+        "type": "string",
+        "pattern": "^[a-z_]{1,40}$"
+      },
+      "mode": {
+        "type": "string",
+        "pattern": "^[a-z_]{1,20}$"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  ExportOptions for an App Store Connect / TestFlight build with automatic signing.
+  Replace TEAMID1234 with the team ID. Xcode before 15.3 uses "app-store" instead of "app-store-connect".
+  Manual signing: set signingStyle to "manual" and add
+    <key>provisioningProfiles</key>
+    <dict><key>com.acme.app</key><string>Acme App Store</string></dict>
+  with one entry per target (extensions and widgets included).
+  destination "upload" sends the build straight to App Store Connect: approval gate first.
+-->
+<plist version="1.0">
+<dict>
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>teamID</key>
+	<string>TEAMID1234</string>
+	<key>signingStyle</key>
+	<string>automatic</string>
+	<key>destination</key>
+	<string>export</string>
+	<key>uploadSymbols</key>
+	<true/>
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
+</dict>
+</plist>

@@ -1,0 +1,2 @@
+{"event": "signup_completed", "properties": {"method": "email"}}
+{"event": "buttonClick", "properties": {}}

@@ -1,0 +1,119 @@
+{
+ "agent": "readonly-runner",
+ "description": "Read-only inspection shell: git log/diff/show/ls-files/rev-list/cat-file/grep/blame and ls, wc, head, tail, cat, rg, grep, sort, uniq.",
+ "summary": "readonly-runner allows only: git log/diff/show/ls-files/rev-list/cat-file/grep/blame, ls, wc, head, tail, cat, rg, grep, sort, uniq, joined with |, &&, || or ;, with 2>/dev/null or 2>&1. For anything else, record the command under 'not verified' or ask the caller to run it with a general-purpose agent.",
+ "tools": {
+  "Bash": {
+   "engine": "segments",
+   "raw_deny": [
+    "$(",
+    "`",
+    "<(",
+    ">(",
+    "\n",
+    "\r"
+   ],
+   "raw_deny_why": "command substitution, process substitution or multi-line command",
+   "separators": [
+    "&&",
+    ";",
+    "|",
+    "||"
+   ],
+   "commands": {
+    "ls": {},
+    "wc": {},
+    "head": {},
+    "cat": {},
+    "grep": {},
+    "tail": {
+     "deny_args": [
+      {
+       "prefix": [
+        "--follow"
+       ],
+       "short_chars": "fF",
+       "why": "tail follow mode",
+       "long_abbrev": [
+        "--follow"
+       ]
+      }
+     ]
+    },
+    "rg": {
+     "deny_args": [
+      {
+       "prefix": [
+        "--pre"
+       ],
+       "why": "rg preprocessor (--pre runs a command)"
+      }
+     ]
+    },
+    "sort": {
+     "deny_args": [
+      {
+       "prefix": [
+        "--output",
+        "--compress-program"
+       ],
+       "short_chars": "o",
+       "why": "sort output file or compress program",
+       "long_abbrev": [
+        "--output",
+        "--compress-program"
+       ]
+      }
+     ]
+    },
+    "uniq": {
+     "max_operands": 1,
+     "value_flags": [
+      "-f",
+      "-s",
+      "-w",
+      "--skip-fields",
+      "--skip-chars",
+      "--check-chars"
+     ],
+     "operands_why": "uniq output file"
+    },
+    "git": {
+     "subcommands": [
+      "log",
+      "diff",
+      "show",
+      "ls-files",
+      "rev-list",
+      "cat-file",
+      "grep",
+      "blame"
+     ],
+     "subcommand_why": "git subcommand or global option '{sub}'",
+     "deny_args": [
+      {
+       "exact": [
+        "--output"
+       ],
+       "prefix": [
+        "--output=",
+        "--ext",
+        "--textc",
+        "--filters",
+        "--open-files-in-pager"
+       ],
+       "why": "git option '{arg}'"
+      },
+      {
+       "sub": "grep",
+       "prefix": [
+        "-O"
+       ],
+       "why": "git option '{arg}'"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

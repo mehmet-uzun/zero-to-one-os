@@ -1,0 +1,11 @@
+{
+  "min_pass_rate": 0.9,
+  "max_drop_pts": 2.0,
+  "bucket_min": {
+    "schema": 1.0,
+    "faithfulness": 0.85
+  },
+  "max_broken": 0,
+  "max_error_rate": 0.0,
+  "require_control": true
+}

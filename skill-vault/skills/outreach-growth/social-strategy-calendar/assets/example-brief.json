@@ -1,0 +1,16 @@
+{
+  "objective": "consulting",
+  "platforms": ["linkedin"],
+  "audience": "heads of data at Series A-B SaaS companies who have three analysts and no analytics engineer, and whose CEO does not trust the dashboard",
+  "pillars": [
+    {"name": "Trust debt in analytics", "why_you": "I have rebuilt this at three companies and measured it each time", "proof": "published handoff measurement, 6 vs 35 days", "share": 40},
+    {"name": "Modelling decisions", "why_you": "I maintain two open-source packages", "proof": "public repos plus a conference talk", "share": 35},
+    {"name": "Hiring the first analytics engineer", "why_you": "I have written three job specs and run the loops", "proof": "two hires still in role two years later", "share": 15},
+    {"name": "Field notes and experiments", "why_you": "unproven; testing whether the audience wants this", "proof": "", "share": 10}
+  ],
+  "exclusions": [
+    "generic AI commentary: no edge there",
+    "hot takes on other companies' layoffs",
+    "vendor comparison posts that would compromise client confidentiality"
+  ]
+}

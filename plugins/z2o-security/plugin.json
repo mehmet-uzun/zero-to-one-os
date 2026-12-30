@@ -1,0 +1,7 @@
+{
+  "name": "z2o-security",
+  "displayName": "Zero-to-One Security & Audit Suite",
+  "version": "1.0.0",
+  "description": "Trail of Bits + Semgrep guvenlik denetimi, differential review, tedarik zinciri, property-based testing ve false-positive eleme.",
+  "suggestedPrompts": []
+}

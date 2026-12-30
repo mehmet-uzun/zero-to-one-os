@@ -1,0 +1,23 @@
+{
+  "journeys": [
+    {"journey_id": "worked-example", "converted": true, "revenue": 12000.0,
+     "conversion_time": "2025-02-08T10:00:00",
+     "touchpoints": [
+       {"channel": "paid_social", "timestamp": "2025-01-01T10:00:00"},
+       {"channel": "organic_search", "timestamp": "2025-01-06T10:00:00"},
+       {"channel": "paid_social", "timestamp": "2025-01-13T10:00:00"},
+       {"channel": "paid_search_branded", "timestamp": "2025-01-31T10:00:00"},
+       {"channel": "direct", "timestamp": "2025-02-08T10:00:00"}
+     ]},
+    {"journey_id": "j2", "converted": true, "revenue": 500.0,
+     "touchpoints": [
+       {"channel": "organic_search", "timestamp": "2025-03-01T10:00:00"},
+       {"channel": "email", "timestamp": "2025-03-05T14:30:00"},
+       {"channel": "paid_search", "timestamp": "2025-03-08T09:15:00"}
+     ]},
+    {"journey_id": "j3", "converted": false, "revenue": 0,
+     "touchpoints": [{"channel": "paid_social", "timestamp": "2025-03-05T10:00:00"}]},
+    {"journey_id": "j4", "converted": true, "revenue": 200.0,
+     "touchpoints": [{"channel": "organic_search", "timestamp": "2025-03-04T08:30:00"}]}
+  ]
+}

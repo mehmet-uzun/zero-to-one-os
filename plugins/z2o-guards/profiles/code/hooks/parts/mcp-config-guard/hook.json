@@ -1,0 +1,9 @@
+{"hooks": {
+  "PreToolUse": [
+    {"matcher": "Write|Edit|MultiEdit", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/mcp-config-guard.py\"", "timeout": 5}]},
+    {"matcher": "^mcp__", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/mcp-config-guard.py\"", "timeout": 5}]}
+  ],
+  "ConfigChange": [
+    {"matcher": "user_settings|project_settings|local_settings", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/mcp-config-guard.py\"", "timeout": 5}]}
+  ]
+}}

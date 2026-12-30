@@ -1,0 +1,21 @@
+{
+  "name_field": "Dana | Proposal templates",
+  "handle": "dana.proposals",
+  "handle_same_elsewhere": true,
+  "bio": "Proposal templates for freelance designers who want to win before the call.\nUsed by 1,200 studios. Free sample at the link.",
+  "links": 1,
+  "link_matches_bio": true,
+  "highlights": ["Pricing", "Results", "How it works", "About"],
+  "highlights_oldest_days": 90,
+  "pinned": 3,
+  "pinned_jobs": ["proof", "offer", "intro"],
+  "grid_covers_with_text": 7,
+  "photo": true,
+  "photo_face_close": true,
+  "professional_account": true,
+  "category_matches": true,
+  "contact_works": true,
+  "days_since_last_post": 3,
+  "replied_recent_comments": true,
+  "story_days_per_week": 4
+}

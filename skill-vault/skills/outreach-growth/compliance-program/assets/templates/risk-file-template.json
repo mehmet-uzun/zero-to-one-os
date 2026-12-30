@@ -1,0 +1,136 @@
+{
+  "_notice": "DRAFT EXAMPLE ONLY. The matrix, scales and thresholds below are placeholders that an authorized person must set, justify and approve before analysis starts. The tool never decides acceptability.",
+  "metadata": {
+    "file_id": "<risk management file ID>",
+    "owner": "<risk management owner>",
+    "analysis_started": "<YYYY-MM-DD>",
+    "jurisdictions": [
+      "eu",
+      "us"
+    ],
+    "overall_residual_risk": {
+      "evaluation": "<overall residual risk evaluation and disclosure decision>",
+      "approval": {
+        "status": "pending",
+        "by": "",
+        "date": ""
+      }
+    }
+  },
+  "criteria": {
+    "owner": "<authorized role that owns acceptability criteria>",
+    "approval": {
+      "status": "pending",
+      "by": "",
+      "date": ""
+    },
+    "rationale": "<basis for scales and acceptability, including applicable regulatory expectations>",
+    "levels": {
+      "acceptable": {
+        "requires_reduction": false
+      },
+      "reduce-as-far-as-possible": {
+        "requires_reduction": true
+      },
+      "not-acceptable": {
+        "requires_reduction": true,
+        "blocks_release": true
+      }
+    },
+    "probability_levels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "severity_levels": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "matrix": {
+      "P1": {
+        "S1": "acceptable",
+        "S2": "acceptable",
+        "S3": "acceptable",
+        "S4": "reduce-as-far-as-possible",
+        "S5": "reduce-as-far-as-possible"
+      },
+      "P2": {
+        "S1": "acceptable",
+        "S2": "acceptable",
+        "S3": "reduce-as-far-as-possible",
+        "S4": "reduce-as-far-as-possible",
+        "S5": "not-acceptable"
+      },
+      "P3": {
+        "S1": "acceptable",
+        "S2": "reduce-as-far-as-possible",
+        "S3": "reduce-as-far-as-possible",
+        "S4": "not-acceptable",
+        "S5": "not-acceptable"
+      },
+      "P4": {
+        "S1": "reduce-as-far-as-possible",
+        "S2": "reduce-as-far-as-possible",
+        "S3": "not-acceptable",
+        "S4": "not-acceptable",
+        "S5": "not-acceptable"
+      },
+      "P5": {
+        "S1": "reduce-as-far-as-possible",
+        "S2": "not-acceptable",
+        "S3": "not-acceptable",
+        "S4": "not-acceptable",
+        "S5": "not-acceptable"
+      }
+    },
+    "fmea": {
+      "severity_review_threshold": 9,
+      "rpn_action_threshold": 100
+    }
+  },
+  "risks": [
+    {
+      "id": "<risk ID>",
+      "owner": "<role>",
+      "hazard": "<hazard>",
+      "hazardous_situation": "<sequence of events and hazardous situation>",
+      "harm": "<harm>",
+      "severity": "S4",
+      "probability": "P3",
+      "probability_basis": "<data source or reasoning for the estimate>",
+      "controls": [
+        {
+          "id": "<control ID>",
+          "type": "information-for-safety",
+          "implementation_verification": [],
+          "effectiveness_verification": [],
+          "side_effects_review": "<new or increased risks introduced by this control>"
+        }
+      ],
+      "option_analysis_rationale": "<why design and protective options were or were not feasible>",
+      "residual_severity": "S4",
+      "residual_probability": "P2",
+      "afap_rationale": "<why further reduction is not possible; no economic arguments for EU acceptability>",
+      "benefit_risk_ref": "<benefit-risk analysis record ID when residual risk is not acceptable>"
+    }
+  ],
+  "fmea_rows": [
+    {
+      "id": "<FMEA row ID>",
+      "item": "<item or process step>",
+      "failure_mode": "<failure mode>",
+      "effect": "<effect>",
+      "cause": "<cause>",
+      "severity": 9,
+      "occurrence": 2,
+      "detection": 3,
+      "current_controls": "<current controls>",
+      "actions": []
+    }
+  ]
+}

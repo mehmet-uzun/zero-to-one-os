@@ -1,0 +1,6 @@
+{
+  "name": "example override",
+  "weekly_invite_limit": 80,
+  "daily_manual_ceiling": 15,
+  "caps": {"request_note": {"free": 300, "premium": 300}}
+}

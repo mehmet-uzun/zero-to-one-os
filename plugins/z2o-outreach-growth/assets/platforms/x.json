@@ -1,0 +1,94 @@
+{
+ "schema": "z2o-outreach-growth/platform-spec@2",
+ "id": "x",
+ "status": "manual",
+ "route": "manual",
+ "executor": "manual",
+ "verified_on": "2026-10-24",
+ "auth": {},
+ "kinds": {
+  "text": {
+   "count": {
+    "value": [
+     0,
+     0
+    ],
+    "verified": true,
+    "src": "z2o-outreach-growth:design",
+    "note": "v1 handoff is text only; media are attached by hand"
+   }
+  }
+ },
+ "text": {
+  "primary": {
+   "*": "text"
+  },
+  "fields": {
+   "text": {
+    "max": {
+     "value": 280,
+     "verified": false,
+     "src": "https://docs.x.com/fundamentals/counting-characters",
+     "note": "length warning only"
+    },
+    "unit": "chars",
+    "api": "text"
+   }
+  },
+  "dedupe_min_chars": {
+   "value": 40,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  }
+ },
+ "fields_sent": {
+  "text": [
+   "text"
+  ]
+ },
+ "schedule": {
+  "native": {
+   "value": false,
+   "verified": true,
+   "src": "z2o-outreach-growth:design",
+   "note": "manual handoff; a person posts and resolves"
+  }
+ },
+ "rate": {},
+ "errors": [],
+ "normalize": {
+  "readback": null,
+  "note": "a person resolves the outcome"
+ },
+ "disclosure": {
+  "fields": {},
+  "required_decisions": []
+ },
+ "steps": {
+  "text": [
+   {
+    "name": "handoff.write",
+    "kind": "mutation"
+   }
+  ]
+ },
+ "ux_required": [],
+ "retry_rule": "manual; resolved by a person",
+ "unsupported": [],
+ "timeout": {
+  "base_s": {
+   "value": 60,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  },
+  "min_throughput_Bps": {
+   "value": 1048576,
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "pilot measures and writes the account value"
+  }
+ },
+ "src": [
+  "https://docs.x.com/fundamentals/counting-characters"
+ ]
+}

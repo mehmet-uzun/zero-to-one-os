@@ -1,0 +1,41 @@
+// Copy to .devcontainer/devcontainer.json. Spec: https://containers.dev/implementors/json_reference/
+// Verify headless with the reference CLI:
+//   devcontainer up --workspace-folder .
+//   devcontainer exec --workspace-folder . make check
+{
+  "name": "acme-dev",
+  // Pin the image: tag plus digest (docker buildx imagetools inspect <image:tag> shows the digest).
+  // Prefer the same OS family as production. For a custom image use "build": {"dockerfile": "Dockerfile"}.
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Features add tools declaratively; pin major versions.
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+  },
+
+  // Non-root user; files created in the workspace keep sane ownership.
+  "remoteUser": "vscode",
+
+  // Same entry point as a bare-metal setup, so both paths stay tested.
+  "postCreateCommand": "scripts/setup.sh",
+
+  "forwardPorts": [8080],
+  "portsAttributes": { "8080": { "label": "app", "onAutoForward": "notify" } },
+
+  // Non-secret settings only. Secrets: local .env (git-ignored) or the host's secret store.
+  "containerEnv": {
+    "TZ": "UTC"
+  },
+
+  // Isolation: do not mount host ~/.ssh, cloud credential folders or the Docker socket
+  // unless the task needs them; every extra mount is host access for whatever runs inside.
+  "mounts": [],
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["editorconfig.editorconfig"],
+      "settings": {}
+    }
+  }
+}

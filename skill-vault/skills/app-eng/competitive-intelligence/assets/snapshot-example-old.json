@@ -1,0 +1,12 @@
+{
+  "competitor": "acme",
+  "captured": "2026-01-15",
+  "signals": {
+    "web_page": {
+      "pricing": "Starter 10 per seat, Pro 30 per seat",
+      "homepage_headline": "Plan work together"
+    },
+    "hiring": {"open_engineering_roles": 4},
+    "news": {"latest": ["Opened a new office"]}
+  }
+}

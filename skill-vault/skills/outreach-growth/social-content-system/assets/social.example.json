@@ -1,0 +1,29 @@
+{
+  "root": "social",
+  "language": "en",
+  "timezone": "Europe/Istanbul",
+  "voice_profile": "voice/acme.md",
+  "brand_context": "docs/product-marketing.md",
+  "approver": "account holder",
+  "accounts": [
+    {
+      "platform": "instagram",
+      "handle": "acme.studio",
+      "type": "professional",
+      "connector": "z2o-outreach-growth",
+      "connection_ref": "acme-studio-ig",
+      "timezone": "Europe/Istanbul"
+    },
+    {
+      "platform": "linkedin",
+      "handle": "acme",
+      "type": "page",
+      "connector": "z2o-outreach-growth",
+      "connection_ref": "acme-page",
+      "timezone": "Europe/Istanbul"
+    }
+  ],
+  "on_camera": {"wpm": 165, "face": "sometimes", "delivery": "to-camera"},
+  "cta": {"keyword": "GUIDE", "delivers": "the one-page guide", "link": "bio"},
+  "caption_style": {"emoji": "rare", "hashtags": "up to 3 topic labels"}
+}

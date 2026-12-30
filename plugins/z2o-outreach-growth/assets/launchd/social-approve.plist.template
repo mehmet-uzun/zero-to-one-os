@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.zero-to-one-os.social-approve</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__PY__</string>
+		<string>-I</string>
+		<string>__LIBEXEC__/social_queue.py</string>
+		<string>serve</string>
+	</array>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Standard</string>
+	<key>AbandonProcessGroup</key>
+	<true/>
+	<key>WorkingDirectory</key>
+	<string>/</string>
+	<key>StandardOutPath</key>
+	<string>__HOME__/.claude/social/serve.log</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/.claude/social/serve.log</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/bin:/bin</string>
+		<key>HOME</key>
+		<string>__HOME__</string>
+		<key>LANG</key>
+		<string>en_US.UTF-8</string>
+		<key>AM_SOCIAL_RUNNER</key>
+		<string>launchd</string>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,905 @@
+{
+ "note": "Editable profile. Edit green/red per metric and per stage, or the stage weights, to match your sector. green = at or better than this scores 7-10, red = at or worse scores 1-3. These defaults are starting points for subscription software companies, not universal benchmarks.",
+ "weights": {
+  "early": {
+   "financial": 0.3,
+   "revenue": 0.2,
+   "people": 0.2,
+   "product": 0.15,
+   "engineering": 0.1,
+   "operations": 0.05,
+   "market": 0,
+   "security": 0
+  },
+  "growth": {
+   "financial": 0.25,
+   "revenue": 0.25,
+   "people": 0.15,
+   "product": 0.15,
+   "engineering": 0.1,
+   "operations": 0.05,
+   "market": 0.05,
+   "security": 0
+  },
+  "scaling": {
+   "financial": 0.2,
+   "revenue": 0.25,
+   "people": 0.15,
+   "product": 0.15,
+   "engineering": 0.1,
+   "operations": 0.08,
+   "market": 0.05,
+   "security": 0.02
+  },
+  "mature": {
+   "financial": 0.2,
+   "revenue": 0.25,
+   "people": 0.15,
+   "product": 0.15,
+   "engineering": 0.1,
+   "operations": 0.08,
+   "market": 0.05,
+   "security": 0.02
+  }
+ },
+ "dimensions": {
+  "financial": {
+   "name": "Financial",
+   "owner": "finance lead",
+   "metrics": [
+    {
+     "key": "runway",
+     "name": "Runway",
+     "unit": "months",
+     "green": 12,
+     "red": 6,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 18,
+       "red": 9
+      },
+      "growth": {
+       "green": 12,
+       "red": 6
+      },
+      "scaling": {
+       "green": 12,
+       "red": 6
+      },
+      "mature": {
+       "green": 18,
+       "red": 9
+      }
+     }
+    },
+    {
+     "key": "burn_multiple",
+     "name": "Burn multiple",
+     "unit": "x",
+     "green": 2.0,
+     "red": 3.0,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 3.0,
+       "red": 5.0
+      },
+      "growth": {
+       "green": 2.0,
+       "red": 3.0
+      },
+      "scaling": {
+       "green": 1.5,
+       "red": 2.5
+      },
+      "mature": {
+       "green": 1.0,
+       "red": 1.5
+      }
+     }
+    },
+    {
+     "key": "gross_margin",
+     "name": "Gross margin",
+     "unit": "%",
+     "green": 70,
+     "red": 55,
+     "higher_is_better": true
+    },
+    {
+     "key": "mom_growth",
+     "name": "Monthly growth",
+     "unit": "%",
+     "green": 10,
+     "red": 4,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 15,
+       "red": 6
+      },
+      "growth": {
+       "green": 10,
+       "red": 4
+      },
+      "scaling": {
+       "green": 7,
+       "red": 3
+      },
+      "mature": {
+       "green": 5,
+       "red": 2
+      }
+     }
+    },
+    {
+     "key": "revenue_concentration",
+     "name": "Top-customer revenue share",
+     "unit": "%",
+     "green": 15,
+     "red": 30,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 30,
+       "red": 45
+      },
+      "growth": {
+       "green": 25,
+       "red": 35
+      },
+      "scaling": {
+       "green": 15,
+       "red": 30
+      },
+      "mature": {
+       "green": 10,
+       "red": 25
+      }
+     }
+    }
+   ]
+  },
+  "revenue": {
+   "name": "Revenue",
+   "owner": "revenue lead",
+   "metrics": [
+    {
+     "key": "nrr",
+     "name": "Net revenue retention",
+     "unit": "%",
+     "green": 110,
+     "red": 100,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 100,
+       "red": 90
+      },
+      "growth": {
+       "green": 110,
+       "red": 100
+      },
+      "scaling": {
+       "green": 115,
+       "red": 105
+      },
+      "mature": {
+       "green": 120,
+       "red": 110
+      }
+     }
+    },
+    {
+     "key": "logo_churn",
+     "name": "Logo churn",
+     "unit": "%/yr",
+     "green": 5,
+     "red": 15,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 15,
+       "red": 25
+      },
+      "growth": {
+       "green": 10,
+       "red": 20
+      },
+      "scaling": {
+       "green": 7,
+       "red": 15
+      },
+      "mature": {
+       "green": 5,
+       "red": 10
+      }
+     }
+    },
+    {
+     "key": "pipeline_coverage",
+     "name": "Pipeline coverage",
+     "unit": "x",
+     "green": 3.0,
+     "red": 1.5,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 2.0,
+       "red": 1.2
+      },
+      "growth": {
+       "green": 3.0,
+       "red": 1.5
+      },
+      "scaling": {
+       "green": 3.5,
+       "red": 2.0
+      },
+      "mature": {
+       "green": 4.0,
+       "red": 2.5
+      }
+     }
+    },
+    {
+     "key": "cac_payback",
+     "name": "CAC payback",
+     "unit": "months",
+     "green": 12,
+     "red": 24,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 24,
+       "red": 36
+      },
+      "growth": {
+       "green": 18,
+       "red": 30
+      },
+      "scaling": {
+       "green": 12,
+       "red": 24
+      },
+      "mature": {
+       "green": 9,
+       "red": 18
+      }
+     }
+    },
+    {
+     "key": "win_rate",
+     "name": "Win rate",
+     "unit": "%",
+     "green": 25,
+     "red": 15,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 20,
+       "red": 10
+      },
+      "growth": {
+       "green": 25,
+       "red": 15
+      },
+      "scaling": {
+       "green": 28,
+       "red": 18
+      },
+      "mature": {
+       "green": 30,
+       "red": 20
+      }
+     }
+    }
+   ]
+  },
+  "product": {
+   "name": "Product",
+   "owner": "product lead",
+   "metrics": [
+    {
+     "key": "nps",
+     "name": "NPS",
+     "unit": "score",
+     "green": 40,
+     "red": 20,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 30,
+       "red": 10
+      },
+      "growth": {
+       "green": 40,
+       "red": 20
+      },
+      "scaling": {
+       "green": 45,
+       "red": 30
+      },
+      "mature": {
+       "green": 50,
+       "red": 40
+      }
+     }
+    },
+    {
+     "key": "dau_mau",
+     "name": "Daily/monthly active ratio",
+     "unit": "%",
+     "green": 35,
+     "red": 15,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 25,
+       "red": 10
+      },
+      "growth": {
+       "green": 35,
+       "red": 15
+      },
+      "scaling": {
+       "green": 40,
+       "red": 20
+      },
+      "mature": {
+       "green": 45,
+       "red": 25
+      }
+     }
+    },
+    {
+     "key": "feature_adoption",
+     "name": "Core feature adoption",
+     "unit": "%",
+     "green": 60,
+     "red": 30,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 40,
+       "red": 20
+      },
+      "growth": {
+       "green": 55,
+       "red": 30
+      },
+      "scaling": {
+       "green": 65,
+       "red": 40
+      },
+      "mature": {
+       "green": 70,
+       "red": 50
+      }
+     }
+    },
+    {
+     "key": "csat",
+     "name": "CSAT",
+     "unit": "/5",
+     "green": 4.2,
+     "red": 3.5,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 4.0,
+       "red": 3.3
+      },
+      "growth": {
+       "green": 4.2,
+       "red": 3.5
+      },
+      "scaling": {
+       "green": 4.3,
+       "red": 3.6
+      },
+      "mature": {
+       "green": 4.4,
+       "red": 3.8
+      }
+     }
+    },
+    {
+     "key": "ttv_days",
+     "name": "Time to value",
+     "unit": "days",
+     "green": 3,
+     "red": 14,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 7,
+       "red": 21
+      },
+      "growth": {
+       "green": 5,
+       "red": 14
+      },
+      "scaling": {
+       "green": 3,
+       "red": 10
+      },
+      "mature": {
+       "green": 2,
+       "red": 7
+      }
+     }
+    }
+   ]
+  },
+  "engineering": {
+   "name": "Engineering",
+   "owner": "engineering lead",
+   "metrics": [
+    {
+     "key": "deploy_freq",
+     "name": "Deploy frequency (1 less than monthly, 2 monthly, 3 weekly, 4 daily, 5 many per day)",
+     "unit": "scale",
+     "green": 4,
+     "red": 2,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 3,
+       "red": 2
+      },
+      "growth": {
+       "green": 4,
+       "red": 2
+      },
+      "scaling": {
+       "green": 4,
+       "red": 3
+      },
+      "mature": {
+       "green": 5,
+       "red": 3
+      }
+     }
+    },
+    {
+     "key": "change_failure_rate",
+     "name": "Change failure rate",
+     "unit": "%",
+     "green": 5,
+     "red": 15,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 15,
+       "red": 30
+      },
+      "growth": {
+       "green": 10,
+       "red": 20
+      },
+      "scaling": {
+       "green": 7,
+       "red": 15
+      },
+      "mature": {
+       "green": 5,
+       "red": 10
+      }
+     }
+    },
+    {
+     "key": "mttr_hours",
+     "name": "Time to recover",
+     "unit": "hours",
+     "green": 1,
+     "red": 4,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 4,
+       "red": 24
+      },
+      "growth": {
+       "green": 2,
+       "red": 8
+      },
+      "scaling": {
+       "green": 1,
+       "red": 4
+      },
+      "mature": {
+       "green": 0.5,
+       "red": 2
+      }
+     }
+    },
+    {
+     "key": "tech_debt_pct",
+     "name": "Capacity spent on debt",
+     "unit": "%",
+     "green": 20,
+     "red": 35,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 30,
+       "red": 45
+      },
+      "growth": {
+       "green": 25,
+       "red": 40
+      },
+      "scaling": {
+       "green": 20,
+       "red": 35
+      },
+      "mature": {
+       "green": 15,
+       "red": 30
+      }
+     }
+    },
+    {
+     "key": "incidents_monthly",
+     "name": "Severe incidents per month",
+     "unit": "count",
+     "green": 2,
+     "red": 5,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 3,
+       "red": 6
+      },
+      "growth": {
+       "green": 2,
+       "red": 5
+      },
+      "scaling": {
+       "green": 2,
+       "red": 4
+      },
+      "mature": {
+       "green": 1,
+       "red": 3
+      }
+     }
+    }
+   ]
+  },
+  "people": {
+   "name": "People",
+   "owner": "people lead",
+   "metrics": [
+    {
+     "key": "attrition",
+     "name": "Regrettable attrition",
+     "unit": "%/yr",
+     "green": 10,
+     "red": 20,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 15,
+       "red": 25
+      },
+      "growth": {
+       "green": 12,
+       "red": 18
+      },
+      "scaling": {
+       "green": 10,
+       "red": 15
+      },
+      "mature": {
+       "green": 8,
+       "red": 12
+      }
+     }
+    },
+    {
+     "key": "enps",
+     "name": "Engagement (eNPS)",
+     "unit": "score",
+     "green": 30,
+     "red": 0,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 20,
+       "red": 0
+      },
+      "growth": {
+       "green": 30,
+       "red": 0
+      },
+      "scaling": {
+       "green": 35,
+       "red": 5
+      },
+      "mature": {
+       "green": 40,
+       "red": 10
+      }
+     }
+    },
+    {
+     "key": "ttf_days",
+     "name": "Time to fill",
+     "unit": "days",
+     "green": 45,
+     "red": 90,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 60,
+       "red": 100
+      },
+      "growth": {
+       "green": 45,
+       "red": 90
+      },
+      "scaling": {
+       "green": 45,
+       "red": 90
+      },
+      "mature": {
+       "green": 30,
+       "red": 75
+      }
+     }
+    },
+    {
+     "key": "internal_promo_rate",
+     "name": "Internal promotion rate",
+     "unit": "%",
+     "green": 25,
+     "red": 10,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 20,
+       "red": 5
+      },
+      "growth": {
+       "green": 25,
+       "red": 10
+      },
+      "scaling": {
+       "green": 30,
+       "red": 15
+      },
+      "mature": {
+       "green": 35,
+       "red": 20
+      }
+     }
+    }
+   ]
+  },
+  "operations": {
+   "name": "Operations",
+   "owner": "operations lead",
+   "metrics": [
+    {
+     "key": "okr_completion",
+     "name": "Goal completion rate",
+     "unit": "%",
+     "green": 70,
+     "red": 50,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 60,
+       "red": 40
+      },
+      "growth": {
+       "green": 70,
+       "red": 50
+      },
+      "scaling": {
+       "green": 75,
+       "red": 55
+      },
+      "mature": {
+       "green": 80,
+       "red": 60
+      }
+     }
+    },
+    {
+     "key": "decision_hours",
+     "name": "Decision cycle time",
+     "unit": "hours",
+     "green": 48,
+     "red": 168,
+     "higher_is_better": false,
+     "stages": {
+      "early": {
+       "green": 72,
+       "red": 240
+      },
+      "growth": {
+       "green": 48,
+       "red": 168
+      },
+      "scaling": {
+       "green": 48,
+       "red": 120
+      },
+      "mature": {
+       "green": 24,
+       "red": 72
+      }
+     }
+    },
+    {
+     "key": "process_maturity",
+     "name": "Process maturity (1-5)",
+     "unit": "level",
+     "green": 3,
+     "red": 1.5,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 2,
+       "red": 1
+      },
+      "growth": {
+       "green": 3,
+       "red": 1.5
+      },
+      "scaling": {
+       "green": 3.5,
+       "red": 2
+      },
+      "mature": {
+       "green": 4,
+       "red": 3
+      }
+     }
+    },
+    {
+     "key": "xfn_delivery_rate",
+     "name": "Cross-functional on-time delivery",
+     "unit": "%",
+     "green": 70,
+     "red": 50,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 60,
+       "red": 40
+      },
+      "growth": {
+       "green": 70,
+       "red": 50
+      },
+      "scaling": {
+       "green": 75,
+       "red": 55
+      },
+      "mature": {
+       "green": 80,
+       "red": 60
+      }
+     }
+    }
+   ]
+  },
+  "security": {
+   "name": "Security",
+   "owner": "security lead",
+   "metrics": [
+    {
+     "key": "incidents_90d",
+     "name": "Security incidents (90 days)",
+     "unit": "count",
+     "green": 0,
+     "red": 1,
+     "higher_is_better": false
+    },
+    {
+     "key": "mfa_coverage",
+     "name": "MFA coverage",
+     "unit": "%",
+     "green": 95,
+     "red": 80,
+     "higher_is_better": true
+    },
+    {
+     "key": "training_completion",
+     "name": "Security training completion",
+     "unit": "%",
+     "green": 95,
+     "red": 80,
+     "higher_is_better": true
+    },
+    {
+     "key": "cve_patch_rate",
+     "name": "Critical fixes within SLA",
+     "unit": "%",
+     "green": 100,
+     "red": 85,
+     "higher_is_better": true
+    },
+    {
+     "key": "pentest_months",
+     "name": "Months since last penetration test",
+     "unit": "months",
+     "green": 12,
+     "red": 24,
+     "higher_is_better": false
+    }
+   ]
+  },
+  "market": {
+   "name": "Market",
+   "owner": "marketing lead",
+   "metrics": [
+    {
+     "key": "organic_pipeline_pct",
+     "name": "Organic share of pipeline",
+     "unit": "%",
+     "green": 40,
+     "red": 20,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 30,
+       "red": 15
+      },
+      "growth": {
+       "green": 40,
+       "red": 20
+      },
+      "scaling": {
+       "green": 50,
+       "red": 25
+      },
+      "mature": {
+       "green": 60,
+       "red": 30
+      }
+     }
+    },
+    {
+     "key": "competitive_win_rate",
+     "name": "Win rate vs main competitors",
+     "unit": "%",
+     "green": 45,
+     "red": 30,
+     "higher_is_better": true,
+     "stages": {
+      "early": {
+       "green": 40,
+       "red": 25
+      },
+      "growth": {
+       "green": 45,
+       "red": 30
+      },
+      "scaling": {
+       "green": 50,
+       "red": 35
+      },
+      "mature": {
+       "green": 55,
+       "red": 40
+      }
+     }
+    },
+    {
+     "key": "cac_trend_score",
+     "name": "CAC trend (1 worsening, 5 improving)",
+     "unit": "scale",
+     "green": 4,
+     "red": 2,
+     "higher_is_better": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion demo card</title>
+  <!--
+    Motion audit demo card shell (self-contained, no external requests).
+  
+    Use: copy the whole <style> block once into the report's <head>; then for
+    each Critical or Important finding {n} (1-indexed across the whole report):
+      1. Add the per-finding block where MOTION-CODE-SLOT is marked:
+           @media (prefers-reduced-motion: no-preference) {
+             @keyframes m{n} { 0% {...} 60% {...} 100% {...} }
+             .demo-{n}__mt { animation: m{n} 3s <easing> infinite; }
+           }
+         The 100% state MUST equal the target's static rendering: the
+         reduced-motion guard below disables the animation and shows that state.
+      2. Copy the .demo block, rename the radio ids st1-a/l/d to st{n}-a/l/d
+         (and the labels' for=), set .demo__title and .demo__timing
+         ("180ms · ease-out"), and put the motion target in the stage with the
+         class demo-{n}__mt.
+      3. Motion targets and the .ui-* primitives use the stage tokens
+         (--st-bg, --st-fg, --st-line, --st-dim), never page tokens, so a
+         stage locked to Light or Dark still contrasts correctly.
+    Loop cadence: 3s; motion completes by about 60%, holds until 100%.
+    The report chrome itself never animates.
+  -->
+  <style>
+    :root {
+      --ink: oklch(0.155 0.006 255);
+      --surface-2: oklch(0.235 0.008 255);
+      --paper: oklch(0.945 0.004 255);
+      --muted: oklch(0.68 0.008 255);
+      --faint: oklch(0.505 0.008 255);
+      --line: oklch(0.95 0.01 255 / 0.09);
+      --line-strong: oklch(0.95 0.01 255 / 0.16);
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: oklch(0.985 0.003 255);
+        --surface-2: oklch(0.94 0.005 255);
+        --paper: oklch(0.18 0.006 255);
+        --muted: oklch(0.475 0.01 255);
+        --faint: oklch(0.56 0.009 255);
+        --line: oklch(0.18 0.01 255 / 0.12);
+        --line-strong: oklch(0.18 0.01 255 / 0.22);
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 48px 16px; display: flex; justify-content: center;
+           background: var(--ink); color: var(--paper); font-family: var(--sans); }
+
+    .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+          clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+    .demo { position: relative; width: min(380px, 100%); }
+    .demo__bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .demo__meta { min-width: 0; }
+    .demo__title { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+    .demo__timing { display: block; margin-top: 2px; font-family: var(--mono); font-size: 11px; color: var(--muted);
+                    font-variant-numeric: tabular-nums; }
+    .demo__controls { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .demo__loop { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+    .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 100px; overflow: hidden; }
+    .seg label { padding: 4px 9px; font-family: var(--mono); font-size: 10px; color: var(--muted);
+                 cursor: pointer; user-select: none; }
+    .demo input:focus-visible ~ .demo__bar .seg { outline: 2px solid var(--paper); outline-offset: 2px; }
+    .demo input[id$="-a"]:checked ~ .demo__bar .seg label[for$="-a"],
+    .demo input[id$="-l"]:checked ~ .demo__bar .seg label[for$="-l"],
+    .demo input[id$="-d"]:checked ~ .demo__bar .seg label[for$="-d"] {
+      background: color-mix(in oklch, var(--paper) 12%, transparent);
+      color: var(--paper);
+    }
+
+    .demo__stage {
+      --st-bg: var(--surface-2);
+      --st-fg: var(--paper);
+      --st-line: var(--line-strong);
+      --st-dim: color-mix(in oklch, var(--paper) 55%, transparent);
+      display: flex; align-items: center; justify-content: center; min-height: 168px; padding: 32px 24px;
+      overflow: hidden; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--st-bg); color: var(--st-fg);
+    }
+    .demo input[id$="-l"]:checked ~ .demo__stage {
+      --st-bg: oklch(0.985 0.003 255); --st-fg: oklch(0.18 0.006 255);
+      --st-line: oklch(0.18 0.01 255 / 0.18); --st-dim: oklch(0.18 0.01 255 / 0.45);
+    }
+    .demo input[id$="-d"]:checked ~ .demo__stage {
+      --st-bg: oklch(0.18 0.006 255); --st-fg: oklch(0.985 0.003 255);
+      --st-line: oklch(0.985 0.01 255 / 0.18); --st-dim: oklch(0.985 0.01 255 / 0.5);
+    }
+
+    .ui-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; border-radius: 8px;
+              background: var(--st-fg); color: var(--st-bg); font-size: 13px; font-weight: 600; }
+    .ui-card { min-width: 180px; padding: 14px 16px; border: 1px solid var(--st-line); border-radius: 10px;
+               background: var(--st-bg); box-shadow: 0 8px 24px oklch(0 0 0 / 0.12); }
+    .ui-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--st-fg); }
+    .ui-check { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+                width: 22px; height: 22px; border-radius: 7px; background: var(--st-fg); }
+    .ui-check svg { width: 13px; height: 13px; stroke: var(--st-bg); }
+    .ui-label { margin-bottom: 6px; font-size: 11px; color: var(--st-dim); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo__loop { display: none; }
+      [class*="__mt"], [class*="__mt"] * { animation: none !important; transition: none !important; }
+    }
+
+    /* MOTION-CODE-SLOT: per-finding @keyframes m{n} and .demo-{n}__mt go here.
+       The block below is a placeholder for standalone preview only; remove it in a report. */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes m1 {
+        0%   { opacity: 0; transform: translateY(8px); }
+        60%  { opacity: 1; transform: translateY(0); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      .demo-1__mt { animation: m1 3s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo">
+    <input class="vh" type="radio" name="st1" id="st1-a" checked>
+    <input class="vh" type="radio" name="st1" id="st1-l">
+    <input class="vh" type="radio" name="st1" id="st1-d">
+    <div class="demo__bar">
+      <div class="demo__meta">
+        <span class="demo__title">Recommended motion title</span>
+        <span class="demo__timing">240ms · ease-out</span>
+      </div>
+      <div class="demo__controls">
+        <div class="seg" role="group" aria-label="Stage theme">
+          <label for="st1-a">Auto</label>
+          <label for="st1-l">Light</label>
+          <label for="st1-d">Dark</label>
+        </div>
+        <span class="demo__loop" aria-hidden="true">&#8635;</span>
+      </div>
+    </div>
+    <div class="demo__stage">
+      <!-- DEMO-TARGET-SLOT: <div class="demo-{n}__mt">...</div> -->
+      <div class="demo-1__mt">
+        <div class="ui-card">
+          <div class="ui-label">Placeholder</div>
+          <div class="ui-row">
+            <span class="ui-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
+            <span>Motion preview renders here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

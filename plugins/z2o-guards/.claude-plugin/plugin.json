@@ -1,0 +1,7 @@
+{
+  "name": "z2o-guards",
+  "description": "5 korkuluk profili (code, content, social, devlint, ops) ve sizinti kapisi kurallari.",
+  "author": {
+    "name": "zero-to-one-os"
+  }
+}

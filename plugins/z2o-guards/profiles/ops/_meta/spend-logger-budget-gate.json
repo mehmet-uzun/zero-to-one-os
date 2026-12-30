@@ -1,0 +1,87 @@
+{
+ "ad": "spend-logger-budget-gate",
+ "tur": "hook",
+ "kume": "maliyet-gozlem",
+ "paket": "guards-ops",
+ "katman": "-",
+ "tetik": "Hook that auto-writes session cost to the spend ledger on Stop and warns or blocks paid API and expensive skill calls against the monthly cap. Ücretli çağrı kapısı, bütçe sert durdurma, otomatik harcama kaydı. For manual reports use spend-budget-tracker.",
+ "anahtar": [
+  "paid tool gate",
+  "budget hard stop",
+  "spend guard",
+  "cost tracker hook",
+  "PreToolUse",
+  "Stop hook",
+  "ücretli çağrı",
+  "bütçe kapısı",
+  "harcama kaydı",
+  "tavan uyarısı"
+ ],
+ "amac": "Harcamayı deterministik olarak kaydetmek ve ücretli çağrıya kapı olmak. Stop (async) olayında oturum maliyetinin anlık görüntüsünü (alt ajan transkriptleri dahil, yanıt başına tekilleştirilmiş, model kırılımlı) deftere yazar. PreToolUse olayında gate.json'da listelenen ücretli araç ya da pahalı skill çağrılırsa 'spend.mjs check --json --plus <tahmin>' ile bütçe durumunu ve tahmini gösterir: WARNING'de uyarır, CRITICAL'da sorar, tavanda reddeder, durum bilinmiyorsa (config, defter ya da araç yok, hata) 'ask' döner; pahalı skill her seviyede 'ask'. Bash ve WebFetch çağrısı, URL'si gate.json paid_hosts'taki bir host'u (alt alan adları dahil) içerip free_patterns'a (ücretsiz referans uçları) uymuyorsa ücretli sayılır; kabuk satırı &&, ||, ;, | ve satır sonunda komut komut bölünür, ücretli host geçmeyen satırda erken çıkılır. paid_hosts ve free_patterns için varsayılan yoktur (listelenmeyen ücretsizdir). PostToolUse olayında bilinen tahminli çağrıyı api satırı olarak kaydeder, tahmin yoksa gerçek tutarı kaydetmeyi hatırlatır. Defteri hook oluşturmaz: 'budget set --yes' başlatır. Gözetimsiz koşuda (MASTER_GUARD_UNATTENDED=1, CLAUDE_OPS_PROFILE=unattended ya da dontAsk) ve alt ajanda (agent_id; MASTER_GUARD_SUBAGENT_ASK=ask ile sorar) her 'ask' 'deny' olur, çünkü onaylayacak kimse yoktur; etkileşimli oturum sorar, tavan deny ve WARNING her modda aynıdır. Profil budget.legacy_file verirse bütçe kaynağı spend.mjs yerine o dosyadır ({monthly_cap_usd, alert_thresholds, entries[{period, amount_usd}]}); ayrıştırıcı fail-closed: dosya yok, bozuk ya da tavansız, entries nesne listesi değil, bu ayın tutarı, tavan ya da eşik sonlu sayı değilse durum bilinmiyor ('ask'), harcama asla 0 sayılmaz; oturum özeti (session-lifecycle-hooks) aynı ayrıştırıcıyı kullanır ve BUDGET UNKNOWN gösterir. Her ask ve deny kararı, kuruluysa yanındaki tamper-evident-audit-log.py denetim kaydına yazılır (tür, sağlayıcı, seviye; içerik yok), böylece deny devre kesiciyi besler. Hook kendi hatasında fail-open (exit 0); bozuk gate.json görünür uyarı verir. Kapatma: MASTER_SPEND_GATE_OFF=1. Ek komutlar: suggest (araç açıklamasındaki maliyet işaretinden paid_tools üretir), --self-test.",
+ "bagimlilik": "python3 (stdlib) ve node 18+ (spend.mjs). Eşik ve karar için çekirdekteki spend-budget-tracker betiği ('check --json [--plus]': exit 0 izin, 1 HARD_STOP, 2 bilinmeyen durum) otomatik bulunur ya da SPEND_TOOL / gate.json spend_tool ile verilir. Veri dizini $SPEND_DIR (varsayılan ~/.claude/spend): config.json, ledger.jsonl, prices.json (isteğe bağlı), gate.json (kullanıcı yazar). Statusline köprüsü (statusline-cost-meter --bridge) isteğe bağlı. Ücretli servis ve ağ yok. Not: 500 ms kuralı PreToolUse/PostToolUse için geçerli (ölçülen yaklaşık 50-80 ms); Stop async olduğu için tam transkripti okuması turu geciktirmez.",
+ "kaynaklar": [
+  {
+   "anahtar": "A6-19__ruvnet__ruflo::plugins/ruflo-cost-tracker/skills/cost-budget-check/SKILL.md",
+   "repo": "github.com/ruvnet/ruflo",
+   "sha": "a3dee4ff8b7cc882baa148959ec0de481b058852",
+   "yol": "plugins/ruflo-cost-tracker/skills/cost-budget-check/SKILL.md",
+   "ne": "Temel: 50/75/90/100 yüzde uyarı merdiveni (INFO, WARNING, CRITICAL, HARD_STOP) ve HARD_STOP'ta exit 1 ile kapı; ücretli çağrıdan önce 'check && çağrı' fail-closed deseni. Defter ve eşik hesabı çekirdekteki spend.mjs'e bırakıldı, hook yalnız kararı uygular. Bellek ad alanı ve MCP bağımlılığı alınmadı."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::scripts/hooks/cost-tracker.js",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "scripts/hooks/cost-tracker.js",
+   "ne": "Üretici hook: Stop payload'ında usage olmadığı için transkripti okuma, 1 MB stdin tavanı, async Stop, taze harness maliyetini (<tmp>/harness-cost-<sid>.json, en çok 300 sn) fiyat tablosu tahmininden önce kullanma. Gömülü sabit fiyat tablosu alınmadı: yalnız tarihli prices.json."
+  },
+  {
+   "anahtar": "A3-04__thedotmack__claude-mem::plugin/skills/agent-cost-report/SKILL.md",
+   "repo": "github.com/thedotmack/claude-mem",
+   "sha": "a077975ebd41643902f53e538e9bdf36c8367a0a",
+   "yol": "plugin/skills/agent-cost-report/SKILL.md",
+   "ne": "(requestId/message.id) tekilleştirme, 5 dakikalık ve 1 saatlik önbellek yazımının ayrı alanlarda tutulması, cost_basis alanı (harness, table). Rapor üretimi ve OpenRouter fiyat çekimi alınmadı."
+  },
+  {
+   "anahtar": "A6-19__ruvnet__ruflo::plugins/ruflo-cost-tracker/skills/cost-track/SKILL.md",
+   "repo": "github.com/ruvnet/ruflo",
+   "sha": "a3dee4ff8b7cc882baa148959ec0de481b058852",
+   "yol": "plugins/ruflo-cost-tracker/skills/cost-track/SKILL.md",
+   "ne": "Oturum başına model kırılımı (by_model): kaynak yalnız son modeli tutuyordu, burada her model kendi tokenlarıyla yazılır ve tablo fiyatı model başına uygulanır."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/session-report/skills/session-report/analyze-sessions.mjs",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/session-report/skills/session-report/analyze-sessions.mjs",
+   "ne": "Alt ajan transkriptleri (<oturum>/subagents/*.jsonl) toplamaya dahil edilir; ebeveyn önce okunur, tekrarlanan entry uuid'leri ebeveyne sayılır."
+  },
+  {
+   "anahtar": "A6-19__ruvnet__ruflo::plugins/ruflo-cost-tracker/hooks/hooks.json",
+   "repo": "github.com/ruvnet/ruflo",
+   "sha": "a3dee4ff8b7cc882baa148959ec0de481b058852",
+   "yol": "plugins/ruflo-cost-tracker/hooks/hooks.json",
+   "ne": "Kayıt hatası oturum kapanışını asla bloke etmez, analitik best-effort; Stop hook'u async. Kabuk genişletmesi gerektirmeyen tek komut (python3 betiği)."
+  },
+  {
+   "anahtar": "A1-09__Hainrixz__claude-ads",
+   "repo": "github.com/Hainrixz/claude-ads",
+   "sha": "11c2e98792744c0371bcf12c389eec18c129052a",
+   "yol": "",
+   "ne": "Repo deseni (Adım 0 maliyet kapısı): pahalı skill çağrısında PreToolUse(Skill) 'ask' kararı hedef başına tahmini gösterir; iptal edilirse hiçbir iş başlamaz. expensive_skills girdileri bunu uygular."
+  },
+  {
+   "anahtar": "A4-08__elevenlabs__elevenlabs-mcp",
+   "repo": "github.com/elevenlabs/elevenlabs-mcp",
+   "sha": "c6dc1688ead5e0e67cdcaa5e336bed647019340c",
+   "yol": "",
+   "ne": "Repo deseni: ücretli araç açıklamasında standart maliyet uyarısı işareti, işaretsiz araç ücretsiz sayılır. 'suggest' komutu işaretli açıklamalardan paid_tools girdisi üretir; hook araç açıklamasını göremediği için liste gate.json'dadır."
+  },
+  {
+   "anahtar": "A1-11__AgriciDaniel__claude-seo::plugins/seo-cockpit/hooks/lib/paid.ts",
+   "repo": "github.com/AgriciDaniel/claude-seo",
+   "sha": "4b99de2f7de7e7d5247042e5fb5b4ea9368ef734",
+   "yol": "plugins/seo-cockpit/hooks/lib/paid.ts",
+   "ne": "Fikir: curl ve WebFetch ile ulaşılan ücretli API'lerin host'a göre eşlenmesi (PAID_HOSTS), ücretsiz referans uçlarının (locations, languages, filters, categories, llm_models) ayrılması (FREE_DATAFORSEO) ve kabuk satırının &&, ||, ;, | ve satır sonunda komut komut bölünmesi (segmentsOf). Python'a yeniden yazıldı; host ve desen listesi koda gömülmedi, gate.json paid_hosts ve free_patterns alanlarından okunur. Betik adı eşlemesi ve DataForSEO maliyet tablosu alınmadı."
+  }
+ ]
+}

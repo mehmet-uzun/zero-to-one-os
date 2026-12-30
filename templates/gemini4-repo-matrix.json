@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "updated": "261226",
+  "principle": "10+1 Google reposunu globale yigma; sadece aktif projenin ihtiyacina gore sanal ortamda kur.",
+  "onboarding_order": [
+    "1. gemini-cli + cookbook (hizli baslangic ve calisan ornek)",
+    "2. python-genai + adk-python (kalici Python ajan cekirdegi)",
+    "3. langextract (daginik metinden kaynak bagli JSON cikarma varsa)",
+    "4. gemini-fullstack-langgraph-quickstart (arastirma ajani uygulamasi varsa)",
+    "5. genkit veya agent-starter-pack (bulut servisi / urunlestirme asamasinda)",
+    "6. A2A (yalnizca tek ajan yetmeyip cok ajanli protokole gecilirken)"
+  ],
+  "repos": [
+    {
+      "id": "gemini-cli",
+      "repo": "google-gemini/gemini-cli",
+      "stage": "BUILD",
+      "model": "Hydrogen",
+      "install": "npm install -g @google/gemini-cli",
+      "when": "Terminal tabanli acik kaynak Gemini ajani gerektiginde"
+    },
+    {
+      "id": "cookbook",
+      "repo": "google-gemini/cookbook",
+      "stage": "LEARN",
+      "model": "Neon",
+      "install": "git clone --depth 1 https://github.com/google-gemini/cookbook.git",
+      "when": "Gemini API tarifleri, cok modlu kullanim ve fonksiyon cagirma ornekleri icin"
+    },
+    {
+      "id": "python-genai",
+      "repo": "googleapis/python-genai",
+      "stage": "BUILD",
+      "model": "Hydrogen",
+      "install": "pip install google-genai",
+      "when": "Resmi Python SDK ile Gemini API entegrasyonu"
+    },
+    {
+      "id": "adk-python",
+      "repo": "google/adk-python",
+      "stage": "PLAN_BUILD",
+      "model": "Neon",
+      "install": "pip install google-adk",
+      "when": "Kod oncelikli, aracli ve cok adimli Python ajan insasi"
+    },
+    {
+      "id": "langextract",
+      "repo": "google/langextract",
+      "stage": "EXTRACT",
+      "model": "Neon",
+      "install": "pip install langextract",
+      "when": "Daginik metin ve belgeleri kaynak konumuna bagli yapilandirilmis JSON verisine cevirme"
+    },
+    {
+      "id": "genkit",
+      "repo": "firebase/genkit",
+      "stage": "BUILD_SHIP",
+      "model": "Hydrogen",
+      "install": "npm install genkit @genkit-ai/googleai",
+      "when": "Streaming, araclar ve yapilandirilmis cikti icin hizli uygulama iskeleti"
+    },
+    {
+      "id": "gemini-fullstack-langgraph-quickstart",
+      "repo": "google-gemini/gemini-fullstack-langgraph-quickstart",
+      "stage": "RESEARCH",
+      "model": "Neon",
+      "install": "git clone --depth 1 https://github.com/google-gemini/gemini-fullstack-langgraph-quickstart.git",
+      "when": "React arayuz + LangGraph arastirma ajani ornegi (model adini Gemini 4 ile guncelle)"
+    },
+    {
+      "id": "agent-starter-pack",
+      "repo": "GoogleCloudPlatform/agent-starter-pack",
+      "stage": "SHIP",
+      "model": "Neon",
+      "install": "uvx agent-starter-pack create",
+      "when": "ADK/A2A ajanini Google Cloud uzerinde uretime hazir sablonla dagitma"
+    },
+    {
+      "id": "a2a",
+      "repo": "a2aproject/A2A",
+      "stage": "CONNECT",
+      "model": "Carbon",
+      "install": "git clone --depth 1 https://github.com/a2aproject/A2A.git",
+      "when": "Birden fazla uzmanlasmis ajanin standart protokolle haberlesmesi"
+    },
+    {
+      "id": "generative-ai",
+      "repo": "GoogleCloudPlatform/generative-ai",
+      "stage": "SCALE",
+      "model": "Carbon",
+      "install": "git clone --depth 1 https://github.com/GoogleCloudPlatform/generative-ai.git",
+      "when": "Kurumsal Vertex AI ve Gemini ornek notebook referanslari"
+    },
+    {
+      "id": "gemini-skills",
+      "repo": "google-gemini/gemini-skills",
+      "stage": "SKILLS",
+      "model": "Neon",
+      "install": "Antigravity z2o-app-eng plugini ve skill-vault icinde yerel kurulu",
+      "when": "Resmi Gemini API, SDK ve model etkilesim en iyi pratikleri"
+    }
+  ],
+  "archived_do_not_install": [
+    "Roo-Code (15 Mayis 2026 arsivli - Antigravity Gemini 4 model yonlendirmesi kullan)",
+    "gsd-build/get-shit-done (26 Haziran 2026 arsivli - aktif devam open-gsd/gsd-core veya yerlesik repo-loop)"
+  ]
+}

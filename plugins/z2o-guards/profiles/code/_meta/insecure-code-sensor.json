@@ -1,0 +1,87 @@
+{
+ "ad": "insecure-code-sensor",
+ "tur": "hook",
+ "kume": "guvenlik-kapisi-hook",
+ "paket": "guards-code",
+ "katman": "-",
+ "tetik": "Auto PostToolUse sensor after code edits: flags eval, shell=True, unsafe deserialization, HTML injection, CI input injection, disabled TLS checks so the model fixes before shipping; optional background review on commit/push. Güvensiz kod deseni uyarısı.",
+ "anahtar": [
+  "insecure code pattern",
+  "PostToolUse",
+  "eval",
+  "shell=True",
+  "unsafe deserialization",
+  "TLS verification",
+  "commit security review",
+  "güvensiz kod",
+  "zafiyet deseni",
+  "kod sensörü"
+ ],
+ "amac": "Katman 1 (varsayılan açık, yerel): Edit, Write, MultiEdit ve NotebookEdit sonrası 26 deseni dil ve yol filtresiyle tarar (CI iş akışında güvenilmeyen github.event ve head_ref, child_process exec, new Function, eval, DOM XSS çıkışları, pickle ve sarmalayıcıları, os.system, shell=True, Go sh -c, yaml.load, torch.load, createCipher, AES-ECB, kapalı TLS doğrulaması, stdlib XML, SRI'sız script, f-string/.format/%/+/template literal ile SQL). Düz yazı dosyaları sessiz; security-ok:, nosec ya da SAFETY: yorumlu satır belgelenmiş istisna; Edit'te old_string'de, Write'ta git HEAD sürümünde zaten olan desen yeniden işaretlenmez; aynı dosya ve kural oturumda bir kez additionalContext ve tek satır kullanıcı bildirimiyle gelir. Ek kurallar ~/.claude ve proje .claude altındaki security-patterns.json ile yalnız eklenir (50 kural, 1 KB hatırlatma, ReDoS biçimli regex atlanır, proje metni çerçevelenir). Strict profilde aynı kontrol PreToolUse'da ilk denemeyi deny eder (deny-once), düzeltme ya da gerekçe sonrası tekrar geçer. Katman 2 (varsayılan kapalı, MASTER_CODE_SENSOR_REVIEW=1): git commit, git push ve gt create/modify/submit sonrası 'if' koşullu asyncRewake hook'u oturumun kendi CLI'ını başsız çalıştırır (yalnız Read, Grep, Glob; tüm hook'lar o koşuda kapalı; alt süreçte tekrar tetiklenmez); commit SHA'sını çıktıdan ya da son 120 sn'deki HEAD'den, push aralığını çıktıdaki eski..yeni satırından ya da @{u}@{1}'den alır, önceden incelenmiş commit önekini atlar. Saatlik 20 ve oturumluk 40 inceleme, 30 dosya (riskli yollar önce), 50 commit, dosya başına 80 KB ve toplam 300 KB. Bulgular eşik şiddetin (varsayılan high) üstündeyse exit 2 ile modeli uyandırır; aynı dosya ve kategori bir saat tekrar edilmez; aynı komutu eşleyen birden çok 'if' tek incelemeye düşer. claude-security-guidance.md (kullanıcı, proje, .local.md; 8 KB) yalnız ekleyici çerçeveyle isteme eklenir. Stop anındaki oturum diff incelemesi MASTER_CODE_SENSOR_STOP_REVIEW=1 ile açılır, varsayılan kapalı. İnceleme istemi bileşen klasöründe review-prompt.md (25+ zafiyet sınıfı, yöntem, hariç tutulanlar, JSON çıktı).",
+ "bagimlilik": "python3 (yalnız stdlib) ve git. Katman 1 ağa çıkmaz, ölçülen en yavaş kontrol yaklaşık 30 ms, timeout 5 sn. İsteğe bağlı katman 2: PATH'te claude CLI (ya da MASTER_CODE_SENSOR_CLAUDE_BIN); her inceleme model token maliyeti doğurur, diff ve inceleyicinin okuduğu dosyalar yapılandırılmış model sağlayıcısına gider; timeout 600 sn. Durum ${CLAUDE_CONFIG_DIR:-~/.claude}/code-sensor altında. Kapatma: MASTER_CODE_SENSOR_OFF=1, desenler için MASTER_CODE_SENSOR_PATTERNS=0.",
+ "kaynaklar": [
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/security-guidance/hooks/hooks.json",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/security-guidance/hooks/hooks.json",
+   "ne": "Temel hook yapısı: PostToolUse Edit/Write/MultiEdit/NotebookEdit desen katmanı; Bash üzerinde git commit, git -C commit, git push, git -C push ve gt create/modify/submit için 'if' koşullu asyncRewake girdileri; Stop girdisi. Her girdi assembler tekilleştirmesine takılmasın diye ayrı tetik argümanıyla, varsayılan kapalı katmanlar kabuk koruyucusuyla python başlatılmadan atlanır. SessionStart'ta SDK kurulumu, UserPromptSubmit taban çizgisi, SubagentStop incelemesi ve belgelenmemiş rewakeMessage alanları alınmadı."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/security-guidance/hooks/patterns.py",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/security-guidance/hooks/patterns.py",
+   "ne": "25 kural, yol filtreleri, belge dosyalarında sessizlik ve hatırlatma metinleri (emoji çıkarıldı, kısaltıldı). GitHub Actions kuralı yalnız yol yerine yol ve güvenilmeyen github.event/head_ref ifadesi koşuluna daraltıldı."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/security-guidance/hooks/security_reminder_hook.py",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/security-guidance/hooks/security_reminder_hook.py",
+   "ne": "Dosya ve kural başına oturumda bir kez gösterim, Write'ta taban sürümde olan desenin atlanması (burada git HEAD), commit SHA ve diffstat birlikte doğrulama, push aralığı ayrıştırma ve @{u}@{1} yedeği, incelenmiş SHA önekini atlama, aynı tool_use_id için tek talep, saatlik kayan pencere oran sınırı, plan dosyalarının atlanması, devam soneki."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/security-guidance/hooks/extensibility.py",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/security-guidance/hooks/extensibility.py",
+   "ne": "claude-security-guidance.md (kullanıcı, proje, yerel; 8 KB) yalnız ekleyici çerçeveyle isteme eklenmesi; security-patterns kullanıcı desenleri (50 kural, 1 KB hatırlatma, yol dahil/hariç glob, ReDoS biçim kontrolü). PyYAML bağımlılığı yerine yalnız JSON."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/security-guidance/hooks/llm.py",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/security-guidance/hooks/llm.py",
+   "ne": "Tek atış inceleme istemindeki zafiyet sınıfları, diff kuralları (yalnız eklenen satırlar, önceden var olan çıkışa yeni veri akışı), hariç tutma listesi ve bulgu şeması review-prompt.md'ye yoğunlaştırıldı."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/security-guidance/hooks/review_api.py",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/security-guidance/hooks/review_api.py",
+   "ne": "Ajanik inceleme yöntemi (değişen dosyaları tam okuma, çağıranları Grep, kaynak-çıkış izleme, kardeş yol kapı eşitliği, ayrıştırıcı farkları, yaklaşık 15 araç çağrısı bütçesi) ve dosya başına 80 KB tavan."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/security-guidance/hooks/gitutil.py",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/security-guidance/hooks/gitutil.py",
+   "ne": "İncelenebilir kaynak uzantıları ve adları, vendor/derleme dizini ve son ek atlama, dosya tavanı aşılınca riskli yol jetonlarına göre önceliklendirme."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/security-guidance/.claude-plugin/plugin.json",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/security-guidance/.claude-plugin/plugin.json",
+   "ne": "25+ zafiyet sınıfı kapsamı (enjeksiyon, XSS, SSRF, gömülü sır, IDOR, yetki atlatma, path traversal). Arka uç ağdan SDK kurmaz; oturumun kendi CLI'ı başsız modda yalnız Read, Grep ve Glob ile çağrılır. Stop incelemesi varsayılan kapalı."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::.gemini/skills/security-guidance/SKILL.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": ".gemini/skills/security-guidance/SKILL.md",
+   "ne": "Ek desenler: subprocess shell=True, f-string ve .format ile SQL (geniş .format alt dizesi yerine SQL anahtar sözcüğüne bağlı regex; %, + ve JS template literal biçimleri eklendi), yaml.unsafe_load. Oturumda bir kez uyarı. Strict profilde PreToolUse deny-once seçeneği. SAFETY: yorum istisnası."
+  }
+ ]
+}

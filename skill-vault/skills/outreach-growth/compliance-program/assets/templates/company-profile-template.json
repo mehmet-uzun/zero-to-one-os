@@ -1,0 +1,26 @@
+{
+  "_notice": "DRAFT EXAMPLE ONLY. Facts are declared by accountable owners; null means not yet decided and keeps the framework undetermined. The output is a candidate list, not an applicability decision.",
+  "organization": "<legal entity name, e.g. Acme Ltd>",
+  "facts_owner": "<authorized legal or compliance role>",
+  "facts": {
+    "processes_personal_data": null,
+    "offers_to_or_monitors_people_in_eu": null,
+    "sells_to_enterprise_b2b": null,
+    "sells_to_us_customers": null,
+    "products_include_ai": null,
+    "ai_placed_on_market_or_used_in_eu": null,
+    "products_are_medical_devices": null,
+    "products_are_ivd": null,
+    "sells_devices_in_eu": null,
+    "sells_devices_in_us": null,
+    "operates_testing_or_calibration_lab": null,
+    "operates_medical_laboratory": null,
+    "us_hipaa_covered_entity": null,
+    "us_hipaa_business_associate": null,
+    "processes_us_health_information": null,
+    "operates_in_eu": null,
+    "nis2_entity_in_scope": null,
+    "adopts_nist_csf": null,
+    "us_government_contractor": null
+  }
+}

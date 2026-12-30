@@ -1,0 +1,7 @@
+{
+  "name": "z2o-router",
+  "description": "Tek merkezli <10ms 0-token BM25 + faz-duyarli yonlendirici; Antigravity, Claude Code ve Codex harness adaptörleriyle calisir.",
+  "author": {
+    "name": "zero-to-one-os"
+  }
+}

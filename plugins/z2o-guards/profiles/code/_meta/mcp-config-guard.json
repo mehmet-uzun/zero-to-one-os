@@ -1,0 +1,73 @@
+{
+ "ad": "mcp-config-guard",
+ "tur": "hook",
+ "kume": "mcp-entegrasyon",
+ "paket": "guards-code",
+ "katman": "-",
+ "tetik": "PreToolUse on Write/Edit of .mcp.json, plugin.json, settings files and ConfigChange: lint mcpServers for stdio allowlist, exact version pin, https and auth on remote URLs, no inline secrets; plus mcp__* call gate with a local registry. MCP yapılandırma kapısı. Not for destructive-tool approval in general.",
+ "anahtar": [
+  "MCP config lint",
+  ".mcp.json",
+  "mcpServers",
+  "stdio allowlist",
+  "version pin",
+  "sürüm sabitleme",
+  "PreToolUse",
+  "ConfigChange",
+  "satır içi sır",
+  "yapılandırma kapısı"
+ ],
+ "amac": "Iki deterministik kapi. (a) Yapilandirma kapisi: mcpServers yazimlarinda stdio komutu izin listesinde cıplak calistirilabilir olmali, launcher secenek bolgesinde (arity ile) kod calistiran bayrak olmamali, baslangicta kod calistiran env olmamali, paket surumu tam sabit olmali, uzak URL https olmali, satir ici sir olmamali, auth'suz sunucu 0.0.0.0'a bind edilmemeli; ihlalde deny (MASTER_MCP_GUARD_MODE=ask ile ask), yalniz degisikligin getirdigi yeni ihlaller raporlanir. ConfigChange'de decision block. (b) Cagri kapisi: mcp__* cagrilarinda mcp-registry.json'dan scope, official, veri sinifi ve yikici arac listesi okunur; bulut kapsamda tek satir dis veri uyarisi baglama eklenir, yikici ya da kayitsiz sunucunun degistirici araci ask, yasak dizinde bulut sunucu deny; e-posta ve SMS gonderim araclarinin onayi outreach-send-guard'a birakilir. Savunma derinligi, guven siniri degil. Script: plugins/guards/scripts/mcp-config-guard.py (--self-test, lint, registry-example). Denetim notu: outreach-send-guard ile tek-sahip kurali uygulandi.",
+ "bagimlilik": "Yok; hook betiği için POSIX kabuk ya da Python stdlib ve JSON ayrıştırıcı. mcp-registry.json kullanıcı tarafından doldurulur, mcp-baglanti-ve-yetkilendirme kaydı günceller. Script yalniz python3 stdlib; mcp-registry.json (varsayilan ~/.claude/mcp-registry.json) kullanici tarafindan doldurulur.",
+ "kaynaklar": [
+  {
+   "anahtar": "A6-09__bytedance__deer-flow::backend/packages/harness/deerflow/mcp/AGENTS.md",
+   "repo": "github.com/bytedance/deer-flow",
+   "sha": "4c05e88c521ecc460f314dfbeb72b1bfbdccd173",
+   "yol": "backend/packages/harness/deerflow/mcp/AGENTS.md",
+   "ne": "Stdio baslatma politikasi: komut allowlist, paket launcher'da yalniz kendi secenek bolgesi ve arity, yorumlayicida tum argumanlar ve kume bayraklari, kod enjekte eden env denylist, 'guven siniri degil' notu."
+  },
+  {
+   "anahtar": "A6-09__bytedance__deer-flow::backend/app/gateway/routers/mcp.py",
+   "repo": "github.com/bytedance/deer-flow",
+   "sha": "4c05e88c521ecc460f314dfbeb72b1bfbdccd173",
+   "yol": "backend/app/gateway/routers/mcp.py",
+   "ne": "npm boolean ve uvx value secenek tablolari, exec bayrak kumesi ve env denylist sabitleri; dogrulama mantigi dosya yazimi sinirina uyarlandi."
+  },
+  {
+   "anahtar": "E2-07__punkpeye__awesome-mcp-servers::README.md",
+   "repo": "github.com/punkpeye/awesome-mcp-servers",
+   "sha": "3c30195615095be4f22ac120a7cee82f215cf547",
+   "yol": "README.md",
+   "ne": "Yerel ve bulut kapsam etiketi fikri; registry scope alani."
+  },
+  {
+   "anahtar": "D6-11__Fincept-Corporation__FinceptTerminal::fincept-qt/scripts/agents/finagent_core/tools/terminal_toolkit.py",
+   "repo": "github.com/Fincept-Corporation/FinceptTerminal",
+   "sha": "b7d850b49dc033bb133e6e5d2476444ac5c422b1",
+   "yol": "fincept-qt/scripts/agents/finagent_core/tools/terminal_toolkit.py",
+   "ne": "Arac metadata'si (readOnly, destructive) deseni; yikici aracta her zaman onay."
+  },
+  {
+   "anahtar": "B1-12__microsoft__markitdown::packages/markitdown-mcp/README.md",
+   "repo": "github.com/microsoft/markitdown",
+   "sha": "b8f79c57ebc0044be41323d89b2a45d3fda8460e",
+   "yol": "packages/markitdown-mcp/README.md",
+   "ne": "Yalniz localhost bind, auth'suz sunucuyu disa acmama ve tek klasor kapsami maddeleri."
+  },
+  {
+   "anahtar": "A2-05__shanraisshan__claude-code-best-practice::.mcp.json",
+   "repo": "github.com/shanraisshan/claude-code-best-practice",
+   "sha": "26c391d2a76bd5094a0f857b327e6c4281ef7a83",
+   "yol": ".mcp.json",
+   "ne": "Surum sabitleme kurali: etiketsiz ya da latest paket reddi."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+   "ne": "https zorunlulugu, sabit token yasagi, joker arac iznine uyari."
+  }
+ ]
+}

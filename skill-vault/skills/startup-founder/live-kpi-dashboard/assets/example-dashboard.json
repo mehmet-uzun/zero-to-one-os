@@ -1,0 +1,86 @@
+{
+ "dashboard": {
+  "schema": 1,
+  "slug": "acme-fulfilment",
+  "title": "Acme order fulfilment",
+  "purpose": "Is order fulfilment on track this week?",
+  "audience": "Acme operations team",
+  "level": "operational",
+  "cadence": "0 8 * * 1-5",
+  "notify": "material-change",
+  "stale_after_failures": 2,
+  "history_points": 90,
+  "kpis": [
+   {
+    "id": "open_orders",
+    "label": "Open orders",
+    "unit": "",
+    "decimals": 0,
+    "formula": "Count of orders with status open or packed in the daily order export, excluding test orders.",
+    "source": "orders-export",
+    "direction": "lower_is_better",
+    "material_abs": 5,
+    "target": 120
+   },
+   {
+    "id": "on_time_rate",
+    "label": "On-time shipping",
+    "unit": "%",
+    "decimals": 1,
+    "formula": "Orders shipped by the promised date / orders due in the last 7 days x 100, from the carrier status page.",
+    "source": "carrier-status",
+    "direction": "higher_is_better",
+    "material_abs": 1.0
+   }
+  ],
+  "table": {
+   "entity_label": "Order",
+   "columns": [
+    {"id": "status", "label": "Status", "source": "orders-export", "material": true},
+    {"id": "days_open", "label": "Days open", "source": "orders-export", "decimals": 0, "material": false}
+   ]
+  },
+  "entities": [
+   {"id": "A-1001", "label": "A-1001"},
+   {"id": "A-1002", "label": "A-1002"}
+  ],
+  "attention_rules": [
+   {"id": "late", "label": "Open more than 14 days", "target": "column:days_open", "op": ">", "value": 14},
+   {"id": "open-high", "label": "Open orders above target", "target": "kpi:open_orders", "op": ">", "value": 120},
+   {"id": "on-time-low", "label": "On-time shipping below 95%", "target": "kpi:on_time_rate", "op": "<", "value": 95},
+   {"id": "open-unusual", "label": "Open orders unusual vs recent baseline", "target": "kpi:open_orders", "op": "sigma", "k": 2, "window": 30}
+  ],
+  "state": {
+   "tick": 0,
+   "updated_at": null,
+   "values": {},
+   "history": {},
+   "needs_attention": [],
+   "recent_changes": []
+  }
+ },
+ "provenance": {
+  "sources": [
+   {
+    "id": "orders-export",
+    "kind": "file",
+    "locator": "exports/orders-latest.csv",
+    "access": "read-only",
+    "verified_at": "2026-10-01T07:55:00Z",
+    "notes": "Written nightly by the order system; one row per order."
+   },
+   {
+    "id": "carrier-status",
+    "kind": "web",
+    "locator": "https://status.example.com/acme/shipping",
+    "access": "read-only",
+    "verified_at": "2026-10-01T07:56:00Z",
+    "notes": "Public status page; on-time percentage in the summary box."
+   }
+  ],
+  "transformations": [
+   "Test orders (prefix T-) are excluded before counting.",
+   "Days open = today (UTC) minus order date, whole days."
+  ]
+ }
+}

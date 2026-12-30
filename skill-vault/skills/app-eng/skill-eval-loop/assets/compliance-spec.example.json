@@ -1,0 +1,16 @@
+{
+  "id": "test-first",
+  "promote_to_hook_below": 0.6,
+  "steps": [
+    {"id": "write_test", "required": true, "before": ["write_impl"],
+     "detector": {"tools": ["Write", "Edit"], "input_regex": "test"}},
+    {"id": "run_red", "required": true, "after": ["write_test"], "before": ["write_impl"],
+     "detector": {"tools": ["Bash"], "input_regex": "pytest", "output_regex": "FAIL|Error"}},
+    {"id": "write_impl", "required": true, "after": ["run_red"],
+     "detector": {"tools": ["Write", "Edit"], "input_regex": "src/"}},
+    {"id": "run_green", "required": true, "after": ["write_impl"],
+     "detector": {"tools": ["Bash"], "input_regex": "pytest", "output_regex": "passed"}},
+    {"id": "refactor", "required": false, "after": ["run_green"],
+     "detector": {"tools": ["Edit"], "input_regex": "src/"}}
+  ]
+}

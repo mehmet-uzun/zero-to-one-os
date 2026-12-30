@@ -1,0 +1,11 @@
+{"hooks": {
+  "UserPromptSubmit": [{"hooks": [
+    {"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/learning-signal-hooks.py\"", "timeout": 5},
+    {"type": "command", "command": "[ \"${LEARNING_MEMORY_RECALL:-0}\" = 1 ] || exit 0; python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/learning-memory/user_prompt_submit.py\"", "timeout": 2}
+  ]}],
+  "PostToolUse": [{"matcher": "Bash|Skill", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/learning-signal-hooks.py\"", "timeout": 5}]}],
+  "PostToolUseFailure": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/learning-signal-hooks.py\"", "timeout": 5}]}],
+  "Stop": [{"hooks": [{"type": "command", "command": "[ \"${LEARNING_STOP_NUDGE:-0}\" = 1 ] || exit 0; python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/learning-signal-hooks.py\"", "timeout": 5}]}],
+  "SessionStart": [{"matcher": "startup|clear", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/learning-memory/session_start.py\"", "timeout": 5}]}],
+  "SessionEnd": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/learning-memory/session_end.py\"", "async": true}]}]
+}}

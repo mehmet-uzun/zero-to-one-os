@@ -1,0 +1,607 @@
+{
+ "version": 1,
+ "about": "Rules for the prose-lint-hook guard. Derived from the ai-writing-pattern-editor catalog (references/full-catalog.md); every rule's 'catalog' names a heading there and every id appears there as a Gate marker. Check with: python3 prose-lint-hook.py drift",
+ "defaults": {
+  "mode": "warn",
+  "max_findings": 12,
+  "voice_limit": 3,
+  "languages": [
+   "en",
+   "tr"
+  ],
+  "prose_extensions": [
+   ".md",
+   ".mdx",
+   ".markdown",
+   ".txt",
+   ".rst",
+   ".adoc"
+  ],
+  "skip_paths": [
+   "*/node_modules/*",
+   "*/.git/*",
+   "*/dist/*",
+   "*/build/*",
+   "*/vendor/*",
+   "*/.venv/*",
+   "*/ai-writing-pattern-editor/*",
+   "*/prose-lint-hook/*",
+   "*/writing-voice-profile/*"
+  ],
+  "body_paths": [
+   "*/outbox/*",
+   "*/drafts/*"
+  ],
+  "message_tools": [
+   "^mcp__.*__(?:[a-z0-9]+_)*(?:send|reply|forward|post|draft|publish|comment|schedule)(?:_[a-z0-9]+)*$",
+   "^mcp__.*__(?:create|update)_(?:draft|message|post|reply|comment)(?:_[a-z0-9]+)*$"
+  ],
+  "message_keys": [
+   "text",
+   "message",
+   "body",
+   "content",
+   "markdown",
+   "html",
+   "comment",
+   "caption",
+   "post",
+   "reply"
+  ]
+ },
+ "rules": [
+  {
+   "id": "chatbot-residue",
+   "tier": "hard",
+   "severity": "P0",
+   "lang": "en",
+   "catalog": "Chatbot residue",
+   "pattern": "\\b(?:I hope (?:this|that) helps|feel free to reach out|let me know if you need anything else|let me know if you(?:'d| would) like me to|would you like me to|should I continue\\?|in this article,? we will explore|let'?s dive in)\\b|(?:^|(?<=[.!?]\\s))(?:Certainly|Absolutely|Of course)!",
+   "flags": "im",
+   "message": "Delete the chat wrapper and keep the content it carries.",
+   "fire": [
+    "I hope this helps!",
+    "Certainly! Here is the summary of the release."
+   ],
+   "pass": [
+    "We can certainly ship on Friday.",
+    "Let me know when the build finishes."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "chatbot-residue-tr",
+   "tier": "hard",
+   "severity": "P0",
+   "lang": "tr",
+   "catalog": "Chatbot residue",
+   "pattern": "\\b(?:umarım (?:bu )?(?:yardımcı olur|işinize yarar)|harika bir soru|başka bir sorunuz olursa|başka bir konuda yardımcı olabilir miyim|size nasıl yardımcı olabilirim)",
+   "flags": "i",
+   "message": "Sohbet kalıbını sil, taşıdığı içeriği koru.",
+   "fire": [
+    "Sürüm notları hazır. Umarım yardımcı olur!"
+   ],
+   "pass": [
+    "Bu konuda ekibe yardımcı olmak için geldim."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "sycophancy",
+   "tier": "hard",
+   "severity": "P0",
+   "lang": "en",
+   "catalog": "Sycophantic openers and praise",
+   "pattern": "\\b(?:great question|excellent (?:question|point)|you'?re absolutely right|that'?s a (?:really )?(?:great|insightful) (?:question|point|observation)|you were right to push back|that'?s on me)\\b",
+   "flags": "i",
+   "message": "Delete the praise and open with the answer.",
+   "fire": [
+    "Great question! The answer is four."
+   ],
+   "pass": [
+    "The question was great fun to answer."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "cutoff-disclaimer",
+   "tier": "hard",
+   "severity": "P0",
+   "lang": "en",
+   "catalog": "Cutoff disclaimers and knowledge-limit notes",
+   "pattern": "\\b(?:as of my (?:last (?:update|training)|knowledge cut-?off)|as an? (?:ai|artificial intelligence) (?:language )?model|i don'?t have access to real-?time (?:data|information)|my training data (?:only )?(?:goes up to|extends to|ends))\\b",
+   "flags": "i",
+   "message": "State what the sources do not show, or cut the sentence.",
+   "fire": [
+    "As of my last update, the API was free."
+   ],
+   "pass": [
+    "As of the last update, the API was free."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "citation-markup-leak",
+   "tier": "hard",
+   "severity": "P0",
+   "lang": "*",
+   "catalog": "Chat citation markup leaks",
+   "pattern": "\\bcite(?:turn|news|search|navigation)\\d+(?:search|turn|news|navigation)\\d+|contentReference\\s*\\[oaicite:[^\\]]+\\]|\\boai_citation\\b|\\[attached_file:\\d+\\]|\\bgrok_card\\b",
+   "flags": "i",
+   "message": "Strip the token; insert the real reference only if it is supplied.",
+   "fire": [
+    "Revenue grew last year citeturn0search0 in every region."
+   ],
+   "pass": [
+    "We cite three sources in the appendix."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "ai-url-param",
+   "tier": "hard",
+   "severity": "P0",
+   "lang": "*",
+   "catalog": "AI-tool URL parameters",
+   "pattern": "[?&](?:utm_source=(?:chatgpt|openai|copilot|claude|grok|gemini|perplexity)(?:\\.com|\\.ai)?|referrer=(?:chatgpt|copilot|grok|claude|gemini|perplexity)\\.(?:com|ai))\\b",
+   "flags": "i",
+   "message": "Remove only the AI-referrer parameter; keep the URL and functional parameters.",
+   "fire": [
+    "See https://example.com/a?utm_source=chatgpt.com for details."
+   ],
+   "pass": [
+    "See https://example.com/a?utm_source=newsletter for details."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "placeholder",
+   "tier": "hard",
+   "severity": "P0",
+   "lang": "*",
+   "catalog": "Unfilled placeholders",
+   "pattern": "(?i:\\[(?:your|insert|add|enter|describe|specify|choose)\\b[^\\]\\n]{1,80}\\])(?![(\\[:])|\\[(?:INSERT|FILL IN|TODO|TBD|PLACEHOLDER)[^\\]\\n]{0,80}\\](?![(\\[:])|\\b(?:19|20)\\d{2}-XX-XX\\b",
+   "flags": "",
+   "message": "Fill the slot only with supplied content, or flag the missing value.",
+   "fire": [
+    "Best regards,\n[Your Name]",
+    "Published on 2025-XX-XX by the team."
+   ],
+   "pass": [
+    "See [Add a webhook](docs/hooks.md) for setup."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "reasoning-artifact",
+   "tier": "hard",
+   "severity": "P0",
+   "lang": "en",
+   "catalog": "Reasoning-chain artifacts",
+   "pattern": "\\b(?:let me think (?:through this )?step by step|here'?s my thought process|to approach this systematically|working through this logically)\\b",
+   "flags": "i",
+   "message": "Cut the scaffolding and keep the reasoning.",
+   "fire": [
+    "Let me think step by step about the cache."
+   ],
+   "pass": [
+    "We think step changes help the cache."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "minimizer-reveal",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Not X but Y (negative parallelism)",
+   "pattern": "(?:\\b(?:is|are|was|were)(?:n['’]t|\\s+not)|\\b(?:it|this|that|they)['’](?:s|re)\\s+not)\\s+(?:just|merely|simply)\\s+[^,;:.!?\\n—–]{1,80}?(?:\\s*[,;:]|\\s*[—–]|\\s+--)\\s*(?:it|this|that|they)(?:['’](?:s|re)|\\s+(?:is|are|was|were))\\b|\\b(?:it|this|that)(?:['’]s|\\s+is|\\s+was)(?:\\s+not|n['’]t)\\s+about\\s+[^,;:.!?\\n]{1,60}(?:[,;]|\\s*[—–])\\s*(?:it|this|that)(?:['’]s|\\s+is|\\s+was)\\s+about\\b",
+   "flags": "i",
+   "message": "State the positive claim directly.",
+   "fire": [
+    "It's not just a tool, it's a movement.",
+    "This isn't about speed, it's about trust."
+   ],
+   "pass": [
+    "It isn't raining, it's snowing.",
+    "This is not just fast but also cheap."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "staged-candor",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Staged run-ups and fake candor",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Honestly[?,:]|To be honest,|Real talk:|Let'?s be honest|If I'?m being honest|I'?ll be honest)|\\bthe honest (?:part|truth|answer|reason)\\b",
+   "flags": "im",
+   "message": "Remove the staged opener and state the point.",
+   "fire": [
+    "Is it worth it? Honestly? It depends on usage."
+   ],
+   "pass": [
+    "She answered honestly and left the room."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "infomercial-hook",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Staged run-ups and fake candor",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:The (?:catch|kicker|best part|result|twist)\\?|Plot twist:|But here'?s the kicker)",
+   "flags": "m",
+   "message": "Delete the hook and state the thing.",
+   "fire": [
+    "The catch? It only works on weekends."
+   ],
+   "pass": [
+    "We caught the catch during testing."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "verdict-kicker",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "One-line closers, kickers and dramatic fragments",
+   "pattern": "\\bThat(?: is|'s|’s| was) (?:the (?:point|lie|whole (?:point|thing)|real win)|all [a-z ]{2,30} is for)\\.",
+   "flags": "i",
+   "message": "Cut the kicker; end on the last concrete fact.",
+   "fire": [
+    "Ship small changes. That is the point."
+   ],
+   "pass": [
+    "That is the point where the API fails."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "fake-profound-closer",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "One-line closers, kickers and dramatic fragments",
+   "pattern": "\\b(?:let that sink in|this changes everything|read that again|what nobody (?:tells you|talks about)|the part (?:everyone|most people) miss(?:es)?|that'?s not nothing)\\b",
+   "flags": "i",
+   "message": "Cut the closer; keep a sentence only if it adds a fact.",
+   "fire": [
+    "Revenue doubled in a quarter. Let that sink in."
+   ],
+   "pass": [
+    "Let the sink drain before you test it."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "throat-clearing",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Throat-clearing and filler phrases",
+   "pattern": "\\b(?:here'?s the thing|let me be clear|it'?s worth noting(?: that)?|it is worth noting(?: that)?|it'?s important to note(?: that)?|at the end of the day|in today'?s (?:fast-paced|ever-evolving|rapidly evolving|digital) (?:world|landscape|age|era))\\b",
+   "flags": "i",
+   "message": "Delete the phrase and state the point.",
+   "fire": [
+    "It's worth noting that the cache is cold."
+   ],
+   "pass": [
+    "The note is worth keeping for later."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "recap-ending",
+   "tier": "hard",
+   "severity": "P2",
+   "lang": "en",
+   "catalog": "Generic conclusions and recap endings",
+   "pattern": "^\\s*(?:in conclusion|to sum up|in summary|to summarize)\\b",
+   "flags": "im",
+   "message": "Cut the recap; end on the last concrete point.",
+   "fire": [
+    "The plan works.\n\nIn conclusion, the plan works."
+   ],
+   "pass": [
+    "The summary is in the appendix."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "fake-casual-prop",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Fake-casual register",
+   "pattern": "\\*\\s?(?:checks notes|chef['’]s kiss|mic drop|takes a deep breath|sips (?:coffee|tea)|nervous laughter)\\s?\\*|\\(\\s?(?:yes|no)\\s?,\\s?(?:really|seriously)\\s?\\)",
+   "flags": "i",
+   "message": "Delete the prop and keep the observation.",
+   "fire": [
+    "*checks notes* the deadline moved again."
+   ],
+   "pass": [
+    "Check the notes before the deadline."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "rhetorical-heading",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Headings and titles that hide their subject",
+   "pattern": "^\\s{0,3}#{1,6}\\s+(?:why (?:this|it) matters|the (?:key|real) (?:insight|point|opportunity|truth)|what this is not|the bottom line|the deeper point|the uncomfortable truth|the takeaway|so what|what comes next|what'?s next|where (?:we|this|it) go(?:es)? (?:from here|next))\\s*[?.!:]?\\s*$",
+   "flags": "im",
+   "message": "Name the subject of the section.",
+   "fire": [
+    "## Why this matters\n\nText."
+   ],
+   "pass": [
+    "## Why the cache misses\n\nText."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "the-noun-heading",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Headings and titles that hide their subject",
+   "pattern": "^\\s{0,3}#{1,6}\\s+The [A-Z][a-z]+\\s*$",
+   "flags": "m",
+   "message": "Name the subject instead of a one-word metaphor.",
+   "fire": [
+    "## The Wedge\n\nText."
+   ],
+   "pass": [
+    "## The retry queue\n\nText."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "emoji-heading",
+   "tier": "hard",
+   "severity": "P1",
+   "lang": "*",
+   "catalog": "Emoji and decoration in headings",
+   "pattern": "^\\s{0,3}#{1,6}\\s*[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]",
+   "flags": "m",
+   "message": "Remove the emoji from the heading.",
+   "fire": [
+    "## 🚀 Results\n\nText."
+   ],
+   "pass": [
+    "## Results\n\nText."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "em-dash",
+   "tier": "hard",
+   "severity": "P2",
+   "lang": "*",
+   "catalog": "Em dashes and en dashes",
+   "voice_relaxable": true,
+   "pattern": "—|(?<!\\d)–(?!\\d)|(?<=\\s)--(?=\\s)",
+   "flags": "",
+   "message": "Replace with a period, comma, colon or parentheses; a rewrite never adds dashes.",
+   "fire": [
+    "The policy — announced late — applies to everyone."
+   ],
+   "pass": [
+    "Pages 10–12 cover the policy.",
+    "Run `a — b` in the shell."
+   ],
+   "raw": false
+  },
+  {
+   "id": "meta-leftover",
+   "tier": "body",
+   "severity": "P0",
+   "lang": "en",
+   "catalog": "Meta leftovers in deliverable bodies",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:here(?:'s| is) (?:the|your|a) (?:draft|reply|email|response|message|post)\\b|draft (?:created|saved)\\b|i(?:'ve| have) drafted\\b|i(?:'ve| have) (?:written|prepared) (?:a|the|your) (?:draft|reply|email|message)\\b|the operator can (?:review|send)\\b|let me know if you(?:'d| would) like (?:any )?(?:changes|edits|tweaks)\\b)|\\[auto-triggered\\]|\\b(?:draft_reply|draft_email|get_email|get_thread)\\b",
+   "flags": "im",
+   "message": "The body is only the text the recipient reads; remove these lines.",
+   "fire": [
+    "Here's the draft:\n\nHi team, the invoice went out on the 3rd."
+   ],
+   "pass": [
+    "Hi team, here is the invoice you asked for."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "meta-leftover-tr",
+   "tier": "body",
+   "severity": "P0",
+   "lang": "tr",
+   "catalog": "Meta leftovers in deliverable bodies",
+   "pattern": "(?:[İi]şte (?:taslak|e-posta taslağı|yanıt taslağı|mesaj taslağı|taslağınız)|taslak (?:oluşturuldu|kaydedildi)|taslağı hazırladım|isterseniz (?:düzenleyebilirim|değiştirebilirim))",
+   "flags": "i",
+   "message": "Gövde yalnız alıcının okuyacağı metindir; bu satırları kaldır.",
+   "fire": [
+    "İşte taslak:\n\nMerhaba, fatura bugün gönderildi ve ekte duruyor."
+   ],
+   "pass": [
+    "Merhaba, taslak sözleşme ekte duruyor ve imza bekliyor."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "wrapped-body",
+   "tier": "body",
+   "severity": "P0",
+   "lang": "*",
+   "catalog": "Meta leftovers in deliverable bodies",
+   "raw": true,
+   "pattern": "\\A\\s*(?:```|~~~)[^\\n]*\\n[\\s\\S]*\\n(?:```|~~~)\\s*\\Z",
+   "flags": "",
+   "message": "Remove the code fence wrapped around the whole body.",
+   "fire": [
+    "```\nHi team, the deploy is done.\n```"
+   ],
+   "pass": [
+    "Hi team, the deploy is done. Run `make` first."
+   ],
+   "voice_relaxable": false
+  },
+  {
+   "id": "filler-words",
+   "tier": "density",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "G. Vocabulary tiers",
+   "limit": 3,
+   "pattern": "\\b(?:delve[sd]?|delving|leverag(?:e|es|ed|ing)|utiliz(?:e|es|ed|ing)|seamless(?:ly)?|robust(?:ly)?|tapestry|game[- ]chang(?:er|ing)|paradigm shift|cutting-edge|empower(?:s|ed|ing)?|streamlin(?:e|es|ed|ing)|load-bearing|unlock(?:s|ed|ing)? the (?:potential|power)|genuinely|deep dive|dive into|holistic(?:ally)?|synerg(?:y|ies)|testament to|pivotal|meticulous(?:ly)?|vibrant|showcas(?:e|es|ed|ing)|underscor(?:e|es|ed|ing)|thriving|ever-evolving)\\b",
+   "flags": "i",
+   "message": "Replace or cut the decorative words; keep a word only when it is the term of art.",
+   "fire": [
+    "We leverage a robust, seamless pipeline."
+   ],
+   "pass": [
+    "We use a reliable pipeline that never drops jobs."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "contrast-frame",
+   "tier": "density",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Not X but Y (negative parallelism)",
+   "limit": 2,
+   "pattern": "\\b(?:it|this|that)(?:['’]s|\\s+is|\\s+was)\\s+not\\s+[^,;:.!?\\n]{1,60}[,;]\\s*(?:it|this|that)(?:['’]s|\\s+is|\\s+was)\\b|\\b(?:is|are|was|were)n['’]t\\s+[^,;:.!?\\n]{1,60}[,;]\\s*(?:it|this|that|they)(?:['’](?:s|re)|\\s+(?:is|are|was|were))\\b|,\\s+not\\s+(?:a|an|the)\\s+[a-z][a-z -]{1,30}[.;]",
+   "flags": "i",
+   "message": "More than one contrast frame in a piece: state the positive claims directly.",
+   "fire": [
+    "It isn't the price, it's the trust. It isn't the speed, it's the team."
+   ],
+   "pass": [
+    "It isn't raining, it's snowing."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "hedge-stack",
+   "tier": "density",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Hedging and hedge stacks",
+   "limit": 2,
+   "pattern": "\\b(?:could|may|might)\\s+(?:(?!not\\b|never\\b)\\w+\\s+)?(?:potentially|eventually|ultimately|possibly|conceivably)\\b|\\b(?:potentially|eventually|ultimately)\\s+(?:could|may|might)\\b",
+   "flags": "i",
+   "message": "Keep the one qualifier that carries the real uncertainty.",
+   "fire": [
+    "This could potentially help. It may eventually scale."
+   ],
+   "pass": [
+    "This may help on large inputs."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "transition-stack",
+   "tier": "density",
+   "severity": "P2",
+   "lang": "en",
+   "catalog": "Transition phrases",
+   "limit": 3,
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Moreover|Furthermore|Additionally|That being said|When it comes to)\\b",
+   "flags": "m",
+   "message": "Too many stock transitions: restructure so the connection is obvious.",
+   "fire": [
+    "Moreover, A. Furthermore, B. Additionally, C."
+   ],
+   "pass": [
+    "A happened. Then B happened."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "confidence-stack",
+   "tier": "density",
+   "severity": "P2",
+   "lang": "en",
+   "catalog": "Confidence calibration and persuasive-authority phrases",
+   "limit": 3,
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Interestingly|Surprisingly|Importantly|Notably|Crucially|Undoubtedly|Essentially|Ultimately),",
+   "flags": "m",
+   "message": "Emphasis cues are stacking: cut them and let the facts carry the weight.",
+   "fire": [
+    "Interestingly, A. Importantly, B. Notably, C."
+   ],
+   "pass": [
+    "Notably, the cache was cold."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "interpretive-metadiscourse",
+   "tier": "density",
+   "severity": "P1",
+   "lang": "en",
+   "catalog": "Interpretive metadiscourse",
+   "limit": 2,
+   "pattern": "\\bas\\s+(?:you|we)\\s+(?:can\\s+(?:clearly\\s+)?see|may\\s+have\\s+noticed|might\\s+have\\s+noticed|have\\s+(?:just\\s+)?seen)\\s*,|\\b(?:this|that)\\s+(?:last\\s+)?(?:distinction|difference|nuance|detail|subtlety|point|part|bit)\\s+(?:really\\s+|actually\\s+)?matters(?:\\s+more\\s+than\\s+(?:it\\s+(?:sounds|seems|looks)|you\\s+(?:might\\s+)?think))?(?=\\s*(?:[.!]|$))|\\bthe\\s+(?:key|main|important|crucial)\\s+(?:point|takeaway|thing\\s+to\\s+(?:notice|note|remember|understand))\\s+(?:here\\s+)?is\\b|\\bhere['’]?s\\s+the\\s+(?:key\\s+)?(?:point|takeaway)\\s*:|\\b(?:it['’]s|it\\s+is)\\s+worth\\s+(?:pausing|dwelling|lingering)\\s+(?:on|over)\\b|\\b(?:i\\s+want\\s+to\\s+(?:emphasi[sz]e|stress|underscore)|it\\s+bears\\s+repeating|(?:this|it)\\s+cannot\\s+be\\s+overstated)\\b",
+   "flags": "im",
+   "message": "Cut the asides that tell the reader what to notice or how much weight to give it; let the facts carry it.",
+   "fire": [
+    "As you can see, the queue drops jobs on redeploy. This distinction matters."
+   ],
+   "pass": [
+    "As you can see in the logs, the queue drops jobs. That part matters for billing because refunds post later."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  },
+  {
+   "id": "interpretive-metadiscourse-tr",
+   "tier": "density",
+   "severity": "P1",
+   "lang": "tr",
+   "catalog": "Interpretive metadiscourse",
+   "limit": 2,
+   "pattern": "(?:^|(?<=[.!?,]\\s))(?:görüldüğü|gördüğünüz|gördüğümüz)\\s+(?:gibi|üzere)(?!\\w)|(?<!\\w)(?:burada\\s+(?:asıl\\s+)?|asıl\\s+)önemli\\s+olan|(?<!\\w)dikkat\\s+edilmesi\\s+gereken\\s+(?:(?:en\\s+)?önemli\\s+)?(?:nokta|husus|şey)|(?<!\\w)(?:şunu\\s+(?:da\\s+)?(?:belirtmek|vurgulamak|eklemek|söylemek|hatırlatmak)\\s+(?:gerekir|gerekiyor|isterim|lazım)(?:\\s+ki)?|(?:belirtmek|vurgulamak|eklemek)\\s+gerekir\\s+ki|belirtmekte\\s+fayda\\s+var|unutulmamalıdır\\s+ki|altını\\s+çizmek\\s+gerekir)(?!\\w)|(?:^|(?<=[.!?]\\s))bu\\s+(?:ayrım|fark|nüans|ayrıntı|detay|nokta)\\s+(?:çok\\s+|gerçekten\\s+)?önemli(?:dir)?(?=\\s*[.!])",
+   "flags": "im",
+   "message": "Okura neye dikkat edeceğini söyleyen ara cümleleri sil; vurguyu olgu taşısın.",
+   "fire": [
+    "Görüldüğü gibi, kuyruk yeniden dağıtımda işleri düşürüyor. Burada asıl önemli olan, önbelleğin on dakika tutulması."
+   ],
+   "pass": [
+    "Tablo 2'de görüldüğü gibi kuyruk işleri düşürüyor. Başvuruda gelir durumunu belirtmek gerekir ve bu fark önemli ölçüde azaldı."
+   ],
+   "voice_relaxable": false,
+   "raw": false
+  }
+ ]
+}

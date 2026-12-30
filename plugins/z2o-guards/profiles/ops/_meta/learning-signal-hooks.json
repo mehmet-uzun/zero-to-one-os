@@ -1,0 +1,80 @@
+{
+ "ad": "learning-signal-hooks",
+ "tur": "hook",
+ "kume": "ogrenme-iyilestirme",
+ "paket": "guards-ops",
+ "katman": "-",
+ "tetik": "Optional deterministic hooks, no LLM: detect correction phrases in user prompts and error patterns in Bash output, add a one-line lesson reminder, log every Skill call to a usage ledger. TR: düzeltme algılama, hata yakalama, skill kullanım defteri.",
+ "anahtar": [
+  "hook",
+  "correction detect",
+  "error capture",
+  "skill usage ledger",
+  "PostToolUse",
+  "UserPromptSubmit",
+  "düzeltme algılama",
+  "hata yakalama",
+  "kullanım defteri",
+  "öğrenme sinyali"
+ ],
+ "amac": "Öğrenme sinyallerini LLM çağırmadan deterministik yakalamak: kullanıcı isteminde düzeltme ifadesi (TR/EN desen listesi) ve Bash çıktısında hata deseni görülünce oturum başına tür başına bir kez, ~40 token'lık hatırlatma eklemek; her Skill çağrısını append-only kullanım defterine yazmak. Karar vermez, yalnız sinyal üretir; eşleşme yoksa sessizdir.",
+ "bagimlilik": "python3 (stdlib); isteğe bağlı bash/jq gerekmez. Durum: ${CLAUDE_PLUGIN_DATA}/learning-signals/ ve learning-memory/ (yoksa XDG state). Kapatma: LEARNING_SIGNALS_OFF=1, LEARNING_CORRECTION_HINT/ERROR_HINT/SKILL_LEDGER=0, LEARNING_MEMORY_SESSIONSTART/SESSIONEND=0; açma: LEARNING_STOP_NUDGE=1, LEARNING_MEMORY_RECALL=1. Self-test: python3 scripts/learning-signal-hooks.py --self-test",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering-team/self-improving-agent/hooks/hooks.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering-team/self-improving-agent/hooks/hooks.json",
+   "ne": "Temel: hata deseni listesi ve yanlış pozitif dışlama listesi. Değişiklik: girdi ortam değişkeninden değil stdin JSON tool_response/error alanından okunur; PostToolUse için sıkı, PostToolUseFailure için geniş desen listesi; oturum başına tür başına tek hatırlatma."
+  },
+  {
+   "anahtar": "A7-22",
+   "repo": "github.com/open-jarvis/OpenJarvis",
+   "sha": "f0ecea0dc4c3144e91352449aae0dd3ef88d0280",
+   "yol": "",
+   "ne": "PostToolUse matcher Skill: skill adı, zaman, oturum kimliği, sonuç durumu JSONL deftere yazılır; session-retro ve learning-review bu defterden tetik sayılarını ve hiç tetiklenmeyen skill'leri çıkarır."
+  },
+  {
+   "anahtar": "E2-05",
+   "repo": "github.com/yenanjing/awesome-harness-engineering",
+   "sha": "250440e0efbf0ebf8af49d2629d8206cee4f24a0",
+   "yol": "",
+   "ne": "Mekanik zorlama ilkesi: kanca yalnız sinyal üretir, başarıda sıfır çıktı, eşleşmede kısa ek bağlam (additionalContext)."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/continuous-learning-v2/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/continuous-learning-v2/SKILL.md",
+   "ne": "Proje kimliği (depo kökü hash'i) ile kayıt izolasyonu; gizlilik ve maliyet için tüm araç çağrıları değil yalnız Skill çağrıları ve hatalı Bash çıktıları kaydedilir."
+  },
+  {
+   "anahtar": "A3-18__itechmeat__open-second-brain::skills/brain-memory/SKILL.md",
+   "repo": "github.com/itechmeat/open-second-brain",
+   "sha": "f4f9e3e622b5040fbda29102d4bb92cd35b5f529",
+   "yol": "skills/brain-memory/SKILL.md",
+   "ne": "Opsiyonel, varsayılan kapalı Stop kancası: dosya değiştiren ama hiç ders/kanıt kaydı olmayan turu en fazla bir kez sürdürür, sonraki durakta koşulsuz geçer."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering/agent-memory/.claude-plugin/plugin.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering/agent-memory/.claude-plugin/plugin.json",
+   "ne": "birleştirilen bileşen (bellek-baglam/tiered-memory): Oturum dökümlerinden yüksek kesinlikli işaretleri (yönerge, düzeltme, tercih, ders, tekrarlanabilir hata) yazmadan önce redakte ederek aday belleğe almak; tekrarla kazanılan terfi merdiveniyle (L1->L2 en az 3 oturum ve 2 farklı gün, L2->L3 en az 2 proje ve 30 gün) yükseltmek; çelişkili ya da redakte edilmiş iddiayı dondurmak; hiçbir şeyi insan adopt etmeden talimat dosyasına yazmamak; her satırı kaynağına izlemek."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering/agent-memory/hooks/hooks.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering/agent-memory/hooks/hooks.json",
+   "ne": "Olduğu gibi: üç fail-open hook (SessionStart L2+L3 bayt bütçeli enjeksiyon, UserPromptSubmit L1 geri çağırma, SessionEnd asenkron yakalama). Temizlik: UserPromptSubmit tasarımda provizyonel olduğu için varsayılan kapalı gelir, ölçümle açılır."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering/agent-memory/commands/cs-memory.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering/agent-memory/commands/cs-memory.md",
+   "ne": "Komut olarak değil: status/why/contested/adopt/forget prosedürü scripts/learning-memory/README.md içinde; yazar ön eki kaldırıldı, script yolları yerel."
+  }
+ ]
+}

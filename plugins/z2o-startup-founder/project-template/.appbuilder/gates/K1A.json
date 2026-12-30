@@ -1,0 +1,374 @@
+{
+ "_source_sha256": "8702812c772fb9f7cfd7234c495a8cc07dee75a56ab10ef6a30dcbc19360ad58",
+ "id": "K1A",
+ "ad": "DEĞER",
+ "baslik": "K1A DEĞER: keşif ve doğrulama kapısı (Mod A)",
+ "faz": "F1-A",
+ "playbook_bolum": 6,
+ "mod": [
+  "A"
+ ],
+ "surum": "3.0.0",
+ "karar_veren": "insan",
+ "sonuc_degerleri": [
+  "gec",
+  "netlestir",
+  "durdur"
+ ],
+ "olcut_degerleri": [
+  "PASS",
+  "CONCERNS",
+  "NOT_ASSESSED",
+  "FAIL"
+ ],
+ "onay_paketi": "gates/K1A-{date}.md",
+ "siklik": null,
+ "portfoy_kararlari": null,
+ "on_kosul_olcut": [],
+ "sonrasi": {
+  "gec": {
+   "C": "F2",
+   "B": "F2 + tasarım ortağı kulvarı (F1A.6)",
+   "T": "F2 + hesap kontrol listesi (F1A.7)"
+  },
+  "netlestir": "eksik ölçütün adımına dön (aynı faz)",
+  "durdur": "state.status = stopped; F9/portfoy-karari-{month}.md; sunset gerekmez"
+ },
+ "amac": "Yeni ürün fikrinin yatırım yapılmaya değer bir acıya, dar bir personaya ve dalına uygun bir dağıtım varsayımına dayandığını, kill kriterleri önceden yazılmış olarak göstermek. Kill kararı geçerli bir çıktıdır. Ayrıntı: Bölüm 6.",
+ "kapi_sonucu": "Genel eşleme Ek C.3. K1A'ya özgü: önceden yazılmış bir kill kriteri tetiklendiyse öneri `durdur` (onaylayan seçer: durdur ya da hissi değiştir, mekaniği değil; v1 §3.6). Sonrası: `geç` → F2; B'de tasarım ortağı kulvarı `start_after: F1` ile açılır; T'de hesap kontrol listesi.",
+ "bagimliliklar": [
+  "Ön koşul kapı: K0 `geç`.",
+  "Kapı içi: K1A.C.sendability → K1A.ortak.persona; K1A.B.dayone → K1A.B.alici; K1A.T.toolfirst → K1A.T.host.",
+  "Bu kapıya bağlı: K2.ortak.persona → K1A.ortak.persona (Mod A)."
+ ],
+ "notlar": [],
+ "yonlendirici": [],
+ "olcutler": [
+  {
+   "id": "K1A.ortak.kill",
+   "olcut": "Kill kriterleri faz başında yazılı ve tarihli",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F1/firsat-degerlendirme.md kill bölümü",
+    "sorgu": "kill bölümü tarihi F1/problem.md ilk sürüm tarihine eşit ya da önce; en az 2 kriter",
+    "min_orneklem": "2 kriter",
+    "pencere": "faz başı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (ops §3)",
+   "degerlendirme": {
+    "PASS": "≥ 2 kriter, tarih sırası doğru",
+    "CONCERNS": "-",
+    "FAIL": "Kriter < 2 ya da kill bölümü problem dosyasından sonra yazılmış",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K1A.ortak.konsantrasyon",
+   "olcut": "Konsantrasyon testinin 4 sinyali ve dal sinyalleri kaynaklı ve tarihli (v1 §3.4)",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F1/rakip-matrisi.md",
+    "sorgu": "4 ortak sinyal satırı ve dal satırları; her satırda değer, kaynak linki, tarih",
+    "min_orneklem": "4 sinyal",
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §3.4)",
+   "degerlendirme": {
+    "PASS": "Tüm satırlar kaynaklı ve tarihli; v1 §3.4 kararı yazılı",
+    "CONCERNS": "Bir dal sinyali kaynaksız (tahmin olarak işaretli)",
+    "FAIL": "Ortak sinyallerden biri eksik",
+    "NOT_ASSESSED": "veri_yok: kategori verisi bulunamadı, gerekçeli"
+   }
+  },
+  {
+   "id": "K1A.ortak.persona",
+   "olcut": "Persona tek ve somut; \"herkes\" ve eşanlamlı genellemeler yok",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F1/problem.md, appb-gate-reviewer raporu",
+    "sorgu": "appb-gate-reviewer: persona tek, ölçülebilir nitelikli; genelleme bulgusu 0",
+    "min_orneklem": null,
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §3.2)",
+   "degerlendirme": {
+    "PASS": "appb-gate-reviewer PASS",
+    "CONCERNS": "appb-gate-reviewer WARN",
+    "FAIL": "appb-gate-reviewer FAIL",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K1A.ortak.plan",
+   "olcut": "Dalına uygun doğrulama döngüsü planı yazılı (6.5)",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": "rigor!=minimal",
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F1/dogrulama-plani.md",
+    "sorgu": "hafta, iş, faz, kanıt metriği sütunları dolu",
+    "min_orneklem": null,
+    "pencere": "faz"
+   },
+   "tip": "deterministik",
+   "karar_veren": "script",
+   "ajan": null,
+   "kontrol": {
+    "tur": "no_placeholder",
+    "yol": "F1/dogrulama-plani.md"
+   },
+   "esik": "kural",
+   "degerlendirme": {
+    "PASS": "Dört sütun dolu",
+    "CONCERNS": "Kanıt metriği metrics.yaml'da yok (eklenmesi gerekir)",
+    "FAIL": "Plan yok",
+    "NOT_ASSESSED": "uygulanmaz (rigor = minimal)"
+   }
+  },
+  {
+   "id": "K1A.C.his",
+   "olcut": "His haritasının beş alanı dolu (boşluk, tetik anı, mekanik, ödeme anı, ödeme biçimi)",
+   "dal": [
+    "C"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F1/problem.md",
+    "sorgu": "beş alan boş değil",
+    "min_orneklem": null,
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §3.1)",
+   "degerlendirme": {
+    "PASS": "Beş alan dolu",
+    "CONCERNS": "-",
+    "FAIL": "Bir alan boş",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K1A.C.sendability",
+   "olcut": "Sendability 3/3 (v1 §3.3)",
+   "dal": [
+    "C"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K1A.ortak.persona"
+   ],
+   "olcum": {
+    "kaynak": "F1/test-sonucu.md, appb-gate-reviewer raporu",
+    "sorgu": "3 soru evet; 2. ve 3. soru hedef persona tepkisiyle kanıtlı",
+    "min_orneklem": "5 kişi",
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §3.3)",
+   "degerlendirme": {
+    "PASS": "3/3 ve 5 kişinin tepkisi kayıtlı",
+    "CONCERNS": "3/3, tepki kaydı 3-4 kişi",
+    "FAIL": "3/3 değil",
+    "NOT_ASSESSED": "orneklem: 3 kişiden az tepki"
+   }
+  },
+  {
+   "id": "K1A.B.icp",
+   "olcut": "Aynı acıyı söyleyen ICP görüşmeleri",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F1/gorusmeler/*.md",
+    "sorgu": "görüşme dosyası sayısı ve \"acı\" alanında aynı tema etiketini taşıyanların sayısı",
+    "min_orneklem": "5 görüşme",
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "sentez (kalibre edilecek)",
+   "degerlendirme": {
+    "PASS": "Yalnız kalibrasyon onayından sonra: ≥ 5 görüşmede aynı tema",
+    "CONCERNS": "Kalibrasyon öncesi ≥ 5 görüşmede aynı tema; ya da aynı tema 3-4 görüşmede",
+    "FAIL": "Aynı temayı taşıyan görüşme < 3 ve faz süresi bitti",
+    "NOT_ASSESSED": "orneklem: görüşme < 3 ve süre bitmedi"
+   }
+  },
+  {
+   "id": "K1A.B.alici",
+   "olcut": "Ekonomik alıcı ve engelleyici rol adlı",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F1/problem.md",
+    "sorgu": "ekonomik alıcı ve engelleyici satırları dolu",
+    "min_orneklem": null,
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (b2b §1)",
+   "degerlendirme": {
+    "PASS": "İki satır dolu",
+    "CONCERNS": "-",
+    "FAIL": "Biri boş",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K1A.B.dayone",
+   "olcut": "Day One testi 3/3",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K1A.B.alici"
+   ],
+   "olcum": {
+    "kaynak": "F1/test-sonucu.md, appb-gate-reviewer raporu",
+    "sorgu": "3 soru evet ve her cevapta plan ya da kanıt linki",
+    "min_orneklem": null,
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "sentez",
+   "degerlendirme": {
+    "PASS": "appb-gate-reviewer PASS",
+    "CONCERNS": "appb-gate-reviewer WARN",
+    "FAIL": "appb-gate-reviewer FAIL",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K1A.T.host",
+   "olcut": "Host ve birincil çağıran (insan ya da agent) doğrulandı",
+   "dal": [
+    "T"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F1/problem.md",
+    "sorgu": "en az 1 host; çağıran insan, agent ya da karışık; host dokümanı linki",
+    "min_orneklem": "1 host",
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (tool §10)",
+   "degerlendirme": {
+    "PASS": "Koşullar tam",
+    "CONCERNS": "Host dokümanı linki yok",
+    "FAIL": "Host ya da çağıran yok",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K1A.T.toolfirst",
+   "olcut": "Tool-first 3 koşulu cevaplı ya da 3.3 yüzey testi sonucu yazılı",
+   "dal": [
+    "T"
+   ],
+   "mod": [
+    "A"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K1A.T.host"
+   ],
+   "olcum": {
+    "kaynak": "F1/test-sonucu.md, appb-gate-reviewer raporu",
+    "sorgu": "3 koşul cevaplı; 3/3 değilse yüzey testi sonucu ve F0 yeniden koşma kararı",
+    "min_orneklem": null,
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "sentez (tool §10)",
+   "degerlendirme": {
+    "PASS": "appb-gate-reviewer PASS ve 3/3",
+    "CONCERNS": "3/3 değil, yüzey testi yazılı ve F0 yeniden koşma kararı alındı",
+    "FAIL": "Cevap ya da yüzey testi yok",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  }
+ ]
+}

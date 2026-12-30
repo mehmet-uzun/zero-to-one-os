@@ -1,0 +1,67 @@
+{
+ "ad": "browser-action-guard",
+ "tur": "hook",
+ "kume": "tarayici-bilgisayar",
+ "paket": "guards-code",
+ "katman": "-",
+ "tetik": "PreToolUse hook for browser and computer-use tools: exact-origin URL allow/ask/deny list, blocks unsafe schemes, userinfo URLs, logout/delete/unsubscribe links and typing secrets or card numbers. Tarayıcı araç kapısı, URL izin listesi, sır yazma engeli, yıkıcı bağlantı onayı. Not a replacement for site allow-listing in a firewall.",
+ "anahtar": [
+  "PreToolUse hook",
+  "browser tool guard",
+  "URL allowlist",
+  "exact origin",
+  "secret typing block",
+  "card number",
+  "destructive link",
+  "tarayıcı kapısı",
+  "izin listesi",
+  "sır yazma engeli",
+  "yıkıcı bağlantı"
+ ],
+ "amac": "Tarayıcı ve bilgisayar kullanım araçları için deterministik PreToolUse kapısı: gezinme URL'lerini kesin origin karşılaştırmasıyla yapılandırma dosyasındaki deny, ask, allow listelerine göre değerlendirir (deny her zaman kazanır), güvensiz şema ve kullanıcı bilgili URL'yi reddeder, yıkıcı bağlantı desenlerinde onay ister, yazma ve doldurma girdilerinde kart numarası, özel anahtar ve jeton benzeri sırları engeller, sayfa betiği çalıştırmada çerez ve depolama okumayı onaya bağlar. Script: plugins/guards/scripts/browser-action-guard.py (--self-test, lint, example-config); yapılandırma ~/.claude/browser-guard.json. Denetim notu: izin listesi tek dosyada; data-egress-gate ve risky-action-gate ile tek-sahip kuralı gerekir, bu hook yalnız tarayıcı araç girdilerini sahiplenir.",
+ "bagimlilik": "python3 standart kütüphane; kullanıcı yapılandırma dosyası (izin, sor, reddet listeleri ve araç adı eşleyici regex'i); ağ erişimi yok. Test fikstürleri her kural için birlikte gelir.",
+ "kaynaklar": [
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/esign-field-placement/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/esign-field-placement/SKILL.md",
+   "ne": "Temel: kesin origin karşılaştırması (şema, host, etkin port; alt dize ve sonek eşlemesi yok), userinfo, opak origin, punycode, beklenmeyen şema reddi; izin listesi yalnız sayfa dışı yapılandırmadan."
+  },
+  {
+   "anahtar": "A2-09__garrytan__gstack::browse/SKILL.md",
+   "repo": "github.com/garrytan/gstack",
+   "sha": "96764e80a641e28141ec8297223768029f5bf483",
+   "yol": "browse/SKILL.md",
+   "ne": "logout, signout, delete, remove, cancel, unsubscribe yollarında ask; yerel hedef tanımı (.local hariç)."
+  },
+  {
+   "anahtar": "B1-14__n8n-io__n8n::packages/@n8n/computer-use/package.json",
+   "repo": "github.com/n8n-io/n8n",
+   "sha": "cd1bfafe72d36770f4abe5debe6428ded6f6516c",
+   "yol": "packages/@n8n/computer-use/package.json",
+   "ne": "Yetenek başına deny/ask/allow modu ve deny'ın allow'u ezmesi fikri (package.json yalnız paketi tanıtır; model README'deki izin bölümünden alındı); izin yalnız dosyadan."
+  },
+  {
+   "anahtar": "desen:A7-02",
+   "repo": "github.com/aws/nova-act",
+   "sha": "eb13ab52e043abf0e49c68b030aaf750fa2afe97",
+   "yol": "",
+   "ne": "Kart numarası (Luhn), özel anahtar bloğu, API anahtarı önekleri ve yüksek entropili dizelerin yazılmasını engelleme."
+  },
+  {
+   "anahtar": "A7-12__NousResearch__hermes-agent::skills/autonomous-ai-agents/computer-use/SKILL.md",
+   "repo": "github.com/NousResearch/hermes-agent",
+   "sha": "6ec05205a943cf813bd56c3c79d64bcf922dac67",
+   "yol": "skills/autonomous-ai-agents/computer-use/SKILL.md",
+   "ne": "Yazılan metinde tehlikeli kabuk desenleri ve oturum kapatma, ekran kilitleme kısayollarının engeli."
+  },
+  {
+   "anahtar": "B1-03__jo-inc__camofox-browser::AGENTS.md",
+   "repo": "github.com/jo-inc/camofox-browser",
+   "sha": "42171f684d171c6cd6b203f61686b04c1b8f410c",
+   "yol": "AGENTS.md",
+   "ne": "Denetlenebilirlik: tek dosya, stdlib, ağ yok, isteğe bağlı JSONL denetim izi (yalnız origin ve gerekçe). Anti-tespit alınmadı."
+  }
+ ]
+}

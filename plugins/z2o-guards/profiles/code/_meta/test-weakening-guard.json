@@ -1,0 +1,66 @@
+{
+ "ad": "test-weakening-guard",
+ "tur": "hook",
+ "kume": "tdd-test",
+ "paket": "guards-code",
+ "katman": "-",
+ "tetik": "Automatic PostToolUse hook on Edit/Write/MultiEdit of test files: flags newly added skip/only/todo, removed assertions, raised timeouts, retries or sleeps. Türkçe: test zayıflatma, atlanan test, silinen assertion, test koruma kancası.",
+ "anahtar": [
+  "test weakening guard",
+  "PostToolUse hook",
+  "skipped test added",
+  "focused test only",
+  "assertion removed",
+  "timeout increase",
+  "test zayıflatma",
+  "atlanan test",
+  "silinen assertion",
+  "test koruma kancası"
+ ],
+ "amac": "Test dosyası düzenlendiğinde deterministik olarak test zayıflatmayı yakalayan PostToolUse kancası (matcher Edit|Write|MultiEdit). Yol test dosyası kalıbına uyarsa (test, tests, spec, __tests__, e2e dizinleri; .test., .spec., _test., test_ adları) önceki içerikle (Edit/MultiEdit old_string, Write için tool_response.originalFile ya da git HEAD, salt-okuma) karşılaştırır: eklenen skip, only, todo, xfail, ignore, disabled işaretleri; assertion sayısında düşüş, yoruma alınan ya da totolojik assertion, güçlü eşleştiriciden zayıfına geçiş, beklenen değerin değişmesi; artan ya da eklenen timeout, retry, sleep. Bulgu additionalContext ile ajana döner ve gerekçeyi kullanıcıya söylemesi istenir. Muafiyet: aynı satırda ya da üstünde keep reason=\"...\" ya da pending <KİMLİK> (RULE-012, ABC-7, #123). Mod MASTER_TEST_GUARD=off|warn|block (varsayılan warn; block decision=block döner), MASTER_TEST_GUARD_IGNORE=glob listesi. Ağ yok, dosya yazmaz, hata ve bütçe aşımında sessiz (fail-open). Elle kullanım: 'check DOSYA [--old ESKİ]' (bulgu varsa exit 1), '--self-test' 7 unittest durumu.",
+ "bagimlilik": "python3 (3.8+, yalnız stdlib). Önceki içerik Write olayında yoksa isteğe bağlı git (salt-okuma). Ağ ya da ücretli servis yok. Ölçülen süre onlarca ms; hook.json timeout 5 sn.",
+ "kaynaklar": [
+  {
+   "anahtar": "A2-04__davila7__claude-code-templates::cli-tool/components/commands/testing/flaky-test-triage.md",
+   "repo": "github.com/davila7/claude-code-templates",
+   "sha": "e945056ea1826a54351f59d85ab95b41535d8d6c",
+   "yol": "cli-tool/components/commands/testing/flaky-test-triage.md",
+   "ne": "Güvenlik notları: sleep artırma, blanket skip/retry ve assertion zayıflatma yasağı; hook'un temel kuralı ve uyarı gerekçesi."
+  },
+  {
+   "anahtar": "A5-05__deepseek-ai__deepseek-harness::.agents/skills/dsh-ci-test-reliability/SKILL.md",
+   "repo": "github.com/deepseek-ai/deepseek-harness",
+   "sha": "639ed015397290b3745d163aafe02ffee4aa3f84",
+   "yol": ".agents/skills/dsh-ci-test-reliability/SKILL.md",
+   "ne": "Maskeleyici düzeltme listesi (timeout artırma, retry, sleep, assertion zayıflatma, hata yutma) tespit kurallarına; 'hat bütçesine geri yükleme maskeleme değildir' ayrımı muafiyet gerekçesine."
+  },
+  {
+   "anahtar": "X-03__wshobson__agents::plugins/tdd-workflows/commands/tdd-cycle.md",
+   "repo": "github.com/wshobson/agents",
+   "sha": "156b7a5e7a8b93642628a339ee4039c925b34c7f",
+   "yol": "plugins/tdd-workflows/commands/tdd-cycle.md",
+   "ne": "'Testi geçirmek için değiştirme' anti-pattern'i; geri bildirim metnine ilke."
+  },
+  {
+   "anahtar": "A2-12__raxetul__dotfiles::configurations/claude/commands/test-coverage.md",
+   "repo": "github.com/raxetul/dotfiles",
+   "sha": "3ac90cf541f24c5ce6e766af1da6960d859fe65e",
+   "yol": "configurations/claude/commands/test-coverage.md",
+   "ne": "Skip edilmiş testin kapsam değil risk olduğu gerekçesi uyarı metnine."
+  },
+  {
+   "anahtar": "A2-09__garrytan__gstack::test-audit/SKILL.md",
+   "repo": "github.com/garrytan/gstack",
+   "sha": "96764e80a641e28141ec8297223768029f5bf483",
+   "yol": "test-audit/SKILL.md",
+   "ne": "'keep reason=\"...\"' bastırma işareti biçimi muafiyet sözdizimi olarak."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/code-modernization/agents/test-engineer.md",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "2a8ad9f74633d10e3d9bb0660a03bfc6e50584b1",
+   "yol": "plugins/code-modernization/agents/test-engineer.md",
+   "ne": "Uygulanmamış davranışın silinmeyip 'pending <kimlik>' gerekçeli skip/todo ile bekletilmesi; bu biçim muaf."
+  }
+ ]
+}

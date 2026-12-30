@@ -1,0 +1,5 @@
+#!/bin/sh
+# Zero-to-One OS sizinti kapisi: agac ve gonderilen aralik taranir.
+root="$(git rev-parse --show-toplevel)"
+/usr/bin/python3 "$root/tools/leak_guard.py" --all --strict-portable || exit 1
+exec /usr/bin/python3 "$root/tools/leak_guard.py" --pre-push --strict-portable

@@ -1,0 +1,7 @@
+{
+  "name": "z2o-commands",
+  "displayName": "Zero-to-One Commands & Workflows",
+  "version": "1.0.0",
+  "description": "Operasyonel slash komutlari (rituel, butce, denetim, kurulum, koç) + cok adimli JS ve Python orkestrasyon is akislari.",
+  "suggestedPrompts": []
+}

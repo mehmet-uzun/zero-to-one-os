@@ -1,0 +1,140 @@
+{
+ "agent": "lesson-promoter",
+ "description": "G3 lesson promoter: Bash only a single date command (mirrors the jq hook of the earlier personal agent one to one); Write and Edit only on the lesson queue, candidates files, rule files, SKILL.md files, agent files, project auto-memory and its own memory directory, never with .. in the path. Rules with \"re\": \"(?!)\" are profile rules for a gate that reads the profile: profile_check isolated denies a path inside an isolated directory (profile.is_isolated, the transcript project key of an isolated directory, profile.name_hit on the path); profile_glob allows a path matching a glob built from profile keys (* one or more characters inside a segment, a final /** anything below; an entry with a null key is dropped; profile_each repeats it per list item). Such a gate skips the rules marked fallback when a valid profile exists. agent-scope-gate.py applies profile_check (fail-closed: a broken isolation configuration denies every write) but does not read profile_glob yet, so it always uses the fallback shapes under a home directory.",
+ "summary": "lesson-promoter runs only a single date command and edits only the lesson queue (tasks/lessons.md), candidates files (tasks/lessons-candidates/*.md), rule files (.claude/rules/*.md), SKILL.md files, agent files (.claude/agents/*.md), project auto-memory (.claude/projects/*/memory/*.md) and its own memory directory, never inside an isolated directory. Give any other change as text in the report.",
+ "tools": {
+  "Bash": {
+   "engine": "regex",
+   "mask": "'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|\\\\.",
+   "mask_with": "Q",
+   "rules": [
+    {
+     "on": "raw",
+     "re": "`|\\$\\(|<\\(|\\n",
+     "deny": "no subshell, process substitution or multi-line command"
+    },
+    {
+     "on": "masked",
+     "re": "[;&|<>]",
+     "deny": "run one command; no ; & | < or >"
+    },
+    {
+     "on": "masked",
+     "re": "^date(\\s|$)",
+     "allow": true
+    }
+   ],
+   "otherwise": "the only allowed command is date"
+  },
+  "Write|Edit|MultiEdit|NotebookEdit": {
+   "engine": "path",
+   "fields": [
+    "file_path",
+    "notebook_path"
+   ],
+   "rules": [
+    {
+     "re": "(^|/)\\.\\.(/|$)",
+     "deny": "no .. in the path: {path}"
+    },
+    {
+     "re": "(?!)",
+     "profile_check": "isolated",
+     "deny": "nothing is written inside an isolated directory: {path}"
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{queues.lessons}",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{queues.lesson_candidates}/*.md",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{paths.claude_home}/rules/*.md",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{paths.claude_home}/skills/*/SKILL.md",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{paths.claude_home}/agents/*.md",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{paths.claude_home}/projects/*/memory/*.md",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{paths.claude_home}/agent-memory/lesson-promoter/**",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{paths.hq_root}/.claude/skills/*/SKILL.md",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{paths.code_root}/*/.claude/rules/*.md",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_glob": "{paths.code_root}/*/.claude/agents/*.md",
+     "allow": true
+    },
+    {
+     "re": "(?!)",
+     "profile_each": "learning.promoter_write_roots",
+     "profile_glob": "{item}/*.md",
+     "allow": true
+    },
+    {
+     "re": "^(/Users/[^/]+|/home/[^/]+|/root)/(.+/)?tasks/lessons\\.md$",
+     "fallback": true,
+     "allow": true
+    },
+    {
+     "re": "^(/Users/[^/]+|/home/[^/]+|/root)/(.+/)?tasks/lessons-candidates/[^/]+\\.md$",
+     "fallback": true,
+     "allow": true
+    },
+    {
+     "re": "^(/Users/[^/]+|/home/[^/]+|/root)/(.+/)?\\.claude/rules/[^/]+\\.md$",
+     "fallback": true,
+     "allow": true
+    },
+    {
+     "re": "^(/Users/[^/]+|/home/[^/]+|/root)/(.+/)?\\.claude/skills/[^/]+/SKILL\\.md$",
+     "fallback": true,
+     "allow": true
+    },
+    {
+     "re": "^(/Users/[^/]+|/home/[^/]+|/root)/(.+/)?\\.claude/agents/[^/]+\\.md$",
+     "fallback": true,
+     "allow": true
+    },
+    {
+     "re": "^(/Users/[^/]+|/home/[^/]+|/root)/(.+/)?\\.claude/projects/[^/]+/memory/[^/]+\\.md$",
+     "fallback": true,
+     "allow": true
+    },
+    {
+     "re": "/\\.claude/agent-memory/(z2o-os[:-])?lesson-promoter/",
+     "fallback": true,
+     "allow": true
+    }
+   ],
+   "otherwise": "only the lesson queue, candidates files, rule files, SKILL.md files, agent files, project auto-memory and the agent's own memory are edited; blocked path: {path}"
+  }
+ }
+}

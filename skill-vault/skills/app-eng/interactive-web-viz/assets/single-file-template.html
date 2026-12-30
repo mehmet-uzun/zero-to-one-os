@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly orders, Acme</title>
+<style>
+  /* Every rule is scoped to the root ID so the page can be embedded. */
+  #viz-acme-orders {
+    --viz-bg: #ffffff;
+    --viz-text: #1f2328;
+    --viz-muted: #59636e;
+    --viz-grid: #d0d7de;
+    --viz-series-1: #0072B2;
+    --viz-series-2: #D55E00;
+    --viz-focus: #000000;
+    color-scheme: light dark;  /* native controls follow the scheme */
+    color: var(--viz-text);
+    background: var(--viz-bg);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    #viz-acme-orders {
+      --viz-bg: #0d1117;
+      --viz-text: #e6edf3;
+      --viz-muted: #9198a1;
+      --viz-grid: #30363d;
+      --viz-series-1: #56B4E9;
+      --viz-series-2: #E69F00;
+      --viz-focus: #ffffff;
+    }
+  }
+  #viz-acme-orders figure { margin: 0; }
+  #viz-acme-orders figcaption { font-weight: 600; margin-bottom: 4px; }
+  #viz-acme-orders .viz-sub { color: var(--viz-muted); margin: 0 0 12px; }
+  #viz-acme-orders .viz-frame { position: relative; width: 100%; height: 360px; }
+  #viz-acme-orders svg { display: block; width: 100%; height: 100%; }
+  #viz-acme-orders .viz-axis text { fill: var(--viz-muted); font-size: 12px; }
+  #viz-acme-orders .viz-axis path, #viz-acme-orders .viz-axis line { stroke: var(--viz-grid); }
+  #viz-acme-orders .viz-label { fill: var(--viz-text); font-size: 12px; }
+  #viz-acme-orders .viz-point:focus { outline: none; stroke: var(--viz-focus); stroke-width: 3px; }
+  #viz-acme-orders .viz-tooltip {
+    position: absolute; pointer-events: none; display: none;
+    background: var(--viz-bg); color: var(--viz-text);
+    border: 1px solid var(--viz-grid); border-radius: 4px;
+    padding: 6px 8px; font-size: 12px; max-width: 220px;
+  }
+  #viz-acme-orders .viz-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  #viz-acme-orders button { min-height: 44px; min-width: 44px; padding: 0 12px; }
+  #viz-acme-orders .viz-status { color: var(--viz-muted); }
+  #viz-acme-orders table { border-collapse: collapse; margin-top: 8px; }
+  #viz-acme-orders th, #viz-acme-orders td { padding: 4px 10px; text-align: right; border-bottom: 1px solid var(--viz-grid); }
+  #viz-acme-orders th:first-child, #viz-acme-orders td:first-child { text-align: left; }
+  @media (prefers-reduced-motion: reduce) {
+    #viz-acme-orders * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="viz-acme-orders">
+  <figure>
+    <figcaption id="viz-title">Online orders overtook store orders in week 9 and stayed ahead</figcaption>
+    <p class="viz-sub" id="viz-desc">Orders per week, weeks 1-16. Scroll or pinch on the chart to zoom the time axis; use Tab to step through points.</p>
+    <div class="viz-controls">
+      <button type="button" id="viz-reset">Reset zoom</button>
+    </div>
+    <div class="viz-frame" id="viz-frame">
+      <p class="viz-status" id="viz-status">Loading chart. The data table below holds every value.</p>
+      <div class="viz-tooltip" id="viz-tooltip" role="status" aria-live="polite"></div>
+    </div>
+    <details>
+      <summary>Data table</summary>
+      <table id="viz-table"><thead><tr><th>Week</th><th>Store</th><th>Online</th></tr></thead><tbody></tbody></table>
+    </details>
+    <details>
+      <summary>Method</summary>
+      <p>Source: order export (illustrative sample values in this template). Counts are completed orders per ISO week; cancelled orders excluded. Lines connect measured weeks only; there is no smoothing.</p>
+    </details>
+  </figure>
+</div>
+
+<!-- Data stays inert JSON: parsed with JSON.parse, never evaluated. -->
+<script type="application/json" id="viz-data">
+{"series": [
+  {"key": "store", "label": "Store", "values": [410, 402, 398, 405, 391, 388, 380, 377, 369, 372, 360, 355, 351, 349, 340, 338]},
+  {"key": "online", "label": "Online", "values": [250, 268, 281, 297, 310, 322, 341, 359, 375, 390, 402, 419, 433, 441, 456, 470]}
+], "firstWeek": 1, "unit": "orders"}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("viz-acme-orders");
+  var frame = root.querySelector("#viz-frame");
+  var statusEl = root.querySelector("#viz-status");
+  var tooltip = root.querySelector("#viz-tooltip");
+  var data = JSON.parse(root.ownerDocument.getElementById("viz-data").textContent);
+  var fmt = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Data layer: validated and reshaped once, separate from rendering.
+  var rows = data.series[0].values.map(function (_, i) {
+    var row = { week: data.firstWeek + i };
+    data.series.forEach(function (s) {
+      var v = Number(s.values[i]);
+      row[s.key] = Number.isFinite(v) ? v : null;  // keep gaps as gaps
+    });
+    return row;
+  });
+
+  // Accessible table alternative, filled with textContent only.
+  var tbody = root.querySelector("#viz-table tbody");
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    [String(r.week), r.store == null ? "missing" : fmt.format(r.store), r.online == null ? "missing" : fmt.format(r.online)]
+      .forEach(function (text) { var td = document.createElement("td"); td.textContent = text; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+
+  if (typeof window.d3 === "undefined") {
+    statusEl.textContent = "The chart library could not load. The data table below holds every value.";
+    return;
+  }
+  statusEl.remove();
+  var d3 = window.d3;
+  var colorVar = { store: "--viz-series-1", online: "--viz-series-2" };
+  var dash = { store: null, online: "6 3" };  // redundant cue besides color
+  var currentX = null;
+  var zoomTransform = d3.zoomIdentity;
+  var zoom = d3.zoom().scaleExtent([1, 8])
+    .on("zoom", function (event) { zoomTransform = event.transform; render(); });
+
+  var svg = d3.select(frame).append("svg")
+    .attr("role", "img")
+    .attr("aria-labelledby", "viz-title viz-desc");
+  var defs = svg.append("defs");
+  var clipId = "viz-acme-orders-clip";
+  var clipRect = defs.append("clipPath").attr("id", clipId).append("rect");
+  var gx = svg.append("g").attr("class", "viz-axis");
+  var gy = svg.append("g").attr("class", "viz-axis");
+  var plot = svg.append("g").attr("clip-path", "url(#" + clipId + ")");
+  var labels = svg.append("g");
+
+  function showTip(event, d, s) {
+    tooltip.textContent = "Week " + d.week + ": " + fmt.format(d[s.key]) + " " + data.unit + " (" + s.label + ")";
+    var box = frame.getBoundingClientRect();
+    var x = (event && event.clientX != null ? event.clientX - box.left : currentX(d.week)) + 12;
+    var y = (event && event.clientY != null ? event.clientY - box.top : 24) - 12;
+    tooltip.style.left = Math.min(x, box.width - 230) + "px";
+    tooltip.style.top = Math.max(0, y) + "px";
+    tooltip.style.display = "block";
+  }
+  function hideTip() { tooltip.style.display = "none"; }
+
+  function render() {
+    var width = frame.clientWidth;
+    var height = frame.clientHeight;
+    if (width < 50 || height < 50) return;
+    var narrow = width < 480;
+    var margin = { top: 16, right: narrow ? 16 : 72, bottom: 36, left: 52 };
+    var innerW = width - margin.left - margin.right;
+    var innerH = height - margin.top - margin.bottom;
+    svg.attr("viewBox", [0, 0, width, height]);
+    // Clip zoomed marks to the plot, with room for point radius at the edges.
+    clipRect.attr("x", margin.left - 6).attr("y", margin.top - 6).attr("width", innerW + 12).attr("height", innerH + 12);
+    // Keep panning inside the data range.
+    var area = [[margin.left, margin.top], [margin.left + innerW, margin.top + innerH]];
+    zoom.extent(area).translateExtent(area);
+
+    var x0 = d3.scaleLinear().domain(d3.extent(rows, function (r) { return r.week; })).range([margin.left, margin.left + innerW]);
+    var x = zoomTransform.rescaleX(x0);
+    currentX = x;
+    var maxY = d3.max(rows, function (r) { return Math.max(r.store || 0, r.online || 0); });
+    // Lines may use a nonzero floor; this one starts at zero to keep the levels honest.
+    var y = d3.scaleLinear().domain([0, maxY]).nice().range([margin.top + innerH, margin.top]);
+
+    gx.attr("transform", "translate(0," + (margin.top + innerH) + ")")
+      .call(d3.axisBottom(x).ticks(narrow ? 4 : 8).tickFormat(function (w) { return "W" + w; }));
+    gy.attr("transform", "translate(" + margin.left + ",0)")
+      .call(d3.axisLeft(y).ticks(5).tickFormat(fmt.format));
+
+    var styles = getComputedStyle(root);
+    data.series.forEach(function (s) {
+      var color = styles.getPropertyValue(colorVar[s.key]).trim();
+      var line = d3.line().defined(function (r) { return r[s.key] != null; })
+        .x(function (r) { return x(r.week); }).y(function (r) { return y(r[s.key]); });
+      plot.selectAll("path.viz-line-" + s.key).data([rows]).join("path")
+        .attr("class", "viz-line-" + s.key).attr("fill", "none")
+        .attr("stroke", color).attr("stroke-width", 2).attr("stroke-dasharray", dash[s.key])
+        .attr("d", line);
+
+      plot.selectAll("circle.viz-pt-" + s.key)
+        .data(rows.filter(function (r) { return r[s.key] != null; }), function (r) { return r.week; })
+        .join("circle")
+        .attr("class", "viz-point viz-pt-" + s.key)
+        .attr("r", 5).attr("fill", color)
+        .attr("tabindex", 0)
+        .attr("aria-label", function (r) { return s.label + ", week " + r.week + ": " + fmt.format(r[s.key]) + " " + data.unit; })
+        .attr("cx", function (r) { return x(r.week); })
+        .attr("cy", function (r) { return y(r[s.key]); })
+        .on("pointerenter", function (event, r) { showTip(event, r, s); })
+        .on("pointerleave", hideTip)
+        .on("focus", function (event, r) { showTip(null, r, s); })
+        .on("blur", hideTip);
+
+      // Direct label at the line end instead of a legend (hidden when narrow).
+      var last = rows[rows.length - 1];
+      labels.selectAll("text.viz-lab-" + s.key).data(narrow ? [] : [last]).join("text")
+        .attr("class", "viz-label viz-lab-" + s.key)
+        .attr("x", margin.left + innerW + 6).attr("y", function (r) { return y(r[s.key]); })
+        .attr("dy", "0.32em").text(s.label);
+    });
+  }
+
+  svg.call(zoom);
+  root.querySelector("#viz-reset").addEventListener("click", function () {
+    var target = reducedMotion ? svg : svg.transition().duration(300);
+    target.call(zoom.transform, d3.zoomIdentity);
+  });
+
+  // Resize: redraw on container change, debounced to one frame.
+  var pending = 0;
+  var observer = new ResizeObserver(function () {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(render);
+  });
+  observer.observe(frame);
+  window.addEventListener("pagehide", function () { observer.disconnect(); });
+  render();
+})();
+</script>
+</body>
+</html>

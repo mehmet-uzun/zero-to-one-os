@@ -1,0 +1,32 @@
+{
+ "schema": "ops-costs/1",
+ "note": "Template. Every value below is a placeholder for Acme, not a real price. Lines use the launch-unit-economics input shape (label, cost, currency, source); supplier, moq, lead_time_days and payment_terms ride along and are ignored by the script. Copy changed lines into the unit-economics input file and rerun it.",
+ "business": "Acme (example)",
+ "currency": "TRY",
+ "as_of": "YYYY-MM-DD",
+ "fx": {"USD_TRY": null, "as_of": "YYYY-MM-DD", "source": "bank rate on the day; needed only when a line has another currency"},
+ "variable": [
+  {"label": "Main input per unit", "cost": 0, "source": "quote", "supplier": "Supplier A (link)", "moq": 0, "lead_time_days": 0, "payment_terms": "net 30"},
+  {"label": "Imported input per unit (landed cost from the customs method)", "cost": 0, "currency": "USD", "source": "quote", "supplier": "Supplier B (link)", "moq": 0, "lead_time_days": 0, "payment_terms": "prepaid"},
+  {"label": "Packaging per unit", "cost": 0, "source": "quote"},
+  {"label": "Card or platform fee per unit at the planned price", "cost": 0, "source": "comparable"}
+ ],
+ "fixed_monthly": [
+  {"label": "Rota: role 1 incl. employer costs", "cost": 0, "source": "estimate"},
+  {"label": "Tool stack subscriptions", "cost": 0, "source": "quote"},
+  {"label": "Insurance (annual premium / 12)", "cost": 0, "source": "quote"},
+  {"label": "Licence renewals (annual fee / 12)", "cost": 0, "source": "estimate"}
+ ],
+ "startup": [
+  {"label": "Opening stock (minimum order x unit price)", "cost": 0, "source": "quote"},
+  {"label": "Permit and registration fees", "cost": 0, "source": "estimate"},
+  {"label": "Imported equipment (landed cost)", "cost": 0, "currency": "USD", "source": "quote"},
+  {"label": "Spare equipment for the risk register", "cost": 0, "source": "quote"}
+ ],
+ "capacity_per_day": null,
+ "days_per_month": 30,
+ "cost_changes": [
+  {"field": "variable", "label": "Main input per unit", "old": 0, "new": 0, "currency": "TRY", "source": "quote"}
+ ],
+ "open_questions": ["quote needed: ...", "permit to confirm with the authority: ..."]
+}

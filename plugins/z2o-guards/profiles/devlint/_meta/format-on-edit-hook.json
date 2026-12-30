@@ -1,0 +1,42 @@
+{
+ "ad": "format-on-edit-hook",
+ "tur": "hook",
+ "kume": "kod-inceleme",
+ "paket": "guards-devlint",
+ "katman": "-",
+ "tetik": "PostToolUse (Write, Edit, MultiEdit) formatter-only hook: formats the file the agent just wrote with the project's own locally installed formatter. TR: dosya yazılınca otomatik biçimlendirme, düzenleme sonrası format, kayıt sonrası prettier ruff gofmt.",
+ "anahtar": [
+  "format on edit",
+  "PostToolUse hook",
+  "formatter",
+  "ruff format",
+  "prettier",
+  "gofmt",
+  "auto format",
+  "otomatik biçimlendirme",
+  "düzenleme sonrası biçimlendir"
+ ],
+ "amac": "Ajan bir dosyayı yazar ya da düzenler düzenlemez yalnız biçimlendirici çalıştırır (lint autofix değil: autofix yarım dosyanın sonraki parçalarının ihtiyaç duyduğu import'ları siler). Araçlar: ruff format (ruff.toml ya da pyproject [tool.ruff] varsa), proje içi node_modules/.bin/prettier (statik prettier yapılandırması varsa; çalıştırılabilir JS yapılandırması varsa atlanır), gofmt (go.mod varsa). Güvenlik: argüman listesi, kabuk yok; gerçek yol (symlink çözülmüş) proje kökü içinde olmalı; node_modules, dist, build, vendor, generated yolları ve '@generated'/'DO NOT EDIT' başlıklı dosyalar atlanır; 1 MB üstü atlanır; ağdan paket çekilmez (bunx, pnpm exec, npx yok); toplam ~450 ms sonra biçimlendirici öldürülür; her hatada exit 0 (fail-open). Dosya değiştiyse additionalContext ile modele 'diskte yeniden biçimlendi, tekrar oku' der. Kapatma: FORMAT_ON_EDIT_DISABLE=1. Codex apply_patch yük biçimindeki yolları da okur.",
+ "bagimlilik": "python3 stdlib; biçimlendiriciler projede zaten kurulu olmalı (ruff, node_modules/.bin/prettier, gofmt). Script: plugins/guards-devlint/scripts/format-on-edit-hook.py; kendi testi: --selftest.",
+ "kaynaklar": [
+  {
+   "anahtar": "V7-A6-20__overmind-core__overmind::.agents/hooks/format_file.py",
+   "repo": "github.com/overmind-core/overmind",
+   "sha": "2c6537821cd0868281416d4005bc99a3d74de1a6",
+   "yol": ".agents/hooks/{format_file,formatting,payload}.py; .claude/settings.json; .codex/hooks.json",
+   "ne": "Temel: yalnız biçimlendirici (lint autofix bilerek yok), üretilmiş yolları ve proje kökü dışını atlama, zaman aşımı, hata yutma, Codex apply_patch yükünden yol çıkarma. Kod yeniden yazıldı; bunx ve uv run (ağdan paket çekebilir) yerine yalnız yerel kurulu araç."
+  },
+  {
+   "anahtar": "V7-D5-05__directus__directus::.claude/hooks/prettier.mjs",
+   "repo": "github.com/directus/directus",
+   "sha": "166e21d60b5341e77d18276e557deca968e5a4ee",
+   "yol": ".claude/settings.json; .claude/hooks/{prettier,eslint,stylelint}.mjs",
+   "ne": "Fikir: PostToolUse'ta uzantıya göre projenin kendi prettier aracı. ALINMADI: spawnSync shell:true ile model kaynaklı yolu kabuğa verme (komut enjeksiyonu), eslint --fix ve stylelint --fix (autofix), proje yapılandırmasını çalıştıran JS config. Güvenli karşılık: argüman listesi, kök içi yol doğrulaması, statik prettier yapılandırması, autofix yok."
+  }
+ ],
+ "ornekler": [
+  "Claude dosya yazdıktan sonra kodum projemin biçimlendiricisiyle otomatik düzelsin istiyorum, ama import silen lint düzeltmeleri çalışmasın.",
+  "I want every file the agent edits auto-formatted with the formatter my repo already uses, with nothing downloaded or run through a shell.",
+  "Ajanın yazdığı Python ve TypeScript dosyaları commit'e kirli biçimle gidiyor; düzenleme biter bitmez kendiliğinden temizleyen bir kanca kur."
+ ]
+}

@@ -1,0 +1,4 @@
+{"hooks": {
+  "PreToolUse": [{"matcher": "^mcp__.*([Ss]end|[Rr]eply|[Ff]orward|[Dd]raft|SEND|REPLY|FORWARD|DRAFT|[Ss]ms|SMS|[Tt]wilio|[Pp]livo|[Vv]onage|[Cc]ontacts?_(bulk_)?[Cc]reate|[Aa]dd_?[Cc]ontact|[Ee]nroll)", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/outreach-send-guard.py\"", "timeout": 5}]}],
+  "PostToolUse": [{"matcher": "^mcp__.*([Ss]end|[Rr]eply|[Ff]orward|[Dd]raft|SEND|REPLY|FORWARD|DRAFT|[Ss]ms|SMS|[Tt]wilio|[Pp]livo|[Vv]onage|[Cc]ontacts?_(bulk_)?[Cc]reate|[Cc]ontacts?_[Ss]earch|[Aa]dd_?[Cc]ontact|[Ee]nroll)", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/outreach-send-guard.py\"", "timeout": 5}]}]
+}}

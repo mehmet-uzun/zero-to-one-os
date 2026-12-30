@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "note": "Human-owned. Local wall clock. Register the fire time in the scheduler; the gate checks only days, window and period key. A window may not cross midnight. Extra listed days are a catch-up span: the period key still allows one completed run per week or month.",
+  "routines": {
+    "site-health": {"days": "daily", "window": ["01:45", "05:30"], "key": "day", "budget_min": 25},
+    "budget-check": {"days": "daily", "window": ["08:00", "12:00"], "key": "day", "budget_min": 10},
+    "brief": {"days": "daily", "window": ["08:15", "12:00"], "key": "day", "budget_min": 15},
+    "system-audit": {"days": "mon,tue", "window": ["08:45", "13:00"], "key": "week", "budget_min": 40},
+    "ops-report": {"days": "mon,tue", "window": ["09:15", "13:30"], "key": "week", "budget_min": 30},
+    "lesson-compile": {"days": "fri,sat", "window": ["16:45", "21:00"], "key": "week", "budget_min": 30},
+    "aso-report": {"days": "dom:1,dom:2,dom:3", "window": ["09:45", "14:00"], "key": "month", "budget_min": 40},
+    "brand-voice-audit": {"days": "dom:1,dom:2,dom:3", "window": ["10:45", "15:00"], "key": "month", "budget_min": 40}
+  }
+}

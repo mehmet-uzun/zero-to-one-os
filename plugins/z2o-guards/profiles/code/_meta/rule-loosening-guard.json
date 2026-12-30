@@ -1,0 +1,73 @@
+{
+ "ad": "rule-loosening-guard",
+ "tur": "hook",
+ "kume": "kod-inceleme",
+ "paket": "guards-code",
+ "katman": "-",
+ "tetik": "Hook (PreToolUse): asks before edits that loosen linter, formatter, type-checker or test-runner config, or add inline suppressions like eslint-disable, ts-ignore, noqa. TR: lint kuralı gevşetme, tsconfig strict kapatma, bastırma yorumu",
+ "anahtar": [
+  "lint config",
+  "tsconfig strict",
+  "eslint-disable",
+  "ts-ignore",
+  "noqa",
+  "suppression comment",
+  "PreToolUse hook",
+  "kural gevşetme",
+  "bastırma yorumu",
+  "kalite kapısı"
+ ],
+ "amac": "Ajanın kontrolü geçmek için kuralı gevşetmesini deterministik olarak yakalayan PreToolUse kapısı (matcher Write|Edit|MultiEdit). Yalnız düzenlemenin eklediği ve sildiği satırlara bakar: Edit ve MultiEdit önce mevcut dosyaya uygulanır, karşılaştırma (bölüm, kırpılmış satır) çoklu kümesiyle yapılır; taşınan ya da yeniden girintilenen satır sayılmaz. 1) Saf linter, formatter, tip denetleyici, test çalıştırıcı ve hook çalıştırıcı yapılandırma dosyalarında (ESLint, Prettier, Biome, Oxlint, Stylelint, Jest, Vitest, Playwright, Ruff, Flake8, Pylint, mypy, Pyright, pytest.ini, .coveragerc, ShellCheck, yamllint, hadolint, markdownlint, golangci-lint, Clippy, RuboCop, PHPStan, Psalm, PHPCS, SwiftLint, clang-tidy, pre-commit, husky, baseline dosyaları vb.) her değişiklikte, yeni dosyada da 'ask'. 2) Karışık dosyalarda (tsconfig*/jsconfig*, package.json, deno.json, pyproject.toml, setup.cfg, tox.ini, Cargo.toml, CI workflow) satır bağlamı JSON/TOML/INI tarayıcısıyla çıkarılır; yalnız kalite bölümünde gevşetme varsa 'ask': katılık bayrağı false ya da silindi, izin verici bayrak true, pyright seviye düşürme, kural şiddeti off/warn, kural girdisi ya da select/extends kodu silindi, mevcut dosyada ignore/exclude/skip/disable/per-file-ignores/overrides anahtarı, max-* ya da line-length yükseldi, fail_under ya da kapsam eşiği düştü, '|| true', --passWithNoTests, --exit-zero, --deselect, continue-on-error, allow_failure, if: false bayrakları, scripts ya da CI'dan kalite komutu (eslint, mypy, tsc, pytest, npm run lint...) ya da --max-warnings 0, --strict, --check silindi. 3) Test dosyalarına skip, only, xfail, ignore, disabled işaretçisi (JS, Python, Go, Rust, JVM, .NET, Ruby, PHP, Swift, Elixir, Dart) ya da yoruma alınmış assertion eklenmesinde 'ask'. 4) strict modda koddaki satır içi bastırma yorumları (eslint-disable, @ts-ignore/@ts-expect-error/@ts-nocheck, biome-ignore, noqa, type: ignore, pylint: disable, nosec, nolint/NOLINT, #[allow], @SuppressWarnings/@Suppress, #pragma warning disable, rubocop:disable, phpstan-ignore, shellcheck disable, coverage ignore). permissionDecisionReason (kullanıcıya) dosyayı ve bulgu başına '(L012) ne: satır' biçiminde eşleşen anahtarı gösterir; additionalContext (Claude'a) 'kodu düzelt, kuralı gevşetme' yönlendirmesini ve onaylanırsa özette kural ile gerekçeyi yazma şartını verir. Mod: MASTER_RULE_GUARD=off|ask|strict (MASTER_GUARD_PROFILE=strict da strict seçer), MASTER_RULE_GUARD_IGNORE=glob listesi; node_modules, vendor, .venv, dist ve önbellek dizinleri atlanır. 'deny' hiç kullanılmaz, meşru kural değişikliği tek onayla geçer; ajanın yazabileceği dosya içi muafiyet işareti bilinçli olarak yok. İsteğe bağlı Stop parçası (MASTER_RULE_GUARD_STOP=1, hook.json'da kabuk kapısı) oturum sonunda git diff HEAD ile değişen ve izlenmeyen kural dosyalarını aynı analizden geçirir, Bash ile yapılan değişiklikleri de yakalar ve additionalContext uyarısı olarak oturumda bir kez bildirir. Elle ya da pre-commit kullanım: 'check PATH [--old OLD]' (bulgu varsa exit 1); '--self-test' 43 unittest durumu. Hata, bozuk girdi ya da bütçe aşımında sessizce çıkar (fail-open).",
+ "bagimlilik": "python3 (3.8+, yalnız stdlib). Stop parçası ve --old verilmeyen 'check' için isteğe bağlı git (salt-okuma); git yoksa sessiz. Ağ yok. Ölçülen uçtan uca süre 60-100 ms (python başlangıcı dahil, 1 MB Write yaklaşık 90 ms); script içi bütçe 400 ms, hook.json timeout 5 sn. Stop parçası yalnız sistem temp dizinine (master-rule-guard/) küçük dedupe durum dosyası yazar.",
+ "kaynaklar": [
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/plankton-code-quality/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/plankton-code-quality/SKILL.md",
+   "ne": "Config Protection (rule-gaming savunması) fikri ve katmanları: PreToolUse'da kural dosyası düzenlemesini yakalama, Stop'ta git diff ile oturum sonu kontrolü, korunan dosya listesi (.ruff.toml, biome.json, .shellcheckrc, .yamllint, .hadolint.yaml); v1.8 Config Tamper Guard listesi (biome.json, .eslintrc*, prettier.config*, tsconfig.json, pyproject.toml) ve 'bastırmak için değişen config açık inceleme ister' ilkesi; ratchet bölümünden 'blanket suppress ve dosya ya da fonksiyon bazlı disable yok' kuralı. Alınmadı: multi_linter PostToolUse (500 ms bütçesini aşar), claude -p alt süreç düzeltmesi ve model yönlendirme, paket yöneticisi engeli (kişisel tercih), harici hook reposu kurulumu. Plankton'un engellemesi yerine 'ask' seçildi."
+  },
+  {
+   "anahtar": "D4-05__trycompai__crm::.agents/skills/install-anti-slop/SKILL.md",
+   "repo": "github.com/trycompai/crm",
+   "sha": "6d4793dd6d7aeea91aa6a034e00b17d7408a2d08",
+   "yol": ".agents/skills/install-anti-slop/SKILL.md",
+   "ne": "Adım 5'teki 'lint geçsin diye kuralı bastırma, şiddeti düşürme, güvensiz cast ekleme, tipleri mekanik aklama' yasağının gerekçe metni; additionalContext yönlendirmesine (GUIDANCE) uyarlandı. Oxlint eklenti kurulumu ve kural listesi alınmadı."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::commands/quality-gate.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "commands/quality-gate.md",
+   "ne": "Hedefi stdin'deki tool_input.file_path'ten okuyup yalnız düzenlenen dosyada çalışma; davranışın CLI bayrağı yerine ortam değişkeniyle seçilmesi (ECC_QUALITY_GATE_STRICT) MASTER_RULE_GUARD=off|ask|strict olarak uyarlandı. Formatter çalıştırma kısmı alınmadı."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::agents/typescript-reviewer.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "agents/typescript-reviewer.md",
+   "ne": "'Relaxed compiler settings: tsconfig dokunulup katılık zayıflıyorsa açıkça işaretle' sinyali ve any ile as cast kaygısı. tsconfig katılık ve izin verici bayrak listesi (strict, noImplicitAny, strictNullChecks, noUnused*, noUnchecked*, exactOptionalPropertyTypes, useUnknownInCatchVariables, noEmitOnError, allowUnreachableCode, suppressImplicitAnyIndexErrors vb.) bu sinyale göre TypeScript derleyici seçenek adlarından yazıldı."
+  },
+  {
+   "anahtar": "A3-02__undefined-ui__second-brain-os::plugins/agents-course/agents/loop-critic.md",
+   "repo": "github.com/undefined-ui/second-brain-os",
+   "sha": "d6861ccde4c483afa8c4805373ee447f1e87b33c",
+   "yol": "plugins/agents-course/agents/loop-critic.md",
+   "ne": "Sessizce devre dışı bırakma kısayolları (atlanan testler, yoruma alınan kontroller, gevşetilen assertion'lar, kodu değil testi düzenleme) test dosyası işaretçi desenlerine (skip, only, xfail, ignore, disabled) ve 'assertion commented out' sinyaline çevrildi. Eleştirmen agent akışı alınmadı."
+  },
+  {
+   "anahtar": "E2-18__public-apis__public-apis::scripts/validate/format.py",
+   "repo": "github.com/public-apis/public-apis",
+   "sha": "8939d468fa4580039c4e22cc4998eb3fef8130d1",
+   "yol": "scripts/validate/format.py",
+   "ne": "error_message() biçimi '(L%03d) mesaj': satır numaralı, eyleme dönük tek satırlık bulgu; Finding.fmt() ile permissionDecisionReason, Stop çıktısı ve check CLI'da kullanıldı (silinen satır ve düzenleme metni için ek konum etiketi)."
+  },
+  {
+   "anahtar": "E2-18__public-apis__public-apis::scripts/tests/test_validate_format.py",
+   "repo": "github.com/public-apis/public-apis",
+   "sha": "8939d468fa4580039c4e22cc4998eb3fef8130d1",
+   "yol": "scripts/tests/test_validate_format.py",
+   "ne": "Doğru ve yanlış girdi çiftleriyle unittest düzeni ve beklenen mesajın birebir doğrulanması; --self-test'teki 43 izin verilen ve sorulan durum bu kalıpla yazıldı."
+  }
+ ]
+}

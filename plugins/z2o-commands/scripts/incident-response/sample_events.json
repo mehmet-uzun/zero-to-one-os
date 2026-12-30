@@ -1,0 +1,11 @@
+[
+  {"timestamp": "2026-03-02T14:03:00Z", "source": "monitoring", "type": "alert", "message": "Alert fired: checkout 5xx error rate 12% over 5 minutes", "severity": "critical", "actor": "system"},
+  {"timestamp": "2026-03-02T14:07:00Z", "source": "oncall", "type": "escalation", "message": "Incident declared SEV2, incident commander assigned, on-call paged", "severity": "high", "actor": "responder-1"},
+  {"timestamp": "2026-03-02T14:09:00Z", "source": "comms", "type": "communication", "message": "Status update 1: investigating elevated checkout errors, next update 14:39", "severity": "info", "actor": "responder-2"},
+  {"timestamp": "2026-03-02T14:12:00Z", "source": "triage", "type": "investigation", "message": "Investigating: deploy at 13:58 correlates with error onset, checking logs of checkout-api", "severity": "high", "actor": "responder-1"},
+  {"timestamp": "2026-03-02T14:18:00Z", "source": "deploy", "type": "deployment", "message": "Rolling back checkout-api from rev 3f9c2ab to last stable rev 81d0e4c (approved)", "severity": "high", "actor": "responder-1"},
+  {"timestamp": "2026-03-02T14:24:00Z", "source": "probe", "type": "action", "message": "Health check after rollback: version endpoint shows 81d0e4c in 10/10 samples, error rate back to 0.2%", "severity": "medium", "actor": "responder-1"},
+  {"timestamp": "2026-03-02T14:39:00Z", "source": "comms", "type": "communication", "message": "Status update 2: mitigated by rollback, monitoring, next update 15:09", "severity": "info", "actor": "responder-2"},
+  {"timestamp": "2026-03-02T14:55:00Z", "source": "resolution", "type": "resolution", "message": "Resolved: 30 minutes stable at baseline error rate and latency, service restored", "severity": "info", "actor": "responder-1"},
+  {"timestamp": "2026-03-02T15:00:00+00:00", "source": "postmortem", "type": "review", "message": "Postmortem input pack written, postmortem owner assigned", "severity": "info", "actor": "responder-1"}
+]

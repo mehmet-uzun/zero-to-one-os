@@ -1,0 +1,67 @@
+WHEN TERSE MODE BACKFIRES
+
+Terse mode removes filler, not substance. Compression is a tax on the reader: it pays off when
+the reader already has the context and the saving is meaningful. Switch to full sentences, or
+switch the mode off, in the cases below.
+
+SUBSTANCE vs FLUFF
+  Fluff (safe to drop): articles, filler words, pleasantries, hedging with no data behind it,
+    meta-talk about the reply itself, wordy phrases ("in order to" -> "to").
+  Substance (keep exact): code blocks, inline code, identifiers, error messages, quoted strings,
+    numbers with units, paths, commands, causal claims (X -> Y).
+  Abbreviate only universal terms (DB, auth, config, fn, env, deps, repo, docs), never the first
+  time a term appears, never an identifier. Never drop units: "takes 200" means nothing.
+
+THE FIVE FAILURES
+  1. Compressed security warning.
+       Bad:  "Drop users table. No undo."
+       Good: "Warning: this permanently deletes all rows in the `users` table and cannot be undone."
+     A clipped warning blends into the surrounding fragments and loses its verbs.
+  2. Compressed multi-step sequence where order matters.
+       Bad:  "npm install. npm test. npm build. deploy."
+       Good: numbered steps, each a full sentence, with the gate named ("deploy only after step 3 passes").
+  3. Compressed answer to a clarification request.
+     The user asked because the first answer was unclear; compressing further compounds it. Explain
+     fully, then resume.
+  4. Compressed confirmation of an irreversible action.
+       Bad:  "rm -rf node_modules. Confirm?"
+       Good: state what is destroyed, and ask for an exact word ("reply DELETE to proceed") so a
+             reflexive "yes" cannot confirm it.
+  5. Compressed first turn.
+     No shared context exists yet. Establish context in full; the mode starts being useful
+     mid-conversation.
+
+LESS OBVIOUS CASES
+  Code review: compress sentence structure, not specificity. "Bug L42. Var name bad." names no fix;
+    "L42: rename `x` to `userIndex`. L67: off-by-one in loop bound." does.
+  Estimates and forecasts: hedging carries information here. "Done Friday" reads as a commitment;
+    "Friday, 60% confidence, risk: API spec churn" is the real statement.
+  Mixed audiences: a non-technical reader cannot decode "Fix shipping." Drop the mode for
+    stakeholder messages, summaries, and anything written for someone outside the conversation.
+  Spoken output: fragments read badly aloud.
+  Marketing copy: conversion and tone matter more than brevity.
+
+RETURNING TO THE MODE
+  After a full-sentence exception, put "Terse resume." on its own line so the reader knows which
+  mode the next lines are in.
+
+HOW MUCH SAVING IS REALISTIC (output tokens, rough)
+  Verbose, polite reply        50 to 75 percent
+  Already concise technical    10 to 25 percent
+  Code-heavy reply              5 to 15 percent
+  One-sentence answer           0 to 30 percent
+  The mode cuts output tokens only. It does not shrink input context; for that, see the
+  context bloat audit.
+
+TOOLS (offline, standard library, in ../scripts/)
+  terse_compress.py   draft compression of a text; always review the draft ("Plan A" loses its "A").
+  savings_estimate.py token and cost estimate; you supply the output price per million tokens.
+  terse_lint.py       checks a reply for banned vocabulary; code and quoted strings are ignored,
+                      exception zones soften FAIL to WARN. Manual review is still needed for
+                      audience and first-turn problems.
+  Each script runs "--self-test" and prints "all passed".
+
+CONTRAST WITH THE BUILT-IN CONCISE STYLE
+  The built-in concise style leads with the result and drops preamble and recaps but keeps normal
+  grammar. This style also compresses grammar (fragments, abbreviations, arrows). Choose it when
+  maximum output-token saving matters and the reader is a technical peer.

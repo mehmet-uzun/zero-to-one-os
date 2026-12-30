@@ -1,0 +1,1 @@
+{"business_type": "saas", "conversion_actions": [{"name": "Signup", "type": "registration"}, {"name": "Subscription", "type": "purchase"}], "paid_channels": ["search"], "consent_required": true}

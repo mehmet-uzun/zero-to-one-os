@@ -1,0 +1,19 @@
+{
+ "figures": [
+  {"id": "arr_traction", "metric": "arr", "slide": 2, "raw": "$1.2M", "value": 1200000, "unit_kind": "money", "currency": "USD", "period": "year", "quote": "Traction: ARR of $1.2M, growing 15% month over month."},
+  {"id": "mom_growth", "metric": "mom_growth", "slide": 2, "raw": "15%", "value": 15, "unit_kind": "percent", "period": "month", "quote": "growing 15% month over month"},
+  {"id": "paying_customers", "metric": "customers", "slide": 2, "raw": "38", "value": 38, "unit_kind": "count", "quote": "38 paying customers"},
+  {"id": "hours_lost", "metric": "hours_lost", "slide": 3, "raw": "120", "value": 120, "unit_kind": "count", "period": "month", "quote": "Finance teams spend 120 hours a month matching invoices by hand."},
+  {"id": "distributors", "metric": "icp_count", "slide": 5, "raw": "41,000", "value": 41000, "unit_kind": "count", "quote": "41,000 distributors in the US"},
+  {"id": "acv", "metric": "acv", "slide": 5, "raw": "$14,400", "value": 14400, "unit_kind": "money", "currency": "USD", "period": "year", "quote": "pay $14,400 per year"},
+  {"id": "sam", "metric": "sam", "slide": 5, "raw": "$590M", "value": 590000000, "unit_kind": "money", "currency": "USD", "quote": "a $590M serviceable market"},
+  {"id": "seat_price", "metric": "seat_price", "slide": 7, "raw": "$49", "value": 49, "unit_kind": "money", "currency": "USD", "period": "month", "quote": "$49 per seat per month", "ref": "unit.gross_price"},
+  {"id": "gross_margin", "metric": "gross_margin", "slide": 7, "raw": "82%", "value": 82, "unit_kind": "percent", "quote": "gross margin 82%"},
+  {"id": "arr_model", "metric": "arr", "slide": 7, "raw": "$1,238,400", "value": 1238400, "unit_kind": "money", "currency": "USD", "period": "year", "quote": "ARR $1,238,400 at the end of September 2026."},
+  {"id": "arr_financials", "metric": "arr", "slide": 9, "raw": "$1.5M", "value": 1500000, "unit_kind": "money", "currency": "USD", "period": "year", "quote": "Financials: ARR of $1.5M today."},
+  {"id": "monthly_burn", "metric": "burn", "slide": 9, "raw": "$60K", "value": 60000, "unit_kind": "money", "currency": "USD", "period": "month", "quote": "Monthly burn $60K", "ref": "fixed_monthly"},
+  {"id": "runway", "metric": "runway", "slide": 9, "raw": "18", "value": 18, "unit_kind": "count", "quote": "runway 18 months"},
+  {"id": "raise", "metric": "raise", "slide": 10, "raw": "$3M", "value": 3000000, "unit_kind": "money", "currency": "USD", "quote": "Raising $3M seed"},
+  {"id": "target_arr", "metric": "target_arr", "slide": 10, "raw": "$4M", "value": 4000000, "unit_kind": "money", "currency": "USD", "quote": "to reach $4M ARR by Q4 2027"}
+ ]
+}

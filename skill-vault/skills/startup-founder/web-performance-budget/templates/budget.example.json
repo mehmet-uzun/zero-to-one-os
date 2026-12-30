@@ -1,0 +1,9 @@
+{
+  "js_total_gzip_kb": 300,
+  "css_total_gzip_kb": 100,
+  "largest_js_chunk_gzip_kb": 200,
+  "largest_css_gzip_kb": 60,
+  "font_total_kb": 100,
+  "image_total_kb": null,
+  "total_kb": null
+}

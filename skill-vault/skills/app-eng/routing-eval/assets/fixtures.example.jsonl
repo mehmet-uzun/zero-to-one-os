@@ -1,0 +1,11 @@
+// Example fixtures. Copy to your own evals directory and replace the expected names with methods from your index.
+// Positive: the intent should surface the expected method in the router's top 3.
+{"intent": "write a handoff so I can continue this work tomorrow in a fresh session", "expected": "session-handoff"}
+{"intent": "stuck in a loop, repeated failed attempts at the same bug, help me get unstuck", "expected": "agent-stuck-recovery"}
+{"intent": "critique this architecture proposal for overengineering and blast radius", "expected": "architecture-critic"}
+{"intent": "before I say it is done, prove it works with evidence", "expected": "verify-before-done"}
+// Adversarial: broad wording that must not be captured by a neighbouring method (ambiguous_with names the confuser).
+{"intent": "write the commit message for these staged changes", "expected": "git-commit", "ambiguous_with": ["pr-open"]}
+// No-method: a conceptual question where the router should stay silent. Keeps the unneeded-suggestion rate honest.
+{"intent": "what does idempotent mean in the context of http verbs", "expected": "none"}
+{"intent": "thanks, that looks good to me for now", "expected": "none"}

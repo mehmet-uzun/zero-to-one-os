@@ -1,0 +1,110 @@
+{
+ "agent": "site-verifier",
+ "description": "Live site evidence: curl GET/HEAD to stdout or /dev/null, playwright-cli read subcommands, date; pipes only into filters; writes only into its own memory directory. Rules mirror the jq hooks of the earlier personal agent one to one.",
+ "summary": "site-verifier allows only curl GET/HEAD (output to stdout or /dev/null), playwright-cli read subcommands in a clean headless session (open, goto, close, list, resize, eval read-only, snapshot, find, screenshot, console, requests, reload, tab-list, set-color-scheme, set-reduced-motion) and date, one command at a time, piped only into grep, egrep, head, tail, wc, sort, uniq, cut, tr, jq, column, nl. Report anything else as not measured.",
+ "tools": {
+  "Bash": {
+   "engine": "regex",
+   "mask": "'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|\\\\.",
+   "mask_with": "Q",
+   "strip": "[0-9]?>\\s*/dev/null|2>&1",
+   "pipe_filters": [
+    "grep",
+    "egrep",
+    "head",
+    "tail",
+    "wc",
+    "sort",
+    "uniq",
+    "cut",
+    "tr",
+    "jq",
+    "column",
+    "nl"
+   ],
+   "rules": [
+    {
+     "on": "raw",
+     "re": "`|\\$\\(|<\\(|\\n",
+     "deny": "no subshell, process substitution or multi-line command"
+    },
+    {
+     "on": "masked",
+     "re": "[;&>]",
+     "deny": "run one command; no ; & && or >"
+    },
+    {
+     "on": "pipes",
+     "deny": "pipes go only to grep, egrep, head, tail, wc, sort, uniq, cut, tr, jq, column, nl"
+    },
+    {
+     "on": "masked",
+     "re": "\\|\\s*sort\\b[^|]*\\s(-o|--output)",
+     "deny": "no sort output file"
+    },
+    {
+     "on": "masked",
+     "re": "^date(\\s|$)",
+     "allow": true
+    },
+    {
+     "on": "masked",
+     "re": "^curl\\s",
+     "allow": true,
+     "then": [
+      {
+       "on": "head",
+       "re": "\\s-[a-zA-Z]*[XdFTOKc]|\\s--(data[a-z-]*|form[a-z-]*|upload-file|json|request|remote-name[a-z-]*|config|cookie-jar|output-dir|create-dirs|dump-header|trace[a-z-]*|stderr|etag-save|libcurl|hsts|alt-svc)(=|\\s|$)",
+       "deny": "curl reads with GET/HEAD only; no data, -X or writing to files (HEAD with -I, headers with -D -)"
+      },
+      {
+       "on": "head",
+       "re": "\\s-[a-zA-Z]*o(\\s+|)(?!/dev/null(\\s|$))\\S|\\s--output(=|\\s+)(?!/dev/null(\\s|$))\\S|\\s-[a-zA-Z]*D\\s*[^-\\s]",
+       "deny": "curl output goes only to stdout or /dev/null"
+      }
+     ]
+    },
+    {
+     "on": "masked",
+     "re": "^playwright-cli(\\s+-s=\\S+)?\\s+(open|goto|close|close-all|list|resize|eval|snapshot|find|screenshot|console|requests|request|reload|tab-list|set-color-scheme|set-reduced-motion)(\\s|$)",
+     "allow": true,
+     "then": [
+      {
+       "on": "head",
+       "re": "\\s--(profile|persistent|extension|config|cdp)",
+       "deny": "no persistent profile, extension or CDP connection; use a clean headless session"
+      },
+      {
+       "on": "head",
+       "re": "\\seval(\\s|$)",
+       "and": {
+        "on": "raw",
+        "re": "submit|\\.click\\(|dispatchEvent|fetch\\(|XMLHttpRequest|sendBeacon|WebSocket|setItem|removeItem|cookie\\s*=(?!=)|location(\\.href)?\\s*=(?!=)|\\.value\\s*=(?!=)|innerHTML\\s*=(?!=)|window\\.open"
+       },
+       "deny": "eval only reads; no form submit, click, network request or DOM/storage change"
+      }
+     ]
+    }
+   ],
+   "otherwise": "allowed commands: curl (GET/HEAD), playwright-cli (read subcommands), date"
+  },
+  "Write|Edit|NotebookEdit": {
+   "engine": "path",
+   "fields": [
+    "file_path",
+    "notebook_path"
+   ],
+   "rules": [
+    {
+     "re": "(^|/)\\.\\.(/|$)",
+     "deny": "no .. in the path: {path}"
+    },
+    {
+     "re": "/\\.claude/agent-memory(-local)?/(z2o-os[:-])?site-verifier/",
+     "allow": true
+    }
+   ],
+   "otherwise": "writes only into the agent's own memory directory (.claude/agent-memory/site-verifier/); blocked path: {path}"
+  }
+ }
+}

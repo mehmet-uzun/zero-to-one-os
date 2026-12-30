@@ -1,0 +1,44 @@
+{
+ "ad": "jsonld-guard",
+ "tur": "hook",
+ "kume": "seo-geo",
+ "paket": "guards-content",
+ "katman": "-",
+ "tetik": "Automatic PostToolUse hook on Edit/Write: validates application/ld+json blocks in the edited file, flags unparsable JSON, missing @context/@type and placeholder values. TR: düzenleme sonrası otomatik JSON-LD doğrulama kancası, geçersiz şema engeli.",
+ "anahtar": [
+  "JSON-LD validation hook",
+  "PostToolUse",
+  "post-edit check",
+  "invalid structured data",
+  "placeholder schema",
+  "ld+json",
+  "JSON-LD doğrulama kancası",
+  "geçersiz şema",
+  "düzenleme sonrası kontrol"
+ ],
+ "amac": "Edit ya da Write sonrasında düzenlenen dosyada application/ld+json bloğu varsa deterministik doğrulama yapar: ayrıştırılamayan JSON, eksik @context/@type, yer tutucu metin ve tamamen bırakılmış tip kritik hata olarak exit 2 ile geri bildirilir; kritik olmayan bulgular bloklamadan uyarı olarak iletilir. ld+json içermeyen dosyada sessiz geçer.",
+ "bagimlilik": "Python stdlib; schema-markup doğrulayıcı çekirdeği. Hook yapılandırması (proje/kullanıcı ayarı ya da plugin hooks.json).",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-11__AgriciDaniel__claude-seo::hooks/validate-schema.py",
+   "repo": "github.com/AgriciDaniel/claude-seo",
+   "sha": "ff87fcee0734845d3f59128c8c905799ee2298da",
+   "yol": "hooks/validate-schema.py",
+   "ne": "PostToolUse Edit|Write hook; script tokenizer for ld+json tags with extra attributes, placeholder detection, retired-type list; rewritten with stdin JSON input, fail-open, runtime-template skip, exit 2 only on critical findings, additionalContext for warnings"
+  },
+  {
+   "anahtar": "A1-11__AgriciDaniel__claude-seo::skills/seo-schema/SKILL.md",
+   "repo": "github.com/AgriciDaniel/claude-seo",
+   "sha": "ff87fcee0734845d3f59128c8c905799ee2298da",
+   "yol": "skills/seo-schema/SKILL.md",
+   "ne": "Retired versus info-only schema type split (retired types critical, FAQPage/HowTo/ClaimReview info)"
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::.gemini/skills/schema-markup/SKILL.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": ".gemini/skills/schema-markup/SKILL.md",
+   "ne": "Relative URL, empty name and dateModified-before-datePublished checks as warnings"
+  }
+ ]
+}

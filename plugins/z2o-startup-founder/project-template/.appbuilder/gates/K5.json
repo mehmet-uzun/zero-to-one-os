@@ -1,0 +1,296 @@
+{
+ "_source_sha256": "6f00627f32164551e307a6a60138e4d37f9c0b695add3000d55677af234865fe",
+ "id": "K5",
+ "ad": "BUILD",
+ "baslik": "K5 BUILD: mimari ve geliştirme kapısı",
+ "faz": "F5",
+ "playbook_bolum": 11,
+ "mod": [
+  "A",
+  "B"
+ ],
+ "surum": "3.0.0",
+ "karar_veren": "insan",
+ "sonuc_degerleri": [
+  "gec",
+  "netlestir",
+  "durdur"
+ ],
+ "olcut_degerleri": [
+  "PASS",
+  "CONCERNS",
+  "NOT_ASSESSED",
+  "FAIL"
+ ],
+ "onay_paketi": "gates/K5-{date}.md",
+ "siklik": null,
+ "portfoy_kararlari": null,
+ "on_kosul_olcut": [],
+ "sonrasi": {
+  "gec": "F6",
+  "netlestir": "eksik ölçütün adımına dön (F5-build ya da F5-dagitim)",
+  "durdur": "state.status = stopped; F9/portfoy-karari; gerekiyorsa 15.8 sunset"
+ },
+ "amac": "Dalın aktivasyon event'inin test panelinde uçtan uca göründüğünü, güvenlik taraması, yeni bağımlılık kapısı ve mimari fitness kontrolünün yeşil olduğunu göstermek. K5.event, sonraki kapıların çoğunun ön koşuludur (Ek H). C dalında first_meaningful_action oranı lansman öncesi kapı ölçütü değildir, yönlendiricidir (RT 10). Ayrıntı: Bölüm 11.",
+ "kapi_sonucu": "Genel eşleme Ek C.3. Sonrası: `geç` → F6; T'de dizin başvuruları F5 başında açılmış olmalıdır (`start_after`, Bölüm 12.3). Deploy ve push G2 onay paketiyle, kapıdan sonraki yürütme alt workflow'unda.",
+ "bagimliliklar": [
+  "Ön koşul kapı: K4 `geç` (Mod B: 7.8 yeniden giriş ve Ek H ön işleri).",
+  "Ölçüt düzeyinde: K5.event → K4.ortak.sablon (C), K4.B.pql (B), K4.T.annotation (T); yalnız dala uyan ön koşul uygulanır. K5.B.aktivasyon → K4.B.pql. Kapı içi: K5.T.hata → K5.event.",
+  "Bu kapıya bağlı: K6.ortak.olcum → K5.event; K6.ortak.uyum → K5.guvenlik; K7.C.indirme, K7.C.rpd, K7.B.aktivasyon, K7.T.baglanti → K5.event; K8.ortak.butce dışındaki tüm K8 ölçütleri → K5.event; K8.T.marj → K5.T.hata."
+ ],
+ "notlar": [
+  "Ek H: K7.C ve K8, K5.event PASS ister"
+ ],
+ "yonlendirici": [
+  {
+   "id": "K5.C.oran",
+   "olcut": "first_meaningful_action oranı TestFlight kohortunda; hedef %70 (v1 §6.5, §13.5)",
+   "olcum": {
+    "kaynak": "Firebase / PostHog",
+    "sorgu": "first_meaningful_action / onboarding_complete",
+    "min_orneklem": 20,
+    "pencere": "TestFlight kohortu, 14 gün (sentez)"
+   },
+   "kural": "kohort < 20 ise ölçülmez, NOT_ASSESSED yazılır"
+  }
+ ],
+ "olcutler": [
+  {
+   "id": "K5.event",
+   "olcut": "Dalın aktivasyon event'i (C first_meaningful_action, B activated, T başarılı tool_call) test panelinde uçtan uca görülüyor",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K4.ortak.sablon",
+    "K4.B.pql",
+    "K4.T.annotation"
+   ],
+   "olcum": {
+    "kaynak": "F5/aktivasyon-olcumu-{date}.md (Firebase DebugView, PostHog, Langfuse)",
+    "sorgu": "F5/event-semasi.md test senaryosu; event adı ve zorunlu parametreler panelde; event adı metrics.yaml'daki aktivasyon metriğiyle aynı",
+    "min_orneklem": "platform başına 1 uçtan uca senaryo",
+    "pencere": "son build"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §13.2 Hafta 1)",
+   "degerlendirme": {
+    "PASS": "Her platformda senaryo uçtan uca görüldü, parametreler tam",
+    "CONCERNS": "Bir opsiyonel parametre eksik",
+    "FAIL": "Event görünmüyor ya da ad uyuşmuyor",
+    "NOT_ASSESSED": "on_kosul (Mod B'de tanım \"belge\" ile karşılanabilir, Ek H.3)"
+   }
+  },
+  {
+   "id": "K5.guvenlik",
+   "olcut": "Güvenlik taraması yeşil: açık high ya da critical yok, secret yok, RLS ya da kural negatif testleri geçti",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F5/guvenlik-raporu-{date}.md",
+    "sorgu": "high + critical = 0; secret = 0; RLS test sonucu PASS",
+    "min_orneklem": null,
+    "pencere": "son build"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §4.6, 11.9)",
+   "degerlendirme": {
+    "PASS": "Üç koşul sağlandı",
+    "CONCERNS": "Medium bulgular açık ve iş kaydı var",
+    "FAIL": "High ya da critical açık, secret var ya da RLS testi FAIL",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K5.bagimlilik",
+   "olcut": "Yeni bağımlılık kapısı yeşil: eklenen her paket kayıt defterinde var, yaş ve indirme kontrolü kayıtlı, insan onaylı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "lockfile diff, F5/guvenlik-raporu-{date}.md",
+    "sorgu": "eklenen paket sayısı = kontrol edilen ve onaylanan paket sayısı",
+    "min_orneklem": null,
+    "pencere": "faz boyunca"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (11.6; USENIX 2025, düzeltildi)",
+   "degerlendirme": {
+    "PASS": "Sayılar eşit ve onay var",
+    "CONCERNS": "-",
+    "FAIL": "Kontrolsüz ya da onaysız paket",
+    "NOT_ASSESSED": "Kullanılmaz (eklenen paket yoksa PASS)"
+   }
+  },
+  {
+   "id": "K5.mimari",
+   "olcut": "Mimari kurallar CI'da zorlanıyor: fitness kontrolü exit 0, kasıtlı ihlal koşusunun log'u kayıtlı, adr_lint temiz",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F5/mimari.md Mimari kanıtı tablosu (kod reposunda CI log'u, docs/adr/, fitness yapılandırması)",
+    "sorgu": "üç satır: fitness CI koşusu exit 0; kasıtlı ihlal koşusu exit 1 ve log'u; adr_lint lint docs/adr temiz; her satırda komut ve kanıt linki",
+    "min_orneklem": null,
+    "pencere": "son build"
+   },
+   "tip": "deterministik",
+   "karar_veren": "script",
+   "ajan": null,
+   "kontrol": {
+    "tur": "md_table_rows",
+    "yol": "F5/mimari.md",
+    "basliklar": [
+     "Kontrol",
+     "Sonuç",
+     "Kanıt"
+    ],
+    "min": 3,
+    "anahtar": "Kontrol",
+    "sonuc": "Sonuç",
+    "beklenen": {
+     "fitness": "exit 0",
+     "ihlal": "exit 1",
+     "adr_lint": "temiz"
+    }
+   },
+   "esik": "kural (F5.6 fitness adımı)",
+   "degerlendirme": {
+    "PASS": "Üç satır dolu ve Sonuç sütunu: fitness exit 0, kasıtlı ihlal exit 1, adr_lint temiz",
+    "CONCERNS": "-",
+    "FAIL": "Tablo ya da satır eksik, yer tutucu kaldı, fitness exit 0 değil, kasıtlı ihlal exit 1 değil ya da adr_lint temiz değil",
+    "NOT_ASSESSED": "Kullanılmaz"
+   }
+  },
+  {
+   "id": "K5.B.aktivasyon",
+   "olcut": "Aktivasyon ve PQL tanımı yazılı ve 10.5 ile tutarlı",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K4.B.pql"
+   ],
+   "olcum": {
+    "kaynak": "F5/event-semasi.md, F4/prd.md",
+    "sorgu": "activated ve pql tanım alanları dolu; F4 tanımıyla eşleşiyor; ölçülebilir",
+    "min_orneklem": null,
+    "pencere": "faz"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (10.5)",
+   "degerlendirme": {
+    "PASS": "appb-gate-reviewer PASS",
+    "CONCERNS": "appb-gate-reviewer WARN",
+    "FAIL": "appb-gate-reviewer FAIL",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K5.T.hata",
+   "olcut": "Tool hata oranı ölçülüyor",
+   "dal": [
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K5.event"
+   ],
+   "olcum": {
+    "kaynak": "Langfuse, sunucu logları",
+    "sorgu": "metrik: tool_hata_orani, tool başına",
+    "min_orneklem": "50 tool çağrısı (sentez, kalibre edilecek)",
+    "pencere": "son 7 gün test kullanımı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (tool Etki 7)",
+   "degerlendirme": {
+    "PASS": "Tool başına oran hesaplanıyor",
+    "CONCERNS": "Hesap toplam düzeyde, tool kırılımı yok",
+    "FAIL": "Ölçüm yok",
+    "NOT_ASSESSED": "orneklem: 50 çağrıdan az"
+   }
+  },
+  {
+   "id": "K5.B_mod.vitals",
+   "olcut": "Play core vitals eşik altında: user-perceived crash < %1,09, ANR < %0,47",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B ve product.surfaces~android",
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "Play Console Android vitals export (F5/raw/)",
+    "sorgu": "metrik: play_crash_orani, play_anr_orani (genel)",
+    "min_orneklem": "Play'in vitals hesapladığı kullanıcı tabanı",
+    "pencere": "son 28 gün"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "doğrulandı (Android vitals)",
+   "degerlendirme": {
+    "PASS": "İki oran eşik altında",
+    "CONCERNS": "Emerging issue var ya da oran eşiğin %80'i üstünde (sentez)",
+    "FAIL": "Bir eşik aşıldı",
+    "NOT_ASSESSED": "uygulanmaz (Android yok)"
+   }
+  }
+ ]
+}

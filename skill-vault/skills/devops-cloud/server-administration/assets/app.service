@@ -1,0 +1,71 @@
+# /etc/systemd/system/acme-app.service
+# Hardened long-running service template. Replace every "acme-app" and the ExecStart line.
+# Check:  systemd-analyze verify /etc/systemd/system/acme-app.service
+# Score:  systemd-analyze security acme-app.service   (lower exposure is better)
+# Apply:  systemctl daemon-reload && systemctl enable --now acme-app && systemctl status acme-app
+# Undo:   systemctl disable --now acme-app && rm /etc/systemd/system/acme-app.service && systemctl daemon-reload
+
+[Unit]
+Description=Acme app
+Documentation=https://git.example.com/acme/app
+Wants=network-online.target
+After=network-online.target
+# Stop restart loops: at most 5 starts in 10 minutes, then the unit stays failed.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+# Dedicated account: useradd --system --no-create-home --shell /usr/sbin/nologin acme-app
+# Or replace User/Group with DynamicUser=yes when the app needs no fixed UID.
+User=acme-app
+Group=acme-app
+WorkingDirectory=/opt/acme-app
+
+# systemd creates these with the right owner; paths are /var/lib/acme-app, /var/log/acme-app
+StateDirectory=acme-app
+StateDirectoryMode=0700
+LogsDirectory=acme-app
+
+# Bind to loopback; the reverse proxy is the only public listener.
+Environment=HOST=127.0.0.1
+Environment=PORT=8080
+# Secrets live in a root-owned 0600 file, never in this unit (units are world-readable).
+EnvironmentFile=-/etc/acme-app/acme-app.env
+
+ExecStart=/opt/acme-app/bin/acme-app serve
+# Optional graceful reload if the app supports SIGHUP:
+# ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=90s
+TimeoutStopSec=45s
+KillSignal=SIGTERM
+LimitNOFILE=65535
+# MemoryMax=512M
+
+# Sandboxing. Loosen one line at a time only when the app proves it needs it.
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+# ReadWritePaths=/opt/acme-app/uploads
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectKernelLogs=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

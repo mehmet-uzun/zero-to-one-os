@@ -1,0 +1,6 @@
+{"source_of_truth": "backend",
+ "sources": [
+  {"name": "backend", "conversions": 120, "value": 9000, "event": "purchase", "value_definition": "net", "window_days": 0, "scope": "click", "counting": "one_per_order", "dedup_id": "order_id", "timezone": "UTC", "currency": "USD", "model": "none", "modeled": false},
+  {"name": "platform_a", "conversions": 100, "value": 8000, "event": "purchase", "value_definition": "net", "window_days": 7, "scope": "click_view", "counting": "one_per_order", "dedup_id": "order_id", "timezone": "UTC", "currency": "USD", "model": "last_click", "modeled": true},
+  {"name": "platform_b", "conversions": 80, "value": 6500, "event": "purchase", "value_definition": "net", "window_days": 30, "scope": "click", "counting": "one_per_order", "dedup_id": "order_id", "timezone": "UTC", "currency": "USD", "model": "last_click", "modeled": false}
+ ]}

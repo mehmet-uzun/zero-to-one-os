@@ -1,0 +1,247 @@
+{
+ "schema": "investor-committee-sim/1",
+ "stage": "seed",
+ "startup": {
+  "sector": "fintech",
+  "segment": "SME invoicing",
+  "customer_segments": [
+   "small retailers",
+   "accountants"
+  ],
+  "ask_amount": 30000000,
+  "currency": "TRY"
+ },
+ "fund": {
+  "thesis_sectors": [
+   "fintech",
+   "B2B SaaS"
+  ],
+  "stages": [
+   "pre-seed",
+   "seed"
+  ],
+  "check_min": 250000,
+  "check_max": 1000000,
+  "currency": "USD",
+  "decision_model": "majority"
+ },
+ "portfolio": [
+  {
+   "id": "P1",
+   "sector": "fintech",
+   "segment": "consumer lending",
+   "status": "active"
+  },
+  {
+   "id": "P2",
+   "sector": "logistics",
+   "segment": "last mile",
+   "customer_segments": [
+    "small retailers"
+   ],
+   "status": "active"
+  },
+  {
+   "id": "P3",
+   "sector": "fintech",
+   "segment": "SME invoicing",
+   "status": "exited"
+  }
+ ],
+ "partners": [
+  {
+   "role": "visionary",
+   "stance": "invest",
+   "focus_areas": [
+    "timing",
+    "category"
+   ]
+  },
+  {
+   "role": "operator",
+   "stance": "more_diligence",
+   "focus_areas": [
+    "go-to-market",
+    "team"
+   ]
+  },
+  {
+   "role": "analyst",
+   "stance": "pass",
+   "focus_areas": [
+    "unit economics",
+    "runway"
+   ]
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "team_founder_market_fit",
+   "status": "strong_conviction",
+   "raised_by": "visionary",
+   "evidence": "Founders ran SME billing at a payments processor for six years"
+  },
+  {
+   "id": "team_complementary_skills",
+   "status": "moderate_conviction",
+   "raised_by": "operator",
+   "evidence": "Technical and commercial co-founder; no finance lead yet"
+  },
+  {
+   "id": "team_execution_speed",
+   "status": "strong_conviction",
+   "raised_by": "operator",
+   "evidence": "Weekly releases, pilot live in 9 weeks"
+  },
+  {
+   "id": "team_coachability",
+   "status": "moderate_conviction",
+   "raised_by": "operator",
+   "evidence": "Changed pricing after pilot feedback"
+  },
+  {
+   "id": "market_size_credibility",
+   "status": "moderate_conviction",
+   "raised_by": "analyst",
+   "evidence": "Bottom-up count of SMEs in two cities; national figure top-down"
+  },
+  {
+   "id": "market_timing",
+   "status": "strong_conviction",
+   "raised_by": "visionary",
+   "evidence": "E-invoice mandate threshold lowered this year"
+  },
+  {
+   "id": "market_growth_trajectory",
+   "status": "to_confirm",
+   "raised_by": "visionary",
+   "question": "What is the growth rate of SME e-invoice adoption, with source?"
+  },
+  {
+   "id": "market_entry_barriers",
+   "status": "concern",
+   "raised_by": "visionary",
+   "evidence": "Banks can bundle a similar feature for free"
+  },
+  {
+   "id": "product_differentiation",
+   "status": "moderate_conviction",
+   "raised_by": "visionary",
+   "evidence": "Faster reconciliation than incumbent tools in the pilot"
+  },
+  {
+   "id": "product_traction_evidence",
+   "status": "moderate_conviction",
+   "raised_by": "operator",
+   "evidence": "14 paying pilots, 3 signed LOIs"
+  },
+  {
+   "id": "product_technical_moat",
+   "status": "concern",
+   "raised_by": "analyst",
+   "evidence": "Integration work is replicable in a quarter"
+  },
+  {
+   "id": "product_user_love",
+   "status": "to_confirm",
+   "raised_by": "operator",
+   "question": "Share pilot retention and any unsolicited referrals."
+  },
+  {
+   "id": "biz_unit_economics",
+   "status": "to_confirm",
+   "raised_by": "analyst",
+   "question": "Share CAC by channel and contribution per customer."
+  },
+  {
+   "id": "biz_pricing_power",
+   "status": "moderate_conviction",
+   "raised_by": "analyst",
+   "evidence": "Raised price 20% for new pilots without losing any"
+  },
+  {
+   "id": "biz_scalability",
+   "status": "moderate_conviction",
+   "raised_by": "operator",
+   "evidence": "Onboarding still needs a manual setup call"
+  },
+  {
+   "id": "biz_gross_margins",
+   "status": "moderate_conviction",
+   "raised_by": "analyst",
+   "evidence": "Software margin near 70% excluding setup work"
+  },
+  {
+   "id": "fin_capital_efficiency",
+   "status": "moderate_conviction",
+   "raised_by": "analyst",
+   "evidence": "Burn modest for the team size"
+  },
+  {
+   "id": "fin_runway_plan",
+   "status": "concern",
+   "raised_by": "analyst",
+   "evidence": "9 months runway before this round"
+  },
+  {
+   "id": "fin_path_to_next_round",
+   "status": "to_confirm",
+   "raised_by": "analyst",
+   "question": "Which milestones does this round buy, by month?"
+  },
+  {
+   "id": "fin_revenue_quality",
+   "status": "moderate_conviction",
+   "raised_by": "analyst",
+   "evidence": "Monthly subscriptions, no single pilot above 15%"
+  },
+  {
+   "id": "risk_single_point_failure",
+   "status": "concern",
+   "raised_by": "operator",
+   "evidence": "Depends on one bank API for account data"
+  },
+  {
+   "id": "risk_regulatory",
+   "status": "moderate_conviction",
+   "raised_by": "analyst",
+   "evidence": "Regulation is the tailwind; licence not needed for this scope"
+  },
+  {
+   "id": "risk_competitive_response",
+   "status": "concern",
+   "raised_by": "visionary",
+   "evidence": "Two funded rivals in the same city"
+  },
+  {
+   "id": "risk_customer_concentration",
+   "status": "moderate_conviction",
+   "raised_by": "analyst",
+   "evidence": "Top customer below 15% of revenue"
+  },
+  {
+   "id": "fit_thesis_alignment",
+   "status": "strong_conviction",
+   "raised_by": "visionary",
+   "evidence": "Thesis lists SME fintech"
+  },
+  {
+   "id": "fit_portfolio_conflict",
+   "status": "moderate_conviction",
+   "raised_by": "analyst",
+   "evidence": "Adjacent holding only"
+  },
+  {
+   "id": "fit_stage_match",
+   "status": "strong_conviction",
+   "raised_by": "analyst",
+   "evidence": "Seed is the fund's main stage"
+  },
+  {
+   "id": "fit_value_add",
+   "status": "to_confirm",
+   "raised_by": "operator",
+   "question": "Which introductions would matter most in the next 12 months?"
+  }
+ ]
+}

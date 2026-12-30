@@ -1,0 +1,57 @@
+# zero-to-one-os template: .gitignore for tracking the personal Claude Code layer (~/.claude) with git.
+# Tracked: settings.json, CLAUDE.md, rules/, skills/, agents/, commands/, hooks/, workflows/, output-styles/,
+# master-local/ configuration. Ignored: runtime state, caches, logs, credentials and anything a plugin installs.
+# Review the list before the first commit; add your own runtime folders below the last line.
+
+# credentials and secrets (never commit)
+.credentials.json
+.credentials.lock
+*.pem
+*.key
+.env
+.env.*
+
+# session and runtime state
+projects/
+sessions/
+session-env/
+shell-snapshots/
+file-history/
+paste-cache/
+todos/
+history.jsonl
+state/
+statsig/
+telemetry/
+ide/
+debug/
+cache/
+backups/
+chrome/
+seed-admin/
+mcp-needs-auth-cache.json
+policy-limits.json
+.last-cleanup
+.last-update-result.json
+
+# installed plugins and synced copies (managed by the plugin system)
+plugins/
+skills/synced/
+skills/.trash/
+
+# agent memory and event logs (personal data, kept local)
+agent-memory/
+*.log
+ops/*.jsonl
+ops/archive/
+guard/events.jsonl
+guard/taint/audit.jsonl
+guard/taint/sessions/
+master-local/jev-router/
+
+# vendored tool dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db

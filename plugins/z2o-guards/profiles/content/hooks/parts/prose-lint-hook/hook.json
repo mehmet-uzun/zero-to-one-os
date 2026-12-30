@@ -1,0 +1,7 @@
+{"hooks": {
+  "PreToolUse": [
+    {"matcher": "Write|Edit|MultiEdit", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prose-lint-hook.py\"", "timeout": 5}]},
+    {"matcher": "^mcp__.*([Ss]end|[Rr]eply|[Ff]orward|[Pp]ost|[Dd]raft|[Pp]ublish|[Cc]omment|[Ss]chedule|SEND|REPLY|POST|DRAFT)", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prose-lint-hook.py\"", "timeout": 5}]}
+  ],
+  "Stop": [{"hooks": [{"type": "command", "command": "[ \"${MASTER_PROSE_LINT_STOP:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prose-lint-hook.py\"", "timeout": 5}]}]
+}}

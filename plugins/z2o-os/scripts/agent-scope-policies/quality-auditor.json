@@ -1,0 +1,38 @@
+{
+ "agent": "quality-auditor",
+ "description": "Read-only quality auditor: one inspection command (date, wc, ls, head, tail, jq, grep, sort, uniq, cut, tr) or z2o-os's own profile.py / setup-audit-collect.py, piped only into text filters; no file writes. The first rules mirror the jq hook of the earlier personal auditor; grep, sort, uniq, cut, tr as the first command, the python3 path (jq-less machines), uniq and sort output files, date -s and jq inside a pipe are additions.",
+ "summary": "quality-auditor allows one command from date, wc, ls, head, tail, jq, grep, sort, uniq, cut, tr, or python3 <z2o-os>/scripts/profile.py (read options) or setup-audit-collect.py (no --run-tools), with unquoted absolute paths, piped (|) only into grep, egrep, head, tail, wc, sort, uniq, cut, tr, jq, column, nl; 2>/dev/null and 2>&1 are allowed. No ; & && > $( ) or backticks, no tail -f, sort -o, uniq output file, jq $ENV/env, and no file writes. Record anything else under 'not verified'.",
+ "tools": {
+  "Bash": {
+   "engine": "regex",
+   "mask": "'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|\\\\.",
+   "mask_with": "Q",
+   "strip": "[0-9]?>\\s*/dev/null|2>&1",
+   "pipe_filters": ["grep", "egrep", "head", "tail", "wc", "sort", "uniq", "cut", "tr", "jq", "column", "nl"],
+   "rules": [
+    {"on": "raw", "re": "`|\\$\\(|<\\(|>\\(|\\n|\\r", "deny": "no subshell, process substitution or multi-line command"},
+    {"on": "masked", "re": "[;&>]", "deny": "run one command; no ; & && or >"},
+    {"on": "pipes", "deny": "pipes go only to grep, egrep, head, tail, wc, sort, uniq, cut, tr, jq, column, nl"},
+    {"on": "masked", "re": "(^|\\|)\\s*sort\\b[^|]*\\s(-[a-zA-Z]*o|--o(u(t(p(u(t)?)?)?)?)?(=|\\s|$)|--c(o(m(p(r(e(s(s(-(p(r(o(g(r(a(m)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?(=|\\s|$))", "deny": "no sort output file"},
+    {"on": "masked", "re": "(^|\\|)\\s*uniq\\b[^|]*(\\s+(-(?=[\\s|]|$)|[^-\\s|\\d][^\\s|]*)){2}", "deny": "no uniq output file"},
+    {"on": "raw", "re": "(^|\\|)\\s*jq\\b", "and": {"on": "raw", "re": "\\$ENV|\\benv\\b|input_filename|\\$__loc__"}, "deny": "jq does not read environment variables"},
+    {"on": "masked", "re": "^python3\\s[^|]*\\.\\.", "deny": "no .. in a script path"},
+    {"on": "masked", "re": "^(date|wc|ls|head|tail|jq|grep|sort|uniq|cut|tr)(\\s|$)", "allow": true, "then": [
+     {"on": "head", "re": "^tail\\b.*\\s(-[a-zA-Z]*[fF]|--follow|--retry)", "deny": "no tail -f; use tail -n N for the last lines"},
+     {"on": "head", "re": "^date\\b.*\\s(-s|--set)(=|\\s|$)|^date\\b.*\\s-s\\S", "deny": "date only reads the clock"}
+    ]},
+    {"on": "masked", "re": "^python3\\s+/\\S*/(z2o-os/[^/\\s]+|plugins/core)/scripts/profile\\.py\\s+--(json|get|require|validate|check-path|check-url|isolated|path|installed)(=|\\s|$)", "allow": true},
+    {"on": "masked", "re": "^python3\\s+/\\S*/(z2o-os/[^/\\s]+|plugins/core)/scripts/setup-audit-collect\\.py(\\s|$)", "allow": true, "then": [
+     {"on": "head", "re": "\\s--ru(n(-(t(o(o(ls?)?)?)?)?)?)?(=|\\s|$)", "deny": "the auditor runs the collector without --run-tools (or an abbreviation of it)"}
+    ]}
+   ],
+   "otherwise": "allowed commands: date, wc, ls, head, tail, jq, grep, sort, uniq, cut, tr, and z2o-os's own profile.py (read options) or setup-audit-collect.py"
+  },
+  "Write|Edit|MultiEdit|NotebookEdit": {
+   "engine": "path",
+   "fields": ["file_path", "notebook_path"],
+   "rules": [],
+   "otherwise": "quality-auditor writes no files; put the content in the report instead: {path}"
+  }
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "_source_sha256": "3985f281ba4e3b7b842c195510eb79fafc71c525f50dcfd19b737a1acaac3284",
+ "id": "K9",
+ "ad": "HAFTALIK",
+ "baslik": "K9 HAFTALIK: ölçüm ve öğrenme döngüsü kapısı",
+ "faz": "F9",
+ "playbook_bolum": 15,
+ "mod": [
+  "A",
+  "B"
+ ],
+ "surum": "3.0.0",
+ "karar_veren": "insan",
+ "sonuc_degerleri": [
+  "gec",
+  "netlestir",
+  "durdur"
+ ],
+ "olcut_degerleri": [
+  "PASS",
+  "CONCERNS",
+  "NOT_ASSESSED",
+  "FAIL"
+ ],
+ "onay_paketi": "gates/K9-{date}.md",
+ "siklik": "haftalik (Pazartesi)",
+ "portfoy_kararlari": null,
+ "on_kosul_olcut": [
+  "K6.ortak.olcum"
+ ],
+ "sonrasi": {
+  "gec": "F9-deney-yurutme; sonraki Pazartesi döngü",
+  "netlestir": "eksik veri ya da ölçüm düzeltme işi; tablo yeniden",
+  "durdur": "veri yolu çöktü: K9P'ye olağanüstü gündem"
+ },
+ "amac": "Her Pazartesi tablonun dolu, tazeliğin 7 gün içinde, kaynaklar arası farkın kontrol altında olduğunu; haftanın tek funnel düşüşünün seçildiğini ve deney kararlarının insan onaylı verildiğini göstermek. Kaynaklar arası %10 kuralı kapı olarak yalnız burada uygulanır (RT 5). Toplama v2.0'da Pazartesi elle tetiklenen workflow'dur; n8n job'ı sonraki sürüm adayıdır (G4). Ayrıntı: Bölüm 15.1-15.5.",
+ "kapi_sonucu": "Genel eşleme Ek C.3. Haftalık kapıda `geç` = sonraki haftanın döngüsü; `netleştir` = ölçüm düzeltme işi bir sonraki haftanın tek işi olur (tek funnel düşüşü yerine); `durdur` K9'dan çıkmaz, K9P'nin kararıdır. Paket `gates/K9-{date}.md`; insan süresi alanı 4.7 metriğine yazılır.",
+ "bagimliliklar": [
+  "Ön koşul kapı: K8 `geç` (Mod A) ya da Mod B'de 7.8 kuralıyla F9'a giriş; her iki durumda K6.ortak.olcum PASS (Ek H; Mod B'de ön iş).",
+  "Ölçüt düzeyinde: K9.tablo, K9.tazelik → K6.ortak.olcum. Kapı içi: tutarlilik → tazelik; dusus → tablo.",
+  "Bu kapıya bağlı: K9P.seri (ay içindeki K9 kayıtları, kayıt bağımlılığı)."
+ ],
+ "notlar": [],
+ "yonlendirici": [],
+ "olcutler": [
+  {
+   "id": "K9.tablo",
+   "olcut": "Pazartesi tablosunun dal zorunlu satırları dolu",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K6.ortak.olcum"
+   ],
+   "olcum": {
+    "kaynak": "F9/pazartesi-{week}.md",
+    "sorgu": "Ek D.4 dal listesindeki her metrik id'sinde değer ya da \"veri yok + neden\" satırı",
+    "min_orneklem": "dal zorunlu satırlarının tamamı",
+    "pencere": "son 7 gün ve önceki hafta sütunu"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (15.1)",
+   "degerlendirme": {
+    "PASS": "Tüm zorunlu satırlar değerli",
+    "CONCERNS": "1-2 satır \"veri yok + neden\"",
+    "FAIL": "≥ 3 satır boş ya da gerekçesiz",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K9.tazelik",
+   "olcut": "Her zorunlu kaynağın son veri tarihi 7 gün içinde",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K6.ortak.olcum"
+   ],
+   "olcum": {
+    "kaynak": "F9/raw/{week}/MANIFEST.md, state.json data_connections",
+    "sorgu": "metrik: kanit_tazeligi_gun ≤ 7 her kaynakta; Play yorumları ve ASC ONGOING için ayrıca çekim tarihi",
+    "min_orneklem": "zorunlu kaynakların tamamı",
+    "pencere": "son 7 gün"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "doğrulandı (Play API 7 gün; ASC stoppedDueToInactivity)",
+   "degerlendirme": {
+    "PASS": "Tüm kaynaklar ≤ 7 gün",
+    "CONCERNS": "Yedek kaynak 8-14 gün",
+    "FAIL": "Birincil kaynak > 7 gün ya da Play yorum çekimi > 7 gün (kayıp)",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K9.tutarlilik",
+   "olcut": "Kaynaklar arası fark ≤ %10; aşarsa ölçüm düzeltme işi açıldı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K9.tazelik"
+   ],
+   "olcum": {
+    "kaynak": "F9/pazartesi-{week}.md mutabakat bölümü, experiments.json ya da görev kaydı",
+    "sorgu": "metrik: kaynak_farki her zorunlu çiftte; > 0,10 ise iş kaydı yolu dolu",
+    "min_orneklem": "dal zorunlu çiftleri",
+    "pencere": "aynı hafta, PT ve UTC hizalı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "sentez (aud §1, eşik öneri)",
+   "degerlendirme": {
+    "PASS": "Tüm çiftlerde ≤ %10 (eşik sentez; PASS kalibrasyondan bağımsız çünkü yalnız iş açma tetikler)",
+    "CONCERNS": "Bir çift > %10 ve düzeltme işi açık",
+    "FAIL": "> %10 ve iş açılmamış",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K9.dusus",
+   "olcut": "Haftanın tek funnel düşüşü seçildi ve tablo değerine bağlı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K9.tablo"
+   ],
+   "olcum": {
+    "kaynak": "F9/pazartesi-{week}.md karar bölümü",
+    "sorgu": "seçilen düşüş sayısı 1; adım çifti ve oran yazılı; yorum teması %30 üstüyse o tema adayı (aud §4)",
+    "min_orneklem": 1,
+    "pencere": "son 7 gün"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §12.3)",
+   "degerlendirme": {
+    "PASS": "Tek düşüş, bağlı",
+    "CONCERNS": "Seçim yorum temasına dayanıyor, tablo düşüşü belirsiz",
+    "FAIL": "Düşüş yok ya da > 1",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K9.deney",
+   "olcut": "Deney kararları (rollout, kill, devam) insan onaylı ve minimum örneklemden sonra",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "experiments.json",
+    "sorgu": "karar alanı dolu her deneyde min_orneklem karşılandı ve onay cümlesi alıntılı",
+    "min_orneklem": "karar verilen deneylerin tamamı",
+    "pencere": "son 7 gün"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (15.4)",
+   "degerlendirme": {
+    "PASS": "Tüm kararlar onaylı ve örneklem tamam",
+    "CONCERNS": "Karar \"devam\", örneklem dolmadı",
+    "FAIL": "Onaysız rollout ya da kill; örneklem dolmadan karar",
+    "NOT_ASSESSED": "Kullanılmaz (karar yoksa PASS)"
+   }
+  }
+ ]
+}

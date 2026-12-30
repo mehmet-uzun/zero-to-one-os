@@ -1,0 +1,432 @@
+{
+ "schema": "z2o-outreach-growth/platform-spec@2",
+ "id": "facebook_page",
+ "status": "ready",
+ "route": "composio_rest",
+ "executor": "composio_rest",
+ "verified_on": "2026-10-24",
+ "auth": {
+  "scopes": {
+   "value": [
+    "pages_manage_posts",
+    "pages_read_engagement",
+    "pages_show_list",
+    "publish_video"
+   ],
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/pages-api/posts"
+  },
+  "page_task": {
+   "value": "CREATE_CONTENT",
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/pages-api/posts"
+  }
+ },
+ "kinds": {
+  "text": {
+   "count": {
+    "value": [
+     0,
+     0
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/pages-api/posts"
+   }
+  },
+  "photo": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/graph-api/reference/page/photos/"
+   },
+   "formats": {
+    "value": [
+     "jpeg",
+     "bmp",
+     "png",
+     "gif",
+     "tiff"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/graph-api/reference/page/photos/"
+   },
+   "max_bytes": {
+    "value": 10485760,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/graph-api/reference/page/photos/"
+   },
+   "recommended_png_max_bytes": {
+    "value": 1048576,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/graph-api/reference/page/photos/",
+    "note": "advisory, not enforced"
+   }
+  },
+  "reel": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+   },
+   "formats": {
+    "value": [
+     "mp4"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+   },
+   "aspect": {
+    "value": [
+     0.5625,
+     0.5625
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing",
+    "note": "9:16"
+   },
+   "px": {
+    "value": {
+     "min_w": 540,
+     "min_h": 960
+    },
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing",
+    "note": "1080x1920 recommended"
+   },
+   "fps": {
+    "value": [
+     24,
+     60
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+   },
+   "duration_s": {
+    "value": [
+     3,
+     90
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+   },
+   "vcodec": {
+    "value": [
+     "h264",
+     "h265",
+     "vp9",
+     "av1"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+   },
+   "acodec": {
+    "value": [
+     "aac"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+   },
+   "processing_s": {
+    "value": 300,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  },
+  "video": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/video-api/guides/publishing"
+   },
+   "formats": {
+    "value": [
+     "mp4"
+    ],
+    "verified": false,
+    "src": "https://developers.facebook.com/docs/video-api/guides/publishing",
+    "note": "current docs list no size or duration limit"
+   },
+   "processing_s": {
+    "value": 300,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  }
+ },
+ "text": {
+  "primary": {
+   "*": "message",
+   "reel": "description",
+   "video": "description"
+  },
+  "fields": {
+   "message": {
+    "max": {
+     "value": 63206,
+     "verified": false,
+     "src": "https://developers.facebook.com/docs/pages-api/posts"
+    },
+    "unit": "chars",
+    "api": "message",
+    "kinds": [
+     "text",
+     "photo"
+    ]
+   },
+   "description": {
+    "max": {
+     "value": 63206,
+     "verified": false,
+     "src": "https://developers.facebook.com/docs/video-api/guides/publishing"
+    },
+    "unit": "chars",
+    "api": "description",
+    "kinds": [
+     "reel",
+     "video"
+    ]
+   },
+   "title": {
+    "max": {
+     "value": 255,
+     "verified": false,
+     "src": "https://developers.facebook.com/docs/video-api/guides/publishing"
+    },
+    "unit": "chars",
+    "api": "title",
+    "kinds": [
+     "video"
+    ]
+   }
+  },
+  "dedupe_min_chars": {
+   "value": 40,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  }
+ },
+ "fields_sent": {
+  "text": [
+   "message",
+   "published",
+   "scheduled_publish_time"
+  ],
+  "photo": [
+   "message",
+   "source",
+   "published",
+   "scheduled_publish_time"
+  ],
+  "reel": [
+   "description",
+   "video_state",
+   "scheduled_publish_time"
+  ],
+  "video": [
+   "description",
+   "title",
+   "published",
+   "scheduled_publish_time"
+  ]
+ },
+ "schedule": {
+  "native": {
+   "value": true,
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/pages-api/posts"
+  },
+  "min_ahead_s": {
+   "value": 600,
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/pages-api/posts"
+  },
+  "max_ahead_days": {
+   "value": 30,
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/pages-api/posts"
+  },
+  "field": {
+   "value": "scheduled_publish_time",
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/pages-api/posts"
+  },
+  "requires": {
+   "value": "published=false",
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/pages-api/posts"
+  },
+  "kinds": {
+   "reel": {
+    "max_ahead_days": {
+     "value": 29,
+     "verified": true,
+     "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+    },
+    "field": {
+     "value": "scheduled_publish_time",
+     "verified": true,
+     "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+    }
+   }
+  }
+ },
+ "rate": {
+  "reels_per_page_24h": {
+   "value": 30,
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/video-api/guides/reels-publishing"
+  }
+ },
+ "errors": [
+  {
+   "match": {
+    "code": 190,
+    "subcode": 463
+   },
+   "class": "auth",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": true
+  },
+  {
+   "match": {
+    "code": 190,
+    "subcode": 467
+   },
+   "class": "auth",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": true
+  },
+  {
+   "match": {
+    "code": 190
+   },
+   "class": "auth",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": true
+  },
+  {
+   "match": {
+    "code": 4
+   },
+   "class": "rate_wait",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": true
+  },
+  {
+   "match": {
+    "code": 17
+   },
+   "class": "rate_wait",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": true
+  },
+  {
+   "match": {
+    "code": 32
+   },
+   "class": "rate_wait",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": "partial"
+  },
+  {
+   "match": {
+    "code": 506
+   },
+   "class": "duplicate_suspect",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": "partial"
+  }
+ ],
+ "normalize": {
+  "readback": [
+   "crlf_lf",
+   "collapse_ws",
+   "trim"
+  ],
+  "note": "whitespace folding by Meta not verified; pinned with the pilot fixture"
+ },
+ "disclosure": {
+  "fields": {},
+  "required_decisions": [],
+  "render_text": {
+   "value": "caption_prefix",
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "no Pages API field found for branded or AI content; open question"
+  }
+ },
+ "steps": {
+  "text": [
+   {
+    "name": "feed.create",
+    "kind": "mutation"
+   }
+  ],
+  "photo": [
+   {
+    "name": "photos.upload",
+    "kind": "mutation"
+   }
+  ],
+  "reel": [
+   {
+    "name": "video_reels.start",
+    "kind": "stage"
+   },
+   {
+    "name": "rupload.put",
+    "kind": "stage"
+   },
+   {
+    "name": "video_reels.finish",
+    "kind": "mutation"
+   }
+  ],
+  "video": [
+   {
+    "name": "uploads.start",
+    "kind": "stage"
+   },
+   {
+    "name": "uploads.put",
+    "kind": "stage"
+   },
+   {
+    "name": "videos.create",
+    "kind": "mutation"
+   }
+  ]
+ },
+ "ux_required": [],
+ "retry_rule": "single mutation attempt; unpublished multi-photo uploads left behind become post_step_failed and a cleanup card",
+ "unsupported": [],
+ "timeout": {
+  "base_s": {
+   "value": 60,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  },
+  "min_throughput_Bps": {
+   "value": 1048576,
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "pilot measures and writes the account value"
+  }
+ },
+ "src": [
+  "https://developers.facebook.com/docs/pages-api/posts",
+  "https://developers.facebook.com/docs/video-api/guides/reels-publishing",
+  "https://developers.facebook.com/docs/graph-api/reference/page/photos/",
+  "https://developers.facebook.com/docs/video-api/guides/publishing",
+  "https://developers.facebook.com/docs/graph-api/guides/error-handling"
+ ]
+}

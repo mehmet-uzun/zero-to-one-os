@@ -1,0 +1,90 @@
+{"id": "pos-01", "category": "domain", "intent": "Yeni bir B2B SaaS fikrim var, sifirdan MVP ve PRD yol haritasi cikarmak istiyorum", "expected_any": ["STARTUP_DISCOVERY", "startup-0to1-blueprint", "product-discovery-prd"]}
+{"id": "pos-02", "category": "domain", "intent": "Yatirimci pitch deck ve C-suite board stratejisi hazirlayalim", "expected_any": ["STARTUP_DISCOVERY", "csuite-board-advisor", "startup-0to1-blueprint"]}
+{"id": "pos-03", "category": "domain", "intent": "KVKK ve GDPR uyumu icin veri gizliligi on denetimi ve sozlesme taslagi hazirla", "expected_any": ["STARTUP_DISCOVERY", "legal-privacy-compliance", "startup-0to1-blueprint"]}
+{"id": "pos-04", "category": "domain", "intent": "React ve Next.js ile shadcn/ui kullanan modern bir dashboard arayuzu tasarla", "expected_any": ["UI_DESIGN", "frontend-design", "shadcn-ui"]}
+{"id": "pos-05", "category": "domain", "intent": "Landing sayfasi icin glassmorphism tasarim sistemi ve favicon OG gorseli olustur", "expected_any": ["UI_DESIGN", "frontend-design", "web-asset-generator"]}
+{"id": "pos-06", "category": "domain", "intent": "iOS SwiftUI ve Expo mobil uygulama kuruyoruz, TestFlight build hazirla", "expected_any": ["MOBILE_APP", "mobile-app-studio"]}
+{"id": "pos-07", "category": "domain", "intent": "Android ve iOS mobil uygulama icin App Store ASO optimizasyonu yap", "expected_any": ["MOBILE_APP", "SEO_GEO_GROWTH", "mobile-app-studio", "cro-pricing-launch"]}
+{"id": "pos-08", "category": "domain", "intent": "Three.js ile tarayicida oynanacak 3D dunya ve oyun mekanigi prototipi yapalim", "expected_any": ["GAME_3D", "threejs-world-studio", "web-game-architect"]}
+{"id": "pos-09", "category": "domain", "intent": "Unity URP shader ve multiplayer karakter fizigi gelistir", "expected_any": ["GAME_3D", "unity-gamedev-studio", "threejs-world-studio"]}
+{"id": "pos-10", "category": "domain", "intent": "Yeni SaaS urunumuz icin B2B cold email ve LinkedIn outreach kampanyasi hazirla", "expected_any": ["OUTREACH_SALES", "b2b-outreach-pipeline"]}
+{"id": "pos-11", "category": "domain", "intent": "Kurumsal musteri icin MEDDPICC firsat puanlamasi ve RFP teklif taslagi yaz", "expected_any": ["OUTREACH_SALES", "sales-closing-meddpicc", "b2b-outreach-pipeline"]}
+{"id": "pos-12", "category": "domain", "intent": "Web sitemizde SEO trafik dususu var, ChatGPT ve Perplexity GEO alintilanma artir", "expected_any": ["SEO_GEO_GROWTH", "seo-and-ai-geo"]}
+{"id": "pos-13", "category": "domain", "intent": "Fiyatlandirma paywall sayfasi icin CRO ve A/B test deneyi tasarla", "expected_any": ["SEO_GEO_GROWTH", "cro-pricing-launch", "seo-and-ai-geo"]}
+{"id": "pos-14", "category": "domain", "intent": "Meta ads ve Google ads icin reklam kreatif varyasyonlari hazirla", "expected_any": ["SEO_GEO_GROWTH", "paid-media-creative", "seo-and-ai-geo"]}
+{"id": "pos-15", "category": "domain", "intent": "Odeme akisinda inatci bir race condition bug hatasi var, test kirik ve cozulmuyor", "expected_any": ["BUG_DEBUG", "systematic-debugging", "test-driven-development"]}
+{"id": "pos-16", "category": "domain", "intent": "API endpointinde 500 hatasi ve memory leak var, kok neden analizi yap", "expected_any": ["BUG_DEBUG", "systematic-debugging"]}
+{"id": "pos-17", "category": "domain", "intent": "PR oncesi guvenlik denetimi yap, SQL injection ve gizli anahtar sizintisi tara", "expected_any": ["SECURITY_REVIEW", "differential-review", "semgrep-rule-creator"]}
+{"id": "pos-18", "category": "domain", "intent": "Semgrep kurali yaz ve tedarik zinciri supply chain zafiyetlerini tara", "expected_any": ["SECURITY_REVIEW", "semgrep-rule-creator", "differential-review"]}
+{"id": "pos-19", "category": "domain", "intent": "100+ dosyalik buyuk repoda kim kimi cagiriyor, graphify kod haritasi ve etki alani cikar", "expected_any": ["CODE_GRAPH", "code-graph-intel"]}
+{"id": "pos-20", "category": "domain", "intent": "Ham MP4 videomdan Turkce altyazili Instagram Reels kesimi ve dopamin kurgu yap", "expected_any": ["VIDEO_REELS", "reels-tr-studio", "video-use", "hyperframes"]}
+{"id": "pos-21", "category": "domain", "intent": "Hyperframes ile 60 fps urun lansman motion videosu tasarla", "expected_any": ["VIDEO_REELS", "hyperframes", "reels-tr-studio"]}
+{"id": "pos-22", "category": "domain", "intent": "Supabase veritabani migration, RLS kurallari ve Docker deploy surecini kurgulayalim", "expected_any": ["DEVOPS_DB_GIT", "devops-cloud-supabase"]}
+{"id": "pos-23", "category": "domain", "intent": "Cloudflare Workers deploy ve GitHub Actions CI/CD pipeline hazirla", "expected_any": ["DEVOPS_DB_GIT", "devops-cloud-supabase", "github-repo-ops"]}
+{"id": "pos-24", "category": "domain", "intent": "Google ADK ve google-genai SDK ile cok ajanli A2A sistem ve MCP sunucusu kur", "expected_any": ["AI_AGENT_SDK", "gemini-4-repo-loop", "mcp-and-skill-builder"]}
+{"id": "pos-25", "category": "vault", "intent": "Teklif vermeden once SOW WBS efor tahmini ve adam-ay kapsam hesaplamasi cikar", "expected_any": ["effort-scope-estimation", "STARTUP_DISCOVERY"]}
+{"id": "pos-26", "category": "vault", "intent": "Draft the agent-spec-design for an AI assistant boundaries and human approval gates", "expected_any": ["agent-spec-design", "AI_AGENT_SDK", "irreversible-action-approval"]}
+{"id": "pos-27", "category": "vault", "intent": "Prepare customer-delivery-docs handover package and acceptance test protocol", "expected_any": ["customer-delivery-docs", "acceptance-gates"]}
+{"id": "pos-28", "category": "vault", "intent": "Build a citation-ledger for research claims and verified source tracking", "expected_any": ["citation-ledger", "deep-research"]}
+{"id": "pos-29", "category": "vault", "intent": "Perform a safe-refactor of legacy payment module without changing behavior", "expected_any": ["safe-refactor", "BUG_DEBUG"]}
+{"id": "pos-30", "category": "vault", "intent": "Apply irreversible-action-approval checklist before deleting production records", "expected_any": ["irreversible-action-approval", "DEVOPS_DB_GIT"]}
+{"id": "pos-31", "category": "domain", "intent": "z2o-os ile yeni startup portfoy panosu ve F0 kapi paketi hazirla", "expected_any": ["ZERO_TO_ONE_OS", "zero-to-one-os"]}
+{"id": "pos-32", "category": "domain", "intent": "Haftalik karne scorecard ve day-start kurucu ritmi ozetini cikar", "expected_any": ["ZERO_TO_ONE_OS", "founder-operating-rhythm", "zero-to-one-os"]}
+{"id": "pos-33", "category": "domain", "intent": "K4 kapisi icin gate review yap ve SHA butunlugunu dogrula", "expected_any": ["ZERO_TO_ONE_OS", "gate-and-integrity-auditor", "zero-to-one-os"]}
+{"id": "pos-34", "category": "domain", "intent": "Bu proje icin kill criteria ve pivot karari degerlendirmesi yap", "expected_any": ["ZERO_TO_ONE_OS", "zero-to-one-os"]}
+{"id": "pos-35", "category": "domain", "intent": "Obsidian memory graph uzerinden tum projelerin guncel verisini cozumle", "expected_any": ["ZERO_TO_ONE_OS", "obsidian-memory-graph", "zero-to-one-os"]}
+{"id": "pos-36", "category": "domain", "intent": "Hafiza grafi ve varlik grafigi uzerinden bekleyen taze raw sinyallerini kontrol et", "expected_any": ["ZERO_TO_ONE_OS", "obsidian-memory-graph", "zero-to-one-os"]}
+{"id": "neg-takip-01", "category": "followup", "intent": "Tamam devam et", "expected": "none"}
+{"id": "neg-takip-02", "category": "followup", "intent": "evet uygula", "expected": "none"}
+{"id": "neg-takip-03", "category": "followup", "intent": "2 numarali secenek", "expected": "none"}
+{"id": "neg-takip-04", "category": "followup", "intent": "bunu da ekle", "expected": "none"}
+{"id": "neg-takip-05", "category": "followup", "intent": "simdi test et", "expected": "none"}
+{"id": "neg-takip-06", "category": "followup", "intent": "ne durumda?", "expected": "none"}
+{"id": "neg-takip-07", "category": "followup", "intent": "ilkini sec", "expected": "none"}
+{"id": "neg-takip-08", "category": "followup", "intent": "testleri tekrar kos", "expected": "none"}
+{"id": "neg-takip-09", "category": "followup", "intent": "harika, siradakine gec", "expected": "none"}
+{"id": "neg-concept-01", "category": "concept", "intent": "Postgres varsayilan portu kac?", "expected": "none"}
+{"id": "neg-concept-02", "category": "concept", "intent": "what does HTTP 409 mean?", "expected": "none"}
+{"id": "neg-concept-03", "category": "concept", "intent": "TCP ile UDP farki nedir?", "expected": "none"}
+{"id": "neg-concept-04", "category": "concept", "intent": "What is idempotency in REST APIs?", "expected": "none"}
+{"id": "neg-concept-05", "category": "concept", "intent": "Git'te rebase ile merge farki nedir?", "expected": "none"}
+{"id": "neg-concept-06", "category": "concept", "intent": "Docker image ile container arasindaki fark nedir?", "expected": "none"}
+{"id": "neg-concept-07", "category": "concept", "intent": "What is a race condition?", "expected": "none"}
+{"id": "neg-concept-08", "category": "concept", "intent": "JWT nedir?", "expected": "none"}
+{"id": "neg-concept-09", "category": "concept", "intent": "What does CORS stand for?", "expected": "none"}
+{"id": "pos-37", "category": "social", "intent": "Marka sesimize uygun haftalik Instagram post ve karusel serisi taslaklarini hazirla", "expected_any": ["instagram-playbook", "social-post-writing"]}
+{"id": "pos-38", "category": "social", "intent": "Kurucu perspektifiyle yuksek kaydetme getiren LinkedIn karusel ve caption yaz", "expected_any": ["linkedin-carousel", "social-post-writing"]}
+{"id": "pos-39", "category": "social", "intent": "Sosyal medya icerik takvimi ve haftalik plan hazirla", "expected_any": ["social-strategy-calendar", "social-content-system"]}
+{"id": "pos-40", "category": "social", "intent": "Instagram story sequence ve karusel gorsel tasarimi hazirla", "expected_any": ["instagram-playbook", "banner-social-graphics"]}
+{"id": "pos-41", "category": "office", "intent": "3 yillik gelir ve nakit akisi projeksiyonunu formul denetimli Excel XLSX olarak olustur", "expected_any": ["xlsx-spreadsheets"]}
+{"id": "pos-42", "category": "office", "intent": "Yatirimci toplantisi icin PowerPoint PPTX ve HTML slayt yonetici sunumu hazirla", "expected_any": ["pptx-presentations", "html-slides"]}
+{"id": "pos-43", "category": "office", "intent": "Musteriye gidecek Word belgesi DOCX sozlesme ve kapsam dosyasi olustur", "expected_any": ["docx-documents", "contract-and-proposal-writer"]}
+{"id": "pos-44", "category": "office", "intent": "PDF dosyalarini birlestirip form alanlarini doldurarak temiz PDF cikti uret", "expected_any": ["pdf-toolkit"]}
+{"id": "pos-45", "category": "vertical", "intent": "Edge kamera ve MediaPipe ile gercek zamanli hareket algilama pose estimation gecikme butcesi cikar", "expected_any": ["edge-vision-perception"]}
+{"id": "pos-46", "category": "vertical", "intent": "TensorRT ve ONNX ile edge AI kiosk bilgisayarli goru hatti kur", "expected_any": ["edge-vision-perception", "computer-vision-pipeline"]}
+{"id": "pos-47", "category": "vertical", "intent": "Cocuklar icin mufredat uyumlu EdTech ogrenme oyunu ve COPPA gizlilik kontrolu yap", "expected_any": ["edtech-curriculum-compliance", "privacy-compliance"]}
+{"id": "pos-48", "category": "vertical", "intent": "TUBITAK 1501 ve Teknokent ar-ge projesi icin is paketi adam-ay dagilimini dogrula", "expected_any": ["rnd-grant-workpackages"]}
+{"id": "pos-49", "category": "vertical", "intent": "Horizon Europe ve siparis ar-ge hibe basvurusu icin is paketi matrisi hazirla", "expected_any": ["rnd-grant-workpackages"]}
+{"id": "pos-50", "category": "vertical", "intent": "Butik ve cok subeli QSR icin guided selling teshis quizi ve urun onerici SaaS tasarla", "expected_any": ["guided-selling-vertical-saas"]}
+{"id": "pos-51", "category": "vertical", "intent": "Edge kiosk kamerasi icin donanim BOM maliyeti, landed cost ve tedarikci RFQ hazirla", "expected_any": ["hardware-bom-sourcing"]}
+{"id": "pos-52", "category": "vertical", "intent": "Ic tedarikci alis maliyetini gizleyerek iki katmanli teklif ve bill of materials cikar", "expected_any": ["hardware-bom-sourcing"]}
+{"id": "pos-53", "category": "vertical", "intent": "Mobil uygulama icin habit loop, RevenueCat paywall donusum A/B testi ve iyzico akisi tasarla", "expected_any": ["subscription-habit-paywall"]}
+{"id": "pos-54", "category": "vertical", "intent": "Superwall paywall deneyi ve tuketici abonelik churn azaltma stratejisi hazirla", "expected_any": ["subscription-habit-paywall"]}
+{"id": "pos-55", "category": "transition", "intent": "MVP gelistirmeyi bitirdik, simdi lansman landing metni ve teknik SEO ile kullanici kazanalim", "expected_any": ["SEO_GEO_GROWTH", "seo-and-ai-geo", "cro-pricing-launch"]}
+{"id": "pos-56", "category": "transition", "intent": "Landing sayfasindan sonra Instagram karusel ve LinkedIn gonderi serisi baslatalim", "expected_any": ["SOCIAL_CONTENT", "instagram-playbook", "linkedin-carousel"]}
+{"id": "pos-57", "category": "transition", "intent": "En cok kaydedilen Instagram postlarindan Turkce altyazili Reels videosu keselim", "expected_any": ["VIDEO_REELS", "reels-tr-studio", "SOCIAL_CONTENT"]}
+{"id": "pos-58", "category": "transition", "intent": "Reels videolarini Meta ads ve Google ads performans reklam kreatiflerine donusturelim", "expected_any": ["SEO_GEO_GROWTH", "paid-media-creative", "VIDEO_REELS"]}
+{"id": "pos-59", "category": "transition", "intent": "Musteriyle kesif gorusmesi bitti, simdi WBS efor tahmini ve SOW teslim paketi cikaralim", "expected_any": ["effort-scope-estimation", "customer-delivery-docs"]}
+{"id": "pos-60", "category": "transition", "intent": "Donanim BOM kesinlestikten sonra edge kamera latency butcesi ve kiosk modeli kuralim", "expected_any": ["VISION_EDGE_KIOSK", "edge-vision-perception"]}
+{"id": "pos-61", "category": "transition", "intent": "TUBITAK is paketleri onaylandi, simdi okul pilotu icin EdTech mufredat uyumu kuralim", "expected_any": ["edtech-curriculum-compliance", "rnd-grant-workpackages"]}
+{"id": "pos-62", "category": "overlay", "intent": "13 yas alti cocuklar icin iOS ogrenme uygulamasinda veri toplama akisini tasarla", "expected_any": ["privacy-compliance", "MOBILE_APP"]}
+{"id": "pos-63", "category": "overlay", "intent": "React child component icindeki state bug hatasini duzelt ve unit test yaz", "expected_any": ["BUG_DEBUG", "systematic-debugging", "test-driven-development"]}
+{"id": "pos-64", "category": "growth", "intent": "Content marketing strategy ve buyume hunisi icin icerik stratejisi tasarla", "expected_any": ["content-marketing-strategy", "growth-strategy", "SEO_GEO_GROWTH"]}
+{"id": "pos-65", "category": "growth", "intent": "Google Analytics GA4 ve donusum izleme plani ile marketing measurement kur", "expected_any": ["marketing-measurement", "SEO_GEO_GROWTH"]}
+{"id": "pos-66", "category": "growth", "intent": "Marka sesi profili cikar ve blog yazilarindaki AI kalip ifadelerini temizle", "expected_any": ["writing-voice-profile", "ai-writing-pattern-editor", "SOCIAL_CONTENT"]}
+{"id": "pos-67", "category": "security", "intent": "Yeni agent plugin kurmadan once prompt injection ve supply chain guvenlik denetimi yap", "expected_any": ["SECURITY_REVIEW", "differential-review", "supply-chain-risk-auditor"]}
+{"id": "pos-68", "category": "devops", "intent": "GitHub pull request incele ve release notes surum notu hazirla", "expected_any": ["DEVOPS_DB_GIT", "github-repo-ops"]}
+{"id": "neg-takip-10", "category": "followup", "intent": "tamam oyle yap", "expected": "none"}
+{"id": "neg-takip-11", "category": "followup", "intent": "evet basla", "expected": "none"}
+{"id": "neg-concept-10", "category": "concept", "intent": "REST ile GraphQL arasindaki fark nedir?", "expected": "none"}
+{"id": "neg-concept-11", "category": "concept", "intent": "What is OAuth 2.0?", "expected": "none"}

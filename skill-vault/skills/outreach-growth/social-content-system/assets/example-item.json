@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "2026-11-03-carousel-delivery-clause",
+  "platform": "instagram",
+  "account": {"handle": "acme.studio", "connector": "composio", "connection_ref": "instagram (acme.studio)"},
+  "format": "carousel",
+  "objective": "Teach the delivery clause and earn saves from freelance designers",
+  "audience": "Freelance designers who send their own proposals",
+  "pillar": "teach",
+  "slot_id": "S007",
+  "language": "en",
+  "source": "ideas.json#delivery-clause",
+  "hook": {"spoken": "", "on_screen": "THE $6,400 CLAUSE", "formula_id": 1},
+  "copy": "1 COVER: THE $6,400 CLAUSE / One line we now put in every contract.\n2 STAKE: We delivered, the client signed off, then asked for the deposit back nine days later.\n3 WHAT IT SAYS: Payment on delivery, not on sign-off.\n4 WHY: Sign-off is a mood. Delivery is a date.\n5 WHERE: Section 4, before scope.\n6 RECAP: Delivery triggers payment. Put it in section 4. Say it on the kickoff call.\n7 CTA: Save this for your next contract.",
+  "caption": "One missing line cost us a $6,400 deposit. The clause below is now in section 4 of every client contract we send.\n\nPayment is due on delivery, not on sign-off. Sign-off is a mood; delivery is a date.\n\nSave this for your next contract.\n\n#freelancedesign #clientcontracts",
+  "hashtags": ["#freelancedesign", "#clientcontracts"],
+  "cta": {"type": "save"},
+  "disclosure": {"paid_partnership": false, "ai_label": false},
+  "assets": [
+    {"type": "carousel-slide", "path": "assets/slide-01.png", "source": "own", "alt_text": "Cover card reading: the 6,400 dollar clause", "order": 1},
+    {"type": "carousel-slide", "path": "assets/slide-02.png", "source": "own", "alt_text": "Card: the client signed off, then asked for the deposit back", "order": 2}
+  ],
+  "schedule": {"datetime": "2026-11-03T19:00:00+03:00", "timezone": "Europe/Istanbul"},
+  "status": "review",
+  "checks": {
+    "lint": {"verdict": "SHIP", "tool": "social-post-writing/scripts/post_lint.py --platform instagram", "at": "2026-10-30T10:12:00Z"},
+    "ai_patterns": {"verdict": "PASS", "tool": "ai-writing-pattern-editor", "at": "2026-10-30T10:20:00Z"}
+  },
+  "approvals": [],
+  "links": {"plan": "../../plan/cal-state.json", "brief": "../../plan/brief.json"},
+  "history": [
+    {"from": null, "to": "draft", "at": "2026-10-29T08:00:00Z", "note": "created"},
+    {"from": "draft", "to": "review", "at": "2026-10-30T10:25:00Z"}
+  ]
+}

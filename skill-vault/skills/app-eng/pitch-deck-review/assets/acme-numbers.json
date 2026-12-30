@@ -1,0 +1,9 @@
+{
+ "schema": "launch-unit-economics/1",
+ "currency": "USD",
+ "tax": {"kind": "sales_tax", "rate": 0.0, "price_includes_tax": false, "as_of": "2026-10-01", "note": "fictional fixture; confirm the rate"},
+ "fx": null,
+ "unit": {"gross_price": 49, "net_price": 49, "variable_cost": 9, "contribution": 40, "margin": 0.816, "tax_collected": 0},
+ "fixed_monthly": 72000,
+ "startup_cost": 0
+}

@@ -1,0 +1,15 @@
+# skill-yazimi
+
+Skill/agent/plugin yazma, prompt mühendisliği, eval
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `prompt-engineering` | skill (registered) | Improve, rewrite, test or draft a single prompt text: system or app prompt, tool description, structured output, autonomous goal prompt; not skill or agent files. TR: prompt'umu iyileştir, sistem… | registered skill `z2o-os:prompt-engineering` (Skill tool), file `skills/prompt-engineering/SKILL.md` |
+| `skill-authoring` | skill (registered) | Write, create or edit a skill, subagent or slash command file: turn this into a skill, SKILL.md or agents/*.md frontmatter, description and trigger wording; not plain prompts or plugins. TR: skill… | registered skill `z2o-os:skill-authoring` (Skill tool), file `skills/skill-authoring/SKILL.md` |
+| `skill-library-audit` | workflow (registered) | Evidence-based audit of installed skills, agents and commands: usage, which ones fire, overlaps, gated keep/improve/update/merge/retire verdicts. skill denetimi, kullanılmayan skill, tekrar eden… | Workflow tool, name `z2o-os:skill-library-audit` or scriptPath `<core>/workflows/skill-library-audit.js` (Claude Code only; elsewhere read the script) |
+| `skill-optimize` | workflow (registered) | End-of-work optimization of one skill or instruction file: held-out eval set, solver subagents, independent judge, bounded edits per round behind a strict gain gate, then a staged SKILL.md diff… | Workflow tool, name `z2o-os:skill-optimize` or scriptPath `<core>/workflows/skill-optimize.js` (Claude Code only; elsewhere read the script) |
+| `corpus-to-skill` | skill | Compile a book, PDF, docs folder, standard, spec set, a repo's git history or the user's own past sessions into a knowledge-base skill with a lean core and on-demand sections. TR: bu kitabı skill'e… | read and follow `library/skill-yazimi/corpus-to-skill/SKILL.md` |
+| `extension-reviewer` | agent | Fresh-context read-only quality review of a skill, subagent, command, hook, MCP config or plugin you wrote, before it ships; ship/fix/block verdict. TR: skill'imi incele, agent'ı kontrol et, plugin… | read and follow `library/skill-yazimi/extension-reviewer/SKILL.md` |
+| `plugin-packaging` | skill | Package skills, agents, hooks or commands into an installable plugin: scaffold, plugin.json manifest, marketplace entry, version bump, plugin settings, CI validate/eval gate. TR: plugin oluştur… | read and follow `library/skill-yazimi/plugin-packaging/SKILL.md` |
+| `skill-eval-loop` | skill | Measure whether an existing skill works: realistic test prompts, with-skill vs baseline runs, blind A/B of two versions, trigger accuracy and description optimization. TR: skill'i test et, skill… | read and follow `library/skill-yazimi/skill-eval-loop/SKILL.md` |
+| `skill-import` | skill | Search beyond installed skills (index, remote repos, web) for a ready-made skill; import, adapt, port or fork one from a repo URL with provenance, security gate and upstream sync. TR: X için skill… | read and follow `library/skill-yazimi/skill-import/SKILL.md` |

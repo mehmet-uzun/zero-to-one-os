@@ -1,0 +1,59 @@
+{
+ "ad": "db-change-checkpoint",
+ "tur": "hook",
+ "kume": "veritabani",
+ "paket": "guards-code",
+ "katman": "-",
+ "tetik": "PreToolUse Bash hook: on migration apply, schema reset or write SQL, auto-backup and git checkpoint on local DB, ask on remote or unknown target, block dev-only destructive commands remotely. DB yedek noktası, migration koruması, geri alma.",
+ "anahtar": [
+  "PreToolUse",
+  "migration guard",
+  "DB checkpoint",
+  "database backup",
+  "destructive SQL",
+  "rollback",
+  "yedek noktası",
+  "migration koruması",
+  "yıkıcı komut",
+  "geri alma"
+ ],
+ "amac": "Bash için PreToolUse hook'u; geri alınabilir kod ve veritabanı checkpoint'i sağlar. Algılama: migration uygulama ve geri alma komutları (ORM ve framework migrate/rollback, bağımsız migration araçlarının up/down/force/clean komutları), geliştirmeye özgü sıfırlama ve doğrudan şema itme komutları (migrate dev/reset, db push, kit push, db:reset/drop türü) ve motor CLI'larıyla SQL yazımı (-c/-e/-f içinde DROP, TRUNCATE, ALTER, DELETE, UPDATE, INSERT). Hedef sınıflandırma: komut argümanındaki ya da süreç ortamındaki bağlantı dizesinden host çıkarılır (.env dosyası okunmaz); localhost, 127.0.0.1, ::1, unix soket ve yerel SQLite dosyası yerel sayılır, gerisi uzak ya da belirsiz. Davranış: yerel hedefte boyut ve süre eşiği içindeyse otomatik anlık görüntü alır (pg_dump -Fc, mysqldump --single-transaction, sqlite3 .backup) ve git HEAD ile çalışma ağacını değiştirmeyen stash-create karmasını kaydeder, dosyaları git dışı checkpoint dizinine GGAAYY-SSDDss adıyla yazar, izin verir ve additionalContext ile hazır geri alma komutlarını (pg_restore --clean, mysql < dump, dosya kopyası, git checkout <karma> -- migration dizini) döner; uzak ya da belirsiz hedefte ve eşik aşımında anlık görüntü almadan 'ask' döner, gerekçede algılanan işlem, hedef host (kimlik bilgisi maskeli), veri kaybı riski ve önerilen geri alma yolu yer alır; geliştirmeye özgü yıkıcı komut uzak ya da belirsiz hedefte 'deny' ile engellenir. Hook veritabanına yazmaz, yalnız okuma amaçlı dump alır; desen listesi ve eşikler yapılandırma dosyasından okunur.",
+ "bagimlilik": "python3 (3.8+, yalnız stdlib) ve git; isteğe bağlı pg_dump/pg_restore/psql, mysqldump/mysql (SQLite için python sqlite3 yedekleme API'si yeterli). Ağ ve ücretli servis yok. Yapılandırma: scripts/db-change-checkpoint.config.json; kullanıcı override ~/.config/zero-to-one-os/db-change-checkpoint.json. Not: sınıflandırma milisaniyeler sürer; anlık görüntü yolu dump süresi kadar sürer (varsayılan üst sınır 25 sn, hook timeout 40 sn). Veritabanına yazmaz.",
+ "kaynaklar": [
+  {
+   "anahtar": "E2-11__rohitg00__awesome-claude-code-toolkit::plugins/migration-generator/commands/rollback.md",
+   "repo": "github.com/rohitg00/awesome-claude-code-toolkit",
+   "sha": "ebdf1d596d2cde5c5cceb32177e8d1cf4829e7d9",
+   "yol": "plugins/migration-generator/commands/rollback.md",
+   "ne": "Veri kaybı riskini listeleme, yıkıcı geri almada açık onay, transaction ve yedek onayı kuralları; 'ask' gerekçesinin içeriği."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/prisma-patterns/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/prisma-patterns/SKILL.md",
+   "ne": "migrate dev komutunun drift'te veritabanını sıfırlayabilmesi ve paylaşılan ortamda kullanılmaması; uzak hedefte deny gerekçesi ve deploy alternatifi."
+  },
+  {
+   "anahtar": "A2-04__davila7__claude-code-templates::cli-tool/components/skills/web-development/drizzle-orm-expert/SKILL.md",
+   "repo": "github.com/davila7/claude-code-templates",
+   "sha": "e945056ea1826a54351f59d85ab95b41535d8d6c",
+   "yol": "cli-tool/components/skills/web-development/drizzle-orm-expert/SKILL.md",
+   "ne": "drizzle-kit push'un üretimde veri kaybına yol açabilmesi; deny listesi ve generate+migrate alternatifi."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::.gemini/skills/sql-database-assistant/SKILL.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": ".gemini/skills/sql-database-assistant/SKILL.md",
+   "ne": "Motor başına dump ve geri yükleme komutları (pg_dump -Fc / pg_restore --clean, mysqldump --single-transaction, SQLite yedekleme); geri alma komutu şablonları."
+  },
+  {
+   "anahtar": "A2-04__davila7__claude-code-templates::cli-tool/components/agents/data-ai/neon-migration-specialist.md",
+   "repo": "github.com/davila7/claude-code-templates",
+   "sha": "e945056ea1826a54351f59d85ab95b41535d8d6c",
+   "yol": "cli-tool/components/agents/data-ai/neon-migration-specialist.md",
+   "ne": "Büyük veritabanında dump yerine sağlayıcı dalı ya da şablon kopya önerisi; yapılandırmadaki large_db ipucu (hook veritabanına yazmaz, kopyayı kullanıcı alır)."
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "note": "Every square-bracket value is a placeholder. Replace all of them with true, visible page data before use; schema_validate.py flags leftovers. Nothing here is a ready-made claim.",
+ "templates": [
+  {
+   "type": "Organization",
+   "use_for": "Home or about page; one consistent node per site",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "[https://example.com/#organization]",
+    "name": "[Organization name]",
+    "url": "[https://example.com/]",
+    "logo": "[https://example.com/logo.png]",
+    "sameAs": [
+     "[Official profile URL]"
+    ],
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "telephone": "[+00-000-000-0000]",
+     "contactType": "customer service"
+    }
+   },
+   "note": "sameAs lists only real profiles that exist."
+  },
+  {
+   "type": "WebSite",
+   "use_for": "Home page only",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "[https://example.com/#website]",
+    "url": "[https://example.com/]",
+    "name": "[Site name]",
+    "publisher": {
+     "@id": "[https://example.com/#organization]"
+    }
+   },
+   "note": "Add potentialAction (SearchAction) only if the site has a working search URL."
+  },
+  {
+   "type": "Article",
+   "use_for": "Blog posts and editorial pages (use BlogPosting or NewsArticle where they fit)",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "[Visible H1, up to 110 characters]",
+    "image": [
+     "[https://example.com/images/cover-1200x630.jpg]"
+    ],
+    "datePublished": "[YYYY-MM-DD]",
+    "dateModified": "[YYYY-MM-DD]",
+    "author": {
+     "@type": "Person",
+     "name": "[Author name]",
+     "url": "[https://example.com/authors/slug]"
+    },
+    "publisher": {
+     "@id": "[https://example.com/#organization]"
+    },
+    "mainEntityOfPage": "[https://example.com/post]"
+   },
+   "note": "dateModified must be true and not earlier than datePublished. Headline matches the visible title."
+  },
+  {
+   "type": "Person (author page)",
+   "use_for": "Author or team profile page",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+     "@type": "Person",
+     "name": "[Name]",
+     "url": "[Profile URL]",
+     "jobTitle": "[Role]",
+     "description": "[Short factual bio]",
+     "sameAs": [
+      "[Real profile URL]"
+     ]
+    }
+   },
+   "note": "Only profiles that exist and belong to the person."
+  },
+  {
+   "type": "BreadcrumbList",
+   "use_for": "Every page that shows breadcrumbs",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "[Home]",
+      "item": "[https://example.com/]"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "[Section]",
+      "item": "[https://example.com/section/]"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "[Current page]",
+      "item": "[https://example.com/section/page]"
+     }
+    ]
+   },
+   "note": "Must match the visible breadcrumbs. Positions are consecutive integers from 1."
+  },
+  {
+   "type": "LocalBusiness",
+   "use_for": "One location page per physical location (use the most specific subtype)",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "[Business name]",
+    "url": "[Page URL]",
+    "telephone": "[+00-000-000-0000]",
+    "image": "[Photo URL]",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "[Street]",
+     "addressLocality": "[City]",
+     "postalCode": "[Postcode]",
+     "addressCountry": "[ISO country code]"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 0.0,
+     "longitude": 0.0
+    },
+    "openingHoursSpecification": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Monday",
+       "Tuesday"
+      ],
+      "opens": "09:00",
+      "closes": "17:00"
+     }
+    ]
+   },
+   "note": "Name, address and phone must match the business profile. Replace the zero coordinates with real ones; omit closed days."
+  },
+  {
+   "type": "Product",
+   "use_for": "Product page (time-sensitive: keep in server HTML)",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "[Product name]",
+    "description": "[Description]",
+    "image": [
+     "[https://example.com/p.jpg]"
+    ],
+    "sku": "[SKU]",
+    "brand": {
+     "@type": "Brand",
+     "name": "[Brand]"
+    },
+    "offers": {
+     "@type": "Offer",
+     "url": "[Product URL]",
+     "price": "[0.00]",
+     "priceCurrency": "[ISO 4217 code]",
+     "availability": "https://schema.org/InStock",
+     "priceValidUntil": "[YYYY-MM-DD]"
+    }
+   },
+   "note": "Price is a plain number. Price and availability match the visible page. Add aggregateRating and review only if real, visible reviews exist and any incentive is disclosed. Adult-oriented products need the adult consideration property."
+  },
+  {
+   "type": "ProductGroup",
+   "use_for": "Product with variants (size, color)",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "ProductGroup",
+    "name": "[Product name]",
+    "productGroupID": "[group-id]",
+    "variesBy": [
+     "https://schema.org/size",
+     "https://schema.org/color"
+    ],
+    "hasVariant": [
+     {
+      "@type": "Product",
+      "name": "[Variant name]",
+      "sku": "[SKU]",
+      "color": "[Color]",
+      "size": "[Size]",
+      "image": "[Variant image URL]",
+      "offers": {
+       "@type": "Offer",
+       "price": "[0.00]",
+       "priceCurrency": "[ISO 4217 code]",
+       "availability": "https://schema.org/InStock"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "SoftwareApplication",
+   "use_for": "Software or web app page",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "[App name]",
+    "applicationCategory": "[BusinessApplication]",
+    "operatingSystem": "[Web, Windows, macOS]",
+    "offers": {
+     "@type": "Offer",
+     "price": "[0.00]",
+     "priceCurrency": "[ISO 4217 code]"
+    },
+    "description": "[Description]"
+   }
+  },
+  {
+   "type": "Service",
+   "use_for": "Service page",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "[Service name]",
+    "serviceType": "[Type]",
+    "description": "[Description]",
+    "provider": {
+     "@id": "[https://example.com/#organization]"
+    },
+    "areaServed": "[Area]"
+   }
+  },
+  {
+   "type": "VideoObject",
+   "use_for": "Page with a primary video (optional Clip entries for key moments)",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "[Title]",
+    "description": "[Description]",
+    "thumbnailUrl": "[https://example.com/thumb.jpg]",
+    "uploadDate": "[YYYY-MM-DD]",
+    "duration": "[PT1H30M]",
+    "contentUrl": "[Video file URL]",
+    "embedUrl": "[Player URL]",
+    "hasPart": [
+     {
+      "@type": "Clip",
+      "name": "[Chapter]",
+      "startOffset": 0,
+      "endOffset": 60,
+      "url": "[Page URL with timestamp]"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Event",
+   "use_for": "Event page",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "[Event name]",
+    "startDate": "[YYYY-MM-DDTHH:MM:SS+00:00]",
+    "endDate": "[YYYY-MM-DDTHH:MM:SS+00:00]",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "[Venue]",
+     "address": "[Address]"
+    },
+    "organizer": {
+     "@id": "[https://example.com/#organization]"
+    }
+   }
+  },
+  {
+   "type": "QAPage",
+   "use_for": "Page built around one real user-submitted question with answers (not a company FAQ)",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "QAPage",
+    "mainEntity": {
+     "@type": "Question",
+     "name": "[Question text]",
+     "answerCount": 1,
+     "text": "[Details]",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "[Answer text]",
+      "author": {
+       "@type": "Person",
+       "name": "[Name]"
+      },
+      "datePublished": "[YYYY-MM-DD]"
+     }
+    }
+   },
+   "note": "A company FAQ is not a QAPage. FAQPage gives no Google rich result since 2026-05-07."
+  },
+  {
+   "type": "ItemList",
+   "use_for": "Hub or top-N list pages",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "[List title]",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "url": "[Item URL]",
+      "name": "[Item name]"
+     }
+    ]
+   }
+  },
+  {
+   "type": "JobPosting",
+   "use_for": "Single job page",
+   "template": {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "[Job title]",
+    "description": "[Full description]",
+    "datePosted": "[YYYY-MM-DD]",
+    "validThrough": "[YYYY-MM-DDTHH:MM]",
+    "employmentType": "[FULL_TIME]",
+    "hiringOrganization": {
+     "@type": "Organization",
+     "name": "[Employer]",
+     "sameAs": "[Employer URL]"
+    },
+    "jobLocation": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "[City]",
+      "addressCountry": "[ISO country code]"
+     }
+    }
+   }
+  }
+ ]
+}

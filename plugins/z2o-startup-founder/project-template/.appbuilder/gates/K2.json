@@ -1,0 +1,330 @@
+{
+ "_source_sha256": "d0f24f7636d4de2cf5d5f3d22b174cfd26bd9c180975d084d9b81514745d43c5",
+ "id": "K2",
+ "ad": "KONUM",
+ "baslik": "K2 KONUM: strateji, konumlandırma ve monetizasyon hipotezi kapısı",
+ "faz": "F2",
+ "playbook_bolum": 8,
+ "mod": [
+  "A",
+  "B"
+ ],
+ "surum": "3.0.0",
+ "karar_veren": "insan",
+ "sonuc_degerleri": [
+  "gec",
+  "netlestir",
+  "durdur"
+ ],
+ "olcut_degerleri": [
+  "PASS",
+  "CONCERNS",
+  "NOT_ASSESSED",
+  "FAIL"
+ ],
+ "onay_paketi": "gates/K2-{date}.md",
+ "siklik": null,
+ "portfoy_kararlari": null,
+ "on_kosul_olcut": [],
+ "sonrasi": {
+  "gec": {
+   "A": "F3",
+   "B": "state.reentry_phase (F2 tam koşuysa F3)"
+  },
+  "netlestir": "eksik ölçütün adımına dön (F2.1-F2.6)",
+  "durdur": "state.status = stopped; F9 portföy kararı; gerekiyorsa 15.8 sunset"
+ },
+ "amac": "Değer önerisi, dal başına konumlandırma seti (C Hexagon, B ICP ve GTM hareketi, T host ve fiyat birimi), tek beachhead kanalı ve monetizasyon hipotezinin yazılı olduğunu; ürün anayasasının insan onaylı olduğunu göstermek. Mod B'de her yeniden girişte 30 dakikalık hızlı konum kontrolü bu kapının tek zorunlu ölçütüdür. Ayrıntı: Bölüm 8.",
+ "kapi_sonucu": "Genel eşleme Ek C.3. Mod B'de F2 yeniden giriş fazı değilse kapı tam değerlendirilmez: yalnız K2.B_mod.hizli koşar, diğerleri `NOT_ASSESSED (atlandi)` kalır ve \"mevcut durum belgelendi\" işaretiyle F9'da tamamlanır. Hızlı kontrolde (c) ya da (d) \"evet\" çıkarsa yeniden giriş fazı F2 olur (7.8 kural 6). Sonrası: `geç` → Mod A F3, Mod B `state.reentry_phase`.",
+ "bagimliliklar": [
+  "Ön koşul kapı: Mod A K1A `geç`; Mod B K1B `geç`.",
+  "Ölçüt düzeyinde: K2.ortak.persona → K1A.ortak.persona (Mod A); K2.ortak.monetizasyon → K0.tk; K2.B_mod.hizli → K1B.karar.",
+  "Bu kapıya bağlı: K4.ortak.anayasa → K2.ortak.anayasa; K4.C.aha → K2.ortak.deger; K6.ortak.uyum → K2.ortak.anayasa (yasak iddia satırları)."
+ ],
+ "notlar": [],
+ "yonlendirici": [],
+ "olcutler": [
+  {
+   "id": "K2.ortak.deger",
+   "olcut": "Değer önerisi cümlesi dal şablonunun tüm alanlarıyla yazılı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F2/deger-onerisi.md",
+    "sorgu": "şablonda köşeli parantez alanı kalmadı; tek cümle",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "deterministik",
+   "karar_veren": "script",
+   "ajan": null,
+   "kontrol": {
+    "tur": "no_placeholder",
+    "yol": "F2/deger-onerisi.md"
+   },
+   "esik": "kural (v1 §3.5)",
+   "degerlendirme": {
+    "PASS": "Şablon tam, tek cümle",
+    "CONCERNS": "Cümle tam ama 2 cümleye taşıyor",
+    "FAIL": "Alan boş",
+    "NOT_ASSESSED": "atlandi (Mod B, F2 yeniden giriş fazı değil)"
+   }
+  },
+  {
+   "id": "K2.ortak.persona",
+   "olcut": "Persona ya da ICP özgül",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K1A.ortak.persona"
+   ],
+   "olcum": {
+    "kaynak": "F2/persona-inceleme.md",
+    "sorgu": "appb-gate-reviewer kararı",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (RT 11)",
+   "degerlendirme": {
+    "PASS": "appb-gate-reviewer PASS",
+    "CONCERNS": "appb-gate-reviewer WARN",
+    "FAIL": "appb-gate-reviewer FAIL",
+    "NOT_ASSESSED": "atlandi; on_kosul"
+   }
+  },
+  {
+   "id": "K2.ortak.anayasa",
+   "olcut": "Ürün anayasası insan onaylı; dosya hash'i kapı paketinde",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F2/anayasa.md, gates/K2-{date}.md",
+    "sorgu": "anayasa sha256 paketteki değerle aynı; onay satırı dolu",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (8.3)",
+   "degerlendirme": {
+    "PASS": "Hash eşleşiyor, onay var",
+    "CONCERNS": "-",
+    "FAIL": "Onay yok ya da hash farklı",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K2.ortak.monetizasyon",
+   "olcut": "Monetizasyon hipotezi şablon alanları, ilk deney ve kill eşiği yazılı; model tutarlılık kontrolünden geçti",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [
+    "K0.tk"
+   ],
+   "olcum": {
+    "kaynak": "F2/monetizasyon-hipotezi.md, state.json",
+    "sorgu": "8 alan dolu; TK yasak kombinasyon yok; her rakamda link ve etiket",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (8.4)",
+   "degerlendirme": {
+    "PASS": "Alanlar tam, TK temiz, rakamlar etiketli",
+    "CONCERNS": "Bir rakam \"doğrulanmadı\" etiketli ve karar gerekçesi değil",
+    "FAIL": "Alan boş, TK yasak ya da etiketsiz rakam",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K2.ortak.kanal",
+   "olcut": "Tek beachhead ve tek ilk kanal hipotezi ölçüt, süre ve kill eşiğiyle yazılı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F2/kanal-hipotezi.md",
+    "sorgu": "kanal sayısı 1; ölçüt, süre, kill eşiği dolu",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (8.5)",
+   "degerlendirme": {
+    "PASS": "Tek kanal, üç alan dolu",
+    "CONCERNS": "-",
+    "FAIL": "Kanal > 1 ya da alan boş",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K2.C.hexagon",
+   "olcut": "GTM Hexagon 6/6 dolu, yanlış cevap kalıbı yok (v1 §3.2)",
+   "dal": [
+    "C"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F2/gtm.md",
+    "sorgu": "6 satır dolu; \"herkes\", \"her gün\", \"sağlık önemli\" ve eşanlamlı kalıplar yok",
+    "min_orneklem": "6 satır",
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (v1 §3.2)",
+   "degerlendirme": {
+    "PASS": "6/6, kalıp yok",
+    "CONCERNS": "-",
+    "FAIL": "6/6 değil ya da yasak kalıp var",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K2.B.icp",
+   "olcut": "ICP firmografi ve 4 rol; Dunford 5 bileşen; motion S5 ile tutarlı",
+   "dal": [
+    "B"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F2/gtm.md, state.json",
+    "sorgu": "4 rol ve 5 bileşen dolu; gtm.motion = state.product.motion",
+    "min_orneklem": null,
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (b2b §1)",
+   "degerlendirme": {
+    "PASS": "Tam ve tutarlı",
+    "CONCERNS": "Dunford bileşenlerinden biri hipotez olarak işaretli",
+    "FAIL": "Eksik ya da motion uyuşmuyor",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K2.T.host",
+   "olcut": "En az 1 birincil host, birincil çağıran ve fiyat birimi yazılı",
+   "dal": [
+    "T"
+   ],
+   "mod": [
+    "A",
+    "B"
+   ],
+   "kosul": null,
+   "on_kosul": [],
+   "olcum": {
+    "kaynak": "F2/gtm.md, F2/monetizasyon-hipotezi.md",
+    "sorgu": "birincil host ≥ 1; çağıran insan, agent ya da karışık; birim 16.6 tool ağacıyla uyumlu",
+    "min_orneklem": "1 host",
+    "pencere": "kapı anı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (tool §10)",
+   "degerlendirme": {
+    "PASS": "Tam ve uyumlu",
+    "CONCERNS": "Çağıran \"karışık\" ve fiyat birimi gerekçesi kısa",
+    "FAIL": "Eksik",
+    "NOT_ASSESSED": "atlandi"
+   }
+  },
+  {
+   "id": "K2.B_mod.hizli",
+   "olcut": "Yeniden girişte 30 dk hızlı konum kontrolü yazılı; sonucu (koru, daralt, değiştir) state.json'da",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B",
+   "on_kosul": [
+    "K1B.karar"
+   ],
+   "olcum": {
+    "kaynak": "F2/hizli-konum-kontrolu-{date}.md",
+    "sorgu": "4 kontrol sorusu (7.8 kural 6 a-d) ve 5. karar satırı dolu",
+    "min_orneklem": null,
+    "pencere": "yeniden giriş başına"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (7.8, RT 13)",
+   "degerlendirme": {
+    "PASS": "Soruların hepsi cevaplı, karar yazılı",
+    "CONCERNS": "Karar \"daralt\" ve kapsam notu yok",
+    "FAIL": "Kontrol yok",
+    "NOT_ASSESSED": "uygulanmaz (mode = A)"
+   }
+  }
+ ]
+}

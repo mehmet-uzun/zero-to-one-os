@@ -1,0 +1,23 @@
+{
+  "patterns": [
+    {
+      "rule_name": "no-raw-orm-query",
+      "regex": "\\.objects\\.raw\\(|\\.extra\\(where=",
+      "reminder": "Raw ORM SQL bypasses parameter binding. Use the query builder, or pass values through params=[...].",
+      "paths": ["*.py"],
+      "exclude_paths": ["**/tests/**", "**/migrations/**"]
+    },
+    {
+      "rule_name": "no-insecure-random-token",
+      "regex": "(token|secret|nonce|reset)\\w*\\s*[:=][^;\\n]{0,40}Math\\.random\\(\\)|Math\\.random\\(\\)[^;\\n]{0,80}(token|secret|nonce|reset)",
+      "reminder": "Math.random() is predictable. Generate tokens with crypto.randomBytes(32) or crypto.getRandomValues().",
+      "paths": ["*.js", "*.ts"]
+    },
+    {
+      "rule_name": "internal-http-client",
+      "substrings": ["requests.get(", "httpx.get("],
+      "reminder": "Outbound calls with a user-supplied URL must go through the SSRF-safe client wrapper of this project.",
+      "paths": ["src/api/**"]
+    }
+  ]
+}

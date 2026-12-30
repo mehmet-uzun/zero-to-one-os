@@ -1,0 +1,3 @@
+{"tool":"Write","input":{"file_path":"src/fib.py"},"output":"created"}
+{"tool":"Write","input":{"file_path":"tests/test_fib.py"},"output":"created"}
+{"tool":"Bash","input":{"command":"pytest tests/"},"output":"1 passed"}

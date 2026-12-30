@@ -1,0 +1,112 @@
+{
+  "_comment": "Copy, edit and pass with --config. Every value here is a default assumption; replace with numbers the user confirmed. Weights in each section must sum to 1.0. Omitted keys keep their defaults.",
+  "health": {
+    "dimension_weights": {
+      "usage": 0.3,
+      "engagement": 0.25,
+      "support": 0.2,
+      "relationship": 0.25
+    },
+    "segment_thresholds": {
+      "enterprise": {
+        "green": 75,
+        "yellow": 50
+      },
+      "mid-market": {
+        "green": 70,
+        "yellow": 45
+      },
+      "smb": {
+        "green": 65,
+        "yellow": 40
+      }
+    },
+    "renewal_sentiment_scores": {
+      "positive": 100.0,
+      "neutral": 60.0,
+      "negative": 20.0,
+      "unknown": 50.0
+    },
+    "trend_band": 5,
+    "segment_benchmarks": {
+      "enterprise": {
+        "login_frequency_target": 90,
+        "feature_adoption_target": 80,
+        "dau_mau_target": 0.5,
+        "support_ticket_volume_max": 5,
+        "meeting_attendance_target": 95,
+        "nps_target": 9,
+        "csat_target": 4.5,
+        "open_tickets_max": 10,
+        "escalation_rate_max": 0.25,
+        "avg_resolution_hours_max": 72,
+        "exec_sponsor_target": 90,
+        "multi_threading_target": 5
+      }
+    },
+    "_comment": "segment_benchmarks shows only enterprise; add mid-market or smb blocks to override those too."
+  },
+  "churn": {
+    "signal_weights": {
+      "usage_decline": 0.3,
+      "engagement_drop": 0.25,
+      "support_issues": 0.2,
+      "relationship_signals": 0.15,
+      "commercial_factors": 0.1
+    },
+    "tier_floors": {
+      "critical": 80,
+      "high": 60,
+      "medium": 40
+    },
+    "renewal_multipliers": [
+      [
+        30,
+        1.5
+      ],
+      [
+        60,
+        1.35
+      ],
+      [
+        90,
+        1.2
+      ],
+      [
+        180,
+        1.1
+      ]
+    ]
+  },
+  "expansion": {
+    "tier_uplift": {
+      "starter": 1.0,
+      "professional": 1.8,
+      "enterprise": 3.0,
+      "enterprise_plus": 4.5
+    },
+    "module_revenue_fraction": {
+      "core_platform": 0.0,
+      "analytics_module": 0.15,
+      "integrations_module": 0.12,
+      "api_access": 0.1,
+      "advanced_reporting": 0.18,
+      "security_module": 0.2,
+      "automation_module": 0.15,
+      "collaboration_module": 0.1,
+      "data_export": 0.08,
+      "custom_workflows": 0.22,
+      "sso_module": 0.08,
+      "audit_module": 0.1
+    },
+    "default_module_fraction": 0.1,
+    "seat_utilisation_trigger": 0.9,
+    "seat_growth_factor": {
+      "enterprise": 0.25,
+      "mid-market": 0.2,
+      "smb": 0.15
+    },
+    "new_department_discount": 0.8,
+    "priority_revenue_cap": 200000
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    {"type": "contrast", "name": "caption-on-card", "fg": "#8E8E93", "bg": "#FFFFFF"},
+    {"type": "contrast", "name": "body-on-card", "fg": "#1C1C1E", "bg": "#FFFFFF"},
+    {"type": "contrast", "name": "label-on-glass-over-photo", "fg": "#FFFFFF", "bg": ["#1E1E1E", "#B0B0B0", "#F2F2F2"]},
+    {"type": "contrast", "name": "icon-button-glyph", "fg": "#8E8E93", "bg": "#FFFFFF", "non_text": true},
+    {"type": "target", "name": "close-button", "w": 32, "h": 32, "platform": "ios"},
+    {"type": "target", "name": "primary-cta", "w": 343, "h": 50, "platform": "ios"},
+    {"type": "target", "name": "android-chip", "w": 64, "h": 32, "platform": "android"},
+    {"type": "manual", "name": "dynamic-type-xxxl", "note": "Largest accessibility text size: no clipped or overlapping text on the settings screen"},
+    {"type": "manual", "name": "screen-reader-order", "note": "VoiceOver/TalkBack focus order matches visual order; every icon button announces a label"}
+  ]
+}

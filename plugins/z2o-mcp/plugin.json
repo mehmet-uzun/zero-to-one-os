@@ -1,0 +1,7 @@
+{
+  "name": "z2o-mcp",
+  "displayName": "Zero-to-One Curated MCP Server Templates",
+  "version": "1.0.0",
+  "description": "Proje bazli 15 MCP sunucu yapilandirma sablonu (magaza, abonelik, analitik, hata izleme, SEO, dokuman).",
+  "suggestedPrompts": []
+}

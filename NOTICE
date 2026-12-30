@@ -1,0 +1,36 @@
+Zero-to-One OS (zero-to-one-os)
+Copyright 2026 Mehmet Uzun and Zero-to-One OS Contributors
+
+This product includes software developed by Mehmet Uzun and the
+Zero-to-One OS Contributors.
+
+Core Scope (Apache License, Version 2.0)
+----------------------------------------
+The Zero-to-One OS core engine, unified multi-harness router (`tools/`),
+harness adapters (`harnesses/`), OS specification and setup layer (`os/`),
+templates (`templates/`), and original `z2o-*` plugins (`plugins/`) are
+licensed under the Apache License, Version 2.0 (see `LICENSE`).
+
+Trademarks
+----------
+Per Section 6 of the Apache License, Version 2.0, this license does not
+grant permission to use the trade names, trademarks, service marks, or
+product names "Zero-to-One OS" or "Z2O", except as required for
+reasonable and customary use in describing the origin of the Work and
+reproducing the content of this NOTICE file.
+
+Third-Party & Curated Skill Vault Attribution
+---------------------------------------------
+Individual skills, references, scripts, and assets bundled under
+`skill-vault/` originate from open-source upstream collections and
+community imports. Each bundled item retains its own upstream origin and
+license terms, documented via:
+
+- `metadata.source` and `metadata.license` in each skill's `SKILL.md`
+- `PROVENANCE.json` for community-imported skills
+- Directory-local `LICENSE*` files (including MPL-2.0 for bundled
+  `axe-core` accessibility assets and permissive MIT, Apache-2.0, BSD,
+  ISC, and CC-BY upstream references)
+
+Redistributions of `skill-vault/` items must preserve all applicable
+upstream copyright, license, and attribution notices.

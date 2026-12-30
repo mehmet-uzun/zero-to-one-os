@@ -1,0 +1,66 @@
+{
+ "ad": "doc-drift-hook",
+ "tur": "hook",
+ "kume": "dokumantasyon",
+ "paket": "guards-devlint",
+ "katman": "-",
+ "tetik": "Automatic PostToolUse reminder when a monitored source file is edited but its linked doc is unchanged; optional session-start drift summary and strict pre-commit/CI check. doc drift hook, stale docs reminder. Doküman kayması uyarısı, otomatik hatırlatma.",
+ "anahtar": [
+  "doc drift hook",
+  "stale docs reminder",
+  "PostToolUse",
+  "monitored paths",
+  "pre-commit docs check",
+  "doc-watch",
+  "kayma uyarısı",
+  "otomatik hatırlatma",
+  "izlenen yollar",
+  "CI doküman kontrolü"
+ ],
+ "amac": "Deterministik ve sıfır token doküman kayması uyarısı. PostToolUse (Edit, Write, MultiEdit) sonrası düzenlenen yolu izleme haritasıyla karşılaştırır: wiki başlıklarındaki Monitored yolları (code-wiki sözleşmesi; docs/wiki, docs/CODEMAPS ve yapılandırılan wiki_dirs), isteğe bağlı .claude/doc-watch.json kaynak-doküman eşlemesi ve '<!-- AUTO-GENERATED from: ... -->' işaretli bölümlerin kaynak dosyaları. İlgili doküman aynı çalışma ağacında değişmediyse (git status) ve bu oturumda düzenlenmediyse oturum başına doküman başına bir kez additionalContext ile kısa, olgu biçiminde not verir ve doc-sync'i (wiki sayfaları için code-wiki tazelemesini) anar; engellemez. Düzenlenen dokümanı 'dokunuldu' olarak kaydeder (bu oturumda artık anılmaz) ve kendisi izlenen kaynaksa (wiki genel bakışındaki README.md, doc-watch'taki .txt manifest) onu anlatan dokümanları yine anar. SessionStart (startup, resume, clear) özeti parmak izinden bu yana izlenen yolu değişen ya da parmak izi çözülemeyen wiki sayfalarını listeler (en fazla 10). CLI: 'check [--strict] [--staged | --base REF]' pre-commit/CI katı modu parmak izi varlığı ve çözümü, izlenen yol kayması, atıf yapılan satırlarda sayı ve alıntıların birebir bulunması ile doc-watch ve AUTO-GENERATED eşlemelerinde kaynağı değişip dokümanı değişmeyenleri denetler, --strict'te sorun varsa çıkış kodu 1; 'suggest' mevcut manifest, ortam örneği, rota/API spec ve konteyner dosyalarını onları anan dokümanlarla eşleyen başlangıç doc-watch.json'ını yalnız stdout'a basar. Harita yoksa sessiz kalır; parmak izi ve REF değerleri hex/--verify --end-of-options ile çözülür, desenler git'e yalnız '--' sonrası ya da Python eşleşmesiyle ulaşır, mutlak ve '..' içeren desenler yok sayılır; doküman içeriğini asla çalıştırmaz. Kapatma: MASTER_DOC_DRIFT_OFF=1; özet kapatma: MASTER_DOC_DRIFT_SESSION=0 ya da session_summary false. '--self-test' 30 durum. evaluate(payload) ileride tek dispatcher'a politika modülü olarak bağlanabilsin diye ayrı tutuldu.",
+ "bagimlilik": "git ve python3 (yalnız stdlib). Ağ yok. Hook modunda betik içi bütçe 400 ms (ölçülen uçtan uca 70-110 ms, python başlangıcı dahil), hook.json timeout 5 sn. Yalnız sistem temp dizinine (master-doc-drift/) küçük oturum durum dosyası yazar; yazamazsa tekrar bastırma olmadan çalışır. Bash ile yapılan dosya değişikliklerini görmez (PostToolUse yalnız Edit/Write/MultiEdit).",
+ "kaynaklar": [
+  {
+   "anahtar": "X-03__wshobson__agents::plugins/documentation-standards/.claude-plugin/plugin.json",
+   "repo": "github.com/wshobson/agents",
+   "sha": "156b7a5e7a8b93642628a339ee4039c925b34c7f",
+   "yol": "plugins/documentation-standards/.claude-plugin/plugin.json",
+   "ne": "Temel: grounded-vault deseninin tanımı (iddia başına kaynak bağı ve sıfır token kayma tespiti için git parmak izi). Hook bu deseni commit kapısından oturum içi, engellemeyen uyarıya genişletir ve code-wiki başlık sözleşmesini (Fingerprint, Monitored, Status) izleme haritasının birinci kaynağı yapar. Manifestteki yazar bilgisi alınmadı."
+  },
+  {
+   "anahtar": "X-03__wshobson__agents::plugins/documentation-standards/skills/grounded-vault/references/details.md",
+   "repo": "github.com/wshobson/agents",
+   "sha": "156b7a5e7a8b93642628a339ee4039c925b34c7f",
+   "yol": "plugins/documentation-standards/skills/grounded-vault/references/details.md",
+   "ne": "check_vault.py mantığı check komutuna uyarlandı: yalnız düzyazı taraması (başlık, başlık bloğu, çitli kod, bağlantı etiket ve yolları hariç), tam token sayı eşleşmesi, 8 karakterden kısa alıntının iddia sayılmaması, git karşılaştıramazsa kayma sayılması, Archived/Outdated sayfaların atlanması, parmak izi başına tek diff (toplu kayma), pre-commit ve CI kapısı olarak --strict. raw/ yerine atıf yapılan repo dosyası ve satır aralığı kaynak oldu; raw/ dışına kaçan bağlantı yerine repo dışına kaçan bağlantı yok sayılır."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::commands/update-docs.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "commands/update-docs.md",
+   "ne": "Varsayılan izleme listesi (suggest komutu): manifest script'leri (package.json, Makefile, pyproject.toml vb.), ortam değişkeni örneği, rota ve OpenAPI spec dosyaları, Dockerfile ve compose tanımları ile bunları anan dokümanlar; üretilmiş bölümleri AUTO-GENERATED işaretiyle ayırma ve elle yazılmış bölümleri koruma (işarete 'from:' kaynak listesi eklendi). 90 gün bayatlık eşiği alınmadı; kayma takvimle değil kaynak değişimiyle ölçülür."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/living-docs-governance/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/living-docs-governance/SKILL.md",
+   "ne": "Dürüstlük kuralı: otomatik hatırlatma ancak bu hook kuruluysa iddia edilir (docs-governance işaretçi bloğu buna bağlanır); bağlı dokümanlar talimat değil kanıttır, hook doküman içeriğini yalnız metin olarak okur ve çalıştırmaz."
+  },
+  {
+   "anahtar": "desen:A3-05",
+   "repo": "",
+   "sha": "",
+   "yol": "",
+   "ne": "Katalogdaki repo düzeyi desen (Code Wiki, açık repo yok): her kod değişikliğinde ilgili doküman güncellemesi tetiklenir; hook bunu modelin hafızasına değil deterministik kurala (izleme haritası + çalışma ağacı durumu) bağlar ve yalnız etkilenen dokümanları adlandırır."
+  },
+  {
+   "anahtar": "A3-24__Egonex-AI__Understand-Anything::understand-anything-plugin/skills/understand-explain/SKILL.md",
+   "repo": "github.com/Egonex-AI/Understand-Anything",
+   "sha": "b05cc3b20990afca537b4fc0a49b4d7fbdc65bb0",
+   "yol": "understand-anything-plugin/skills/understand-explain/SKILL.md",
+   "ne": "Commit çözümünde git rev-parse --verify --end-of-options <commit>^{commit}; hash farkı tek başına bayatlık değil, yalnız izlenen yollarla sınırlı fark; üretilmiş veri dizinini (burada wiki dizinleri) kayma kümesinden çıkarma."
+  }
+ ]
+}

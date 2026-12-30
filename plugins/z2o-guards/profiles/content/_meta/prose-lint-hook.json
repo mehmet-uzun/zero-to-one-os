@@ -1,0 +1,66 @@
+{
+ "ad": "prose-lint-hook",
+ "tur": "hook",
+ "kume": "icerik-yazim",
+ "paket": "guards-content",
+ "katman": "-",
+ "tetik": "Install or tune the deterministic prose hook that scans Write/Edit and message-sending tools (optional Stop) for hard slop patterns and chat or meta leftovers, warning or blocking. hook-based pre-publish prose gate, slop lint, CI. Türkçe: yazım kapısı kurulumu, eşik ve kural ayarı.",
+ "anahtar": [
+  "prose lint",
+  "slop hook",
+  "pre-publish prose gate",
+  "PreToolUse",
+  "Stop hook",
+  "CI lint",
+  "yazım kapısı",
+  "metin tarama",
+  "eşik ayarı",
+  "meta kalıntı"
+ ],
+ "amac": "Kimsenin hatırlamasına bağlı kalmadan yazılan ya da gönderilen düzyazıyı deterministik tarar. Kapsam: Write/Edit/MultiEdit ile düzyazı dosyaları (yalnız değişikliğin getirdiği bulgular; Edit düzenleme sonrası dosya haliyle hesaplanır), rules.json'da açıkça listelenen mesaj gönderen MCP araçları, isteğe bağlı Stop ile ajanın son yanıtı (MASTER_PROSE_LINT_STOP=1, stop_hook_active koruması, oturum başına tekil bildirim). Sert kalıplar tek görülmede, süs kelimeleri ve karşıtlık çerçeveleri yoğunlukla işaretlenir. Sohbet ve meta kalıntısı gövdede kalamaz; gövde boş kalırsa kaydedilmemesi söylenir. Varsayılan mod uyarı (additionalContext), isteğe bağlı engelleme modu PreToolUse deny ve Stop block. Alıntı, backtick, kod çiti, blok alıntı, HTML yorumu ve ai-writing:ignore bölgeleri muaf; 'slop-ok: <gerekçe>' işaretli dosya ve mesajlar muaf. Kurallar hooks/parts/prose-lint-hook/rules.json'da: önem seviyesi, dil (en, tr, *), ses profiline göre gevşeme (lint_allow) ve census tabanına göre uyarı. CLI: scan, deep (node dedektör kapısı), rules, drift (katalog Gate işaretleriyle senkron testi), print-prompt-hook (isteğe bağlı ikinci model geçişi), --self-test.",
+ "bagimlilik": "python3 standart kütüphanesi. node 18+ yalnız 'deep' komutu için isteğe bağlı (ai-writing-pattern-editor scripts/gate.js). Ağ yok; hook modunda alt süreç yok, dosya başına en çok 512 KB okunur, ölçülen süre yaklaşık 60 ms; yalnız Stop tekilleştirmesi için temp dizinine küçük durum dosyası yazar. İsteğe bağlı prompt tipi hook her gönderimde bir model çağrısı yapar, varsayılan hook.json'da yoktur.",
+ "kaynaklar": [
+  {
+   "anahtar": "A3-06__huytieu__COG-second-brain::skills/slop-gate/SKILL.md",
+   "repo": "github.com/huytieu/COG-second-brain",
+   "sha": "4cdb6015dc6eb66f74bac513856ff6446ecb5d1b",
+   "yol": "skills/slop-gate/SKILL.md",
+   "ne": "Temel: kapı neden kural dosyası değil (yazım sayılmayan adımlar), sert ve sayılan katman ayrımı, alıntı ve backtick muafiyeti, 'slop-ok: <gerekçe>' işareti, Write/Edit ve mesaj araçları ile Stop kurulumu, kör noktalar bölümü. scripts/scan.py'deki sert desenler ve dolgu listesi rules.json'a uyarlanarak alındı; tartışmalı geniş desenler ('honestly' her yerde, 'X, not Y' tek görülmede, 'Ultimately/Overall' paragraf başı) daraltıldı ya da yoğunluk katmanına taşındı. Master düzeltmeleri: Edit'te düzenleme sonrası dosya haliyle diff ve yoğunluk, yalnız düzyazı uzantıları, stop_hook_active koruması, transcript yerine last_assistant_message, varsayılan uyarı modu. scripts/model_compare.py transkript okuduğu için alınmadı."
+  },
+  {
+   "anahtar": "A3-06__huytieu__COG-second-brain::skills/slop-gate/scripts/scan.py",
+   "repo": "github.com/huytieu/COG-second-brain",
+   "sha": "4cdb6015dc6eb66f74bac513856ff6446ecb5d1b",
+   "yol": "skills/slop-gate/scripts/scan.py",
+   "ne": "Hook JSON sözleşmesi (PreToolUse deny, Stop block), mesaj araç gövdesi anahtarları (message, text, body, content), CLI çıkış kodları (0 temiz, 1 bulgu) ve dosya muafiyet mantığı yeniden yazıldı."
+  },
+  {
+   "anahtar": "D6-01__cloudflare__agentic-inbox::workers/lib/ai.ts",
+   "repo": "github.com/cloudflare/agentic-inbox",
+   "sha": "48039bb6785af34e592c2966f87cde2b255c4c80",
+   "yol": "workers/lib/ai.ts",
+   "ne": "Gövde temizliği kuralı: 'gövde yalnız alıcının okuyacağı metindir'; sistem artefaktı örnekleri ('Draft created.', 'I've drafted a reply', araç adları, '[Auto-triggered]') body katmanı kurallarına; 'şüphede içeriği koru' ilkesi ve boş kalan gövdenin kaydedilmemesi empty-body kontrolüne; ikinci model geçişi isteğe bağlı prompt tipi hook olarak (print-prompt-hook) alındı. workers/agent/index.ts'deki sistem istemi gövde kuralları da okundu."
+  },
+  {
+   "anahtar": "A1-05__conorbronsdon__avoid-ai-writing::bin/avoid-ai-writing-gate.js",
+   "repo": "github.com/conorbronsdon/avoid-ai-writing",
+   "sha": "9b8d030ce5c846af9520a4f6e5eb7d3b8d80ff43",
+   "yol": "bin/avoid-ai-writing-gate.js",
+   "ne": "Tasarımdaki avoid-ai-writing plugin eki. CI ve pre-commit gate mantığı (dosya başına deterministik bulgu eşiği, bağlam profili, bileşik skorun kapıda kullanılmaması) 'deep' komutunda ai-writing-pattern-editor/scripts/gate.js çağrılarak kullanılır. Dedektörün minimizer karşıtlık, alıntı kodu, URL parametresi, yer tutucu, sahte gündelik sahne ve sohbet kalıbı regex'leri rules.json'a uyarlandı."
+  },
+  {
+   "anahtar": "A3-06__huytieu__COG-second-brain::skills/voice-baseline/SKILL.md",
+   "repo": "github.com/huytieu/COG-second-brain",
+   "sha": "4cdb6015dc6eb66f74bac513856ff6446ecb5d1b",
+   "yol": "skills/voice-baseline/SKILL.md",
+   "ne": "census --check fikri: kişisel ses tabanına göre fark kontrolü. Hook alt süreç çalıştırmaz; writing-voice-profile census.py'nin yazdığı JSON tabanı okuyup kelime oranı, paragraf sonu hüküm ve kicker tavanlarını uyarı olarak raporlar. Varsayılan kapalı, .prose-lint.json'da voice_baseline verilince açılır."
+  },
+  {
+   "anahtar": "A3-06__huytieu__COG-second-brain::skills/no-ai-slop/SKILL.md",
+   "repo": "github.com/huytieu/COG-second-brain",
+   "sha": "4cdb6015dc6eb66f74bac513856ff6446ecb5d1b",
+   "yol": "skills/no-ai-slop/SKILL.md",
+   "ne": "Denetlenecek yüzey listesi (README'de) ve 'kötü niyetli uyum' ikameleri: karşıtlık çerçevesi tek görülmede değil yoğunlukla sayılır, retorik ve 'The <Noun>' başlık kuralları alındı."
+  }
+ ]
+}

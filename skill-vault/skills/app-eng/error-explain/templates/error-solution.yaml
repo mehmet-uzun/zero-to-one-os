@@ -1,0 +1,46 @@
+# Error solution record
+# Copy to <project>/.claude/error-solutions/<signature-id>.yaml after a NON-OBVIOUS error was resolved
+# and is likely to recur. Do not record errors whose explanation is the error message itself.
+# Never paste secrets, tokens, customer data or full payloads into this file.
+
+id: ""            # <language>-<category>-<specific>, e.g. nodejs-module-not-found-esm-extension
+created: ""       # ISO 8601, e.g. 2026-01-15T10:30:00Z
+updated: ""
+
+error:
+  type: ""        # syntax | type | reference | runtime | network | permission | dependency | configuration | database | memory
+  category: ""    # specific class, e.g. ModuleNotFound, TypeError, ECONNREFUSED
+  language: ""    # nodejs, python, go, rust, java, ...
+  framework: ""   # optional
+  code: ""        # error code if any: ENOENT, E11000, 40P01, 404
+  pattern: ""     # normalised message, variable parts as {placeholder}:
+                  #   "Cannot find module '{module}'"
+                  #   "duplicate key value violates unique constraint \"{name}\""
+  context: ""     # when it appears (command, phase, environment)
+
+diagnosis:
+  root_cause: ""  # specific: "ESM import of a local file without the .js extension", not "dependency problem"
+  factors:
+    - ""
+  how_to_confirm:
+    - ""          # the check that distinguishes this cause from look-alikes
+
+solution:
+  immediate:
+    - ""          # gets unblocked now
+  proper:
+    - ""          # the real fix
+  commands:
+    - ""          # verification or fix commands (no secrets)
+
+verification:
+  - ""            # how to prove it is fixed
+
+prevention:
+  - ""            # lint rule, test, setup doc, CI check
+
+metadata:
+  occurrences: 1
+  last_resolved: ""
+  related: []     # other record ids
+  tags: []

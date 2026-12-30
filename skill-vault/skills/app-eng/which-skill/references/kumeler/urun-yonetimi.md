@@ -1,0 +1,17 @@
+# urun-yonetimi
+
+Ürün stratejisi, roadmap, PRD, keşif, kullanıcı araştırması
+
+| Method | Kind | Use when | How to open |
+|---|---|---|---|
+| `app-builder` | skill (registered) | Run a new or existing app, SaaS or tool through a gated business lifecycle: classification, discovery or diagnosis, strategy, brand, product and UX, build, launch prep, launch, growth, measurement… | `z2o-startup-founder:app-builder` from optional plugin `z2o-startup-founder` (if it is off, suggest `/z2o-commands:toggle on z2o-startup-founder` to the user first) |
+| `continuous-discovery` | skill | Build an opportunity solution tree from one measurable outcome, map and rank assumptions, choose tests, run weekly discovery cadence. TR: ürün keşfi, fırsat-çözüm ağacı, varsayım haritası, varsayım… | read and follow `library/urun-yonetimi/continuous-discovery/SKILL.md` |
+| `effort-scope-estimation` | skill | Estimate a custom project before a quote: work packages, three-point man-month ranges, unknowns, change-request impact, audit of an estimate. TR: efor tahmini, adam-ay, iş paketi, kapsam değişikliği… | read and follow `library/urun-yonetimi/effort-scope-estimation/SKILL.md` |
+| `prd-writer` | skill | Write a lean problem-first PRD for a new product or feature: problem, users, evidence, hypothesis, success metric, scope; stops before how. TR: PRD yaz, ürün gereksinim belgesi, özellik tanımı… | read and follow `library/urun-yonetimi/prd-writer/SKILL.md` |
+| `prioritization-roadmap` | skill | Rank features or initiatives with RICE, ICE, WSJF or MoSCoW against capacity, show sensitivity, build a now-next-later roadmap. TR: önceliklendirme, özellik sıralama, RICE puanı, gecikme maliyeti… | read and follow `library/urun-yonetimi/prioritization-roadmap/SKILL.md` |
+| `product-metrics` | skill | Define product KPIs and north star tied to a ship-iterate-kill decision; retention, cohort, funnel, feature experiment readout, PMF. TR: ürün metriği, kuzey yıldızı, tutma eğrisi, kohort analizi… | read and follow `library/urun-yonetimi/product-metrics/SKILL.md` |
+| `reverse-prd` | skill | Reverse-engineer requirements from an existing codebase, screenshots or designs: page, field, API and business rule inventory into a PRD. TR: koddan PRD, tersine gereksinim, ekran görüntüsünden… | read and follow `library/urun-yonetimi/reverse-prd/SKILL.md` |
+| `sprint-delivery-planning` | skill | Compute sprint capacity and commitment, forecast delivery dates with percentile ranges, track sprint health, retro, kanban WIP, status. TR: sprint planlama, kapasite, velocity, teslim tahmini, ne… | read and follow `library/urun-yonetimi/sprint-delivery-planning/SKILL.md` |
+| `user-research` | skill | Plan user or customer research, pick method and sample, synthesize interviews, surveys, support tickets and reviews into insights, personas, JTBD. TR: kullanıcı araştırması, müşteri görüşmesi… | read and follow `library/urun-yonetimi/user-research/SKILL.md` |
+| `user-stories-backlog` | skill | Turn a requirement or epic into INVEST user stories with Given/When/Then acceptance criteria, split epics, refine and file the backlog. TR: kullanıcı hikâyesi, kabul kriteri, epik bölme, backlog… | read and follow `library/urun-yonetimi/user-stories-backlog/SKILL.md` |
+| `brief` | command (registered) | /brief: raw idea to a structured project brief (problem, scope in and out, MoSCoW user stories with acceptance criteria, technical notes, risks, phased estimate, open questions) with the prd-writer… | `/z2o-commands:brief` (user-invoked: suggest the command to the user) |

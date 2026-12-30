@@ -1,0 +1,27 @@
+# Copy to the repository root as lefthook.yml, then run: lefthook install
+# Keep pre-commit under ~10 seconds: staged files only; the full suite runs in CI and pre-push.
+# Replace the run lines with the project's own commands (see references/stack-matrix.md).
+
+pre-commit:
+  parallel: true
+  commands:
+    format-check:
+      glob: "*.{js,jsx,ts,tsx,json,md,yml,yaml,css}"
+      run: npx prettier --check {staged_files}
+    lint:
+      glob: "*.py"
+      run: uv run ruff check {staged_files}
+
+pre-push:
+  commands:
+    check:
+      run: make check
+
+commit-msg:
+  commands:
+    conventional:
+      run: |
+        head -n 1 "{1}" | grep -Eq '^(feat|fix|refactor|chore|docs|style|perf|build|ci|test|revert)(\([a-z0-9._/-]+\))?!?: .+' || {
+          echo "Commit message must follow Conventional Commits, e.g. 'feat(api): add health endpoint'" >&2
+          exit 1
+        }

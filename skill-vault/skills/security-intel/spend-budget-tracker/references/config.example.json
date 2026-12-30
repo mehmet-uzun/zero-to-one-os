@@ -1,0 +1,13 @@
+{
+  "monthly_cap_usd": 100,
+  "currency": "USD",
+  "include_llm_sessions": false,
+  "thresholds": { "info": 0.5, "warning": 0.75, "critical": 0.9, "hard_stop": 1.0 },
+  "burn": { "bucket": "1d", "lookback": "14d", "alert_pct": 100 },
+  "anomaly": { "since": "30d", "threshold": 3.5, "alert_outliers": 1 },
+  "projection": { "window": "7d" },
+  "price_max_age_days": 90,
+  "measured_sources": {
+    "acme": { "argv": ["acme-cli", "usage", "--format", "json"], "timeout_s": 60 }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "repo_summary": "",
+  "capabilities": [
+    {
+      "name": "",
+      "slug_hint": "",
+      "description": "",
+      "source_path": "",
+      "entrypoint_fn": "",
+      "model": "",
+      "system_prompt_span": "",
+      "system_prompt": "",
+      "system_prompt_excerpt": "",
+      "tools_summary": "",
+      "decision_logic": "",
+      "policy_markdown": "",
+      "modes": [],
+      "capability_card": {
+        "task": "",
+        "modality": "text",
+        "domain": "",
+        "input_schema": {},
+        "output_fields": {},
+        "expected_output": {"description": "", "example": null, "quality_signals": []},
+        "tool_spec": [
+          {"name": "", "purpose": "", "args": "", "arguments": [], "returns": "", "side_effect": "none", "integration": "", "cluster": "", "provenance": ["path.py#L1-L2"]}
+        ],
+        "vocabulary": {},
+        "success_criteria": [],
+        "failure_modes": [],
+        "output_schema": {},
+        "constraints": [],
+        "tool_protocol": [],
+        "trajectory_map": [],
+        "anchors": [],
+        "provenance": {"paths": ["path.py#L1-L2"]}
+      },
+      "eval_matrix": [
+        {"name": "", "type": "llm_judge_custom", "managed_name": "", "measures": "", "rubric": "", "requires_reference": false, "rationale": ""}
+      ]
+    }
+  ],
+  "llm_utilities": []
+}

@@ -1,0 +1,205 @@
+{
+ "_source_sha256": "981f4951590726a3e506e3f3f4da63576f37dac3cadf2d08c38e3a6852334dcb",
+ "id": "K1B",
+ "ad": "TEŞHİS",
+ "baslik": "K1B TEŞHİS: mevcut app teşhis kapısı (Mod B)",
+ "faz": "F1-B",
+ "playbook_bolum": 7,
+ "mod": [
+  "B"
+ ],
+ "surum": "3.0.0",
+ "karar_veren": "insan",
+ "sonuc_degerleri": [
+  "gec",
+  "netlestir",
+  "durdur"
+ ],
+ "olcut_degerleri": [
+  "PASS",
+  "CONCERNS",
+  "NOT_ASSESSED",
+  "FAIL"
+ ],
+ "onay_paketi": "gates/K1B-{date}.md",
+ "siklik": null,
+ "portfoy_kararlari": null,
+ "on_kosul_olcut": [],
+ "sonrasi": {
+  "gec": "state.reentry_phase (F2 değilse önce 30 dk hızlı konum kontrolü)",
+  "netlestir": "eksik ölçütün adımına dön (çoğunlukla F1B.0: veri paketi)",
+  "durdur": "state.status = stopped; F9/portfoy-karari-{month}.md; oldur ise 15.8 sunset"
+ },
+ "amac": "Yayındaki ürünün 11 boyutlu puan kartını kaynaklı ve tarihli üretmek, karar matrisi sonucunu (kurtar, yeniden kur, öldür ya da pivot, bakım) ve yeniden giriş fazını 7.8 kuralıyla seçmek. Kaynaklar arası tutarsızlık ön koşul değildir; veri altyapısı boyutunun puanıdır (RT 5). Faz salt-okumadır. Ayrıntı: Bölüm 7.",
+ "kapi_sonucu": "Genel eşleme Ek C.3. K1B'ye özgü: karar `oldur_pivot` ise öneri `durdur` ya da pivot (pivot yeni hipotezle Mod A Bölüm 6'dan girer; eski app 15.8 sunset ya da bakım). Sonrası: `geç` → `state.reentry_phase` (seçilen faz F2 değilse önce 30 dakikalık F2 hızlı kontrolü, K2.B_mod.hizli). Bkz. Bölüm 7.8.",
+ "bagimliliklar": [
+  "Ön koşul kapı: K0 `geç`. Ölçüt düzeyinde: K1B.veri_paketi → K0.hedef, K0.veri_modu.",
+  "Kapı içi zincir: veri_paketi → kaynak → veri, karar → reentry.",
+  "Bu kapıya bağlı: K2.B_mod.hizli → K1B.karar; K3.B_mod.rebrand → K1B.veri_paketi; K9P.puan_karti → K1B.kaynak (Mod B taban çizgisi)."
+ ],
+ "notlar": [],
+ "yonlendirici": [],
+ "olcutler": [
+  {
+   "id": "K1B.veri_paketi",
+   "olcut": "Dalın zorunlu veri paketi F1/raw/ altında ya da salt-okuma bağlantıyla mevcut, aralık ≥ 90 gün",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B",
+   "on_kosul": [
+    "K0.hedef",
+    "K0.veri_modu"
+   ],
+   "olcum": {
+    "kaynak": "F1/raw/MANIFEST.md",
+    "sorgu": "zorunlu dosya listesi (7.1 dal tablosu) tam; aralık sütunu ≥ 90 gün; sha256 MANIFEST ile eşleşiyor",
+    "min_orneklem": "dal zorunlu dosyalarının tamamı",
+    "pencere": "≥ 90 gün"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (7.1)",
+   "degerlendirme": {
+    "PASS": "Paket tam, aralık ≥ 90 gün, hash eşleşiyor",
+    "CONCERNS": "Paket tam; \"varsa ekle\" dosyalarından biri yok ya da aralık 90-179 gün (retention eğrisi için 180 önerilir)",
+    "FAIL": "Zorunlu dosya eksik ya da aralık < 90 gün",
+    "NOT_ASSESSED": "Kullanılmaz (eksik dosya FAIL'dir, tahminle doldurulmaz)"
+   }
+  },
+  {
+   "id": "K1B.kaynak",
+   "olcut": "11 boyutun her biri kaynaklı ve tarihli puanlandı",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B",
+   "on_kosul": [
+    "K1B.veri_paketi"
+   ],
+   "olcum": {
+    "kaynak": "F1/teshis-puan-karti.md",
+    "sorgu": "11 satırda kaynak dosya, pencere, okuma tarihi, etiket dolu; NOT_ASSESSED boyut sayısı",
+    "min_orneklem": "11 boyut",
+    "pencere": "teknik 28 gün; funnel ve gelir ≥ 90 gün; retention ≥ 3 aylık kohort"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (aud §1)",
+   "degerlendirme": {
+    "PASS": "11 boyut kaynaklı; NOT_ASSESSED 0",
+    "CONCERNS": "NOT_ASSESSED 1-2 boyut, gerekçeli (boyut 11 en çok 1)",
+    "FAIL": "NOT_ASSESSED ≥ 3 ya da kaynaksız puan satırı",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K1B.veri",
+   "olcut": "Kaynak uyumsuzluğu varsa veri boyutu 0 ve yeniden giriş haritasında",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B",
+   "on_kosul": [
+    "K1B.kaynak"
+   ],
+   "olcum": {
+    "kaynak": "F1/teshis-puan-karti.md, F1/karar.md",
+    "sorgu": "metrik: kaynak_farki; zorunlu çiftlerde fark > %10 ise boyut 11 = 0 ve karar.md aday tablosunda",
+    "min_orneklem": "dal zorunlu çiftlerinin tamamı",
+    "pencere": "aynı pencere, PT ve UTC gün sınırı hizalı"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "sentez (aud §1, eşik öneri)",
+   "degerlendirme": {
+    "PASS": "Fark ≤ %10 ya da fark > %10 iken boyut 11 = 0 ve aday tablosunda",
+    "CONCERNS": "Fark %5-10 ve boyut 11 = 1 yazılı",
+    "FAIL": "Fark > %10 ama boyut 11 > 0 ya da aday tablosunda yok",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K1B.karar",
+   "olcut": "Karar matrisi sonucu yazılı: kurtar, yeniden_kur, oldur_pivot ya da bakim",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B",
+   "on_kosul": [
+    "K1B.kaynak"
+   ],
+   "olcum": {
+    "kaynak": "F1/karar.md, appb-gate-reviewer raporu",
+    "sorgu": "karar alanı dört değerden biri; 7.7 sırasıyla ilk eşleşen satıra referans; dayanaklar puan kartı satırlarına bağlı",
+    "min_orneklem": "1 karar",
+    "pencere": "teşhis tarihi"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "sentez (aud §8, kullanıcı kalibrasyonu)",
+   "degerlendirme": {
+    "PASS": "appb-gate-reviewer PASS: karar ilk eşleşen satırla tutarlı",
+    "CONCERNS": "appb-gate-reviewer WARN (dayanak satırlarından biri CONCERNS)",
+    "FAIL": "appb-gate-reviewer FAIL: karar eşleşen satırla çelişiyor",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  },
+  {
+   "id": "K1B.reentry",
+   "olcut": "Yeniden giriş fazı 7.8 kuralıyla seçildi; Ek H ön işleri listelendi",
+   "dal": [
+    "C",
+    "B",
+    "T"
+   ],
+   "mod": [
+    "B"
+   ],
+   "kosul": "mode = B",
+   "on_kosul": [
+    "K1B.karar"
+   ],
+   "olcum": {
+    "kaynak": "F1/karar.md, state.json",
+    "sorgu": "adaylar (puan ≤ 1), ağırlık, eşitlik, bloklayıcı istisna, F2 hızlı kontrol adımları yazılı; state.reentry_phase script yeniden hesabıyla aynı; Ek H ön işleri listeli",
+    "min_orneklem": 1,
+    "pencere": "teşhis tarihi"
+   },
+   "tip": "ayri_baglam",
+   "karar_veren": "ajan",
+   "ajan": "appb-gate-reviewer",
+   "esik": "kural (7.8, RT 13)",
+   "degerlendirme": {
+    "PASS": "Yeniden hesap aynı, ön işler listeli",
+    "CONCERNS": "Eşitlikte aynı faza iki boyut yazıldı ve kapsam notu var",
+    "FAIL": "Hesap farklı ya da Ek H ön işleri eksik",
+    "NOT_ASSESSED": "on_kosul"
+   }
+  }
+ ]
+}

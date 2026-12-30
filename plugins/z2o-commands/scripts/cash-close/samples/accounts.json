@@ -1,0 +1,24 @@
+[
+ {
+  "id": "operating",
+  "type": "cash",
+  "currency": "USD",
+  "current_balance": 171100.0,
+  "baseline": 0,
+  "aliases": [
+   "Checking 0001"
+  ]
+ },
+ {
+  "id": "reserve",
+  "type": "cash",
+  "currency": "USD",
+  "current_balance": 80375.25,
+  "baseline": 0
+ },
+ {
+  "id": "card",
+  "type": "credit",
+  "currency": "USD"
+ }
+]

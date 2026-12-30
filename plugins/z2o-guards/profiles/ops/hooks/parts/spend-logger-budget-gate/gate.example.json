@@ -1,0 +1,16 @@
+{
+  "spend_tool": null,
+  "paid_tools": [
+    {"tool": "^mcp__acme-images__generate", "provider": "acme-images", "estimate_usd": 0.04, "units_field": "num_images", "unit_name": "images"},
+    {"tool": "^mcp__acme-data__(query|export)", "provider": "acme-data"}
+  ],
+  "expensive_skills": [
+    {"skill": "deep-research", "estimate_usd": 2.0}
+  ],
+  "paid_hosts": {
+    "api.dataforseo.com": "dataforseo"
+  },
+  "free_patterns": [
+    "/v3/[\\w/]*?(?:locations|languages|filters|categories|llm_models)(?:/[a-z]{2,3})?/?(?:[?#]|$)"
+  ]
+}

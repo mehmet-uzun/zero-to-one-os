@@ -1,0 +1,48 @@
+{
+  "process_name": "Procurement Intake (Sample)",
+  "wip": 12,
+  "stages": [
+    {
+      "name": "Requestor submits PO request",
+      "owner": "Requestor",
+      "type": "value-add",
+      "duration_minutes_p50": 15.0,
+      "duration_minutes_p90": 30.0
+    },
+    {
+      "name": "Wait for manager review queue",
+      "owner": "Manager",
+      "type": "wait",
+      "duration_minutes_p50": 480.0,
+      "duration_minutes_p90": 1440.0
+    },
+    {
+      "name": "Manager approves request",
+      "owner": "Manager",
+      "type": "value-add",
+      "duration_minutes_p50": 10.0,
+      "duration_minutes_p90": 25.0
+    },
+    {
+      "name": "Wait for finance review queue",
+      "owner": "Finance",
+      "type": "wait",
+      "duration_minutes_p50": 720.0,
+      "duration_minutes_p90": 2880.0
+    },
+    {
+      "name": "Finance validates budget code",
+      "owner": "Finance",
+      "type": "value-add",
+      "duration_minutes_p50": 20.0,
+      "duration_minutes_p90": 60.0
+    },
+    {
+      "name": "Rework: missing vendor W-9",
+      "owner": "Requestor",
+      "type": "rework",
+      "duration_minutes_p50": 120.0,
+      "duration_minutes_p90": 360.0
+    }
+  ]
+}

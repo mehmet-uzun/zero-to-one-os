@@ -1,0 +1,42 @@
+{
+  "name": "agenttrail",
+  "version": "0.2.0",
+  "description": "Agenttrail Map: local observability for AI coding agents through PLAN.md, file activity and Claude Code hooks. Agenttrail Kitchen is a separate 3D view.",
+  "type": "module",
+  "bin": {
+    "agenttrail": "bin/agenttrail.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "files": [
+    "bin",
+    "public",
+    "docs/demo.gif"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sodiumsun/agenttrail.git"
+  },
+  "homepage": "https://github.com/sodiumsun/agenttrail#readme",
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "openai-codex",
+    "cursor-ai",
+    "coding-agents",
+    "ai-coding-agents",
+    "agent-observability",
+    "agent-monitoring",
+    "coding-agent-monitoring",
+    "live-map",
+    "live-dashboard",
+    "local-first",
+    "progress-tracking",
+    "file-watcher",
+    "plan",
+    "monitor"
+  ]
+}

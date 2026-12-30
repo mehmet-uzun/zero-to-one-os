@@ -1,0 +1,115 @@
+{
+  "_notice": "DRAFT EXAMPLE ONLY. Passing a structural check does not establish document adequacy, regulatory compliance, or certification.",
+  "metadata": {
+    "register_id": "<controlled register ID>",
+    "review_date": "<YYYY-MM-DD>",
+    "owner": "<document control owner>",
+    "status": "draft",
+    "evidence": [],
+    "approval": {
+      "status": "pending",
+      "by": "",
+      "date": ""
+    },
+    "source_refs": [],
+    "numbering_pattern": "^(QM|POL|SOP|WI|TF|SPEC|PLN)-[0-9]{2}-[0-9]{3}$"
+  },
+  "documents": [
+    {
+      "id": "<document ID>",
+      "title": "<controlled title>",
+      "document_type": "<manual/procedure/work instruction/form/specification>",
+      "revision": "<revision>",
+      "status": "draft",
+      "effective_date": "",
+      "supersedes": "",
+      "change_summary": "<reason and scope of change>",
+      "training_impact": "<training decision and evidence reference>",
+      "owner": "<document owner>",
+      "evidence": [],
+      "approval": {
+        "status": "pending",
+        "by": "",
+        "date": "",
+        "signature": {
+          "method": "electronic",
+          "system_id": "<electronic system ID>",
+          "manifestation": {
+            "printed_name": "<signer printed name>",
+            "signed_at": "<YYYY-MM-DDThh:mm:ss+00:00>",
+            "meaning": "<approved for release / reviewed / authored>"
+          }
+        }
+      },
+      "source_refs": []
+    }
+  ],
+  "records": [
+    {
+      "id": "<record-series ID>",
+      "record_type": "<record type>",
+      "status": "active",
+      "retention_period": "<approved period>",
+      "retention_basis": "<official/contractual/business source and rationale>",
+      "storage_and_integrity_controls": "<access, integrity, backup, audit-trail controls>",
+      "retrieval_method": "<retrieval method>",
+      "disposition_method": "<authorized disposition method>",
+      "owner": "<record owner>",
+      "evidence": [],
+      "approval": {
+        "status": "pending",
+        "by": "",
+        "date": ""
+      },
+      "source_refs": []
+    }
+  ],
+  "external_sources": [
+    {
+      "id": "<source ID>",
+      "title": "<official source title>",
+      "publisher": "<official publisher>",
+      "version_or_date": "<edition/version/date>",
+      "status": "review-due",
+      "last_currency_review": "<YYYY-MM-DD>",
+      "owner": "<source owner>",
+      "evidence": [],
+      "approval": {
+        "status": "pending",
+        "by": "",
+        "date": ""
+      },
+      "source_refs": []
+    }
+  ],
+  "electronic_systems": [
+    {
+      "id": "<electronic system ID>",
+      "name": "<document management or eQMS system>",
+      "intended_use": "<records and signatures the system holds>",
+      "owner": "<system owner role>",
+      "validated": false,
+      "audit_trail": {
+        "secure_from_user_modification": false,
+        "computer_generated": false,
+        "time_stamped": false,
+        "retains_previous_values": false,
+        "captures_user_identity": false
+      },
+      "identity_controls": {
+        "unique_user_ids": false,
+        "no_shared_accounts": false,
+        "session_timeout": false,
+        "lockout_after_failed_attempts": false,
+        "signature_components": 0,
+        "biometric_signature": false
+      },
+      "evidence": [],
+      "approval": {
+        "status": "pending",
+        "by": "",
+        "date": ""
+      }
+    }
+  ]
+}

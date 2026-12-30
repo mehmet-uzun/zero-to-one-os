@@ -1,0 +1,147 @@
+{
+ "nodes": [
+  {
+   "id": "4813494d137e1631",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 260,
+   "height": 90,
+   "text": "# Launch plan",
+   "color": "6"
+  },
+  {
+   "id": "4275d71e90f7f09f",
+   "type": "text",
+   "x": 360,
+   "y": -160,
+   "width": 220,
+   "height": 70,
+   "text": "## Audience",
+   "color": "5"
+  },
+  {
+   "id": "343677762813eaeb",
+   "type": "text",
+   "x": 360,
+   "y": 0,
+   "width": 220,
+   "height": 70,
+   "text": "## Channels",
+   "color": "4"
+  },
+  {
+   "id": "2c6ef0f0d0e4cc6e",
+   "type": "text",
+   "x": 360,
+   "y": 160,
+   "width": 220,
+   "height": 70,
+   "text": "## Risks",
+   "color": "1"
+  },
+  {
+   "id": "1d05d5db18261819",
+   "type": "text",
+   "x": 660,
+   "y": -200,
+   "width": 220,
+   "height": 60,
+   "text": "Early adopters"
+  },
+  {
+   "id": "5cb40926f6eabfea",
+   "type": "text",
+   "x": 660,
+   "y": -120,
+   "width": 220,
+   "height": 60,
+   "text": "Existing customers"
+  },
+  {
+   "id": "0b2ace5def2ecf12",
+   "type": "text",
+   "x": 660,
+   "y": -20,
+   "width": 220,
+   "height": 60,
+   "text": "Newsletter"
+  },
+  {
+   "id": "f7088d7f354fadfc",
+   "type": "text",
+   "x": 660,
+   "y": 60,
+   "width": 220,
+   "height": 60,
+   "text": "Partner webinar"
+  },
+  {
+   "id": "82f3e9c695dc6b8d",
+   "type": "text",
+   "x": 660,
+   "y": 160,
+   "width": 220,
+   "height": 60,
+   "text": "Pricing confusion"
+  }
+ ],
+ "edges": [
+  {
+   "id": "03cb930bba358b30",
+   "fromNode": "4813494d137e1631",
+   "toNode": "4275d71e90f7f09f",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "0f6478437a0ceb73",
+   "fromNode": "4813494d137e1631",
+   "toNode": "343677762813eaeb",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "ada35bd2f2bc049e",
+   "fromNode": "4813494d137e1631",
+   "toNode": "2c6ef0f0d0e4cc6e",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "66d43e37afff0be5",
+   "fromNode": "4275d71e90f7f09f",
+   "toNode": "1d05d5db18261819",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "21b0c9a462224fc6",
+   "fromNode": "4275d71e90f7f09f",
+   "toNode": "5cb40926f6eabfea",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "f93249b453dfd51a",
+   "fromNode": "343677762813eaeb",
+   "toNode": "0b2ace5def2ecf12",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "4926496f4a59848a",
+   "fromNode": "343677762813eaeb",
+   "toNode": "f7088d7f354fadfc",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "5210380d0572b91f",
+   "fromNode": "2c6ef0f0d0e4cc6e",
+   "toNode": "82f3e9c695dc6b8d",
+   "fromSide": "right",
+   "toSide": "left"
+  }
+ ]
+}

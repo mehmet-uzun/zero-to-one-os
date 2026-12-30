@@ -1,0 +1,23 @@
+# Yerel calisma artıkları ve canli OS durumu (kisisel/portfoy verisi repoya girmez)
+os/runtime/
+.z2o/
+logs/
+scratch/
+.tmp/
+*.log
+
+# Gizli anahtarlar ve yerel cevre dosyalari
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python, macOS ve yerel onbellek
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+graphify-out/
+.ralph/
+skill-vault/bm25_index.marshal

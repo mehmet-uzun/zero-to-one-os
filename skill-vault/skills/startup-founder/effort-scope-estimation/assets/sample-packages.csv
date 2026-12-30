@@ -1,0 +1,4 @@
+package,role,best,likely,worst
+Data preparation,engineer,1,2,4
+Model development,senior,2,3,6
+Integration,engineer,1,1.5,4

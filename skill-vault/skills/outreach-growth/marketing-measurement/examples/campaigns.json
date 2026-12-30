@@ -1,0 +1,5 @@
+{"currency": "USD",
+ "campaigns": [
+  {"name": "Search brand", "channel": "paid_search", "spend": 1200, "revenue": 4800, "impressions": 20000, "clicks": 800, "leads": 60, "customers": 12},
+  {"name": "Social prospecting", "channel": "paid_social", "spend": 800, "revenue": 600, "impressions": 90000, "clicks": 700, "leads": 25, "customers": 3}
+ ]}

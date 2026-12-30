@@ -1,0 +1,73 @@
+{
+ "ad": "social-publish-guard",
+ "tur": "hook",
+ "kume": "sosyal-medya",
+ "paket": "guards-social",
+ "katman": "-",
+ "tetik": "Automatic PreToolUse/PostToolUse hook: keeps z2o-outreach-growth approvals with the person (human-only queue verbs, approval links, Keychain items, trust paths, terminal and Composio and browser publishing outside the queue) and asks before social publish, schedule, DM, follow or delete calls; drafts stay free; logs real post IDs. Sosyal yayın onay kapısı, z2o-outreach-growth insan fiilleri, yalnız taslak, sır engeli, sosyal yayın denetim kaydı.",
+ "anahtar": [
+  "social publish approval gate",
+  "draft-only posting",
+  "PreToolUse hook",
+  "block inline secrets",
+  "schedule post guard",
+  "audit log",
+  "sosyal yayın onayı",
+  "yalnız taslak",
+  "sır engeli",
+  "sosyal yayın denetim kaydı",
+  "z2o-outreach-growth approval guard",
+  "human-only verbs",
+  "z2o-outreach-growth onay kapısı",
+  "insan fiilleri"
+ ],
+ "amac": "Yayını ve sırları deterministik olarak korur. PreToolUse, kullanıcının JSON profilinde tanımladığı sosyal yayın ve zamanlama MCP araçlarını ve platform CLI yazma fiillerini izler; yayınla, zamanla, gönder, DM, takip et, sil gibi çağrılar için 'ask' (kullanıcı onayı) döner, gözetimsiz modda 'deny'a düşer. Taslak oluşturma serbesttir. Satır içi sır alan bayraklar, kimlik başlığı basan ayrıntılı (verbose) bayraklar ve token deposu dosyalarını okuma 'deny' ile kesilir. PostToolUse, bir yazma eyleminin gerçekleştiğini yalnız araç çıktısındaki sağlayıcı post ya da iş ID'siyle kabul eder ve denetim kaydına yazar; ID yoksa 'yayınlandı' değil 'devredildi/belirsiz' kaydı düşer. Yerleşik z2o-outreach-growth kuralları profil olmadan da geçerlidir: social_queue.py insan fiilleri (approve, reject, revoke, resume, resolve, retry, unschedule, remote-delete, passkey-enroll, ssh-enroll, install-runtime, auth, key-init, serve, work, gerçek tick) argv ile, terminal araçlarının (run_in_terminal, open_terminal_tab, osascript) girdisinde içerikle deny; araç adıyla deny yok (karar 8). z2o-outreach-growth Keychain kayıtları, güven ve durum yolları, kabuk dosyaları, onay anahtarı, Composio sosyal yazma slug'ları, REMOTE_BASH ve REMOTE_WORKBENCH, proxy yazma, Higgsfield TikTok, platform API host'ları, sarmallar, launchctl, excludedCommands argv'si, sosyal host'larda tarayıcı yazması, onay linki taşıyan mesajlar ve computer-use hedefleri deny; bilinmeyen tab, zamanlanmış görev ve izin modu attended ask, unattended deny.",
+ "bagimlilik": "Yok. Standart kütüphaneli scripts/social-publish-guard.py; z2o-outreach-growth plugin'inin bağımlılığıdır (z2o-guards). Kullanıcının kendi sosyal MCP sunucuları ve CLI'ları JSON profilde (~/.claude/social/social-guard.json) listelenir; varsayılan profil boştur, yerleşik z2o-outreach-growth kuralları profilden bağımsızdır. read_terminal kuralı pgrep çağırır.",
+ "kaynaklar": [
+  {
+   "anahtar": "A7-12__NousResearch__hermes-agent::skills/social-media/xurl/SKILL.md",
+   "repo": "github.com/NousResearch/hermes-agent",
+   "sha": "6ec05205a943cf813bd56c3c79d64bcf922dac67",
+   "yol": "skills/social-media/xurl/SKILL.md",
+   "ne": "Temel: sır protokolü (kimlik bilgisi dosyası bağlama okunmaz, satır içi sır bayrakları ve ayrıntılı bayrak yasak, yalnız durum komutuyla doğrulama), yazmanın yalnız aracın çıktısıyla kanıtlanması (ID), yazma öncesi hedef ve niyet onayı. Platform CLI'ının kendisi (ücretli API, tek platform) alınmadı; bayrak listesi genel sır bayrakları olarak profile taşındı."
+  },
+  {
+   "anahtar": "A7-14__mateaix__mateclaw::mateclaw-server/src/main/resources/skills/x_intel/SKILL.md",
+   "repo": "github.com/mateaix/mateclaw",
+   "sha": "a1f1a6f841b198c70f658a5bbf9e5849d2ffcb6b",
+   "yol": "mateclaw-server/src/main/resources/skills/x_intel/SKILL.md",
+   "ne": "Yasaklı bayrak listesi deseni; token deposu bağlama okunmaz; ajan kurulum ya da kimlik doğrulama yapmaz; varsayılan salt-okuma."
+  },
+  {
+   "anahtar": "D4-19",
+   "repo": "",
+   "sha": "",
+   "yol": "",
+   "ne": "Katalog deseni (repo yok, .cache/faz1-desenler.json): ajan yalnız taslak ve zamanlama önerisi üretir; yayın ve zamanlama araçları onay ya da ret listesindedir, onay ve yayın insanın kendi aracında yapılır. Hook bu sınırı ask/deny ile uygular; gözetimsiz oturumda ask deny olur."
+  },
+  {
+   "anahtar": "A1-18__coreyhaines31__makerskills::skills/jab-hook/SKILL.md",
+   "repo": "github.com/coreyhaines31/makerskills",
+   "sha": "1868b816090246ced9be9ef3556726c4dc94877c",
+   "yol": "skills/jab-hook/SKILL.md",
+   "ne": "Zamanlama servisine gönderimin varsayılanı zamanlanmış değil taslaktır; incelenmemiş taslağın otomatik zamanlanması pişmanlık üreten bir örüntüdür. Hook, taslak çağrısı zamanlama ya da yayın alanı taşırsa onay ister."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::skills/x-api/SKILL.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "c70874fae9eb0e5ad0365beb7e2955899fd1d30f",
+   "yol": "skills/x-api/SKILL.md",
+   "ne": "Okunan akış içeriği güvenilmezdir, okunan gönderi yazmayı tetikleyemez: son okuma dış içerikse onay gerekçesine uyarı eklenir. Rate-limit başlıkları çalışma anında okunur, statik tablo yok: çıktıdaki başlık ya da 429 geri çekilme notu üretir."
+  },
+  {
+   "anahtar": "A7-12__NousResearch__hermes-agent::optional-skills/creative/social-media-content-calendar/SKILL.md",
+   "repo": "github.com/NousResearch/hermes-agent",
+   "sha": "6ec05205a943cf813bd56c3c79d64bcf922dac67",
+   "yol": "optional-skills/creative/social-media-content-calendar/SKILL.md",
+   "ne": "Yayınlanan eylem için sağlayıcı onaylı post ya da iş ID'si okunur; ID yoksa 'zamanlandı ya da yayınlandı' iddiası kurulmaz, 'devredildi/belirsiz' kaydı düşer."
+  }
+ ],
+ "denetim_notu_uygulanan": "denetim_notlari: onay yorgunluğu için hook tek birleşik ask üretir, owns(payload) ile genel kapıya sahiplik devri sunar; sahiplik matrisini dağıtıcı dosyası tanımlar (bu bileşen yazmadı). Alan kapısı ve data-egress-gate ayarı bu bileşenin kapsamı dışındadır. Tetik çakışması: 'yayın onayı' ve 'yayın denetim kaydı' 'sosyal' ile nitelendi.",
+ "destek_dosyalari": "scripts/social-publish-guard.py (guards-content'ten taşındı, z2o-outreach-growth kurallarıyla genişletildi), hooks/parts/social-publish-guard/{hook.json, README.md, social-guard.example.json}, README.md.",
+ "tasima_notu": "241026: plugins/guards-content'ten plugins/guards-social'a (z2o-guards) taşındı; z2o-outreach-growth bağımlılığı yalnız bu küçük paketi açar."
+}

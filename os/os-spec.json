@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "name": "z2o-os",
+  "title": "Antigravity Zero-to-One Startup Survival Operating System",
+  "governance": {
+    "max_active_build_projects": 2,
+    "context_freshness_days": 90,
+    "gate_stall_days": 7,
+    "monthly_api_cap_usd": 500.0,
+    "budget_warn_ratio": 0.8,
+    "budget_stop_ratio": 1.0,
+    "code_unlock_gate": "K4",
+    "quote_min_chars": 5
+  },
+  "action_gates": {
+    "G0": {
+      "title": "Hedef ve Kapsam Kaniti",
+      "rule": "Mevcut urun/site/repo uzerinde yazma yapmadan once salt okunur hedef kaniti dogrulanir."
+    },
+    "G1": {
+      "title": "Dis Iletisim, Yayin ve Outreach",
+      "rule": "E-posta, LinkedIn, sosyal medya, reklam ve magaza icerigi kesin taslakta kalir; her yayin icin tek kullanimlik onay gerekir."
+    },
+    "G2": {
+      "title": "Deploy, Release ve Git Push",
+      "rule": "Uzak repoya push, canli deploy veya magaza yuklemesi yalniz insan onayiyla ve geri alma planiyla yapilir."
+    },
+    "G3": {
+      "title": "Kural ve Hafiza Terfisi",
+      "rule": "Kalici kural (AGENTS.md / lessons terfisi) yalniz insan onayiyla yazilir."
+    },
+    "G4": {
+      "title": "Kalici Ayar, Yetki ve Ucretli Cagri",
+      "rule": "Kalici sistem ayari, erisim degisikligi veya ucretli API cagrisi oncesi butce kontrolu ve acik onay gerekir."
+    }
+  },
+  "archetypes": {
+    "saas": {
+      "title": "SaaS / Web Uygulamasi (0-to-1)",
+      "verify": "npm test && npm run build && /browser localhost kontrolu",
+      "plugins": ["z2o-os", "z2o-router", "z2o-startup-founder", "z2o-app-eng", "z2o-ui-studio", "z2o-security", "z2o-outreach-growth", "repo-loop"]
+    },
+    "mobile": {
+      "title": "Mobil Uygulama (iOS / Android / Expo)",
+      "verify": "Simulator build + birim testler + ASO metadata kontrolu",
+      "plugins": ["z2o-os", "z2o-router", "z2o-startup-founder", "z2o-app-eng", "z2o-ui-studio", "z2o-outreach-growth", "z2o-security"]
+    },
+    "agent": {
+      "title": "Gemini 4 AI Ajan / MCP Urunu",
+      "verify": "pytest + eval_router/eval + semgrep + coderabbit review --agent",
+      "plugins": ["z2o-os", "z2o-router", "z2o-app-eng", "z2o-security", "repo-loop", "context7"]
+    },
+    "game3d": {
+      "title": "3D Dunya / Oyun Prototipi (Three.js / Unity)",
+      "verify": "Gri kutu sahne + kontrol + carpisma + FPS + /browser sifir konsol hatasi",
+      "plugins": ["z2o-os", "z2o-router", "z2o-game-3d", "z2o-ui-studio", "z2o-security"]
+    },
+    "content": {
+      "title": "Icerik, Medya & Dagitim Motoru",
+      "verify": "5 rol onay kapisi + marka sesi kontrolu + taslak kilidi",
+      "plugins": ["z2o-os", "z2o-router", "z2o-media-ops", "z2o-outreach-growth"]
+    }
+  },
+  "phases": [
+    {
+      "id": "F0",
+      "title": "Eleme, Kapsam ve Erken Oldurme Kriteri",
+      "gate": "K0",
+      "next_mode_a": "F1A",
+      "next_mode_b": "F1B",
+      "code_lock_before_pass": true,
+      "lead_agent": "appb-product-director",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "startup-founder",
+      "primary_plugin": "z2o-startup-founder",
+      "recommended_command": "/grill-me",
+      "gemini_model": "Gemini 4 Neon",
+      "survival_question": "Yanlis probleme haftalar harcamadan once kapsam, odeyen kisi ve kill-criteria net mi?",
+      "slots": ["startup-0to1-blueprint", "product-discovery-prd", "irreversible-action-approval"],
+      "required_artifacts": [
+        {
+          "id": "intake",
+          "filename": ".z2o-os/artifacts/00-intake.md",
+          "min_bytes": 120,
+          "required_headings": ["Problem", "Odeyen", "Kill"]
+        }
+      ]
+    },
+    {
+      "id": "F1A",
+      "title": "Problem, ICP ve Odeme Istegi Kesfi (0-to-1)",
+      "gate": "K1A",
+      "next_mode_a": "F2",
+      "next_mode_b": "F2",
+      "code_lock_before_pass": true,
+      "lead_agent": "appb-research-lead",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "startup-founder",
+      "primary_plugin": "z2o-startup-founder",
+      "recommended_command": "/plan (SearXNG/Firecrawl kanitli arastirma)",
+      "gemini_model": "Gemini 4 Neon",
+      "survival_question": "Gercek kullanici acisi, alternatifler ve odeme istegi kanitlandi mi?",
+      "slots": ["product-discovery-prd", "citation-ledger", "market-opportunity-research"],
+      "required_artifacts": [
+        {
+          "id": "discovery",
+          "filename": ".z2o-os/artifacts/01-discovery.md",
+          "min_bytes": 160,
+          "required_headings": ["ICP", "Rakip", "Kanit"]
+        }
+      ]
+    },
+    {
+      "id": "F1B",
+      "title": "Mevcut Urun 360 Teshis ve Yeniden Giris",
+      "gate": "K1B",
+      "next_mode_a": "F2",
+      "next_mode_b": "F2",
+      "code_lock_before_pass": true,
+      "lead_agent": "appb-research-lead",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "startup-founder",
+      "primary_plugin": "z2o-startup-founder",
+      "recommended_command": "/plan (G0 salt okunur teshis)",
+      "gemini_model": "Gemini 4 Carbon",
+      "survival_question": "Mevcut urundeki darboğaz ve geri donus fazi veriyle kanitlandi mi?",
+      "slots": ["product-discovery-prd", "citation-ledger", "code-graph-intel"],
+      "required_artifacts": [
+        {
+          "id": "diagnosis",
+          "filename": ".z2o-os/artifacts/01-diagnosis.md",
+          "min_bytes": 160,
+          "required_headings": ["Teshis", "Metrik", "Oncelik"]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Konumlandirma, Fiyat, Birim Ekonomi ve Efor",
+      "gate": "K2",
+      "next_mode_a": "F3",
+      "next_mode_b": "F3",
+      "code_lock_before_pass": true,
+      "lead_agent": "appb-strategy-lead",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "startup-founder",
+      "primary_plugin": "z2o-startup-founder",
+      "recommended_command": "/plan (fiyatlandirma + WBS efor bandi)",
+      "gemini_model": "Gemini 4 Neon",
+      "survival_question": "Birim ekonomi pozitif mi, 2-4 haftalik MVP siniri ve kapsam disi listesi kilitli mi?",
+      "slots": ["csuite-board-advisor", "cro-pricing-launch", "effort-scope-estimation"],
+      "required_artifacts": [
+        {
+          "id": "strategy_pricing",
+          "filename": ".z2o-os/artifacts/02-strategy-pricing.md",
+          "min_bytes": 160,
+          "required_headings": ["Fiyat", "Ekonomi", "Kapsam"]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Marka, Isim ve Ses Karti",
+      "gate": "K3",
+      "next_mode_a": "F4",
+      "next_mode_b": "F4",
+      "code_lock_before_pass": true,
+      "lead_agent": "appb-brand-lead",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "ui-studio",
+      "primary_plugin": "z2o-ui-studio",
+      "recommended_command": "/plan (isim on tarama + marka sesi)",
+      "gemini_model": "Gemini 4 Neon",
+      "survival_question": "Mesaj evi, isim on taramasi ve marka sesi tek bir standartta kilitlendi mi?",
+      "slots": ["frontend-design", "ai-writing-pattern-editor", "web-asset-generator"],
+      "required_artifacts": [
+        {
+          "id": "brand_voice",
+          "filename": ".z2o-os/artifacts/03-brand-voice.md",
+          "min_bytes": 140,
+          "required_headings": ["Mesaj", "Ses"]
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "Urun Spec, UX Akislari ve Mimari (Kod Kilidi Kapisi)",
+      "gate": "K4",
+      "next_mode_a": "F5",
+      "next_mode_b": "F5",
+      "code_lock_before_pass": true,
+      "lead_agent": "appb-design-lead",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "ui-studio",
+      "primary_plugin": "z2o-ui-studio",
+      "recommended_command": "Mobbin (3 akis) -> /plan -> spec.md + plan.md + PRD.md",
+      "gemini_model": "Gemini 4 Neon",
+      "survival_question": "SPEC FINALIZED onayi, kabul kriterleri ve mimari kararlar koddan once kilitlendi mi?",
+      "slots": ["frontend-design", "shadcn-ui", "agent-spec-design", "acceptance-gates"],
+      "required_artifacts": [
+        {
+          "id": "spec",
+          "filename": "spec.md",
+          "min_bytes": 180,
+          "required_headings": ["Spec", "Dogrulama"]
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "title": "Atomik Insa, TDD ve Guvenlik Denetimi",
+      "gate": "K5",
+      "next_mode_a": "F6",
+      "next_mode_b": "F6",
+      "code_lock_before_pass": false,
+      "lead_agent": "appb-build-lead",
+      "reviewer_agent": "appb-tech-director",
+      "pillar": "app-eng",
+      "primary_plugin": "z2o-app-eng",
+      "recommended_command": "/goal (repo-loop + TDD + /browser + semgrep + coderabbit)",
+      "gemini_model": "Gemini 4 Neon (kod) / Carbon (guvenlik)",
+      "survival_question": "Tum testler, /browser kaniti, semgrep, leak_guard ve CodeRabbit temiz mi?",
+      "slots": ["test-driven-development", "systematic-debugging", "verification-before-completion", "differential-review"],
+      "required_artifacts": [
+        {
+          "id": "build_verification",
+          "filename": ".z2o-os/artifacts/05-build-verification.md",
+          "min_bytes": 160,
+          "required_headings": ["Test", "Guvenlik"]
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "title": "Lansman Hazirligi, Uyum ve Telemetri",
+      "gate": "K6",
+      "next_mode_a": "F7",
+      "next_mode_b": "F7",
+      "code_lock_before_pass": false,
+      "lead_agent": "appb-compliance-specialist",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "outreach-growth",
+      "primary_plugin": "z2o-startup-founder",
+      "recommended_command": "/plan (KVKK/GDPR + SEO/GEO + analitik + odeme provasi)",
+      "gemini_model": "Gemini 4 Carbon",
+      "survival_question": "Uyum, gizlilik, analitik olaylari, SEO/GEO ve geri alma plani canliya hazir mi?",
+      "slots": ["legal-privacy-compliance", "seo-and-ai-geo", "customer-delivery-docs"],
+      "required_artifacts": [
+        {
+          "id": "launch_readiness",
+          "filename": ".z2o-os/artifacts/06-launch-readiness.md",
+          "min_bytes": 160,
+          "required_headings": ["Uyum", "Telemetri", "Geri Alma"]
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "title": "Kontrollu Lansman ve Ilk Musteri Kohortu",
+      "gate": "K7",
+      "next_mode_a": "F8",
+      "next_mode_b": "F8",
+      "code_lock_before_pass": false,
+      "lead_agent": "appb-growth-director",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "outreach-growth",
+      "primary_plugin": "z2o-outreach-growth",
+      "recommended_command": "/goal (G1/G2 onayli lansman + canli saglik kontrolu)",
+      "gemini_model": "Gemini 4 Neon",
+      "survival_question": "Ilk gercek kullanicilar sisteme girdi ve kritik hata olmadan akisi tamamladi mi?",
+      "slots": ["cro-pricing-launch", "b2b-outreach-pipeline", "reels-tr-studio"],
+      "required_artifacts": [
+        {
+          "id": "launch_log",
+          "filename": ".z2o-os/artifacts/07-launch-log.md",
+          "min_bytes": 140,
+          "required_headings": ["Lansman", "Sonuc"]
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "title": "Tekrarlanabilir Buyume, Outreach ve Icerik Motoru",
+      "gate": "K8",
+      "next_mode_a": "F9",
+      "next_mode_b": "F9",
+      "code_lock_before_pass": false,
+      "lead_agent": "appb-growth-lead",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "outreach-growth",
+      "primary_plugin": "z2o-outreach-growth",
+      "recommended_command": "/goal (taslak kilitli outbox + haftalik deney dongusu)",
+      "gemini_model": "Gemini 4 Neon / Hydrogen",
+      "survival_question": "Edinim kanali olculebilir mi ve tum dis gonderimler G1 onayindan geciyor mu?",
+      "slots": ["b2b-outreach-pipeline", "sales-closing-meddpicc", "seo-and-ai-geo", "paid-media-creative", "hyperframes"],
+      "required_artifacts": [
+        {
+          "id": "growth_experiments",
+          "filename": ".z2o-os/artifacts/08-growth-experiments.md",
+          "min_bytes": 140,
+          "required_headings": ["Kanal", "Deney"]
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "title": "Hayatta Kalma Metrikleri ve Olcek/Pivot/Kill Kurulu",
+      "gate": "K9",
+      "next_mode_a": "F9",
+      "next_mode_b": "F9",
+      "code_lock_before_pass": false,
+      "lead_agent": "appb-growth-director",
+      "reviewer_agent": "appb-gate-reviewer",
+      "pillar": "startup-founder",
+      "primary_plugin": "z2o-os",
+      "recommended_command": "run_workflow (templates/workflows/os_board_review.py)",
+      "gemini_model": "Gemini 4 Carbon / Neon",
+      "survival_question": "Tutunma, birim ekonomi ve runway verisi SCALE, ITERATE, PIVOT veya KILL kararini destekliyor mu?",
+      "slots": ["company-operating-system", "csuite-board-advisor", "effort-scope-estimation"],
+      "required_artifacts": [
+        {
+          "id": "pmf_review",
+          "filename": ".z2o-os/artifacts/09-pmf-review.md",
+          "min_bytes": 140,
+          "required_headings": ["Metrik", "Karar"]
+        }
+      ]
+    }
+  ]
+}

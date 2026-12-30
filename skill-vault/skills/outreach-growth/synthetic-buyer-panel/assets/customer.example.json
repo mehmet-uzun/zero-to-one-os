@@ -1,0 +1,40 @@
+{
+  "business": "Acme Lunchbox (example: a weekly office lunch subscription)",
+  "target": "Desk workers aged 25 to 45 in a large city who eat lunch at or near the office at least 3 days a week",
+  "market": "TR",
+  "currency": "TRY",
+  "b2b": false,
+  "pitch_price": 1450,
+  "age": [25, 45],
+  "segments": [
+    {"name": "Junior staff", "share": 0.40, "income": [420000, 800000]},
+    {"name": "Team lead", "share": 0.40, "income": [800000, 1600000]},
+    {"name": "Senior manager", "share": 0.20, "income": [1600000, 3200000]}
+  ],
+  "behaviours": [
+    {"name": "Brings food from home", "share": 0.22, "how": "Cooks on Sunday evening and carries a container most days."},
+    {"name": "Canteen user", "share": 0.20, "how": "Eats whatever the building canteen serves because it is subsidised."},
+    {"name": "App orderer", "share": 0.18, "how": "Opens a delivery app around noon and picks from the first screen."},
+    {"name": "Calorie counter", "share": 0.14, "how": "Logs every meal and avoids anything without a nutrition label."},
+    {"name": "Skips lunch", "share": 0.10, "how": "Works through midday and grabs a snack from the vending machine."},
+    {"name": "Group luncher", "share": 0.10, "how": "Goes out with the team and lets the loudest person choose."},
+    {"name": "Coupon stacker", "share": 0.06, "how": "Orders only when a discount code covers part of the bill."}
+  ],
+  "objections": [
+    "1.450 TL a week is more than the canteen costs me",
+    "I cannot commit to five lunches when my plans change",
+    "Will the food still be fresh by noon?",
+    "I do not know who cooks it or how clean the kitchen is",
+    "I would get bored of the menu within a month",
+    "My team eats together, I do not want to sit apart"
+  ],
+  "habits": [
+    "you work from the office four days a week",
+    "you have back-to-back meetings until 13:00 most days",
+    "you go to a gym class right after work",
+    "you share a flat and the fridge is always full"
+  ],
+  "correlation": {
+    "Senior manager": {"App orderer": 3, "Calorie counter": 2, "Group luncher": 2, "Skips lunch": 1}
+  }
+}

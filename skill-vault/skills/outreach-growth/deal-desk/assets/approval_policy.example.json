@@ -1,0 +1,36 @@
+{
+  "_readme": "Copy to approval_policy.json and fill in. Keys under approvers are the role names the scripts emit; values are the named humans who sign. Leave a value empty and the output marks that role UNNAMED. discount_bands replaces the profile's discount matrix (max_pct ascending, days = expected business days at that hop). profile_overrides changes deal_scorer targets; router_overrides changes the enterprise floor and SMB fast lane. Both apply on top of whichever --profile you pass, and the values shown are the saas defaults, so delete any block you do not need or edit it for your profile.",
+  "approvers": {
+    "AE": "",
+    "Sales Manager": "",
+    "Director of Sales": "",
+    "VP Sales": "",
+    "VP Services": "",
+    "Deal Desk Analyst": "",
+    "CFO": "",
+    "CRO": "",
+    "COO": "",
+    "CEO": "",
+    "General Counsel": "",
+    "DPO": "",
+    "CHRO": ""
+  },
+  "discount_bands": [
+    {"max_pct": 15.0, "approver": "AE", "days": 0},
+    {"max_pct": 25.0, "approver": "Sales Manager", "days": 1},
+    {"max_pct": 35.0, "approver": "Director of Sales", "days": 2},
+    {"max_pct": 50.0, "approver": "VP Sales", "days": 3},
+    {"max_pct": 100.1, "approver": "CFO + CRO", "days": 5}
+  ],
+  "profile_overrides": {
+    "target_gross_margin": 75.0,
+    "discount_band_pct": 25.0,
+    "max_payment_terms_days": 30,
+    "preferred_term_months": 24
+  },
+  "router_overrides": {
+    "enterprise_floor_approver": "VP Sales",
+    "enterprise_floor_arr": 500000,
+    "smb_fast_lane_arr": 25000
+  }
+}

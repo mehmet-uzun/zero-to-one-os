@@ -1,0 +1,43 @@
+{
+ "schema": "z2o-outreach-growth/platform-spec@2",
+ "id": "linkedin_personal",
+ "status": "blocked_until_owner_approval",
+ "route": null,
+ "executor": null,
+ "verified_on": "2026-10-24",
+ "auth": {},
+ "kinds": {},
+ "text": {},
+ "fields_sent": {},
+ "schedule": {},
+ "rate": {},
+ "errors": [],
+ "normalize": {
+  "readback": null
+ },
+ "disclosure": {
+  "fields": {},
+  "required_decisions": []
+ },
+ "steps": {},
+ "ux_required": [],
+ "retry_rule": "",
+ "unsupported": [],
+ "timeout": {
+  "base_s": {
+   "value": 60,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  },
+  "min_throughput_Bps": {
+   "value": 1048576,
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "pilot measures and writes the account value"
+  }
+ },
+ "src": [
+  "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api"
+ ],
+ "note": "personal profile posting stays blocked until the owner approves; only offline negative unit tests"
+}

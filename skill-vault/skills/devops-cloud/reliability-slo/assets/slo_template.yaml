@@ -1,0 +1,33 @@
+# SLO definition. Replace every <placeholder>, then run: python3 scripts/slo_review.py --slo-doc <this file>
+slo_id: slo-<service>-<sli-type>
+service: <service-name>
+owner: <owning team or on-call rotation>
+review_cadence: quarterly            # quarterly minimum; monthly while the system changes fast
+
+# The user journey this SLO protects. Specific: "customer completes checkout", not "API works".
+user_journey: <journey>
+
+sli:
+  type: request-success-rate         # request-success-rate | request-latency | availability-time | data-freshness | correctness
+  # Good events / valid events; higher is better. Exclude health checks, bots, synthetic and internal traffic.
+  numerator: sum(rate(http_requests_total{job="<service>",route!="/healthz",code!~"5.."}[5m]))
+  denominator: sum(rate(http_requests_total{job="<service>",route!="/healthz"}[5m]))
+  measured_at: load balancer         # load balancer | service edge | client
+
+# Pick from measured data: what the system sustained over the last 30 days, rounded down.
+target_percent: 99.9
+window_days: 28
+measured_30d_percent: <value from your metrics>
+
+error_budget:
+  minutes_per_window: 40.32          # 99.9% over 28 days; recompute with error_budget_calculator.py
+  policy_doc: <link to the error budget policy>
+
+alerts:                              # multi-window burn-rate alerts; generate with error_budget_calculator.py --format prometheus
+  fast_burn:   {long_window: 1h, short_window: 5m,  burn_rate: 13.44, severity: page}
+  slow_burn:   {long_window: 6h, short_window: 30m, burn_rate: 5.6,   severity: page}
+  ticket_burn: {long_window: 3d, short_window: 6h,  burn_rate: 0.93,  severity: ticket}
+
+links:
+  dashboard: <link>
+  runbook: <link>

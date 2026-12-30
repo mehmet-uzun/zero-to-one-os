@@ -1,0 +1,72 @@
+{
+ "ad": "tamper-evident-audit-log",
+ "tur": "hook",
+ "kume": "guvenlik-kapisi-hook",
+ "paket": "guards-ops",
+ "katman": "-",
+ "tetik": "Auto append-only, hash-chained JSONL ledger of tool calls, guard decisions, permission denials and settings changes; chain verification and circuit breaker after repeated denials. Denetim izi, değiştirilemez kayıt, hash zinciri, ardışık ret devre kesici.",
+ "anahtar": [
+  "audit trail",
+  "tamper-evident log",
+  "hash chain",
+  "append-only ledger",
+  "circuit breaker",
+  "permission denials",
+  "denetim izi",
+  "değiştirilemez kayıt",
+  "devre kesici"
+ ],
+ "amac": "SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, PostToolUseFailure, PermissionDenied, SubagentStart, SubagentStop, ConfigChange ve SessionEnd olaylarını hash zincirli, append-only JSONL deftere yazar (${CLAUDE_CONFIG_DIR:-~/.claude}/audit/ledger.jsonl). Her satırda şema sürümü (v), monoton seq, ts, prev ve hash = sha256(imza ve hash dışındaki kanonik JSON). İçerik yazılmaz: istem, komut, dosya içeriği ve araç çıktısı yalnız sha256 ve meta veri (araç, argv0, boyut, süre, karar); yollar varsayılan olarak özet, istenirse göreli yol. Yan etkili, sonuçlu ve sonradan kanıtlanması gereken eylemde (push, publish, deploy, apply, HTTP POST/PUT/DELETE, özyinelemeli silme, reset --hard, DROP, chmod -R, yazma fiilli MCP araçları, ajan ve CI yapılandırma düzenlemesi) makbuz satırı kesilir; makbuz ve kontrol noktaları yerel anahtar varsa imzalanır (stdlib HMAC-SHA256 ya da cryptography ile Ed25519; anahtar ~/.config/claude-audit altında, repoya girmez). Eşzamanlı yazımlar flock ile sıraya girer. Rotasyon baştan kırpmaz: dosya ledger.<sonseq>.jsonl olarak yeniden adlandırılır, yeni segmentin ilk satırı önceki son hash'e bağlanır; kontrol noktası ve ledger.head.json baş çapası kuyruk kırpmasını yakalar. verify zinciri tüm segmentlerde yeniden yürütür, ilk kırık dosya:satırı raporlar (exit 0/1/2); --strict imzalı makbuz ve kontrol noktası, eşleşen baş çapası ve kapanmamış alt ajan olmamasını şart koşar. drill geçici kopyada satır düzenleme, silme ve kuyruk kırpmayı yapıp verify'ın her birini yakaladığını gösterir. Devre kesici: ajan başına ardışık 3 ret (auto-mode PermissionDenied ya da append_guard_decision ile bildirilen guard deny) veya ardışık 3 ayrıştırılamayan yük devreyi açar; açıkken Bash/PowerShell, dosya yazımı, WebFetch ve yazma fiilli MCP araçları ask alır, okumalar serbest; başarılı çağrı sayacı sıfırlar ama açık devreyi kapatmaz; reset-circuit ile kullanıcı kapatır. Koruma kararı fail-closed (okunamayan devre durumu açık sayılır), kayıt hatası aracı bloklamaz ve oturumda bir kez bildirilir. Strict profilde disableAllHooks açan, z2o-guards-*/z2o-os eklentisini kapatan ya da hook sayısını düşüren settings değişikliği bloklanır (policy_settings yalnız kaydedilir). MASTER_AUDIT_OFF kaydı durdursa da SessionStart'ta görünür bir notice satırı yazılır. Diğer guard'lar için API: append_guard_decision(origin, decision, payload, reasons) ve 'append' komutu. Diğer komutlar: checkpoint, status, export (CSV kanıt özeti), keygen, seal/unseal (macOS chflags uappnd, Linux için root chattr talimatı), --self-test (35 durum).",
+ "bagimlilik": "python3 (yalnız stdlib). İsteğe bağlı: Ed25519 imzası için cryptography paketi; işletim sistemi append-only bayrağı (macOS chflags uappnd, Linux chattr +a root gerektirir). Ağ yok. Ölçülen en yavaş hook çağrısı yaklaşık 20 ms (python başlangıcı hariç), timeout 5 sn, SessionEnd 2 sn. Defter $MASTER_AUDIT_DIR (varsayılan ~/.claude/audit), anahtarlar $MASTER_AUDIT_KEY_DIR (varsayılan ~/.config/claude-audit). Profil: MASTER_GUARD_PROFILE=strict ya da MASTER_AUDIT_PROFILE=strict.",
+ "kaynaklar": [
+  {
+   "anahtar": "A2-04__davila7__claude-code-templates::cli-tool/components/agents/security/ai-agent-audit-specialist.md",
+   "repo": "github.com/davila7/claude-code-templates",
+   "sha": "e945056ea1826a54351f59d85ab95b41535d8d6c",
+   "yol": "cli-tool/components/agents/security/ai-agent-audit-specialist.md",
+   "ne": "Temel olay taksonomisi (SessionStart'ta cwd ve git HEAD, istemin yalnız özeti, PreToolUse kararı, PostToolUse ve hata, alt ajan başlangıç/bitiş, oturum sonu), her satırda schema_version ve prev_hash, zincirin yeniden yürütülüp ilk kırık halkanın raporlanması, işletim sistemi append-only bayrağı, avlanacak arıza modları (sessizce kapatılmış hook, rotasyonun zinciri kırması, alt ajan olaylarının kaybolması)."
+  },
+  {
+   "anahtar": "A2-04__davila7__claude-code-templates::cli-tool/components/mods/observability/universal-audit-log/hooks/hooks.json",
+   "repo": "github.com/davila7/claude-code-templates",
+   "sha": "e945056ea1826a54351f59d85ab95b41535d8d6c",
+   "yol": "cli-tool/components/mods/observability/universal-audit-log/hooks/hooks.json",
+   "ne": "Köken (origin), süre ve ret sonucu alanları; universal-audit-log.ts'deki eşzamanlı yazımların sıraya konması (burada flock). Bayt tavanında baştan satır kırpma alınmadı, yerine önceki baş hash'ini taşıyan segment rotasyonu yazıldı."
+  },
+  {
+   "anahtar": "A1-02__mukul975__Anthropic-Cybersecurity-Skills::skills/implementing-log-integrity-with-blockchain/SKILL.md",
+   "repo": "github.com/mukul975/Anthropic-Cybersecurity-Skills",
+   "sha": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+   "yol": "skills/implementing-log-integrity-with-blockchain/SKILL.md",
+   "ne": "Önceki zincir hash'ini içeren girdi, genesis değeri (64 sıfır), baş hash'ini tutan kontrol noktası ile geriye dönük değişikliğin ve ilk kırılma indeksinin raporlanması (scripts/agent.py doğrulama algoritması). requests bağımlılığı ve dış zaman damgası ağ çağrısı alınmadı."
+  },
+  {
+   "anahtar": "X-03__wshobson__agents::plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md",
+   "repo": "github.com/wshobson/agents",
+   "sha": "156b7a5e7a8b93642628a339ee4039c925b34c7f",
+   "yol": "plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md",
+   "ne": "Kurcalama tatbikatı (bir satırı bozup doğrulayıcının 1 ile çıktığını gösterme), imza anahtarının repoya girmemesi, denetçiye yalnız açık anahtar verilmesi, kanonik JSON üzerinden imza. npx paket runtime'ı ve Cedar politikası alınmadı; imza yerel ve isteğe bağlı (HMAC ya da Ed25519). Kaynağın makbuzlarında önceki makbuza bağ yokken burada her satır zincirli."
+  },
+  {
+   "anahtar": "X-03__wshobson__agents::plugins/protect-mcp/hooks/hooks.json",
+   "repo": "github.com/wshobson/agents",
+   "sha": "156b7a5e7a8b93642628a339ee4039c925b34c7f",
+   "yol": "plugins/protect-mcp/hooks/hooks.json",
+   "ne": "PreToolUse'da karar, PostToolUse'da makbuz ayrımı; değerlendirici çalışamazsa fail-closed (evaluate.sh). Bu kural yalnız koruma kararına uygulandı (okunamayan devre durumu açık sayılır), kayıt yazımı hatası aracı bloklamaz ve uyarı verir."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::.gemini/skills/agent-decision-receipts/SKILL.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": ".gemini/skills/agent-decision-receipts/SKILL.md",
+   "ne": "Makbuzun yalnız yan etkili, sonuçlu ve sonradan kanıtlanması gereken eylemde kesilmesi (üç ölçüt birlikte), içerik yerine girdi özeti, imzasız makbuzun imzalı gösterilmemesi, katı doğrulama modu fikri (verify --strict). Harici openagentontology paketi ve post-kuantum imza alınmadı."
+  },
+  {
+   "anahtar": "D6-11__Fincept-Corporation__FinceptTerminal::",
+   "repo": "github.com/Fincept-Corporation/FinceptTerminal",
+   "sha": "b7d850b49dc033bb133e6e5d2476444ac5c422b1",
+   "yol": "",
+   "ne": "Faz 1 repo desenleri (bileşensiz repo): monoton seq ile append-only olay günlüğü, istemin sha256 referansı, ajan başına ardışık 3 ret ya da 3 ayrıştırma hatasında otomatik durdurma (devre kesici; burada riskli aileler ask'e düşer, kullanıcı sıfırlar)."
+  }
+ ]
+}

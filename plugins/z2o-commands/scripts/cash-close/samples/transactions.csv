@@ -1,0 +1,42 @@
+date,account,amount,category,kind,counterparty,description
+2026-05-31,operating,150000.00,opening,,,Opening deposit
+2026-05-31,reserve,100000.00,opening,,,Opening deposit
+2026-06-01,operating,-42000.00,team,,,Payroll run
+2026-06-03,operating,-6800.00,software,,,Card autopay
+2026-06-05,operating,-3500.00,other,,,Office rent
+2026-06-12,operating,-1250.00,reimbursements,,,Expense reimbursements
+2026-06-15,operating,-2400.00,benefits,,,Health plan
+2026-06-28,operating,-12000.00,distributions,,,Partner distribution A
+2026-06-28,operating,-12000.00,distributions,,,Partner distribution B
+2026-06-30,operating,76500.00,revenue,,,Payment processor payout
+2026-07-01,operating,-42000.00,team,,,Payroll run
+2026-07-03,operating,-6800.00,software,,,Card autopay
+2026-07-05,operating,-3500.00,other,,,Office rent
+2026-07-10,card,-6100.00,software,,,Card charges (not cash)
+2026-07-12,operating,-1250.00,reimbursements,,,Expense reimbursements
+2026-07-15,operating,-2400.00,benefits,,,Health plan
+2026-07-28,operating,-12000.00,distributions,,,Partner distribution A
+2026-07-28,operating,-12000.00,distributions,,,Partner distribution B
+2026-07-30,operating,79800.00,revenue,,,Payment processor payout
+2026-07-31,reserve,125.40,interest,,,Interest
+2026-08-01,operating,-42000.00,team,,,Payroll run
+2026-08-03,operating,-6800.00,software,,,Card autopay
+2026-08-05,operating,-3500.00,other,,,Office rent
+2026-08-12,operating,-1250.00,reimbursements,,,Expense reimbursements
+2026-08-15,operating,-2400.00,benefits,,,Health plan
+2026-08-28,operating,-12000.00,distributions,,,Partner distribution A
+2026-08-28,operating,-12000.00,distributions,,,Partner distribution B
+2026-08-31,operating,81200.00,revenue,,,Payment processor payout
+2026-08-31,reserve,131.10,interest,,,Interest
+2026-09-01,operating,-42000.00,team,,,Payroll run
+2026-09-03,operating,-6800.00,software,,,Card autopay
+2026-09-05,operating,-3500.00,other,,,Office rent
+2026-09-12,operating,-1250.00,reimbursements,,,Expense reimbursements
+2026-09-15,operating,-2400.00,benefits,,,Health plan
+2026-09-18,operating,4500.00,revenue-other,,,Direct invoice paid
+2026-09-20,operating,20000.00,internal_transfer,internal_transfer,reserve,From reserve
+2026-09-20,reserve,-20000.00,internal_transfer,internal_transfer,operating,Move to operating
+2026-09-28,operating,-12000.00,distributions,,,Partner distribution A
+2026-09-28,operating,-12000.00,distributions,,,Partner distribution B
+2026-09-30,operating,78900.00,revenue,,,Payment processor payout
+2026-09-30,reserve,118.75,interest,,,Interest

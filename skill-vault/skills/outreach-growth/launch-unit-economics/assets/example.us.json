@@ -1,0 +1,31 @@
+{
+ "business": "Acme Coffee Cart (example: a mobile espresso cart in a US city)",
+ "unit": "cup",
+ "currency": "USD",
+ "market": "US",
+ "segment": "B2C",
+ "price": 5.50,
+ "variable": [
+  {"label": "Coffee beans (18 g)", "cost": 0.55, "source": "quote"},
+  {"label": "Milk", "cost": 0.40, "source": "quote"},
+  {"label": "Cup and lid", "cost": 0.22, "source": "quote"},
+  {"label": "Card fees", "cost": 0.19, "source": "comparable"}
+ ],
+ "fixed_monthly": [
+  {"label": "Permit and commissary kitchen", "cost": 900, "source": "quote"},
+  {"label": "Part-time staff", "cost": 6400, "source": "estimate"},
+  {"label": "Insurance", "cost": 150, "source": "quote"},
+  {"label": "POS", "cost": 60, "source": "quote"}
+ ],
+ "startup": [
+  {"label": "Cart", "cost": 18000, "source": "quote"},
+  {"label": "Espresso machine and grinder", "cost": 7500, "source": "quote"},
+  {"label": "Permits and licences", "cost": 1200, "source": "quote"},
+  {"label": "Opening stock", "cost": 1500, "source": "estimate"},
+  {"label": "Launch promotion", "cost": 1000, "source": "estimate"}
+ ],
+ "days_per_month": [26, 24, 27, 26, 27, 26, 27, 27, 26, 27, 25, 25],
+ "capacity_per_day": 220,
+ "plan_per_day": 180,
+ "ramp_per_day": [60, 80, 100, 120, 135, 150, 160, 165, 170, 175, 175, 180]
+}

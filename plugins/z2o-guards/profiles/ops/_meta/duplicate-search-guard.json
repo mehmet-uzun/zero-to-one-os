@@ -1,0 +1,45 @@
+{
+ "ad": "duplicate-search-guard",
+ "tur": "hook",
+ "kume": "arastirma-web",
+ "paket": "guards-ops",
+ "katman": "-",
+ "tetik": "Hook that denies a web search identical to one that already returned results in this session, so a research agent changes the query instead of looping after context compaction. duplicate search guard, repeated query loop. Aynı aramayı tekrarlama, arama döngüsü engeli, tekrarlı sorgu.",
+ "anahtar": [
+  "duplicate search",
+  "repeated web search",
+  "search loop",
+  "same query again",
+  "PreToolUse WebSearch",
+  "research loop guard",
+  "context compaction repeat",
+  "aynı arama tekrarı",
+  "tekrarlı sorgu",
+  "arama döngüsü",
+  "derin araştırma döngüsü",
+  "aynı sorguyu tekrar"
+ ],
+ "ornekler": [
+  "My research agent keeps sending the exact same web search again and again after compaction and burns its whole turn budget; make it stop looping.",
+  "Araştırma yaparken ajan aynı aramayı defalarca yeniden gönderiyor ve turları boşa harcıyor; tekrarı otomatik engelleyen bir şey ekle.",
+  "Block the model from re-running a query it already got results for, but let it retry when the earlier search failed or came back empty."
+ ],
+ "amac": "Araştırma oturumunda aynı arama isteğini ikinci kez gönderen ajanı PreToolUse'ta durdurur. PostToolUse yalnız sonuç döndüren aramanın istek anahtarını (araç adı ve sonuç sayısı dışındaki tüm argümanlar, boşluk ve büyük harf normalleştirilmiş, toplu sorgu tek birim) oturum durum dosyasına (tmp, yalnız SHA-1 özetleri) yazar; başarısız ya da boş arama kaydedilmez. Tekrar gelirse deny ile sorguyu değiştirmesini ister. Valf: art arda 2 reddetmeden sonra (DUPLICATE_SEARCH_GUARD_MAX, varsayılan 3) aynı arama izin alır; seri yalnız tekrar olmayan çağrıda sıfırlanır. Yalnız WebSearch ve web arama MCP araçları izlenir; sayfa getirme izlenmez. Fail-open, ağ ve alt süreç yok (model metni kabuğa verilmez), ölçülen süre yaklaşık 40 ms. Kapatma: MASTER_DUPLICATE_SEARCH_GUARD_OFF=1. Kendini sınama: python3 duplicate-search-guard.py --self-test. Kayıp denemelerde ortalama 37 tekrarlı arama ve 58-122 tur ölçülmüş (sağlıklı yaklaşık 22). Kaynaktaki tur geri alma yerine Claude Code'da deny kullanıldı; terminal araç koruması gerekmedi çünkü deny yalnız o çağrıyı etkiler.",
+ "bagimlilik": "python3 (stdlib). Ağ, ücretli servis ve anahtar yok. Durum: $TMPDIR/duplicate-search-guard-<session>.json (3 günden eski dosyalar süpürülür). Not: hooks/hooks.json birleşik dosyası tools/assemble-hooks.py ile parçadan üretilir; bu parça henüz birleşikte yoksa o araç çalıştırılmalıdır.",
+ "kaynaklar": [
+  {
+   "anahtar": "V7-A6-11__apodexai__frontieragent::frontier_agent/components/observers/duplicate_query_rollback.py",
+   "repo": "github.com/apodexai/frontieragent",
+   "sha": "4b94fbe86b923ede21ef779080d0bb6fe3994266",
+   "yol": "frontier_agent/components/observers/duplicate_query_rollback.py",
+   "ne": "Tüm toplu isteğin tek dedup birimi olması, başarısız aramanın kaydedilmemesi (kayıt yalnız sonuç dönünce), art arda reddetme valfi ve temizde sıfırlama, yalnız arama araçlarının izlenmesi, sonuç sayısı argümanlarının anahtardan çıkarılması, JSON-liste dizesi ile gerçek listenin aynı anahtara indirgenmesi."
+  },
+  {
+   "anahtar": "V7-A6-11__apodexai__frontieragent::workflows/agent_team/README.md",
+   "repo": "github.com/apodexai/frontieragent",
+   "sha": "4b94fbe86b923ede21ef779080d0bb6fe3994266",
+   "yol": "workflows/agent_team/README.md",
+   "ne": "Gözlemcinin tanımı ve ölçülen kayıp-deneme verisi; tekrarın araç kanalında yaşadığı notu."
+  }
+ ]
+}

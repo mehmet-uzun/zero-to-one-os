@@ -1,0 +1,99 @@
+{
+ "ad": "skill-lint-hook",
+ "tur": "hook",
+ "kume": "skill-yazimi",
+ "paket": "guards-devlint",
+ "katman": "-",
+ "tetik": "Automatic deterministic lint after SKILL.md, agents/*.md, commands/*.md or AGENTS.md-style context files are written or edited; same script for pre-commit and CI. TR: skill frontmatter lint, SKILL.md doğrula, agent dosyası kontrolü, bağlam dosyası linter. Opt-in CLI mode also checks that commands named in skills still exist (--help) and that harness manifests share one version.",
+ "anahtar": [
+  "skill lint",
+  "frontmatter validation",
+  "PostToolUse hook",
+  "pre-commit",
+  "context file linter",
+  "AGENTS.md",
+  "SKILL.md doğrula",
+  "agent dosyası kontrolü",
+  "deterministik lint",
+  "bağlam dosyası",
+  "command drift",
+  "CLI help check",
+  "manifest version parity",
+  "talimat sapması",
+  "plugin.json sürüm eşitliği"
+ ],
+ "amac": "Skill ve agent dosyaları yazılır yazılmaz deterministik lint: PostToolUse (Write, Edit, MultiEdit) olayında script yolu filtreler (*/SKILL.md, */agents/*.md, */commands/*.md, AGENTS.md ve CLAUDE.md gibi bağlam dosyaları), bulgu varsa hookSpecificOutput.additionalContext ile ERROR/WARN listesi döner, yoksa sessiz; engellemez, hata durumunda fail-open, ağsız, yaklaşık 30 ms. Aynı script CLI modunda (--paths, --staged, --json, --strict, --max-desc, --portability, --selftest) pre-commit, CI, skill yazım doğrulaması ve skill-library-audit tarafından çağrılır. Kurallar: FRONTMATTER_MISSING/UNCLOSED, YAML_INVALID (PyYAML varsa o, yoksa yapısal denetim; 'Use when: x' gibi tırnaksız ': ' yakalanır), NAME_FORMAT, NAME_DIR_MISMATCH, EMPTY_DESCRIPTION, MISSING_TRIGGER, DESCRIPTION_LENGTH (açıklama+when_to_use 1536 ERROR, 1024 WARN, proje sınırı --max-desc), DESCRIPTION_PERSON, UNKNOWN_FIELD, BLOATED_SKILL (500 satır), EMPTY_BODY, ORPHAN_REFERENCE, DEAD_CROSS_REF, SELF_GRANTED_TOOLS, OVER_CONSTRAINED, BARE_SCRIPT_CALL, FORCE_LOAD_REF, PERMISSION_BYPASS, TIME_SENSITIVE, PLAINTEXT_SECRET, ABSOLUTE_USER_PATH; agent için AGENT_NAME, AGENT_MODEL, AGENT_COLOR, AGENT_PROMPT_EMPTY; bağlam dosyası için MISSING_COMMAND (npm run, make), DEAD_FILE_REF, BLOATED_CONTEXT. Dosya içinde <!-- skill-lint:ignore RULE --> ile bastırma. Ek CLI kontrolleri (hook modunda çalışmaz, hook yolu değişmedi): --check-commands --cli ADI, izinli CLI adıyla başlayan her backtick'li ya da kod bloğu komutunu `ADI alt-komutlar --help` olarak kabuksuz (argüman listesi, 5 sn zaman aşımı, DEVNULL stdin) çalıştırır; CLI_NOT_FOUND (PATH'te birebir harfli ad yok), CLI_COMMAND_DRIFT (--help başarısız), CLI_FLAG_DRIFT (bayrak yardım metninde yok) WARN verir; yer tutucular (<x>, {x}, $X, BÜYÜK_HARF) alt komut yolunu keser ve argv'ye girmez. --check-manifests: .claude-plugin, .codex-plugin ve .cursor-plugin altındaki plugin.json sürümleri farklıysa MANIFEST_VERSION_MISMATCH ERROR. Yalnız yan etkisiz CLI'lar verilmelidir.",
+ "bagimlilik": "python3 stdlib; PyYAML varsa kullanılır, yoksa yerleşik yapısal denetim; ağ yok. Script: plugins/guards/scripts/skill-lint-hook.py",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::engineering/write-a-skill/.claude-plugin/plugin.json",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "engineering/write-a-skill/skills/write-a-skill/scripts/skill_description_validator.py (plugin.json ile aynı paket)",
+   "ne": "Açıklama kontrolleri (var, 1024 sınırı, birinci şahıs, tetik kalıpları listesi), yapı kontrolleri (satır tavanı, referans dosyaları, döngüsel bağ), tek script'te birleştirildi; JSON çıktı ve çıkış kodları. Kod yeniden yazıldı."
+  },
+  {
+   "anahtar": "A2-08__affaan-m__ECC::commands/skill-create.md",
+   "repo": "github.com/affaan-m/ECC",
+   "sha": "ef648e01899ba3e8dc6371642deaaf64b4477775",
+   "yol": "commands/skill-create.md",
+   "ne": "Frontmatter YAML geçerliliği, name = dizin adı, boş olmayan ve tetik odaklı description kuralları."
+  },
+  {
+   "anahtar": "X-03__wshobson__agents::plugins/plugin-eval/.claude-plugin/plugin.json",
+   "repo": "github.com/wshobson/agents",
+   "sha": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+   "yol": "plugins/plugin-eval/src/plugin_eval/layers/static.py",
+   "ne": "Statik anti-desen adları: EMPTY_DESCRIPTION, MISSING_TRIGGER, BLOATED_SKILL, ORPHAN_REFERENCE, DEAD_CROSS_REF, OVER_CONSTRAINED; slash-only ve paths ile tetiklenen skill'lerde tetik kuralının muaf tutulması. uv paketi ve LLM katmanları alınmadı."
+  },
+  {
+   "anahtar": "A2-03__anthropics__claude-plugins-official::plugins/plugin-dev/skills/agent-development/SKILL.md",
+   "repo": "github.com/anthropics/claude-plugins-official",
+   "sha": "d4226d062928f8d9505dbdeadd10217d23361052",
+   "yol": "plugins/plugin-dev/skills/agent-development/SKILL.md",
+   "ne": "Agent adı 3-50 karakter, alfanümerik başlangıç ve bitiş, boş olmayan sistem prompt'u; renk ve model değerleri güncel docs/reference/sub-agents.md'den."
+  },
+  {
+   "anahtar": "A1-27__obra__superpowers::skills/writing-skills/SKILL.md",
+   "repo": "github.com/obra/superpowers",
+   "sha": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",
+   "yol": "skills/writing-skills/SKILL.md",
+   "ne": "Bare path script çağrısı uyarısı (yorumlayıcı ile çağır) ve '@' ile zorla yükleme uyarısı."
+  },
+  {
+   "anahtar": "desen:E2-03",
+   "repo": "",
+   "sha": "",
+   "yol": "",
+   "ne": "Bağlam ve talimat dosyası linter'ı: ölü dosya referansı, var olmayan komut, hardcoded secret, frontmatter şema hatası."
+  },
+  {
+   "anahtar": "desen:A1-29",
+   "repo": "",
+   "sha": "",
+   "yol": "",
+   "ne": "Zorunlu alan ERROR, önerilen bölüm WARN, boş içerik reddi; aynı script pre-commit ve CI'da."
+  },
+  {
+   "anahtar": "V7-A6-20__overmind-core__overmind::tests/journeys/test_agent_instructions.py",
+   "repo": "github.com/overmind-core/overmind",
+   "sha": "2c6537821cd0868281416d4005bc99a3d74de1a6",
+   "yol": "tests/journeys/test_agent_instructions.py",
+   "ne": "Talimat sapması fikri: metindeki komutları çıkar, yer tutucuları ayır, gerçek CLI'ya --help ile sor. Lisans nedeniyle yöntem yeniden yazıldı; süreç içi çalıştırıcı yerine argüman listesiyle alt süreç, 5 sn zaman aşımı, yalnız izinli CLI adları, yalnız CLI modunda."
+  },
+  {
+   "anahtar": "V7-A6-20__overmind-core__overmind::overmind/tests/test_plugin_manifests.py",
+   "repo": "github.com/overmind-core/overmind",
+   "sha": "2c6537821cd0868281416d4005bc99a3d74de1a6",
+   "yol": "overmind/tests/test_plugin_manifests.py",
+   "ne": "Harness manifestlerinin sürüm eşitliği denetimi (--check-manifests, MANIFEST_VERSION_MISMATCH); tek bir beklenen sürüm yerine manifestler birbiriyle karşılaştırılır."
+  },
+  {
+   "anahtar": "V7-A1-16__img2threejs__img2threejs::LAB-FINDINGS.md",
+   "repo": "github.com/img2threejs/img2threejs",
+   "sha": "809b72d048533ab196177ae3ba8762cad89167bd",
+   "yol": "LAB-FINDINGS.md",
+   "ne": "İki ders: tüm komut sorguları tek doğrulayıcıdan (check_command) geçer; argv[0] çalıştırılmadan önce büyük/küçük harf duyarlı çözümlenir (macOS'ta Read komutu /usr/bin/read'e düşüp sahte başarı vermesin); yer tutucu argüman listesine hiç girmez."
+  }
+ ]
+}

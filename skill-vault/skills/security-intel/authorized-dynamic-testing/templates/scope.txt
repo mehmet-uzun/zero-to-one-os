@@ -1,0 +1,12 @@
+# Engagement scope allowlist. One hostname or CIDR per line. '#' for comments.
+# No wildcards: list every host explicitly (this prevents accidental off-scope testing).
+# Every active request must target an entry here. Default is OUT OF SCOPE.
+
+localhost
+127.0.0.1
+::1
+staging.example.com
+api-staging.example.com
+
+# CIDR entries: internal lab only, with written operator approval.
+# 10.0.5.0/24

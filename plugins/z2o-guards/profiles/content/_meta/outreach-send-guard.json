@@ -1,0 +1,95 @@
+{
+ "ad": "outreach-send-guard",
+ "tur": "hook",
+ "kume": "e-posta-satis",
+ "paket": "guards-content",
+ "katman": "-",
+ "tetik": "PreToolUse hook that runs automatically before any email or SMS send, reply, forward or draft tool call: suppression list, explicit send approval, quiet hours, daily cap. Gönderim kapısı, bastırma listesi, opt-out, sessiz saat, günlük gönderim limiti.",
+ "anahtar": [
+  "PreToolUse",
+  "send guard",
+  "suppression list",
+  "opt-out",
+  "quiet hours",
+  "daily send cap",
+  "email send hook",
+  "gönderim kapısı",
+  "bastırma listesi",
+  "sessiz saat",
+  "gönderim onayı"
+ ],
+ "amac": "Adı send, reply, forward, draft ya da sms içeren MCP araç çağrılarını PreToolUse aşamasında deterministik olarak denetler; kanal araç adı, sunucu adı, alıcı alanları ve e-postaya özgü girdi anahtarlarından çıkarılır, Slack, Teams, sohbet, oturum, issue ve takvim araçları atlanır, list/get/delete gibi salt okuma ve silme çağrıları sessiz geçer. Taslakta bastırma listesindeki alıcı (e-posta, artı etiketi yok sayılarak; @alan adı alt alan adlarıyla; telefon, ülke kodu olmasa da sonek eşleşmesiyle) deny alır, soy ağacı eksikliği ve SMS hijyeni additionalContext ile ajana gider. Gerçek gönderimde (send, send_draft, reply, forward; Twilio benzeri SMS sunucusunda create_message) sıra: bastırma deny, gönderen alan adı başına günlük limit aşımı deny, SMS'te alıcının yerel saatine göre sessiz saat (varsayılan 09-20; ülke kodu tablosu, çok dilimli ülkelerde tüm ana dilimlerde pencere şartı, timezones.tsv önek geçersiz kılması; bilinmeyen dilimde yalnız uyarı) deny; geri kalan her durumda tek bir ask: hesap, alıcılar, konu, gövde önizlemesi, ek sayısı ve tüm uyarılar (alıcı araç girdisinde görünmüyorsa bastırma kontrolü yapılamadı uyarısı, lineage.tsv'de kaynak URL ve tarih yok, SMS'te gönderen kimliği ya da STOP satırı yok, 7 günlük bounce oranı yüzde 3 ya da 5 üstü, limitin yüzde 80'i doldu) tek gerekçede birleşir. PostToolUse tamamlanan gönderimi alıcı sayısı kadar günlük sayaca yazar. Her karar audit.jsonl'e (5 MB'de döner) alıcı ve konuyla yazılır, gövde yazılmaz. Kampanya kuralları (opt-in, config.json campaigns): yalnız tanımlı gönderen alan adı ya da adresinden giden gönderimde gönderen saat dilimine göre gönderim saatleri ve hafta içi, gönderimler arası en az süre, kayan 24 saat mesaj tavanı, alıcı şirket alan adı başına iş günü aralığı (yeni kişi aralığı sıfırlamaz; ücretsiz posta alanlarında adres başına) ve dokunuş tavanı, zorunlu CC denetlenir; her kural null ile kapanır, enforce ask ihlali onay istemine uyarı olarak taşır, active.tsv'deki canlı insan yazışması aralık ve tavandan muaftır; PostToolUse kampanya gönderimini campaign-state.json'a yazar. CLI: check, activate (active.tsv'ye idempotent ekleme), suppress (biçimi koruyan, idempotent ekleme; outreach-reply-triage 'çık' ve bounce yanıtlarını bununla yazar), classify-reply (STOP varyantları ve 'STOP please' gibi dolgu kelimeli biçimler; e-postada 'Cancel the meeting' çıkış sayılmaz; e-posta opt-out ifadeleri, Türkçe çıkış ifadeleri), status, --self-test (46 durum). Sahiplik notu (Faz 3a denetimi, onay yorgunluğu): e-posta ve SMS gönderiminde onay sorusunun tek sahibi bu hook'tur, birleşik gerekçe verir; guards kuruluyken genel risky-action-gate bu çağrıları bu hook'a bırakmalı. Bunun için owns(payload) saf fonksiyonu eklendi (dosya okumaz, yazmaz): risky-action-gate ya da hook-dispatcher script'i içe aktarıp owns() True ise kendi ask'ini atlar. evaluate(payload) ayrı tutuldu, tek dispatcher'a politika modülü olarak bağlanabilir. Kapatma: MASTER_OUTREACH_GUARD_OFF=1. CRM kişi ekleme (311026): CRM ya da outbound sunucusunda kişi oluşturma ve sekansa ekleme çağrıları (ör. Apollo contacts_create, contacts_bulk_create, emailer_campaigns_add_contact_ids) baskılama listesine bağlıdır: girdideki e-posta, şirket alan adı ya da crm-contacts.tsv ile çözülen kişi kimliği listedeyse deny (config.json crm_enforce ask ile ask); diğer her durumda sessiz geçer, çözülemeyen kimlik ve etiket için yalnız not düşer. Kimlik haritasını PostToolUse, CRM'in kendi create ve search yanıtlarından yazar. owns() bu çağrılar için False kalır.",
+ "bagimlilik": "python3 (yalnız standart kütüphane, zoneinfo için 3.9+; macOS ve Linux sistem saat dilimi veritabanı). Yerel dosyalar $MASTER_OUTREACH_DIR (varsayılan ~/.claude/outreach): suppression.txt, lineage.tsv, timezones.tsv, config.json (kullanıcı ya da diğer yöntemler yazar), counts.json, campaign-state.json ve audit.jsonl (hook yazar), active.tsv (activate komutu). Dış servis ve ağ yok; ölçülen uçtan uca süre yaklaşık 45 ms. Matcher bağlayıcı adından bağımsız regex: ^mcp__.*(send|reply|forward|draft|sms|twilio|plivo|vonage), ayrıca contacts_create, add_contact, enroll (PostToolUse'da contacts_search), büyük ve küçük harf varyantlarıyla; adında bu kelimeler geçmeyen bir gönderim aracı (ör. bir outbound platformunun enroll aracı) için matcher'a sunucu deseni eklenmeli. PreToolUse ve PostToolUse aynı script. Paylaşılan sözleşme: outreach-reply-triage ve prospect-researcher aynı dizini kullanır: çıkış ve bounce yanıtları 'python3 <guards>/scripts/outreach-send-guard.py suppress ADRES --reason optout|bounce' ile, aday kaynakları lineage.tsv'ye 'ADRES<TAB>URL<TAB>YYYY-AA-GG[<TAB>hukuki dayanak]' satırıyla yazılır; aday listesi 'check ADRES...' ile temizlenir (exit 1 = bastırılmış var).",
+ "kaynaklar": [
+  {
+   "anahtar": "A1-01__ericosiu__ai-marketing-skills::sales-pipeline/SKILL.md",
+   "repo": "github.com/ericosiu/ai-marketing-skills",
+   "sha": "8088e1a167804d5615f6e982f62e5b4b6ff8f2f1",
+   "yol": "sales-pipeline/SKILL.md",
+   "ne": "Temel fikir: soğuk gönderimden önce çok katmanlı bastırma kontrolü (CRM, outbound platformu, ödeme yapan müşteri, ürün kullanıcısı, rakip ve elle engel listesi). Ücretli API'ler (CRM, outbound, ödeme) yerine katmanlar tek yerel dosyada neden sütunu olarak uygulandı: optout, bounce, complaint, customer, competitor, active-deal, manual. Telemetri önsözü ve ücretli servis bağımlılıkları alınmadı."
+  },
+  {
+   "anahtar": "A1-01__ericosiu__ai-marketing-skills::sales-pipeline/rb2b_suppression_pipeline.py",
+   "repo": "github.com/ericosiu/ai-marketing-skills",
+   "sha": "8088e1a167804d5615f6e982f62e5b4b6ff8f2f1",
+   "yol": "sales-pipeline/rb2b_suppression_pipeline.py",
+   "ne": "Okunarak incelendi: e-posta ve alan adı düzeyinde engel listesi eşleşmesi, ilk eşleşen katmanda durma ve katman bazlı gerekçe döndürme deseni. curl ile API çağrıları ve şirket başına tekilleştirme alınmadı (gönderim kapısının işi değil)."
+  },
+  {
+   "anahtar": "A7-20__jasonkneen__openclicky::AppResources/OpenClicky/OpenClickyBundledSkills/clicky-email-assistant/SKILL.md",
+   "repo": "github.com/jasonkneen/openclicky",
+   "sha": "e9eb06a29ff5cd82033d032238f51a936168b05a",
+   "yol": "AppResources/OpenClicky/OpenClickyBundledSkills/clicky-email-assistant/SKILL.md",
+   "ne": "Onay yalnız gösterilmiş taslak, alıcı ve hesap için geçerlidir; gönderimden önce alıcı, konu, gövde özeti, hesap ve ekler gösterilir. Hook ask gerekçesi bu alanları ve kayıtlı taslak gönderiminde taslak kimliğini gösterir, son satırı aynı kuralı kullanıcıya hatırlatır."
+  },
+  {
+   "anahtar": "A1-19__coreyhaines31__marketingskills::skills/sms/SKILL.md",
+   "repo": "github.com/coreyhaines31/marketingskills",
+   "sha": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+   "yol": "skills/sms/SKILL.md",
+   "ne": "Alıcının yerel saatine göre sessiz saat (varsayılan 09-20, yapılandırılabilir), her mesajda gönderen kimliği ve STOP satırı kuralları; hook bunları deny (sessiz saat) ve ask uyarısı (kimlik, STOP) olarak uygular."
+  },
+  {
+   "anahtar": "A1-19__coreyhaines31__marketingskills::skills/sms/references/compliance.md",
+   "repo": "github.com/coreyhaines31/marketingskills",
+   "sha": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+   "yol": "skills/sms/references/compliance.md",
+   "ne": "STOP anahtar kelime varyantları (STOP, END, CANCEL, UNSUBSCRIBE, QUIT, STOPALL, OPTOUT) classify-reply'a; 'alan kodu yanıltabilir' notu çok dilimli ülkelerde tüm ana dilimlerde pencere şartına ve timezones.tsv geçersiz kılmasına dönüştü."
+  },
+  {
+   "anahtar": "A1-19__coreyhaines31__marketingskills::skills/prospecting/SKILL.md",
+   "repo": "github.com/coreyhaines31/marketingskills",
+   "sha": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+   "yol": "skills/prospecting/SKILL.md",
+   "ne": "Her kişi için kaynak URL ve tarih soy ağacı (GDPR, CAN-SPAM savunması). lineage.tsv biçimi ve soy ağacı olmayan alıcıda ask uyarısı, taslakta additionalContext notu."
+  },
+  {
+   "anahtar": "A1-19__coreyhaines31__marketingskills::skills/prospecting/references/compliance.md",
+   "repo": "github.com/coreyhaines31/marketingskills",
+   "sha": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+   "yol": "skills/prospecting/references/compliance.md",
+   "ne": "Kaynak, tarih ve hukuki dayanağın birlikte tutulması; lineage.tsv'ye isteğe bağlı dördüncü sütun olarak hukuki dayanak eklendi."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::.gemini/skills/cold-email/SKILL.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": ".gemini/skills/cold-email/SKILL.md",
+   "ne": "Alan adı başına günlük gönderim limiti (yerleşik itibar oluşana kadar 100-200); varsayılan alt sınır 100, config.json ve ortam değişkeniyle alan adı ya da sms başına ayarlanabilir. Symlink hedefi marketing-skill/skills/cold-email/SKILL.md okundu."
+  },
+  {
+   "anahtar": "A1-10__alirezarezvani__claude-skills::marketing-skill/skills/cold-email/references/deliverability-guide.md",
+   "repo": "github.com/alirezarezvani/claude-skills",
+   "sha": "19392f7a08264ed00486a251f5b2098321771f94",
+   "yol": "marketing-skill/skills/cold-email/references/deliverability-guide.md",
+   "ne": "Bounce eşikleri (yüzde 3 uyarı işareti, yüzde 5 tehlike) ve çıkışların hemen kaldırılması. Hook 7 günlük bounce oranını tarihli bounce bastırma satırları ile gönderim sayacından hesaplar (en az 20 gönderim)."
+  },
+  {
+   "anahtar": "D4-01",
+   "repo": "",
+   "sha": "",
+   "yol": "",
+   "ne": "Katalog deseni (repo yok, .cache/faz1-desenler.json): yanıt triyajında 'çık' sınıfının bastırma listesine yazılması. suppress ve classify-reply komutları bu döngüyü kapatır; hook aynı listeyi her gönderim ve taslakta okur."
+  }
+ ]
+}

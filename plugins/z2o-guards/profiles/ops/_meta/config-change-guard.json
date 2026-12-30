@@ -1,0 +1,26 @@
+{
+ "ad": "config-change-guard",
+ "tur": "hook",
+ "kume": "guvenlik-kapisi-hook",
+ "paket": "guards-ops",
+ "katman": "-",
+ "tetik": "ConfigChange hook that blocks a settings state that switches the guards off (bypassPermissions, sandbox disabled in user settings, disableAllHooks) and leaves an open alert for the next session. Ayar değişikliği kapısı, kalıcı alarm satırı.",
+ "anahtar": [
+  "ConfigChange",
+  "settings change guard",
+  "bypassPermissions block",
+  "disableAllHooks",
+  "sandbox disabled",
+  "ayar değişikliği",
+  "alarm satırı",
+  "kapı kapatma engeli"
+ ],
+ "amac": "Değişen ayar dosyasının taşıdığı duruma bakar (fark değil): user, project ya da local settings'te permissions.defaultMode bypassPermissions, user settings'te sandbox.enabled false ve herhangi bir kaynakta disableAllHooks true ise değişikliği çalışan oturumda uygulatmaz (exit 2). Project ya da local sandbox kapatma ve geçersiz JSON uyarıdır. Engel yalnız çalışan oturumu korur, dosya diskte değişik kalır; bu yüzden her engel ve uyarı queues.alerts_file dosyasına dosyanın kendi biçiminde açık alarm satırı olarak yazılır (yeni dosyaya başlık). Kurallar profilde: config_guard.block[] yalnız eklenir, warn[], block_sources (bir kuralın geçtiği kaynaklar; [] kuralı kapatır) ve KEY.PATH=JSON biçiminde ek kural. İzole dizin altındaki değişiklikte alarmda yol yazılmaz, karar satırı o dizinin .claude/ops/config-changes.jsonl dosyasına gider; diğerlerinde tamper-evident-audit-log append_guard_decision ile yalnız özet ve sha256 kaydı. policy_settings ve skills yalnız kayıt. Kişisel bir ConfigChange hook'u aynı işi yapıyorsa profil gates.disabled[] içine config-change-guard yazılır. check SOURCE FILE komutu kararı yazmadan gösterir.",
+ "bagimlilik": "python3 (stdlib), aynı plugin'deki _am_profile.py ve tamper-evident-audit-log.py. jq, md5 ve ağ gerekmez.",
+ "kaynaklar": [],
+ "ornekler": [
+  "Biri ayarlardan bypassPermissions açarsa oturum bunu uygulamasın ve bir sonraki oturumda uyarı görelim.",
+  "disableAllHooks true yazılınca guard hook'ları kapanmasın.",
+  "Block a settings change that turns the sandbox off and leave an alert for the next session."
+ ]
+}

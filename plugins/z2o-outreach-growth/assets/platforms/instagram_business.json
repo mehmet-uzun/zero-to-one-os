@@ -1,0 +1,618 @@
+{
+ "schema": "z2o-outreach-growth/platform-spec@2",
+ "id": "instagram_business",
+ "status": "ready",
+ "route": "composio_rest",
+ "executor": "composio_rest",
+ "verified_on": "2026-10-24",
+ "auth": {
+  "scopes": {
+   "value": [
+    "instagram_basic",
+    "instagram_content_publish",
+    "pages_read_engagement"
+   ],
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+   "note": "Facebook Login for Business; partnership needs instagram_branded_content_creator"
+  },
+  "scopes_ig_login": {
+   "value": [
+    "instagram_business_basic",
+    "instagram_business_content_publish"
+   ],
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing"
+  }
+ },
+ "kinds": {
+  "feed": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "formats": {
+    "value": [
+     "jpeg"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "max_bytes": {
+    "value": 8388608,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "aspect": {
+    "value": [
+     0.8,
+     1.91
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "px": {
+    "value": {
+     "min_w": 320,
+     "max_w": 1440
+    },
+    "verified": "partial",
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+    "note": "outside this width Meta rescales"
+   },
+   "processing_s": {
+    "value": 60,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  },
+  "reel": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "formats": {
+    "value": [
+     "mov",
+     "mp4"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "moov_front": {
+    "value": true,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "no_edit_list": {
+    "value": true,
+    "verified": "partial",
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "vcodec": {
+    "value": [
+     "h265",
+     "h264"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "acodec": {
+    "value": [
+     "aac"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "fps": {
+    "value": [
+     23,
+     60
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "px": {
+    "value": {
+     "max_w": 1920
+    },
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "aspect": {
+    "value": [
+     0.01,
+     10
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+    "note": "9:16 recommended"
+   },
+   "duration_s": {
+    "value": [
+     3,
+     900
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "max_bytes": {
+    "value": 314572800,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "cover": {
+    "value": {
+     "max_bytes": 8388608
+    },
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "cover_formats": {
+    "value": [
+     "jpeg"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "processing_s": {
+    "value": 300,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  },
+  "story": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "formats": {
+    "value": [
+     "jpeg",
+     "mp4",
+     "mov"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "item_kinds": {
+    "image": "story_image",
+    "video": "story_video"
+   },
+   "processing_s": {
+    "value": 120,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  },
+  "story_image": {
+   "item_only": true,
+   "formats": {
+    "value": [
+     "jpeg"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "max_bytes": {
+    "value": 8388608,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   }
+  },
+  "story_video": {
+   "item_only": true,
+   "formats": {
+    "value": [
+     "mp4",
+     "mov"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "duration_s": {
+    "value": [
+     3,
+     60
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "max_bytes": {
+    "value": 104857600,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "aspect": {
+    "value": [
+     0.1,
+     10
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   }
+  },
+  "carousel": {
+   "count": {
+    "value": [
+     2,
+     20
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing"
+   },
+   "formats": {
+    "value": [
+     "jpeg",
+     "mp4",
+     "mov"
+    ],
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing"
+   },
+   "item_kinds": {
+    "image": "feed"
+   },
+   "processing_s": {
+    "value": 120,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   },
+   "note": {
+    "value": "all items are cropped to the first item's aspect; reels cannot join",
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing"
+   }
+  }
+ },
+ "text": {
+  "primary": {
+   "*": "caption"
+  },
+  "fields": {
+   "caption": {
+    "max": {
+     "value": 2200,
+     "verified": true,
+     "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+    },
+    "unit": "chars",
+    "api": "caption"
+   },
+   "alt_text": {
+    "max": {
+     "value": 1000,
+     "verified": true,
+     "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+    },
+    "unit": "chars",
+    "api": "alt_text",
+    "kinds": [
+     "feed"
+    ]
+   }
+  },
+  "hashtags": {
+   "max": {
+    "value": 30,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "field": "caption"
+  },
+  "mentions": {
+   "max": {
+    "value": 20,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   },
+   "field": "caption"
+  },
+  "url_rules": {
+   "ascii": {
+    "value": true,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   }
+  },
+  "dedupe_min_chars": {
+   "value": 40,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  }
+ },
+ "fields_sent": {
+  "feed": [
+   "caption",
+   "image_file",
+   "alt_text",
+   "collaborators",
+   "is_ai_generated",
+   "is_paid_partnership",
+   "branded_content_sponsor_ids"
+  ],
+  "reel": [
+   "media_type",
+   "caption",
+   "video_file",
+   "cover_url",
+   "share_to_feed",
+   "collaborators",
+   "is_ai_generated",
+   "is_paid_partnership",
+   "branded_content_sponsor_ids"
+  ],
+  "story": [
+   "media_type",
+   "image_file",
+   "video_file"
+  ],
+  "carousel": [
+   "media_type",
+   "caption",
+   "children",
+   "collaborators",
+   "is_ai_generated",
+   "is_paid_partnership",
+   "branded_content_sponsor_ids"
+  ]
+ },
+ "schedule": {
+  "native": {
+   "value": false,
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+   "note": "no scheduling field; the local tick publishes"
+  }
+ },
+ "rate": {
+  "posts_24h": {
+   "value": 50,
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+   "doc_alt": 100,
+   "note": "same page says 100 and 50; strict value kept, live content_publishing_limit wins"
+  },
+  "containers_24h": {
+   "value": 400,
+   "verified": true,
+   "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing"
+  }
+ },
+ "errors": [
+  {
+   "match": {
+    "code": 190
+   },
+   "class": "auth",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": true
+  },
+  {
+   "match": {
+    "code": 4
+   },
+   "class": "rate_wait",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": true
+  },
+  {
+   "match": {
+    "code": 17
+   },
+   "class": "rate_wait",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": true
+  },
+  {
+   "match": {
+    "code": 9
+   },
+   "class": "rate_wait",
+   "src": "https://developers.facebook.com/docs/graph-api/guides/error-handling",
+   "verified": "partial"
+  },
+  {
+   "match": {
+    "status": "ERROR"
+   },
+   "class": "rejected",
+   "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+   "verified": true
+  },
+  {
+   "match": {
+    "status": "EXPIRED"
+   },
+   "class": "not_started",
+   "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+   "verified": true,
+   "note": "container expires after 24 h; a new container is a new stage"
+  }
+ ],
+ "normalize": {
+  "readback": [
+   "crlf_lf",
+   "collapse_ws",
+   "trim"
+  ],
+  "note": "whitespace folding by Meta not verified; pinned with the pilot fixture"
+ },
+ "disclosure": {
+  "fields": {
+   "is_ai_generated": {
+    "decision": "ai_generated",
+    "note": "carousel: main container only"
+   },
+   "is_paid_partnership": {
+    "decision": "paid_partnership"
+   },
+   "branded_content_sponsor_ids": {
+    "decision": "paid_partnership",
+    "note": "at most 2 sponsors"
+   }
+  },
+  "required_decisions": [
+   {
+    "name": "ai_generated",
+    "api_field": "is_ai_generated",
+    "values": [
+     true,
+     false
+    ],
+    "at": "ingest",
+    "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+    "verified": "partial"
+   },
+   {
+    "name": "paid_partnership",
+    "api_field": "is_paid_partnership",
+    "values": [
+     true,
+     false
+    ],
+    "at": "ingest",
+    "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+    "verified": "partial"
+   }
+  ],
+  "note": "if the pinned tool lacks the field, an AI or paid item is invalid; caption text is not a fallback"
+ },
+ "steps": {
+  "feed": [
+   {
+    "name": "media.create_container",
+    "kind": "stage"
+   },
+   {
+    "name": "container.poll",
+    "kind": "stage"
+   },
+   {
+    "name": "media_publish",
+    "kind": "mutation"
+   },
+   {
+    "name": "collaborator.check",
+    "kind": "post_mutation"
+   }
+  ],
+  "reel": [
+   {
+    "name": "media.create_container",
+    "kind": "stage"
+   },
+   {
+    "name": "container.poll",
+    "kind": "stage"
+   },
+   {
+    "name": "media_publish",
+    "kind": "mutation"
+   },
+   {
+    "name": "collaborator.check",
+    "kind": "post_mutation"
+   }
+  ],
+  "story": [
+   {
+    "name": "media.create_container",
+    "kind": "stage"
+   },
+   {
+    "name": "container.poll",
+    "kind": "stage"
+   },
+   {
+    "name": "media_publish",
+    "kind": "mutation"
+   }
+  ],
+  "carousel": [
+   {
+    "name": "children.create_container",
+    "kind": "stage"
+   },
+   {
+    "name": "carousel.create_container",
+    "kind": "stage"
+   },
+   {
+    "name": "container.poll",
+    "kind": "stage"
+   },
+   {
+    "name": "media_publish",
+    "kind": "mutation"
+   },
+   {
+    "name": "collaborator.check",
+    "kind": "post_mutation"
+   }
+  ]
+ },
+ "ux_required": [],
+ "retry_rule": "reuse the same creation_id; a new container only after a GET proves the old one is not PUBLISHED",
+ "unsupported": [
+  "shopping_tags",
+  "filters",
+  "mpo",
+  "jps",
+  "story_stickers",
+  "story_collaborators"
+ ],
+ "timeout": {
+  "base_s": {
+   "value": 60,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  },
+  "min_throughput_Bps": {
+   "value": 1048576,
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "pilot measures and writes the account value"
+  }
+ },
+ "src": [
+  "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+  "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+  "https://developers.facebook.com/docs/graph-api/guides/error-handling"
+ ],
+ "options_limits": {
+  "collaborators": {
+   "max_items": {
+    "value": 3,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   }
+  },
+  "branded_content_sponsor_ids": {
+   "max_items": {
+    "value": 2,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/content-publishing"
+   }
+  },
+  "product_tags": {
+   "max_items": {
+    "value": 5,
+    "verified": true,
+    "src": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+   }
+  }
+ }
+}

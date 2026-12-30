@@ -1,0 +1,16 @@
+{"hooks": {
+  "PreToolUse": [{"matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" pre", "timeout": 5}]}],
+  "PostToolUse": [
+    {"matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\"", "timeout": 5}]},
+    {"matcher": "Bash", "hooks": [
+      {"type": "command", "if": "Bash(git commit *)", "command": "[ \"${MASTER_CODE_SENSOR_REVIEW:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" review commit", "asyncRewake": true, "timeout": 600},
+      {"type": "command", "if": "Bash(git -C * commit *)", "command": "[ \"${MASTER_CODE_SENSOR_REVIEW:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" review commit-dir", "asyncRewake": true, "timeout": 600},
+      {"type": "command", "if": "Bash(git push *)", "command": "[ \"${MASTER_CODE_SENSOR_REVIEW:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" review push", "asyncRewake": true, "timeout": 600},
+      {"type": "command", "if": "Bash(git -C * push *)", "command": "[ \"${MASTER_CODE_SENSOR_REVIEW:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" review push-dir", "asyncRewake": true, "timeout": 600},
+      {"type": "command", "if": "Bash(gt create *)", "command": "[ \"${MASTER_CODE_SENSOR_REVIEW:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" review stack-commit", "asyncRewake": true, "timeout": 600},
+      {"type": "command", "if": "Bash(gt modify *)", "command": "[ \"${MASTER_CODE_SENSOR_REVIEW:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" review stack-amend", "asyncRewake": true, "timeout": 600},
+      {"type": "command", "if": "Bash(gt submit *)", "command": "[ \"${MASTER_CODE_SENSOR_REVIEW:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" review stack-push", "asyncRewake": true, "timeout": 600}
+    ]}
+  ],
+  "Stop": [{"hooks": [{"type": "command", "command": "[ \"${MASTER_CODE_SENSOR_STOP_REVIEW:-0}\" != 1 ] || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/insecure-code-sensor.py\" stop-review", "asyncRewake": true, "timeout": 600}]}]
+}}

@@ -1,0 +1,5 @@
+{"hooks": {
+  "Stop": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/spend-logger-budget-gate.py\"", "timeout": 30, "async": true}]}],
+  "PreToolUse": [{"matcher": "^mcp__|^(Skill|Bash|WebFetch)$", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/spend-logger-budget-gate.py\"", "timeout": 5}]}],
+  "PostToolUse": [{"matcher": "^mcp__|^(Skill|Bash|WebFetch)$", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/spend-logger-budget-gate.py\"", "timeout": 5}]}]
+}}

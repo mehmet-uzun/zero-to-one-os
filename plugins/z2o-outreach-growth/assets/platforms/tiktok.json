@@ -1,0 +1,481 @@
+{
+ "schema": "z2o-outreach-growth/platform-spec@2",
+ "id": "tiktok",
+ "status": "ready",
+ "route": "tiktok_direct",
+ "executor": "tiktok_direct",
+ "verified_on": "2026-10-24",
+ "auth": {
+  "scopes": {
+   "value": [
+    "video.upload",
+    "video.publish"
+   ],
+   "verified": true,
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "note": "video.upload for inbox, video.publish for direct"
+  },
+  "audit": {
+   "value": "unaudited clients post private only",
+   "verified": true,
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post"
+  }
+ },
+ "kinds": {
+  "video": {
+   "count": {
+    "value": [
+     1,
+     1
+    ],
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide"
+   },
+   "formats": {
+    "value": [
+     "mp4",
+     "webm",
+     "mov"
+    ],
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide"
+   },
+   "vcodec": {
+    "value": [
+     "h264",
+     "h265",
+     "vp8",
+     "vp9"
+    ],
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide"
+   },
+   "fps": {
+    "value": [
+     23,
+     60
+    ],
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide"
+   },
+   "px": {
+    "value": {
+     "min_side": 360,
+     "max_side": 4096
+    },
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide"
+   },
+   "duration_s": {
+    "value": [
+     null,
+     600
+    ],
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide",
+    "note": "creator limit max_video_post_duration_sec can be lower"
+   },
+   "max_bytes": {
+    "value": 4294967296,
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide"
+   },
+   "chunk": {
+    "value": {
+     "min_bytes": 5242880,
+     "max_bytes": 67108864,
+     "last_max_bytes": 134217728,
+     "count": [
+      1,
+      1000
+     ],
+     "single_below_bytes": 5242880
+    },
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide",
+    "note": "chunks are uploaded in order"
+   },
+   "processing_s": {
+    "value": 300,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  },
+  "photo": {
+   "count": {
+    "value": [
+     1,
+     35
+    ],
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-reference-photo-post"
+   },
+   "formats": {
+    "value": [
+     "webp",
+     "jpeg"
+    ],
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-reference-photo-post"
+   },
+   "px": {
+    "value": {
+     "max_short_side": 1080
+    },
+    "verified": "partial",
+    "src": "https://developers.tiktok.com/doc/content-posting-api-reference-photo-post",
+    "note": "'1080p' read as the shorter side"
+   },
+   "max_bytes": {
+    "value": 20971520,
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-reference-photo-post"
+   },
+   "source": {
+    "value": "PULL_FROM_URL only: verified domain, https, no redirect, live 1 h",
+    "verified": true,
+    "src": "https://developers.tiktok.com/doc/content-posting-api-reference-photo-post"
+   },
+   "processing_s": {
+    "value": 120,
+    "verified": false,
+    "src": "z2o-outreach-growth:design"
+   }
+  }
+ },
+ "text": {
+  "primary": {
+   "*": "title"
+  },
+  "fields": {
+   "title": {
+    "max": {
+     "value": 2200,
+     "verified": true,
+     "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post"
+    },
+    "unit": "utf16",
+    "api": "post_info.title",
+    "kinds": [
+     "video"
+    ]
+   }
+  },
+  "kind_fields": {
+   "photo": {
+    "title": {
+     "max": {
+      "value": 90,
+      "verified": true,
+      "src": "https://developers.tiktok.com/doc/content-posting-api-reference-photo-post"
+     },
+     "unit": "utf16",
+     "api": "post_info.title"
+    },
+    "description": {
+     "max": {
+      "value": 4000,
+      "verified": true,
+      "src": "https://developers.tiktok.com/doc/content-posting-api-reference-photo-post"
+     },
+     "unit": "utf16",
+     "api": "post_info.description"
+    }
+   }
+  },
+  "dedupe_min_chars": {
+   "value": 40,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  }
+ },
+ "fields_sent": {
+  "inbox": [
+   "source_info"
+  ],
+  "direct": [
+   "post_info.title",
+   "privacy_level",
+   "disable_comment",
+   "disable_duet",
+   "disable_stitch",
+   "video_cover_timestamp_ms",
+   "brand_content_toggle",
+   "brand_organic_toggle",
+   "is_aigc",
+   "source_info"
+  ],
+  "inbox:photo": [
+   "post_mode",
+   "media_type",
+   "source_info"
+  ],
+  "direct:photo": [
+   "post_info.title",
+   "post_info.description",
+   "privacy_level",
+   "disable_comment",
+   "auto_add_music",
+   "brand_content_toggle",
+   "brand_organic_toggle",
+   "post_mode",
+   "media_type",
+   "source_info"
+  ]
+ },
+ "schedule": {
+  "native": {
+   "value": false,
+   "verified": true,
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "note": "no scheduling field; the local tick publishes"
+  }
+ },
+ "rate": {
+  "init_per_min": {
+   "value": 6,
+   "verified": true,
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post"
+  },
+  "creator_info_per_min": {
+   "value": 20,
+   "verified": true,
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-query-creator-info"
+  },
+  "pending_shares_24h": {
+   "value": 5,
+   "verified": true,
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-upload-video"
+  },
+  "daily_posts": {
+   "value": null,
+   "verified": true,
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "note": "not published; spam_risk_too_many_posts when exceeded"
+  }
+ },
+ "errors": [
+  {
+   "match": {
+    "string_code": "spam_risk_too_many_pending_share"
+   },
+   "class": "pending_cap",
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-upload-video",
+   "verified": true,
+   "note": "account is not blocked"
+  },
+  {
+   "match": {
+    "string_code": "spam_risk_too_many_posts"
+   },
+   "class": "rate_wait",
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "verified": true
+  },
+  {
+   "match": {
+    "string_code": "unaudited_client_can_only_post_to_private_accounts"
+   },
+   "class": "rejected",
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "verified": true,
+   "alarm": "suggest_inbox_mode"
+  },
+  {
+   "match": {
+    "string_code": "access_token_invalid"
+   },
+   "class": "auth",
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "verified": true
+  },
+  {
+   "match": {
+    "string_code": "rate_limit_exceeded"
+   },
+   "class": "rate_wait",
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "verified": "partial"
+  },
+  {
+   "match": {
+    "string_code": "reached_active_user_cap"
+   },
+   "class": "rate_wait",
+   "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "verified": "partial"
+  }
+ ],
+ "normalize": {
+  "readback": [
+   "crlf_lf",
+   "trim"
+  ],
+  "modes": {
+   "inbox": null
+  },
+  "note": "inbox mode has no text readback; closed by resolve --published"
+ },
+ "disclosure": {
+  "fields": {
+   "is_aigc": {
+    "decision": "ai_generated",
+    "modes": [
+     "direct"
+    ]
+   },
+   "brand_content_toggle": {
+    "decision": "brand_content",
+    "modes": [
+     "direct"
+    ]
+   },
+   "brand_organic_toggle": {
+    "decision": "brand_organic",
+    "modes": [
+     "direct"
+    ]
+   }
+  },
+  "required_decisions": [
+   {
+    "name": "privacy_level",
+    "api_field": "privacy_level",
+    "modes": [
+     "direct"
+    ],
+    "at": "approve",
+    "values": [
+     "PUBLIC_TO_EVERYONE",
+     "MUTUAL_FOLLOW_FRIENDS",
+     "FOLLOWER_OF_CREATOR",
+     "SELF_ONLY"
+    ],
+    "src": "https://developers.tiktok.com/doc/content-posting-api-reference-query-creator-info",
+    "verified": true,
+    "note": "no default; the card offers privacy_level_options only"
+   },
+   {
+    "name": "ai_generated",
+    "api_field": "is_aigc",
+    "modes": [
+     "direct"
+    ],
+    "at": "approve",
+    "values": [
+     true,
+     false
+    ],
+    "src": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+    "verified": true
+   },
+   {
+    "name": "brand_content",
+    "api_field": "brand_content_toggle",
+    "modes": [
+     "direct"
+    ],
+    "at": "approve",
+    "values": [
+     true,
+     false
+    ],
+    "src": "https://developers.tiktok.com/doc/content-sharing-guidelines",
+    "verified": true
+   },
+   {
+    "name": "brand_organic",
+    "api_field": "brand_organic_toggle",
+    "modes": [
+     "direct"
+    ],
+    "at": "approve",
+    "values": [
+     true,
+     false
+    ],
+    "src": "https://developers.tiktok.com/doc/content-sharing-guidelines",
+    "verified": true
+   }
+  ],
+  "note": "inbox mode: decisions go to the handoff section and are entered by hand in the app"
+ },
+ "steps": {
+  "video": [
+   {
+    "name": "video.init",
+    "kind": "mutation"
+   },
+   {
+    "name": "video.chunk_put",
+    "kind": "mutation"
+   }
+  ],
+  "photo": [
+   {
+    "name": "content.init",
+    "kind": "mutation"
+   }
+  ]
+ },
+ "ux_required": [
+  "query creator_info on every render and show creator_nickname",
+  "privacy dropdown has no default and lists only privacy_level_options",
+  "comment, duet and stitch default off; greyed when the creator disabled them",
+  "commercial content toggle default off; when on pick your brand and/or branded content",
+  "branded content cannot be SELF_ONLY",
+  "Music Usage Confirmation (and Branded Content Policy when branded) before the publish button",
+  "preview the media before publishing",
+  "the user can edit the caption",
+  "no added watermark, logo or promotional text",
+  "upload only after explicit consent",
+  "processing notice and status polling"
+ ],
+ "retry_rule": "attempting and inflight before init; no second init when unsure: status/fetch first, re-init only after FAILED proof and a signed retry",
+ "unsupported": [
+  "watermark",
+  "promo_text",
+  "native_schedule"
+ ],
+ "timeout": {
+  "base_s": {
+   "value": 60,
+   "verified": true,
+   "src": "z2o-outreach-growth:design"
+  },
+  "min_throughput_Bps": {
+   "value": 1048576,
+   "verified": false,
+   "src": "z2o-outreach-growth:design",
+   "note": "pilot measures and writes the account value"
+  }
+ },
+ "src": [
+  "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide",
+  "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+  "https://developers.tiktok.com/doc/content-posting-api-reference-upload-video",
+  "https://developers.tiktok.com/doc/content-posting-api-reference-photo-post",
+  "https://developers.tiktok.com/doc/content-posting-api-reference-query-creator-info",
+  "https://developers.tiktok.com/doc/content-sharing-guidelines"
+ ],
+ "modes": {
+  "values": [
+   "inbox",
+   "direct"
+  ],
+  "default": "inbox",
+  "note": "before the app audit only inbox (or SELF_ONLY direct)"
+ },
+ "option_rules": [
+  {
+   "code": "branded_self_only",
+   "when": {
+    "brand_content_toggle": true,
+    "privacy_level": "SELF_ONLY"
+   },
+   "msg": "branded content cannot be SELF_ONLY",
+   "src": "https://developers.tiktok.com/doc/content-sharing-guidelines",
+   "verified": true
+  }
+ ]
+}
